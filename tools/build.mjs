@@ -105,6 +105,9 @@ ${toolItems}
   // 「闲暇」下拉插在下载和关于之间
   const idx = NAV.findIndex(([href]) => href === 'about.html');
   const GAMES = [
+    ['minesweeper.html', '扫雷'],
+    ['echo-apartment.html', '回声公寓'],
+    ['history-quiz.html', '中国史闯关'],
     ['chess.html', '中国象棋'],
     ['chess-korean.html', '朝鲜象棋'],
     ['gomoku.html', '五子棋'],
@@ -955,6 +958,9 @@ const staticPages = [
   ['gomoku.html', '0.3'],
   ['weiqi.html', '0.3'],
   ['junqi.html', '0.3'],
+  ['minesweeper.html', '0.3'],
+  ['echo-apartment.html', '0.3'],
+  ['history-quiz.html', '0.3'],
   ['mahjong.html', '0.3'],
   ['about.html', '0.5'],
   ['subscribe.html', '0.4'],

@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>回声公寓 · 文字恐怖闯关</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 基础与氛围 ===== */
+:root{
+  --bg:#07070b; --panel:#101018; --panel2:#15151f;
+  --ink:#c9c4bb; --ink-dim:#7d786f; --line:#26262f;
+  --blood:#8a1f2b; --blood-hi:#c0392f; --gold:#b9975b;
+  --ok:#5b8a6a; --grey:#6a7a8c; --purple:#7a5b8a;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--serif);
+  overflow:hidden; -webkit-font-smoothing:antialiased;
+}
+body::before{ /* 暗角 */
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:40;
+  background:radial-gradient(ellipse at 50% 42%, transparent 46%, rgba(0,0,0,.55) 82%, rgba(0,0,0,.9) 100%);
+}
+body::after{ /* 噪点 */
+  content:""; position:fixed; inset:-50%; pointer-events:none; z-index:41; opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(4) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}
+  50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}100%{transform:translate(2%,-1%)}
+}
+#redflash{position:fixed;inset:0;background:radial-gradient(circle,rgba(138,31,43,.35),rgba(60,0,5,.7));opacity:0;pointer-events:none;z-index:45;transition:opacity .5s}
+#redflash.on{opacity:1;transition:opacity .05s}
+body.shake #app{animation:shake .45s}
+@keyframes shake{
+  0%,100%{transform:translate(0,0)}15%{transform:translate(-7px,3px)}30%{transform:translate(6px,-4px)}
+  45%{transform:translate(-5px,-3px)}60%{transform:translate(5px,4px)}75%{transform:translate(-3px,2px)}90%{transform:translate(2px,-2px)}
+}
+body.lowsan::before{
+  background:radial-gradient(ellipse at 50% 42%, transparent 38%, rgba(40,0,4,.65) 78%, rgba(15,0,2,.95) 100%);
+  animation:pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.72}}
+
+#app{position:relative;height:100%;z-index:10;display:flex;flex-direction:column}
+.view{display:none;height:100%;flex-direction:column}
+.view.active{display:flex}
+
+button{font-family:var(--serif);cursor:pointer}
+.btn{
+  background:var(--panel);border:1px solid var(--line);color:var(--ink);
+  padding:12px 22px;font-size:16px;letter-spacing:.14em;transition:.25s;border-radius:2px;
+}
+.btn:hover{border-color:var(--blood-hi);color:#e8e2d8;background:#1a1016;box-shadow:0 0 18px rgba(138,31,43,.25)}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.btn.small{padding:7px 14px;font-size:13px}
+.btn.danger:hover{border-color:var(--blood-hi);color:#ffb3ab}
+
+/* ===== 标题页 ===== */
+#view-title{align-items:center;justify-content:center;text-align:center;gap:0}
+.title-wrap{max-width:560px;padding:24px;width:100%}
+.title-sub{font-family:var(--sans);font-size:12px;letter-spacing:.6em;color:var(--ink-dim);margin-bottom:18px;text-indent:.6em}
+h1.game-title{
+  font-size:clamp(44px,9vw,76px);font-weight:900;letter-spacing:.18em;text-indent:.18em;
+  color:#d8d2c6;text-shadow:0 0 30px rgba(138,31,43,.5);animation:flicker 6s infinite;
+}
+@keyframes flicker{
+  0%,86%,90%,94%,100%{opacity:1}
+  87%,91%{opacity:.35}
+  88%{opacity:.85}
+  92.5%{opacity:.2}
+}
+.title-line{width:180px;height:1px;margin:26px auto;background:linear-gradient(90deg,transparent,var(--blood),transparent)}
+.title-quote{font-size:14px;color:var(--ink-dim);line-height:2;margin-bottom:34px}
+.title-menu{display:flex;flex-direction:column;gap:12px;align-items:center}
+.title-menu .btn{width:240px}
+.title-meta{margin-top:26px;font-family:var(--sans);font-size:12px;color:#565149;letter-spacing:.2em}
+.title-warn{margin-top:10px;font-family:var(--sans);font-size:11px;color:#4a4038;letter-spacing:.1em}
+
+/* ===== 游戏页 ===== */
+#topbar{
+  display:flex;align-items:center;gap:14px;padding:10px 16px;
+  border-bottom:1px solid var(--line);background:rgba(10,10,15,.9);
+  font-family:var(--sans);flex-wrap:wrap;
+}
+#chapter-label{font-size:13px;letter-spacing:.2em;color:var(--gold);white-space:nowrap}
+#san-wrap{display:flex;align-items:center;gap:8px;flex:1;min-width:150px}
+#san-label{font-size:11px;color:var(--ink-dim);letter-spacing:.15em;white-space:nowrap}
+#san-bar{flex:1;height:6px;background:#1c1c24;border-radius:3px;overflow:hidden;max-width:220px}
+#san-fill{height:100%;width:100%;background:linear-gradient(90deg,#4a6a55,#7ba184);transition:width .6s,background .6s;border-radius:3px}
+#san-num{font-size:12px;color:var(--ink-dim);min-width:26px;text-align:right}
+.topbtns{display:flex;gap:8px;margin-left:auto}
+.topbtn{
+  background:none;border:1px solid var(--line);color:var(--ink-dim);border-radius:2px;
+  font-family:var(--sans);font-size:12px;padding:5px 10px;letter-spacing:.1em;transition:.2s;
+}
+.topbtn:hover{color:var(--ink);border-color:#4a4a55}
+.topbtn .cnt{color:var(--gold)}
+
+#stage{flex:1;overflow-y:auto;display:flex;justify-content:center;scrollbar-width:thin;scrollbar-color:#2c2c36 transparent}
+#stage::-webkit-scrollbar{width:6px}
+#stage::-webkit-scrollbar-thumb{background:#2c2c36;border-radius:3px}
+#stage-inner{width:100%;max-width:720px;padding:34px 22px 60px;display:flex;flex-direction:column}
+#story{font-size:17px;line-height:2.15;letter-spacing:.04em;cursor:pointer;min-height:120px}
+#story p{margin-bottom:1.1em;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+#story p.show{opacity:1;transform:none}
+#story p.whisper{color:#8f8578;font-style:italic}
+#story p.red{color:#c96a5f}
+#story .caret{display:inline-block;width:9px;height:1.05em;background:var(--blood-hi);vertical-align:-2px;animation:blink .8s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+#skip-hint{font-family:var(--sans);font-size:11px;color:#4d4841;letter-spacing:.2em;margin-top:4px;text-align:right}
+
+#choices{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+.choice{
+  text-align:left;background:rgba(16,16,24,.85);border:1px solid var(--line);border-left:3px solid #33333d;
+  color:var(--ink);padding:13px 16px;font-size:15.5px;line-height:1.7;letter-spacing:.05em;
+  transition:.22s;border-radius:2px;display:flex;gap:12px;align-items:baseline;
+  opacity:0;transform:translateY(6px);animation:chin .4s forwards;
+}
+@keyframes chin{to{opacity:1;transform:none}}
+.choice:hover:not(:disabled){border-left-color:var(--blood-hi);background:#191019;color:#eee8dd;box-shadow:0 0 16px rgba(138,31,43,.18)}
+.choice .idx{font-family:var(--sans);font-size:11px;color:#5a554d;min-width:16px}
+.choice:disabled{opacity:.45;cursor:not-allowed}
+.choice .lock{display:block;font-family:var(--sans);font-size:11.5px;color:#6b5a4a;margin-top:3px;letter-spacing:.08em}
+.choice.gold{border-left-color:var(--gold)}
+.choice.gold:hover:not(:disabled){border-left-color:#e0bc7a;box-shadow:0 0 16px rgba(185,151,91,.22)}
+
+/* ===== 弹层 ===== */
+.overlay{
+  position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+  background:rgba(3,3,6,.82);backdrop-filter:blur(3px);padding:18px;
+}
+.overlay.open{display:flex}
+.panel{
+  background:var(--panel);border:1px solid #2e2e38;max-width:620px;width:100%;max-height:86vh;
+  overflow-y:auto;padding:26px 26px 30px;border-radius:3px;box-shadow:0 20px 70px rgba(0,0,0,.8);
+  scrollbar-width:thin;scrollbar-color:#2c2c36 transparent;
+}
+.panel::-webkit-scrollbar{width:6px}
+.panel::-webkit-scrollbar-thumb{background:#2c2c36}
+.panel h2{font-size:19px;letter-spacing:.3em;color:#d8d2c6;margin-bottom:4px;font-weight:700}
+.panel .sub{font-family:var(--sans);font-size:11px;color:#5a554d;letter-spacing:.2em;margin-bottom:18px}
+.panel .close-row{display:flex;justify-content:flex-end;margin-top:20px}
+.item-row{border:1px solid var(--line);background:var(--panel2);padding:12px 14px;margin-bottom:10px;border-radius:2px}
+.item-row .nm{font-size:15px;color:#ddd6c9;letter-spacing:.1em}
+.item-row .ds{font-family:var(--sans);font-size:12.5px;color:#8a8478;line-height:1.8;margin-top:4px}
+.empty-tip{font-family:var(--sans);font-size:13px;color:#5a554d;line-height:2;padding:10px 0}
+
+/* 设置 */
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px dashed #23232c;font-size:14.5px;letter-spacing:.1em}
+.set-row:last-of-type{border-bottom:none}
+.seg{display:flex;gap:6px}
+.seg button{background:var(--panel2);border:1px solid var(--line);color:var(--ink-dim);font-family:var(--sans);font-size:12px;padding:5px 11px;border-radius:2px}
+.seg button.on{color:var(--gold);border-color:var(--gold)}
+
+/* 图鉴 */
+#gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){#gallery-grid{grid-template-columns:1fr}}
+.end-card{border:1px solid var(--line);background:var(--panel2);padding:14px;border-radius:2px;min-height:118px}
+.end-card .grade{font-family:var(--sans);font-size:10px;letter-spacing:.25em;padding:2px 8px;border:1px solid currentColor;border-radius:2px;display:inline-block;margin-bottom:8px}
+.end-card .nm{font-size:16px;letter-spacing:.12em;color:#ddd6c9;margin-bottom:6px}
+.end-card .ds{font-family:var(--sans);font-size:12px;color:#8a8478;line-height:1.8}
+.end-card.locked .nm{color:#4d4841}
+.end-card.locked .ds{color:#544f47;font-style:italic}
+.g-TRUE{color:var(--gold)} .g-NORMAL{color:var(--ok)} .g-GREY{color:var(--grey)} .g-BAD{color:var(--blood-hi)} .g-HIDDEN{color:var(--purple)}
+
+/* 结局页 */
+#view-ending{align-items:center;justify-content:center;text-align:center;overflow-y:auto}
+.ending-wrap{max-width:600px;width:100%;padding:40px 24px}
+#end-grade{font-family:var(--sans);font-size:12px;letter-spacing:.5em;text-indent:.5em;margin-bottom:16px}
+#end-name{font-size:clamp(34px,7vw,52px);font-weight:900;letter-spacing:.2em;text-indent:.2em;color:#ddd6c9;margin-bottom:8px}
+#end-count{font-family:var(--sans);font-size:12px;color:#5a554d;letter-spacing:.25em;margin-bottom:24px}
+#end-text{font-size:15.5px;line-height:2.2;color:#a89f92;text-align:left;margin-bottom:26px}
+#end-text p{margin-bottom:1em}
+#end-stats{display:flex;justify-content:center;gap:26px;font-family:var(--sans);font-size:12px;color:#6b665d;letter-spacing:.1em;margin-bottom:30px;flex-wrap:wrap}
+#end-stats b{display:block;font-size:20px;color:#c9c4bb;font-family:var(--serif);margin-bottom:2px}
+.end-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* 提示条 */
+#toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);z-index:70;
+  background:rgba(16,16,24,.95);border:1px solid var(--line);color:#8a8478;
+  font-family:var(--sans);font-size:12px;letter-spacing:.2em;padding:8px 18px;border-radius:2px;
+  opacity:0;transition:.4s;pointer-events:none;
+}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.gold{color:var(--gold);border-color:#4a3f2a}
+
+/* 确认框 */
+#confirm-box .panel{max-width:380px;text-align:center}
+#confirm-msg{font-size:15px;line-height:2;margin:14px 0 22px;color:#a89f92}
+#confirm-box .row{display:flex;gap:12px;justify-content:center}
+
+@media(max-width:600px){
+  #story{font-size:16px}
+  #stage-inner{padding:24px 16px 50px}
+  #topbar{gap:8px;padding:8px 10px}
+  .topbtn{padding:4px 8px;font-size:11px}
+}
+body.bigfont #story{font-size:19px}
+body.bigfont .choice{font-size:17px}
+</style>
+</head>
+<body>
+<div id="redflash"></div>
+<div id="app">
+
+  <!-- ===== 视图：标题 ===== -->
+  <div class="view active" id="view-title">
+    <div class="title-wrap">
+      <div class="title-sub">文字恐怖 · 多结局闯关</div>
+      <h1 class="game-title">回声公寓</h1>
+      <div class="title-line"></div>
+      <div class="title-quote">『姐，别来。』<br>——妹妹失联前发来的最后一条消息</div>
+      <div class="title-menu">
+        <button class="btn" id="btn-new">推 开 门</button>
+        <button class="btn" id="btn-continue">继 续 调 查</button>
+        <button class="btn" id="btn-gallery">结 局 图 鉴</button>
+        <button class="btn" id="btn-settings">设 置</button>
+      </div>
+      <div class="title-meta" id="title-meta">已解锁结局 0 / 8</div>
+      <div class="title-warn">本作含惊悚描写与突发音效 · 建议佩戴耳机 · 请酌情游玩</div>
+    </div>
+  </div>
+
+  <!-- ===== 视图：游戏 ===== -->
+  <div class="view" id="view-game">
+    <div id="topbar">
+      <span id="chapter-label">第一章 · 门厅</span>
+      <div id="san-wrap">
+        <span id="san-label">理智</span>
+        <div id="san-bar"><div id="san-fill"></div></div>
+        <span id="san-num">100</span>
+      </div>
+      <div class="topbtns">
+        <button class="topbtn" id="btn-items">物品 <span class="cnt" id="item-cnt">0</span></button>
+        <button class="topbtn" id="btn-clues">线索 <span class="cnt" id="clue-cnt">0/5</span></button>
+        <button class="topbtn" id="btn-menu">菜单</button>
+      </div>
+    </div>
+    <div id="stage">
+      <div id="stage-inner">
+        <div id="story"></div>
+        <div id="skip-hint">点击文字或按空格跳过 ▸</div>
+        <div id="choices"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 视图：结局 ===== -->
+  <div class="view" id="view-ending">
+    <div class="ending-wrap">
+      <div id="end-grade">ENDING</div>
+      <div id="end-name">结局名</div>
+      <div id="end-count">结局 1 / 8</div>
+      <div id="end-text"></div>
+      <div id="end-stats"></div>
+      <div class="end-btns">
+        <button class="btn" id="btn-retry">再 次 入 楼</button>
+        <button class="btn" id="btn-end-gallery">结 局 图 鉴</button>
+        <button class="btn" id="btn-end-title">回 到 标 题</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 弹层：物品 ===== -->
+<div class="overlay" id="ov-items"><div class="panel">
+  <h2>随身物品</h2><div class="sub">ITEMS · 有些东西会在关键时刻救你</div>
+  <div id="items-list"></div>
+  <div class="close-row"><button class="btn small" data-close="ov-items">合上口袋</button></div>
+</div></div>
+
+<!-- ===== 弹层：线索 ===== -->
+<div class="overlay" id="ov-clues"><div class="panel">
+  <h2>线索本</h2><div class="sub">CLUES · 真相藏在纸页之间</div>
+  <div id="clues-list"></div>
+  <div class="close-row"><button class="btn small" data-close="ov-clues">合上笔记</button></div>
+</div></div>
+
+<!-- ===== 弹层：菜单 ===== -->
+<div class="overlay" id="ov-menu"><div class="panel" style="max-width:380px">
+  <h2>菜单</h2><div class="sub">每前进一步都会自动存档</div>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+    <button class="btn" data-close="ov-menu">继续调查</button>
+    <button class="btn" id="btn-menu-settings">设置</button>
+    <button class="btn danger" id="btn-menu-title">回到标题（进度已保存）</button>
+    <button class="btn danger" id="btn-menu-restart">从头开始（清除本次进度）</button>
+  </div>
+</div></div>
+
+<!-- ===== 弹层：设置 ===== -->
+<div class="overlay" id="ov-settings"><div class="panel" style="max-width:440px">
+  <h2>设置</h2><div class="sub">SETTINGS</div>
+  <div class="set-row"><span>文字速度</span>
+    <div class="seg" id="seg-speed">
+      <button data-v="45">慢</button><button data-v="24">中</button><button data-v="10">快</button><button data-v="0">即时</button>
+    </div>
+  </div>
+  <div class="set-row"><span>音效氛围</span>
+    <div class="seg" id="seg-sound"><button data-v="1">开</button><button data-v="0">关</button></div>
+  </div>
+  <div class="set-row"><span>正文字号</span>
+    <div class="seg" id="seg-font"><button data-v="0">标准</button><button data-v="1">加大</button></div>
+  </div>
+  <div class="close-row"><button class="btn small" data-close="ov-settings">完成</button></div>
+</div></div>
+
+<!-- ===== 弹层：图鉴 ===== -->
+<div class="overlay" id="ov-gallery"><div class="panel">
+  <h2>结局图鉴</h2><div class="sub" id="gallery-sub">ENDINGS · 0 / 8</div>
+  <div id="gallery-grid"></div>
+  <div class="close-row"><button class="btn small" data-close="ov-gallery">合上图鉴</button></div>
+</div></div>
+
+<!-- ===== 弹层：确认 ===== -->
+<div class="overlay" id="confirm-box"><div class="panel">
+  <h2 style="letter-spacing:.2em">确认</h2>
+  <div id="confirm-msg"></div>
+  <div class="row">
+    <button class="btn small" id="confirm-yes">确定</button>
+    <button class="btn small" id="confirm-no">取消</button>
+  </div>
+</div></div>
+
+<div id="toast"></div>
+
+<script>
+/* =====================================================
+   回声公寓 · 文字恐怖闯关
+   引擎：节点式分支剧情 + 理智值 + 道具/线索 + 条件选项
+   ===================================================== */
+"use strict";
+
+/* ---------- 注册表 ---------- */
+const ITEMS = {
+  flashlight:{name:"手电筒", desc:"老周给的旧手电。光柱发黄，但足以让黑暗退开半步。"},
+  key404:{name:"生锈钥匙", desc:"404 的钥匙。齿缝里嵌着暗红色的锈，像是干涸很久的东西。"},
+  talisman:{name:"平安符", desc:"陈婆婆缝的红布符。贴在胸口时是温的，靠近『不干净的东西』时会发烫。"},
+  hairpin:{name:"蝴蝶发卡", desc:"小满十六岁生日时你送她的。翅膀断了一边，她一直没舍得扔。"},
+  gascan:{name:"汽油桶", desc:"半桶汽油，标签写着『备用发电机』。晃一晃，能听见液体沉甸甸地荡。"},
+  lighter:{name:"打火机", desc:"金属外壳，磨得发亮。还有小半管气。它和汽油放在一起时，像一个念头。"}
+};
+const CLUES = {
+  c1:{name:"大厅守则", desc:"泛黄的告示：一、午夜后有人敲门，不要应。二、不要乘电梯。三、不要数台阶。"},
+  c2:{name:"小满的日记", desc:"最后一页只有两行：『0921』『姐，如果我迷路了，来楼顶水箱找我。』"},
+  c3:{name:"1998年的报纸", desc:"回声公寓大火，十三名住户遇难，管理员周守成殉职。起火原因：不明。"},
+  c4:{name:"值班记录", desc:"『楼要有人守着。守夜人不能离开，除非有人自愿接替。』最新一页的日期是今天，签名：周守成。"},
+  c5:{name:"小满的录音", desc:"『姐，用发卡敲水箱三下，喊我的名字。别跳进来。别信任何让你跳下去的声音。』"}
+};
+const ENDINGS = {
+  e_true:{name:"真相之光", grade:"TRUE", hint:"集齐关键真相，带上她最珍视的东西。",
+    desc:"十三扇窗一齐亮起，又温柔地熄灭。1998 年的那个夜晚，终于过去了。"},
+  e_escape:{name:"逃出生天", grade:"NORMAL", hint:"活着离开，也是一种结局。",
+    desc:"你活着走出了回声公寓。只是此后每个午夜，你都会听见墙里有人敲三下。"},
+  e_sacrifice:{name:"替身", grade:"GREY", hint:"有人必须留下。可以不是你。",
+    desc:"小满在晨光里回了家。而你留在了墙里，学会了用敲击说话。"},
+  e_burn:{name:"葬身火海", grade:"GREY", hint:"车库角落里，有火种，也有燃料。",
+    desc:"火光照亮了半条街。没有人知道，楼里还有等待了二十八年的人。"},
+  e_loop:{name:"永远的回声", grade:"BAD", hint:"守夜人向你伸出手时，答应他。",
+    desc:"登记簿上多了一个新的签名。从此深夜的楼道里，多了一盏不灭的台灯。"},
+  e_mad:{name:"坠入深渊", grade:"BAD", hint:"理智是有限的。别把恐惧都吞下去。",
+    desc:"你终于不再害怕了。因为『你』已经不在了。"},
+  e_death:{name:"长眠此楼", grade:"BAD", hint:"黑暗中的楼梯，和张开的水箱口。",
+    desc:"回声公寓收留了第十四个名字。爆破之后，瓦砾里多了一枚蝴蝶形状的锈迹。"},
+  e_leave:{name:"未曾踏入", grade:"HIDDEN", hint:"故事的开头，你也可以转身。",
+    desc:"三个月后你收到一张明信片，字迹是小满的。邮戳的年份是 1998。"}
+};
+const CHAPTERS = {1:"第一章 · 门厅",2:"第二章 · 四楼走廊",3:"第三章 · 档案室",4:"第四章 · 地下车库",5:"第五章 · 天台"};
+
+/* ---------- 剧情节点 ----------
+   text: 段落数组或 fn(S)；cls 段落样式 whisper/red
+   choices: [{t,to,req,hide,fx,gold}]  to/choices 可为 fn(S)
+   req:{items:[],clues:[],flags:[]}  fx:{san,add:[],clue:[],flag:{}}
+-------------------------------- */
+const N = {
+/* ===== 第一章 ===== */
+intro:{ch:1,text:[
+  "23:47。你站在回声公寓楼下。",
+  "三个月前，妹妹林小满的最后一条消息定位在这里——一栋明早六点就要爆破拆除的旧公寓。消息只有四个字：『姐，别来。』",
+  "可你还是来了。整栋楼漆黑一片，只剩一扇窗亮着灯，像一只不肯闭上的眼睛。夜风穿过楼道，声音很像有人在极远的地方，喊你的名字。"
+],choices:[
+  {t:"推开单元门",to:"lobby"},
+  {t:"转身离开",to:"leave1"}
+]},
+leave1:{ch:1,text:[
+  "你退后一步。理智告诉你：报警，等天亮，等专业的人来。",
+  "可爆破是明早六点。等天亮了，这栋楼、连同里面可能存在的一切答案，都会变成一堆瓦砾。",
+  "手机屏幕亮着，小满的头像安安静静。"
+],choices:[
+  {t:"还是进去",to:"lobby"},
+  {t:"真的离开，去报警",to:"e_leave_node"}
+]},
+lobby:{ch:1,text:[
+  "门厅比外面更冷。墙皮成片剥落，露出底下暗红色的砖，像揭掉的痂。",
+  "左手边是一整面信箱墙，多数箱门歪斜地张着；正前方贴着几张告示；右手边的值班室亮着一盏台灯。",
+  "楼内深处，电梯的指示灯是红的。旁边的楼梯间张着口，黑得很均匀。"
+],text2:[
+  "你又回到门厅。信箱墙、告示、值班室的台灯——一切都在原位。",
+  "只是你说不清，为什么觉得它们比刚才『端正』了一些，像被人重新摆过。"
+],choices:[
+  {t:"查看 404 号信箱",to:"lobby_mail",hide:S=>S.flags.letter},
+  {t:"读墙上的告示",to:"lobby_rules",hide:S=>hasClue(S,"c1")},
+  {t:"走进值班室",to:"guard"},
+  {t:"乘电梯上楼",to:"elevator"},
+  {t:"走楼梯上楼",to:"stairs1"}
+]},
+lobby_mail:{ch:1,fx:{san:-5,flag:{letter:1}},text:[
+  "404 的信箱塞满了信，纸页泛黄卷边，最底下几封的邮票是九十年代的样式。",
+  "最上面一封没有贴邮票。收件人写着：林晚。",
+  "是你的名字。邮戳上的日期，是明天。",
+  {c:"whisper",t:"你把那封信原样放了回去。指尖凉了很久。"}
+],choices:[{t:"退回门厅",to:"lobby"}]},
+lobby_rules:{ch:1,fx:{clue:["c1"]},text:[
+  "告示是手写的，毛笔字，纸已经脆了。标题是《住户夜间守则》：",
+  {c:"red",t:"一、午夜后有人敲门，不要应。\n二、不要乘电梯。\n三、不要数台阶。"},
+  "落款处没有物业公章，只有一个私章：周守成。",
+  "你用手机拍了下来。闪光的一瞬间，你好像看见告示后面还贴着一层更旧的纸——同样的字，同样的三条。"
+],choices:[{t:"记下守则，退回门厅",to:"lobby"}]},
+guard:{ch:1,
+  text:S=>S.flags.metGuard?[
+    "老周仍坐在台灯下登记着什么。笔尖划过纸面，没有声音。",
+    "他没有抬头，只是说：『还在楼里啊。』这句话不像疑问。"
+  ]:[
+    "值班室里坐着一个穿旧制服的老人，胸牌上写着：管理员 · 周守成。",
+    "他面前的登记簿摊开着，密密麻麻全是名字。台灯的光只照亮他的下巴和手，脸藏在阴影里。",
+    "『这么晚了，』他开口，声音像纸页摩擦，『你也是来找人的？』"
+  ],
+  choices:S=>S.flags.metGuard?[
+    {t:"离开值班室",to:"lobby"},
+    {t:"走楼梯上楼",to:"stairs1"}
+  ]:[
+    {t:"说实话：『我找我妹妹，林小满。』",to:"guard_honest"},
+    {t:"撒谎：『我是来看房的。』",to:"guard_lie"}
+  ]},
+guard_honest:{ch:1,fx:{add:["flashlight"],flag:{honest:1,metGuard:1}},text:[
+  "老人的笔停了。很久，他从抽屉里摸出一支旧手电，推过桌面。",
+  "『诚实的人在楼里走得远一点。』他说，『记住三件事：午夜后敲门不要应；不要坐电梯；不要数台阶。』",
+  "『四楼的丫头们……』他顿了顿，『算了。上去吧。灯坏了，拿好手电。』",
+  {c:"whisper",t:"你接过手电。他的手比这栋楼还冷。"}
+],choices:[{t:"道谢，走楼梯上楼",to:"stairs1"},{t:"回门厅再看看",to:"lobby"}]},
+guard_lie:{ch:1,fx:{san:-5,flag:{metGuard:1}},text:[
+  "『看房。』老人重复了一遍这两个字，笑了。嘴角咧开的幅度，比正常人多了那么一点。",
+  "『明早六点爆破。你看的，是哪种房？』",
+  "你后背瞬间沁出冷汗。他不再说话，低头继续登记。你注意到——他的笔没有墨水，纸上却不断出现新的名字。"
+],choices:[{t:"退出去，走楼梯上楼",to:"stairs1"},{t:"退回门厅",to:"lobby"}]},
+elevator:{ch:1,scare:true,fx:{san:-20},text:[
+  "电梯门开得很慢，像不情愿。轿厢里的灯管嗡嗡作响，忽明忽暗。",
+  "你按了 4。门合上。楼层显示屏的数字开始倒着走：4、3、2、1、-1……",
+  {c:"red",t:"-13。"},
+  "轿厢猛地向下一沉。失重感攫住你的胃。头顶的灯管里，你看见一张倒悬的脸一闪而过。"
+],choices:[
+  {t:"拼命按开门键",to:S=>hasItem(S,"flashlight")?(hasItem(S,"talisman")?"basement_shadow_safe":"basement_shadow_hit"):"basement_dark"},
+  {t:"闭上眼，数到十",to:"stairs1",fx:{san:-5}}
+]},
+stairs1:{ch:1,text:[
+  "声控灯全坏了。你打开手机照明，一层一层往上走。",
+  "不知为什么，你开始数台阶。一、二、三……十二。",
+  {c:"whisper",t:"第十三级踩上去，是软的。像踩在什么人的手背上。"}
+],choices:[
+  {t:"低头看第十三级台阶",to:"stairs_count"},
+  {t:"不回头，继续往上走",to:"corridor4"}
+]},
+stairs_count:{ch:1,fx:{san:-10,flag:{counted:1}},text:[
+  "你把光对准第十三级台阶。水泥面上刻满了『正』字，一排一排，层层叠叠，像有人用指甲数了二十八年的日子。",
+  "最新的一笔，刻痕还是新的。石粉都没落定。",
+  {c:"whisper",t:"守则第三条：不要数台阶。你数了。"}
+],choices:[{t:"快步上楼，别再回头",to:"corridor4"}]},
+
+/* ===== 第二章 ===== */
+corridor4:{ch:2,text:[
+  "四楼走廊。401、402、403、404，四扇门。走廊尽头立着一面落地穿衣镜，镜面蒙着灰。",
+  "404 的门缝里没有光。门把手上系着一根褪色的红绳——是小满的习惯，她总说红绳认家。",
+  {c:"red",t:"你刚站定，401 的门响了。咚、咚、咚。不快不慢，正好三下。"}
+],text2:[
+  "四楼走廊。你回来了。",
+  "走廊似乎比刚才更长了一些，401 的门安静着。你决定不去想『更长』这件事。"
+],choices:[
+  {t:"应门：『谁？』",to:"knock_open",hide:S=>S.flags.marked},
+  {t:"走向 402（门缝下有微光）",to:"room402"},
+  {t:"走向 404，小满的房间",to:"door404"},
+  {t:"看走廊尽头的镜子",to:S=>hasItem(S,"talisman")?"mirror_safe":"mirror4",hide:S=>S.flags.sawMirror},
+  {t:"下楼去三楼",to:"archive_hall"}
+]},
+knock_open:{ch:2,scare:true,fx:{san:-25,flag:{marked:1}},text:[
+  "『谁？』你的声音在走廊里荡出回声——回声比你的声音多了半个字，像有人贴着你的后颈补了一个音。",
+  "401 的门开了一条缝。里面没有灯，没有人。",
+  "地上有一串湿脚印，从门里走出来，一步、一步，延伸到你的脚边，然后——转向你身后。",
+  {c:"red",t:"守则第一条：午夜后有人敲门，不要应。你应了。"}
+],choices:[{t:"屏住呼吸，退回走廊中央",to:"corridor4"}]},
+room402:{ch:2,
+  text:S=>S.visited.room402>1?[
+    "402 的门开着。屋里空了，家具上蒙着厚厚的灰，灰上没有任何脚印——包括你刚才留下的。",
+    "只有窗边那把藤椅，还在轻轻地、轻轻地晃。"
+  ]:[
+    "402 的门虚掩着，门缝里漏出一线暖黄的光。你推门，一位干瘦的婆婆坐在藤椅上，就着一盏小灯缝什么东西。",
+    "『小姑娘，』她头也不抬，『大半夜的，来看婆婆？』",
+    "她的针脚很密。缝的是一只红布小符。"
+  ],
+  choices:S=>S.visited.room402>1?[
+    {t:"轻轻带上门，离开",to:"corridor4"}
+  ]:[
+    {t:"坐下来，听她把话讲完",to:"room402_story"},
+    {t:"婉拒，退出房间",to:"corridor4"}
+  ]},
+room402_story:{ch:2,fx:{san:10,add:["talisman","key404"],flag:{grandma:1}},text:[
+  "婆婆说她姓陈，1998 年就住 402。那年楼里失火，烧死了十三个人。『火是从楼心里烧起来的，』她说，『烧完之后，楼里的人就没走干净。』",
+  "『有个叫小满的丫头，常来陪婆婆说话。三个月前她上楼玩，就没再下来。』她把缝好的红布符塞进你手心，又摸出一把生锈的钥匙。",
+  "『404 的钥匙，她托我保管的。符贴身放好——脏东西怕的不是符，是有人惦记你。』",
+  {c:"whisper",t:"红符贴着掌心，是温的。你忽然没那么怕了。"}
+],choices:[{t:"握紧符和钥匙，回到走廊",to:"corridor4"}]},
+door404:{ch:2,text:[
+  "404。红绳系在门把手上，打了个双环结——小满从小就这样系鞋带。",
+  "锁孔周围有很多细密的划痕，新的旧的都有。这三个月里，不知道有多少『人』试过进这个房间。",
+  "门内很安静。安静得像在等你。"
+],choices:[
+  {t:"用生锈钥匙开门",to:"room404",req:{items:["key404"]}},
+  {t:"撬锁",to:"pry404",hide:S=>hasItem(S,"key404")},
+  {t:"退回走廊",to:"corridor4"}
+]},
+pry404:{ch:2,fx:{san:-10,flag:{noise:1}},text:[
+  "你用手电的金属尾盖砸锁。第三下，锁舌弹开——那声脆响在走廊里荡了很久、很久，久得不正常。",
+  "楼下，某个原本缓慢移动的声音，停住了。",
+  {c:"whisper",t:"然后，它开始上楼。一步，一步。"}
+],choices:[{t:"闪身进屋，带上门",to:"room404"}]},
+room404:{ch:2,text:[
+  "小满的房间。单人床铺得整整齐齐，书桌上摊着一本日记，台灯边躺着一枚蝴蝶发卡。",
+  "三个月了，桌上竟然没有多少灰。像有人每天在打扫。",
+  "窗外能望见楼顶：一只巨大的老式水箱蹲在夜色里，检修口开着，像一张向上的嘴。"
+],text2:["小满的房间。床、书桌、窗。","那盏没插电的台灯，你每次回头，它都好像换过一个角度。"],choices:[
+  {t:"翻看书桌上的日记",to:"room404_diary",hide:S=>hasClue(S,"c2")},
+  {t:"拿起蝴蝶发卡",to:"room404_pin",hide:S=>hasItem(S,"hairpin")},
+  {t:"望向窗外的水箱",to:"room404_window",hide:S=>S.flags.sawTank},
+  {t:"离开房间",to:S=>(S.flags.noise&&!S.flags.chased)?"chase":"corridor4"}
+]},
+room404_diary:{ch:2,fx:{clue:["c2"],flag:{code:1}},text:[
+  "日记前半本是少女的碎碎念：奶茶、考试、隔壁楼的猫。最后几页，字迹开始发抖：",
+  {c:"whisper",t:"『楼在数人。它数到谁，谁就留下。』『老周不是坏人，但他也不是活人。』『档案室在三楼，密码是我的生日。』"},
+  "最后一页只有两行：『0921』。『姐，如果我迷路了，来楼顶水箱找我。』",
+  "你把日记本收进包里。纸页间夹着一根长发，不是小满的——太白了。"
+],choices:[{t:"合上日记",to:"room404"}]},
+room404_pin:{ch:2,fx:{san:5,add:["hairpin"]},text:[
+  "蝴蝶发卡。十六岁生日时你送她的，翅膀断了一边，她一直没舍得扔。",
+  "你把发卡攥在手心，金属的凉意里有一点熟悉的暖。",
+  {c:"whisper",t:"『姐，等我回家吃饭。』她最后一次出门时是这么说的。"}
+],choices:[{t:"收好发卡",to:"room404"}]},
+room404_window:{ch:2,fx:{flag:{sawTank:1}},text:[
+  "你贴着窗玻璃往上看。楼顶水箱的检修口敞着，黑洞洞的。",
+  "月光斜过去的一瞬，你看见检修口边缘搭着一样东西——很小，像一只攥着边沿的手。",
+  "你再眨眼，那里什么都没有了。只有风，绕着水箱口打转，发出低低的、类似哼歌的声音。"
+],choices:[{t:"离窗远一点",to:"room404"}]},
+mirror4:{ch:2,scare:true,fx:{san:-15,flag:{sawMirror:1}},text:[
+  "你走到穿衣镜前，用袖口擦开一块灰。",
+  "镜子里的你在笑。",
+  {c:"red",t:"你没有笑。"},
+  "镜中的『你』慢慢抬起手，食指竖在唇边，做了个噤声的动作。然后它朝你身后偏了偏头——你猛地回头，走廊空空荡荡。再看镜子，镜中的你已恢复原样，脸色惨白，和你一模一样。"
+],choices:[{t:"退回走廊中央，别再靠近它",to:"corridor4"}]},
+mirror_safe:{ch:2,fx:{san:-5,flag:{sawMirror:1,warned:1}},text:[
+  "你刚走近镜子，胸口的平安符忽然发烫。镜面『呼』地蒙上一层雾。",
+  "雾上浮现出一行字，像有人从镜子背面用手指写的：",
+  {c:"red",t:"『别信守夜人。』"},
+  "字迹很快淡去。符的温度也退了下去，像一只安抚你的手，轻轻拍了拍你的胸口。"
+],choices:[{t:"记住这句话，退回走廊",to:"corridor4"}]},
+chase:{ch:2,scare:true,fx:{flag:{chased:1}},text:[
+  "你拉开 404 的门——走廊的灯，正一盏一盏地灭过来。",
+  "黑暗不是降临的，是走来的。它经过的地方，墙皮簌簌地落。你听见脚步声：很多只脚，落在同一个节拍上。",
+  {c:"red",t:"它在找你。因为你弄出了声音。"}
+],choices:[
+  {t:"躲进旁边的 403",to:"chase_hide"},
+  {t:"冲向楼梯间",to:S=>hasItem(S,"flashlight")?"chase_run":"death_fall"}
+]},
+chase_hide:{ch:2,fx:{san:-10},text:[
+  "403 没锁。你闪进去，贴住门板，把呼吸压到最细。",
+  "脚步声在 403 门口停下。停了很久。你听见一种湿漉漉的嗅闻声，隔着门板，一寸一寸地扫过门缝。",
+  "然后，脚步声走远了。你数到三百，才敢动。"
+],choices:[{t:"溜出 403，回到走廊",to:"corridor4"}]},
+chase_run:{ch:2,fx:{san:-10},text:[
+  "你把手电咬在嘴里，光柱在楼梯间乱晃。你几乎是抱着扶手往下跳的。",
+  "身后的黑暗追到楼梯口，停住了——光扫过它的边缘，那里像沸水一样翻滚着退开。",
+  {c:"whisper",t:"它怕光。老周没有骗你。"}
+],choices:[{t:"喘匀气，看清这是几楼",to:"archive_hall"}]},
+
+/* ===== 第三章 ===== */
+archive_hall:{ch:3,text:[
+  "三楼。走廊两侧堆着旧家具，蒙着白布，像一排坐着的人。",
+  "左手是档案室，铁门上一把四位密码锁；右手是值班室，门牌写着『管理员』。楼梯向下通往地下车库，向上回四楼。"
+],text2:["三楼。白布蒙着的旧家具们『坐』在原位。","你经过时放慢脚步——总觉得白布下面，有什么在跟着你转。"],choices:[
+  {t:"查看档案室的密码锁",to:"archive_door"},
+  {t:"敲敲值班室的门",to:"watch_room"},
+  {t:"下楼，去地下车库",to:S=>hasItem(S,"flashlight")?(hasItem(S,"talisman")?"basement_shadow_safe":"basement_shadow_hit"):"basement_dark"},
+  {t:"上楼，回四楼走廊",to:"corridor4"}
+]},
+archive_door:{ch:3,text:[
+  "档案室的铁门。四位数字密码锁，键盘上的 0、9、2、1 四个键磨得发亮，其余键蒙着灰。",
+  "门缝里透出旧纸张的气味，干燥，微甜，像很多年前的时间。"
+],choices:[
+  {t:"输入 0921（小满的生日）",to:"archive",req:{flags:["code"]},lockHint:"你还不知道密码。也许她的房间里写着。"},
+  {t:"硬着头皮乱试",to:"archive_guess",hide:S=>S.flags.code},
+  {t:"先离开",to:"archive_hall"}
+]},
+archive_guess:{ch:3,fx:{san:-10},text:[
+  "1234，错误。0000，错误。你试到第三次，指尖全是汗。",
+  "锁『咔』地开了。你愣住——你按的是 1998。",
+  {c:"whisper",t:"不是你猜中了。是它想让你进去。"}
+],choices:[{t:"推开铁门",to:"archive"}]},
+archive:{ch:3,text:[
+  "档案室不大。铁皮柜、报纸合订本、一摞摞用麻绳捆好的住户档案。",
+  "台灯居然是亮的。桌上摊着一本值班记录，翻到今天这一页。"
+],text2:["档案室。台灯还亮着。","你注意到桌上值班记录的页码，比你上次离开时多了一页。"],choices:[
+  {t:"翻 1998 年的报纸合订本",to:"archive_news",hide:S=>hasClue(S,"c3")},
+  {t:"读桌上的值班记录",to:"archive_ledger",hide:S=>hasClue(S,"c4")},
+  {t:"离开档案室",to:"archive_hall"}
+]},
+archive_news:{ch:3,fx:{clue:["c3"]},text:[
+  "1998 年 9 月 22 日的晚报，头版下方一条豆腐块：",
+  {c:"red",t:"『回声公寓昨夜大火，十三名住户遇难。管理员周守成逐户敲门疏散，殉职于四楼。起火原因不明。』"},
+  "配图是烧空的楼体。你数了数照片里的窗户——十四扇亮着火。可报道说，楼里当时只有十三名住户和一名管理员。",
+  "第十四扇窗里的，是什么？"
+],choices:[{t:"合上报纸",to:"archive"}]},
+archive_ledger:{ch:3,fx:{clue:["c4"],flag:{knowsBinding:1}},text:[
+  "值班记录的纸页跨越了二十八年，笔迹始终是同一个人的。",
+  "1998 年 9 月 22 日：『火起了。我挨家敲门。来不及了。』",
+  "之后每一年的同一天，都写着同一句：『楼要有人守着。守夜人不能离开，除非有人自愿接替。』",
+  {c:"whisper",t:"最新一页，墨迹未干，日期是今天。签名：周守成。"}
+],choices:[{t:"合上记录，指尖发凉",to:"archive"}]},
+watch_room:{ch:3,text:[
+  "你敲门。门自己开了。",
+  "老周坐在台灯下，和一楼值班室一模一样的姿势——你回头看向楼梯，一楼那盏台灯的光，此刻是灭的。",
+  "『坐。』他指指对面的椅子。登记簿摊开着，你扫了一眼：满页的名字，每个名字后面都跟着同一个日期——1998.9.21。"
+],choices:[
+  {t:"质问：『1998 年那场火，到底怎么回事？』",to:"watch_truth",req:{clues:["c3"]},hide:S=>S.flags.knowsTruth},
+  {t:"听他说话",to:"watch_offer"},
+  {t:"不坐，转身离开",to:"archive_hall"}
+]},
+watch_truth:{ch:3,fx:{flag:{knowsTruth:1}},text:[
+  "老周沉默了很久。台灯的光晕里，浮尘一动不动——悬停在半空，像被按了暂停。",
+  "『我死了二十八年了。』他说得很平静，『那晚我敲开了十三扇门，没有一扇来得及走出去。火是从楼心里烧起来的——这栋楼，它自己点的火。它饿了。』",
+  "『我留下来守着它，它就不出去吃人。二十八年，我喂它我自己的回声。』他抬起眼，你第一次看清他的脸——很普通，很疲惫，眼窝深处有两簇将熄的灰。",
+  {c:"whisper",t:"『可你妹妹进来了。它尝到了活人的味道。我快守不住了。』"}
+],choices:[{t:"『那你要我怎么做？』",to:"watch_offer"}]},
+watch_offer:{ch:3,text:[
+  "『楼要有人守着。』老周把登记簿转向你，最后一页空着，笔搁在旁边。",
+  "『签个名，接替我。我告诉你妹妹在哪，放她出去。而我——』他望向窗外浓得化不开的夜，『我想看看二十八年前没等到的那个天亮。』",
+  "台灯的光圈住那页空白。你的名字仿佛已经浮在上面，只等墨落。"
+],choices:[
+  {t:"答应他：『我考虑接替。』",to:"watch_promise"},
+  {t:"拒绝：『一定还有别的办法。』",to:"watch_refuse"},
+  {t:"沉默着退出房间",to:"archive_hall"}
+]},
+watch_promise:{ch:3,fx:{flag:{promise:1}},text:[
+  "『好。』老周笑了。这次的弧度是正常的，平常得让人心酸。",
+  "『天台。水箱。』他说，『去了你就明白。』",
+  "你起身离开时，台灯把他的影子投在墙上——墙上什么都没有。他没有影子。"
+],choices:[{t:"离开值班室",to:"archive_hall"}]},
+watch_refuse:{ch:3,fx:{san:-5},text:[
+  "『别的办法。』老周重复着，台灯灭了一瞬。",
+  "再亮起来时，他坐在离你三步远的地方——椅子没动，他也没有动的痕迹。",
+  "『那就去找吧。』他的声音贴着你耳边响起，可他的嘴没有张合，『快点找。它也在找。』"
+],choices:[{t:"退出值班室",to:"archive_hall"}]},
+
+/* ===== 第四章 ===== */
+basement_dark:{ch:4,fx:{san:-15},text:[
+  "地下车库黑得像泡在墨里。你的手机照明在这里只能照亮眼前一米，一米之外，光被『吃』掉了。",
+  "积水漫过鞋底。远处有滴水声，嗒、嗒、嗒——节奏和你的心跳渐渐重合，然后，比你的心跳快了半拍。",
+  {c:"whisper",t:"没有光的地方，不止你一个人在走。"}
+],choices:[
+  {t:"摸黑深入车库",to:S=>hasItem(S,"talisman")?"basement_shadow_safe":"basement_shadow_hit",fx:{san:-10}},
+  {t:"退回三楼",to:"archive_hall"}
+]},
+basement_shadow_hit:{ch:4,scare:true,fx:{san:-20},text:[
+  "转弯处，你的影子先你一步拐了过去。",
+  "它比你高，比你瘦，走路没有声音。它停在车库中央，缓缓回头——影子是没有脸的，可你确定它在看你。",
+  {c:"red",t:"然后它抬起手，朝你勾了勾手指。"},
+  "你死死咬住舌尖，用疼痛钉住自己，一步一步倒着挪过去。它没有追。它只是目送你，像目送一顿迟早要吃的饭。"
+],choices:[{t:"退到车棚的灯下",to:"basement"}]},
+basement_shadow_safe:{ch:4,text:[
+  "刚下到车库，胸口的平安符骤然发烫，烫得几乎灼人。",
+  "你脚边的积水里，一个细长的影子正要站起来——符的红光一闪，那影子像被烫到一样缩了回去，摊平在水面上，再不敢动。",
+  {c:"whisper",t:"『脏东西怕的不是符，是有人惦记你。』陈婆婆的话在耳边响起。"}
+],choices:[{t:"沿着车棚往前走",to:"basement"}]},
+basement:{ch:4,text:[
+  "车库深处有一排锈死的车架。一辆粉色自行车歪在角落，车筐里放着东西——你认得那辆车，小满的。",
+  "更深的墙角，蹲着一只汽油桶，旁边搁着一只打火机。再往里，一道铁制检修梯垂直向上，标牌写着：天台。"
+],text2:["车库。小满的粉色自行车还歪在角落。","积水很静。静得能照出天花板——以及天花板上贴着的、不该存在的东西。你选择不抬头。"],choices:[
+  {t:"查看车筐里的东西",to:"basement_rec",hide:S=>hasClue(S,"c5")},
+  {t:"拿走墙角的汽油桶和打火机",to:"basement_gas",hide:S=>hasItem(S,"gascan")},
+  {t:"点燃这栋楼",to:"burn_confirm",req:{items:["gascan","lighter"]},gold:false},
+  {t:"攀检修梯，直上天台",to:"roof_stairs"},
+  {t:"返回三楼",to:"archive_hall"}
+]},
+basement_rec:{ch:4,fx:{clue:["c5"],flag:{heard:1}},text:[
+  "车筐里是小满的录音笔，电量还剩一格。你按下播放，她的声音混着电流声涌出来，很近，又像隔着一层水：",
+  {c:"whisper",t:"『姐，如果你听到这个……我在水箱里。不是尸体，我还活着，这里面的时间是停的。』"},
+  {c:"whisper",t:"『用发卡敲水箱三下，喊我的名字。发卡认我。』"},
+  {c:"red",t:"『别跳进来。千万别信任何让你跳下去的声音——哪怕那个声音，听起来像我。』"},
+  "录音的最后，是长达十秒的敲击声。咚、咚、咚。和你此刻的心跳，同一个节拍。"
+],choices:[{t:"收好录音笔",to:"basement"}]},
+basement_gas:{ch:4,fx:{add:["gascan","lighter"]},text:[
+  "半桶汽油，标签写着『备用发电机』。打火机是金属壳的，磨得发亮，还有小半管气。",
+  "你把它们收进包里。说不清为什么——也许只是想在这栋什么都拿不走的楼里，拿走一点『能改变什么』的东西。",
+  {c:"whisper",t:"汽油和火放在一起，就不是物品了。是一个念头。"}
+],choices:[{t:"回到车棚",to:"basement"}]},
+burn_confirm:{ch:4,text:[
+  "你拧开桶盖，汽油味漫开来，呛得眼睛发酸。明早六点，这栋楼本来就要变成瓦砾。提前六个小时，好像也没什么区别。",
+  "火能烧掉守则，烧掉影子，烧掉二十八年的回声。",
+  {c:"red",t:"只是小满还在里面。录音里她说『我还活着』。火分不清活人和回声。"}
+],choices:[
+  {t:"点火。让一切结束。",to:"e_burn_node"},
+  {t:"放下打火机，拧紧桶盖",to:"basement",fx:{san:5}}
+]},
+
+/* ===== 第五章 ===== */
+roof_stairs:{ch:5,
+  text:S=>S.flags.counted?[
+    "检修梯一共十三步。你数了——你又数了。",
+    "第十三步是软的。这一次，你听见极轻的一声叹息，像释然，又像惋惜。",
+    "头顶的盖板没有锁。你顶开它，夜风灌进来，带着水箱铁锈的腥气。"
+  ]:[
+    "检修梯冰冷刺骨。你不敢数步数，只盯着上方那方越来越大的夜空。",
+    "头顶的盖板没有锁。你顶开它，夜风灌进来，带着水箱铁锈的腥气。"
+  ],
+choices:[{t:"爬上天台",to:"rooftop"}]},
+rooftop:{ch:5,fx:{san:-10},text:[
+  "天台。城市的光污染在天边糊成一层暗红，唯独这栋楼的上方，夜空黑得干干净净，一颗星都没有。",
+  "水箱蹲在天台中央，比楼下仰望时大得多。检修口敞着。里面传来敲击声——咚、咚、咚。三下，停顿，再三下。",
+  "老周站在阴影里，不知站了多久。『她累了。』他说，『你也累了。』",
+  {c:"whisper",t:"水箱深处，有个声音在哼歌。调子是小满常哼的那首。可每个音，都低了半个调。"}
+],text2:[
+  "天台。水箱的敲击声还在继续：咚、咚、咚。",
+  "老周站在原来的位置，姿势分毫未变，像一张贴进夜色的剪纸。"
+],choices:[
+  {t:"用蝴蝶发卡敲响水箱三下，喊小满的名字",to:"true_path",req:{items:["hairpin"],clues:["c3","c4","c5"]},gold:true,
+    lockHint:"你还缺关键的东西：她的发卡，或足够的真相（报纸·值班记录·录音）。"},
+  {t:"强行砸开水箱",to:S=>hasItem(S,"talisman")?"smash_safe":"death_water"},
+  {t:"对老周说：『放她走。我留下。』",to:"sacrifice_confirm"},
+  {t:"履行承诺，在登记簿上签下名字",to:"e_loop_node",req:{flags:["promise"]},lockHint:"你还没有答应过守夜人任何事。"},
+  {t:"听从水箱里的歌声，爬进检修口",to:"death_water",hide:S=>hasClue(S,"c5")},
+  {t:"转身逃下天台",to:"flee_roof"}
+]},
+true_path:{ch:5,fx:{san:20},text:[
+  "你攀上水箱边沿，取出蝴蝶发卡，用断翅的那一侧，抵住冰凉的铁皮。",
+  "一下。敲击声停了。两下。整个天台风声都停了。三下——你俯身对着漆黑的检修口，用尽全身力气喊：",
+  {c:"red",t:"『林小满！回家吃饭了！』"},
+  "黑水从中央裂开一道缝，光从缝里涌出来，是二十八年前那种老式白炽灯的暖黄。一只手伸上来，手腕上系着褪色红绳。你抓住她，往外拽——她轻得像一张纸，又沉得像整个童年。",
+  "老周的身影在光里渐渐透明。他望着东边天际泛起的第一线灰白，轻声说：『天亮了。』二十八年，他终于等到了。",
+  "十三扇窗在楼体上一齐亮起，又一扇一扇，温柔地熄灭。像十三个人，终于睡去。"
+],choices:[{t:"抱紧她，走下楼梯，走进黎明",to:"e_true_node"}]},
+smash_safe:{ch:5,scare:true,fx:{san:-25},text:[
+  "你抡起检修梯上拆下的铁杆，砸向水箱。铁皮轰然凹陷，第二下，裂缝迸开——",
+  "涌出来的不是水。是黑的、稠的、蠕动的东西，无数只手从里面伸出来，攥住你的手腕、脚踝、喉咙，往里拖。",
+  "胸口的平安符『轰』地烧成一团红火。拽着你的手齐声尖啸着松开——那声音里，你听见了十三个不同的嗓音。",
+  {c:"whisper",t:"等你爬起来，水箱已经空了。内壁干燥，积着二十八年的灰。小满不在里面了。哪里，都不在了。"}
+],choices:[{t:"逃。趁它还没合拢。",to:"e_escape_node"}]},
+sacrifice_confirm:{ch:5,text:[
+  "老周从阴影里走出来，第一次完完整整站在月光下。他的脸疲惫得近乎透明。",
+  "『想清楚。』他说，『守夜人不能离开这栋楼。爆破也炸不死你——它会把你和楼一起埋进地基，等下一个二十八年。』",
+  "『而她，』他望向水箱，『她能出去。天亮之前，她能跑回家，敲你的门。』",
+  "水箱里的敲击声，忽然变得很轻，很急。像小满小时候做噩梦时，抓你衣角的力度。"
+],choices:[
+  {t:"『我确定。让她回家。』",to:"e_sacrifice_node"},
+  {t:"反悔，退回天台中央",to:"rooftop"}
+]},
+flee_roof:{ch:5,text:[
+  "你转身冲向检修梯。老周没有拦你，只是在你身后轻轻说：『门一直开着。它从来不锁门——锁住的，是舍不得走的人。』",
+  "你冲下四楼、三楼、二楼、一楼，冲出单元门。凌晨的冷空气灌进肺里，疼得真实。",
+  "身后，整栋楼发出一声悠长的叹息。你没有回头。"
+],choices:[{t:"一直跑，跑到天亮",to:"e_escape_node"}]},
+
+/* ===== 结局节点 ===== */
+e_true_node:{ch:5,ending:"e_true",text:[
+  "清晨五点五十分，你背着昏睡的小满走出回声公寓。她的呼吸温热，扫过你的后颈。手腕上的红绳，和你口袋里的断翅发卡，都还在。",
+  "六点整，爆破声从身后滚过来。你没有回头——不必了。那些回声已经不在楼里，它们随着最后那盏台灯的熄灭，去了该去的地方。",
+  "小满在你背上动了动，含糊地嘟囔：『姐……早饭吃什么？』",
+  "你哭了。笑着说：『回家做。』"
+]},
+e_escape_node:{ch:5,ending:"e_escape",text:[
+  "你活着走出了回声公寓。六点整，爆破的烟尘在你身后升起，像一场迟到了二十八年的葬礼。",
+  "警察做了笔录，结论是失踪者『疑似在拆迁前进入危楼，遭遇意外』。你签了字。你没有说水箱，没有说老周，没有说影子——说了，又能怎样呢？",
+  "只是此后每个午夜，你都会准时醒来。墙里传来极轻的敲击：咚、咚、咚。",
+  "三下。停顿。再三下。你再也没有应过。"
+]},
+e_sacrifice_node:{ch:5,ending:"e_sacrifice",text:[
+  "你在登记簿上签下名字的那一刻，听见水箱里传来一声如释重负的抽气。小满从检修口爬出来，眼神空洞，像梦游。她越过你，走下楼梯——她不会记得这一夜。",
+  "老周在你身边坐下，身形一点点变淡。『对不起。』他说。『也谢谢你。』台灯的光第一次照暖了他的脸。他闭上眼，像终于下班的人。",
+  "六点整，爆破声碾过头顶。楼没有塌——它把你包了起来，像琥珀包住一只虫。",
+  "很多年后的深夜，偶尔有夜归人路过原地新建的小区，会听见地基深处传来敲击声。咚、咚、咚。有个温和的女声说：别应门，快回家。"
+]},
+e_burn_node:{ch:4,ending:"e_burn",text:[
+  "火苗舔上汽油的瞬间，整栋楼发出了一声不属于任何生物的尖啸。",
+  "火从楼心烧起来，和 1998 年那晚一模一样。你从车库的通风口爬出去，滚进街对面的绿化带。身后，十四扇窗一扇接一扇地亮起，又一扇接一扇地爆裂。",
+  "消防车来的时候，一切都晚了。新闻说，危楼提前意外起火，无人员伤亡。",
+  "没有人知道，楼里还有一个等了三个月的姑娘，和十三个等了二十八年的名字。他们本来，也许还能等到天亮。你余生的每一个夜晚，都在反复回答同一个问题：你烧掉的，究竟是牢笼，还是唯一的门？"
+]},
+e_loop_node:{ch:5,ending:"e_loop",text:[
+  "笔尖落纸。你的名字写完最后一笔，墨迹自己沉了下去，像被纸页喝了进去。",
+  "老周站起身，整了整那身穿了二十八年的制服，朝你深深鞠了一躬。然后他走向天台边缘，走进渐渐发白的天色里，一步，一步，散了。",
+  "你想喊他，喉咙里出来的却是纸页摩擦般的声音。你低头，看见自己手里不知何时多了一支没有墨水的笔。",
+  "从此深夜的楼道里，多了一盏不灭的台灯。有个穿旧制服的身影坐在灯下登记名字。偶尔有迷路的人推门进来，她会抬起头，轻声问：『这么晚了——你也是来找人的？』"
+]},
+e_mad_node:{ch:0,ending:"e_mad",text:[
+  "不知道从哪一步开始，恐惧超过了某个刻度。『咔』的一声，很轻，像老式收音机跳了台。",
+  "然后世界安静了。走廊不再可怕，影子变得亲切，水箱里的歌声婉转动听。你笑了——镜子里的你也在笑，这次，你们的弧度一模一样。",
+  "你终于不再害怕了。",
+  "因为害怕的那个『你』，已经不在了。留下的东西穿着你的衣服，哼着低了半个调的歌，在这栋楼里，一间一间地敲门。咚、咚、咚。"
+]},
+death_fall:{ch:2,ending:"e_death",text:[
+  "没有光的楼梯间，和有光的不是同一座。",
+  "你一脚踩空——第十三级台阶不在它该在的位置。下坠的时间长得不合理，长到你来得及想明白很多事：守则为什么是三条，老周为什么给你手电，以及，小满为什么发那条『别来』。",
+  "落地声很轻。楼把你接住了，像接住一滴水。",
+  "第二天爆破之后，清理瓦砾的工人在地基里捡到一枚蝴蝶形状的发卡锈痕。他随手扔了。楼深处，第十四个名字浮上登记簿，墨迹未干。"
+]},
+death_water:{ch:5,ending:"e_death",text:[
+  "你爬进检修口。里面不是水——是一段垂直的、没有尽头的夜。",
+  "坠落中，那个哼歌的声音贴上来，用小满的音色说：『姐，你来啦。』你忽然想起她最后那条消息——『姐，别来。』她早就知道，这栋楼里有一个会用她的声音说话的东西。",
+  "你想通这一点的时候，已经太晚了。黑暗合拢，像水面愈合。",
+  "天台上，老周对着空荡荡的检修口站了很久，然后在登记簿上写下第十四个名字。他的笔没有墨水。纸上，字迹一个一个自己浮出来。"
+]},
+e_leave_node:{ch:1,ending:"e_leave",text:[
+  "你转身离开，去派出所报了案。做完笔录是凌晨四点。你坐在长椅上，看着窗外那栋楼的轮廓，直到六点整，它在闷响中矮了下去。",
+  "警察说，会按失踪案继续查。你点点头，回家，上班，吃饭，睡觉。生活平静得像什么都没发生。",
+  "三个月后，你收到一张没有寄件地址的明信片。正面是回声公寓的老照片——楼还完好，窗明几净。背面是小满的字迹：",
+  {c:"whisper",t:"『姐，我在这里挺好的。就是大家都在等天亮。』"},
+  "邮戳的年份，是 1998。"
+]}
+};
+
+/* ---------- 工具 ---------- */
+function hasItem(S,id){return S.items.includes(id)}
+function hasClue(S,id){return S.clues.includes(id)}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+/* ---------- 存档 ---------- */
+const SAVE_KEY="echo_apt_save_v1", END_KEY="echo_apt_endings_v1", SET_KEY="echo_apt_settings_v1";
+function loadJSON(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function saveJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let unlocked=loadJSON(END_KEY,[]);
+let settings=Object.assign({speed:24,sound:1,bigfont:0},loadJSON(SET_KEY,{}));
+let S=null; // 游戏状态
+
+function newState(){return {node:"intro",san:100,items:[],clues:[],flags:{},visited:{},steps:0}}
+function autosave(){if(S&&!N[S.node].ending)saveJSON(SAVE_KEY,S)}
+function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+
+/* ---------- 音效（WebAudio 程序化） ---------- */
+let AC=null,ambientNodes=null,heartTimer=null;
+function audioInit(){
+  if(AC)return;
+  try{
+    AC=new (window.AudioContext||window.webkitAudioContext)();
+    startAmbient();
+    heartTimer=setInterval(()=>{
+      if(S&&S.sound!==0&&settings.sound&&$("view-game").classList.contains("active")&&S.san<30)heartbeat();
+    },1100);
+  }catch(e){AC=null}
+}
+function startAmbient(){
+  if(!AC||ambientNodes)return;
+  const g=AC.createGain();g.gain.value=settings.sound?0.018:0;g.connect(AC.destination);
+  const o1=AC.createOscillator();o1.type="sine";o1.frequency.value=52;
+  const o2=AC.createOscillator();o2.type="triangle";o2.frequency.value=52.7;
+  const lfo=AC.createOscillator();lfo.frequency.value=0.07;
+  const lg=AC.createGain();lg.gain.value=0.008;lfo.connect(lg);lg.connect(g.gain);
+  o1.connect(g);o2.connect(g);o1.start();o2.start();lfo.start();
+  ambientNodes={g,o1,o2,lfo};
+}
+function setAmbient(on){if(ambientNodes)ambientNodes.g.gain.setTargetAtTime(on?0.018:0,AC.currentTime,0.3)}
+function blip(freq,dur,vol,type){
+  if(!AC||!settings.sound)return;
+  try{
+    const o=AC.createOscillator(),g=AC.createGain();
+    o.type=type||"sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+dur);
+    o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+dur);
+  }catch(e){}
+}
+function clickSound(){blip(880,0.06,0.03,"triangle")}
+function heartbeat(){blip(55,0.14,0.12,"sine");setTimeout(()=>blip(48,0.16,0.09,"sine"),180)}
+function sting(){
+  if(!AC||!settings.sound)return;
+  try{
+    const o=AC.createOscillator(),g=AC.createGain();
+    o.type="sawtooth";o.frequency.setValueAtTime(320,AC.currentTime);
+    o.frequency.exponentialRampToValueAtTime(48,AC.currentTime+0.7);
+    g.gain.setValueAtTime(0.09,AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+0.8);
+    o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+0.85);
+    const len=AC.sampleRate*0.3,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+    const src=AC.createBufferSource(),ng=AC.createGain();
+    ng.gain.value=0.06;src.buffer=buf;src.connect(ng);ng.connect(AC.destination);src.start();
+  }catch(e){}
+}
+document.addEventListener("pointerdown",()=>{audioInit();if(AC&&AC.state==="suspended")AC.resume()},{once:false});
+
+/* ---------- 视图切换 ---------- */
+function showView(id){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  $(id).classList.add("active");
+}
+function openOv(id){$(id).classList.add("open")}
+function closeOv(id){$(id).classList.remove("open")}
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>{clickSound();closeOv(b.dataset.close)}));
+document.querySelectorAll(".overlay").forEach(ov=>ov.addEventListener("click",e=>{if(e.target===ov&&ov.id!=="confirm-box")ov.classList.remove("open")}));
+
+let confirmCb=null;
+function askConfirm(msg,cb){$("confirm-msg").textContent=msg;confirmCb=cb;openOv("confirm-box")}
+$("confirm-yes").addEventListener("click",()=>{closeOv("confirm-box");if(confirmCb){const f=confirmCb;confirmCb=null;f()}});
+$("confirm-no").addEventListener("click",()=>{closeOv("confirm-box");confirmCb=null});
+
+/* ---------- 提示条 ---------- */
+let toastTimer=null;
+function toast(msg,gold){
+  const t=$("toast");t.textContent=msg;t.classList.toggle("gold",!!gold);t.classList.add("on");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),2200);
+}
+
+/* ---------- 效果结算 ---------- */
+function applyFx(fx){
+  if(!fx)return;
+  if(typeof fx.san==="number"){S.san=Math.max(0,Math.min(100,S.san+fx.san))}
+  (fx.add||[]).forEach(i=>{if(!S.items.includes(i)){S.items.push(i);toast("获得物品 · "+ITEMS[i].name,true)}});
+  (fx.remove||[]).forEach(i=>{S.items=S.items.filter(x=>x!==i)});
+  (fx.clue||[]).forEach(c=>{if(!S.clues.includes(c)){S.clues.push(c);toast("记入线索 · "+CLUES[c].name,true)}});
+  if(fx.flag)Object.assign(S.flags,fx.flag);
+}
+function reqMet(req){
+  if(!req)return true;
+  if((req.items||[]).some(i=>!hasItem(S,i)))return false;
+  if((req.clues||[]).some(c=>!hasClue(S,c)))return false;
+  if((req.flags||[]).some(f=>!S.flags[f]))return false;
+  return true;
+}
+function lockReason(ch){
+  if(ch.lockHint)return ch.lockHint;
+  const req=ch.req||{},miss=[];
+  (req.items||[]).forEach(i=>{if(!hasItem(S,i))miss.push(ITEMS[i].name)});
+  (req.clues||[]).forEach(c=>{if(!hasClue(S,c))miss.push("线索·"+CLUES[c].name)});
+  if((req.flags||[]).some(f=>!S.flags[f]))miss.push("某个前置抉择");
+  return miss.length?"缺少："+miss.join("、"):"条件未满足";
+}
+
+/* ---------- 打字机 ---------- */
+let typing=null;
+function renderStory(node,onDone){
+  const box=$("story");box.innerHTML="";
+  $("choices").innerHTML="";
+  $("skip-hint").style.display=settings.speed===0?"none":"block";
+  let paras=(typeof node.text==="function")?node.text(S):node.text;
+  if(S.visited[S.node]>1&&node.text2)paras=node.text2;
+  const items=paras.map(p=>typeof p==="string"?{c:"",t:p}:p);
+  const pEls=items.map(it=>{
+    const p=document.createElement("p");
+    if(it.c)p.className=it.c;
+    box.appendChild(p);return p;
+  });
+  const caret=document.createElement("span");caret.className="caret";
+  let pi=0,ci=0,finished=false;
+  const texts=items.map(it=>it.t);
+  function finishAll(){
+    if(finished)return;finished=true;
+    clearTimeout(typing);typing=null;
+    pEls.forEach((p,i)=>{p.innerHTML=esc(texts[i]).replace(/\n/g,"<br>");p.classList.add("show")});
+    caret.remove();$("skip-hint").style.display="none";
+    onDone();
+  }
+  function step(){
+    if(pi>=texts.length){finishAll();return}
+    const p=pEls[pi],txt=texts[pi];
+    p.classList.add("show");
+    ci++;
+    p.innerHTML=esc(txt.slice(0,ci)).replace(/\n/g,"<br>");
+    p.appendChild(caret);
+    if(ci>=txt.length){pi++;ci=0;typing=setTimeout(step,340)}
+    else{
+      const ch=txt[ci-1];
+      const pause=/[。！？…—]/.test(ch)?settings.speed*5:settings.speed;
+      typing=setTimeout(step,pause);
+    }
+    $("stage").scrollTop=$("stage").scrollHeight;
+  }
+  if(settings.speed===0){finishAll()}
+  else{pEls[0]&&step()}
+  box.onclick=()=>{if(!finished){clickSound();finishAll()}};
+  return finishAll;
+}
+let skipFn=null;
+
+/* ---------- 渲染 ---------- */
+function updateHud(){
+  $("chapter-label").textContent=CHAPTERS[N[S.node].ch]||"终章";
+  $("san-num").textContent=S.san;
+  const f=$("san-fill");f.style.width=S.san+"%";
+  f.style.background=S.san>=60?"linear-gradient(90deg,#4a6a55,#7ba184)":S.san>=30?"linear-gradient(90deg,#8a6a3a,#b9975b)":"linear-gradient(90deg,#6a1f24,#c0392f)";
+  $("item-cnt").textContent=S.items.length;
+  $("clue-cnt").textContent=S.clues.length+"/5";
+  document.body.classList.toggle("lowsan",S.san<30);
+}
+function renderChoices(node){
+  const wrap=$("choices");wrap.innerHTML="";
+  let list=(typeof node.choices==="function")?node.choices(S):(node.choices||[]);
+  let idx=0;
+  list.forEach(ch=>{
+    if(ch.hide&&ch.hide(S))return;
+    const ok=reqMet(ch.req);
+    const b=document.createElement("button");
+    b.className="choice"+(ch.gold?" gold":"");
+    b.style.animationDelay=(idx*0.08)+"s";
+    const num=document.createElement("span");num.className="idx";num.textContent=String(idx+1).padStart(2,"0");
+    const tx=document.createElement("span");tx.innerHTML=esc(ch.t);
+    if(!ok){const lk=document.createElement("span");lk.className="lock";lk.textContent="〔"+lockReason(ch)+"〕";tx.appendChild(lk)}
+    b.appendChild(num);b.appendChild(tx);
+    b.disabled=!ok;
+    if(ok)b.addEventListener("click",()=>choose(ch));
+    wrap.appendChild(b);idx++;
+  });
+  $("stage").scrollTop=0;
+}
+function choose(ch){
+  clickSound();
+  applyFx(ch.fx);
+  let to=(typeof ch.to==="function")?ch.to(S):ch.to;
+  if(S.san<=0&&!N[to].ending)to="e_mad_node";
+  goto(to);
+}
+function goto(id){
+  const node=N[id];
+  S.node=id;S.steps++;
+  S.visited[id]=(S.visited[id]||0)+1;
+  if(S.visited[id]===1)applyFx(node.fx);
+  if(S.san<=0&&!node.ending){S.node="e_mad_node";S.visited.e_mad_node=1;return renderNode(N.e_mad_node)}
+  autosave();
+  renderNode(node);
+}
+function renderNode(node){
+  if(node.ending){renderEnding(node);return}
+  showView("view-game");
+  updateHud();
+  if(node.scare){
+    sting();
+    document.body.classList.add("shake");
+    $("redflash").classList.add("on");
+    setTimeout(()=>{document.body.classList.remove("shake");$("redflash").classList.remove("on")},480);
+  }
+  skipFn=renderStory(node,()=>renderChoices(node));
+}
+
+/* ---------- 结局 ---------- */
+function renderEnding(node){
+  const eid=node.ending,meta=ENDINGS[eid];
+  if(!unlocked.includes(eid)){unlocked.push(eid);saveJSON(END_KEY,unlocked)}
+  clearSave();
+  document.body.classList.remove("lowsan");
+  showView("view-ending");
+  const gradeMap={TRUE:"真结局 · TRUE END",NORMAL:"生还结局 · NORMAL",GREY:"灰色结局 · GREY",BAD:"沉沦结局 · BAD",HIDDEN:"隐藏结局 · HIDDEN"};
+  $("end-grade").textContent=gradeMap[meta.grade];
+  $("end-grade").className="g-"+meta.grade;
+  $("end-name").textContent=meta.name;
+  $("end-count").textContent="结局图鉴 "+unlocked.length+" / "+Object.keys(ENDINGS).length;
+  const paras=(typeof node.text==="function")?node.text(S):node.text;
+  $("end-text").innerHTML=paras.map(p=>{
+    const o=typeof p==="string"?{c:"",t:p}:p;
+    return "<p"+(o.c?" class=\""+o.c+"\"":"")+">"+esc(o.t).replace(/\n/g,"<br>")+"</p>";
+  }).join("");
+  $("end-stats").innerHTML=
+    "<span><b>"+S.san+"</b>剩余理智</span>"+
+    "<span><b>"+S.clues.length+"/5</b>收集线索</span>"+
+    "<span><b>"+S.items.length+"</b>随身物品</span>"+
+    "<span><b>"+S.steps+"</b>抉择步数</span>";
+  if(meta.grade==="TRUE"){blip(523,0.5,0.05);setTimeout(()=>blip(659,0.5,0.05),200);setTimeout(()=>blip(784,0.8,0.05),400)}
+  else if(meta.grade==="BAD"){sting()}
+  updateTitleMeta();
+}
+
+/* ---------- 图鉴 ---------- */
+function renderGallery(){
+  $("gallery-sub").textContent="ENDINGS · "+unlocked.length+" / "+Object.keys(ENDINGS).length;
+  const g=$("gallery-grid");g.innerHTML="";
+  Object.keys(ENDINGS).forEach(eid=>{
+    const m=ENDINGS[eid],got=unlocked.includes(eid);
+    const d=document.createElement("div");
+    d.className="end-card"+(got?"":" locked");
+    d.innerHTML=got
+      ?"<span class=\"grade g-"+m.grade+"\">"+m.grade+"</span><div class=\"nm\">"+esc(m.name)+"</div><div class=\"ds\">"+esc(m.desc)+"</div>"
+      :"<span class=\"grade\" style=\"color:#4d4841\">LOCKED</span><div class=\"nm\">？？？</div><div class=\"ds\">提示："+esc(m.hint)+"</div>";
+    g.appendChild(d);
+  });
+}
+
+/* ---------- 物品 / 线索 ---------- */
+function renderItems(){
+  const el=$("items-list");
+  el.innerHTML=S&&S.items.length
+    ?S.items.map(i=>"<div class=\"item-row\"><div class=\"nm\">"+esc(ITEMS[i].name)+"</div><div class=\"ds\">"+esc(ITEMS[i].desc)+"</div></div>").join("")
+    :"<div class=\"empty-tip\">口袋空空。这栋楼里散落着一些东西——有些能照亮黑暗，有些能证明你来过。</div>";
+}
+function renderClues(){
+  const el=$("clues-list");
+  el.innerHTML=S&&S.clues.length
+    ?S.clues.map(c=>"<div class=\"item-row\"><div class=\"nm\">"+esc(CLUES[c].name)+"</div><div class=\"ds\">"+esc(CLUES[c].desc)+"</div></div>").join("")
+    :"<div class=\"empty-tip\">还没有任何线索。守则、日记、报纸、记录、录音——真相散落在楼的各个角落。</div>";
+}
+
+/* ---------- 设置 ---------- */
+function applySettings(){
+  document.body.classList.toggle("bigfont",!!settings.bigfont);
+  if(AC)setAmbient(!!settings.sound);
+  saveJSON(SET_KEY,settings);
+  syncSeg("seg-speed",settings.speed);
+  syncSeg("seg-sound",settings.sound);
+  syncSeg("seg-font",settings.bigfont);
+}
+function syncSeg(id,v){document.querySelectorAll("#"+id+" button").forEach(b=>b.classList.toggle("on",Number(b.dataset.v)===Number(v)))}
+$("seg-speed").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;settings.speed=Number(b.dataset.v);clickSound();applySettings()});
+$("seg-sound").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;settings.sound=Number(b.dataset.v);clickSound();applySettings()});
+$("seg-font").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;settings.bigfont=Number(b.dataset.v);clickSound();applySettings()});
+
+/* ---------- 标题与流程 ---------- */
+function updateTitleMeta(){
+  $("title-meta").textContent="已解锁结局 "+unlocked.length+" / "+Object.keys(ENDINGS).length;
+  $("btn-continue").disabled=!loadJSON(SAVE_KEY,null);
+}
+function startNew(){
+  S=newState();
+  goto("intro");
+}
+$("btn-new").addEventListener("click",()=>{
+  clickSound();
+  const old=loadJSON(SAVE_KEY,null);
+  if(old)askConfirm("检测到进行中的调查。开始新游戏将覆盖旧进度，确定吗？",startNew);
+  else startNew();
+});
+$("btn-continue").addEventListener("click",()=>{
+  clickSound();
+  const sv=loadJSON(SAVE_KEY,null);
+  if(!sv)return;
+  S=Object.assign(newState(),sv);
+  renderNode(N[S.node]);
+});
+$("btn-gallery").addEventListener("click",()=>{clickSound();renderGallery();openOv("ov-gallery")});
+$("btn-settings").addEventListener("click",()=>{clickSound();applySettings();openOv("ov-settings")});
+$("btn-items").addEventListener("click",()=>{clickSound();renderItems();openOv("ov-items")});
+$("btn-clues").addEventListener("click",()=>{clickSound();renderClues();openOv("ov-clues")});
+$("btn-menu").addEventListener("click",()=>{clickSound();openOv("ov-menu")});
+$("btn-menu-settings").addEventListener("click",()=>{clickSound();closeOv("ov-menu");applySettings();openOv("ov-settings")});
+$("btn-menu-title").addEventListener("click",()=>{clickSound();closeOv("ov-menu");autosave();document.body.classList.remove("lowsan");updateTitleMeta();showView("view-title")});
+$("btn-menu-restart").addEventListener("click",()=>{clickSound();closeOv("ov-menu");askConfirm("确定从头开始？本次调查进度将被清除（已解锁结局保留）。",()=>{clearSave();startNew()})});
+$("btn-retry").addEventListener("click",()=>{clickSound();startNew()});
+$("btn-end-gallery").addEventListener("click",()=>{clickSound();renderGallery();openOv("ov-gallery")});
+$("btn-end-title").addEventListener("click",()=>{clickSound();updateTitleMeta();showView("view-title")});
+
+/* ---------- 键盘 ---------- */
+document.addEventListener("keydown",e=>{
+  if(document.querySelector(".overlay.open")){
+    if(e.key==="Escape"){const ov=document.querySelector(".overlay.open");if(ov.id!=="confirm-box")ov.classList.remove("open")}
+    return;
+  }
+  if(!$("view-game").classList.contains("active"))return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();if(skipFn){const f=skipFn;skipFn=null;f()}return}
+  const n=Number(e.key);
+  if(n>=1&&n<=9){
+    const btns=$("choices").querySelectorAll("button.choice");
+    const b=btns[n-1];
+    if(b&&!b.disabled)b.click();
+  }
+});
+
+/* ---------- 启动 ---------- */
+applySettings();
+updateTitleMeta();
+</script>
+</body>
+</html>
