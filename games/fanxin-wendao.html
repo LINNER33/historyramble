@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凡心问道 · 放置修仙</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 基础与配色 ===== */
+:root{
+  --ink:#0e1214;
+  --ink2:#151b1e;
+  --panel:#1a2124;
+  --panel2:#202a2d;
+  --line:#2e3b3e;
+  --gold:#c9a86a;
+  --gold-hi:#e8cd92;
+  --jade:#7fb69b;
+  --jade-dim:#4e7a66;
+  --paper:#e8e0cf;
+  --dim:#9aa8a3;
+  --red:#c96a5e;
+  --serif:"Noto Serif SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  font-family:var(--sans);
+  background:var(--ink);
+  color:var(--paper);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+/* ===== 背景山水 ===== */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.bg svg{width:100%;height:100%;display:block;}
+.mist{position:fixed;left:0;right:0;bottom:0;height:38vh;z-index:0;pointer-events:none;
+  background:linear-gradient(to top,rgba(14,18,20,.9),rgba(14,18,20,0));}
+/* ===== 布局 ===== */
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px 18px 40px;}
+header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  padding:10px 4px 18px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+.title{font-family:var(--serif);}
+.title h1{font-size:34px;font-weight:900;letter-spacing:8px;color:var(--gold-hi);}
+.title p{font-size:12px;color:var(--dim);letter-spacing:4px;margin-top:6px;}
+.topstats{display:flex;gap:12px;flex-wrap:wrap;}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 16px;min-width:150px;}
+.chip .k{font-size:11px;color:var(--dim);letter-spacing:2px;}
+.chip .v{font-size:18px;font-weight:700;color:var(--gold);font-family:var(--serif);margin-top:2px;}
+.chip .s{font-size:11px;color:var(--jade);}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;}
+@media(max-width:900px){main{grid-template-columns:1fr;}}
+.card{background:linear-gradient(160deg,var(--panel),var(--ink2));border:1px solid var(--line);
+  border-radius:14px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.35);}
+.card h2{font-family:var(--serif);font-size:16px;color:var(--gold);letter-spacing:3px;
+  border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:16px;font-weight:700;}
+/* ===== 修炼面板 ===== */
+.realm-box{text-align:center;margin-bottom:6px;}
+.realm-name{font-family:var(--serif);font-size:40px;font-weight:900;color:var(--gold-hi);letter-spacing:6px;
+  text-shadow:0 0 24px rgba(201,168,106,.25);}
+.stage-name{font-size:14px;color:var(--jade);letter-spacing:3px;margin-top:4px;}
+.dao-circle{position:relative;width:190px;height:190px;margin:22px auto 10px;cursor:pointer;user-select:none;
+  -webkit-tap-highlight-color:transparent;}
+.dao-circle .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed var(--jade-dim);
+  animation:spin 24s linear infinite;}
+.dao-circle .ring2{position:absolute;inset:14px;border-radius:50%;border:1px solid rgba(201,168,106,.35);
+  animation:spin 16s linear infinite reverse;}
+.dao-circle .core{position:absolute;inset:30px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#2c3a3d,#171f22 70%);
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:64px;font-weight:900;color:var(--gold);
+  transition:transform .08s ease, box-shadow .3s ease;
+  box-shadow:0 0 40px rgba(127,182,155,.12) inset,0 0 24px rgba(0,0,0,.5);}
+.dao-circle:hover .core{box-shadow:0 0 50px rgba(127,182,155,.25) inset,0 0 30px rgba(201,168,106,.15);}
+.dao-circle:active .core{transform:scale(.94);}
+@keyframes spin{to{transform:rotate(360deg);}}
+.click-hint{text-align:center;font-size:12px;color:var(--dim);letter-spacing:2px;margin-bottom:18px;}
+.float-qi{position:absolute;left:50%;top:20%;transform:translateX(-50%);font-family:var(--serif);
+  font-size:18px;font-weight:700;color:var(--jade);pointer-events:none;animation:floatUp .9s ease-out forwards;white-space:nowrap;}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,10px);}15%{opacity:1;}100%{opacity:0;transform:translate(-50%,-46px);}}
+.qi-row{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-bottom:6px;}
+.qi-row b{color:var(--paper);font-family:var(--serif);font-size:15px;}
+.bar{height:14px;background:#0b0f10;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:8px;}
+.bar i{display:block;height:100%;width:0%;border-radius:7px;
+  background:linear-gradient(90deg,var(--jade-dim),var(--jade) 60%,var(--gold-hi));
+  transition:width .25s ease;box-shadow:0 0 12px rgba(127,182,155,.5);}
+.rate-line{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim);margin-bottom:16px;}
+.rate-line .buff{color:var(--gold-hi);font-weight:700;}
+.btn{display:inline-block;border:1px solid var(--gold);background:linear-gradient(160deg,#3a3227,#241f14);
+  color:var(--gold-hi);font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:4px;
+  padding:12px 20px;border-radius:10px;cursor:pointer;width:100%;transition:all .15s ease;}
+.btn:hover:not(:disabled){background:linear-gradient(160deg,#4a3d22,#2c2517);box-shadow:0 0 18px rgba(201,168,106,.25);}
+.btn:disabled{opacity:.35;cursor:not-allowed;}
+.btn small{display:block;font-size:11px;letter-spacing:1px;color:var(--dim);font-family:var(--sans);font-weight:400;margin-top:3px;}
+.btn.jade{border-color:var(--jade-dim);color:var(--jade);background:linear-gradient(160deg,#1d2c26,#14201b);}
+.btn.jade:hover:not(:disabled){box-shadow:0 0 18px rgba(127,182,155,.2);}
+/* ===== 仙路阶梯 ===== */
+.ladder{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;}
+.ladder span{font-size:11px;letter-spacing:1px;color:var(--dim);border:1px solid var(--line);
+  border-radius:6px;padding:3px 8px;font-family:var(--serif);}
+.ladder span.done{color:var(--jade);border-color:var(--jade-dim);}
+.ladder span.cur{color:var(--gold-hi);border-color:var(--gold);background:rgba(201,168,106,.1);font-weight:700;}
+/* ===== 统计与日志 ===== */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;}
+.stats div{background:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;}
+.stats .k{font-size:10px;color:var(--dim);letter-spacing:1px;}
+.stats .v{font-size:14px;color:var(--paper);font-family:var(--serif);margin-top:2px;}
+.log{margin-top:16px;max-height:200px;overflow-y:auto;font-size:12px;line-height:1.9;
+  border-top:1px dashed var(--line);padding-top:10px;}
+.log p{color:var(--dim);}
+.log p b{color:var(--paper);font-weight:500;}
+.log p.good b{color:var(--jade);}
+.log p.bad b{color:var(--red);}
+.log p.gold b{color:var(--gold-hi);}
+.log .t{color:#5c6a66;margin-right:6px;font-size:11px;}
+.log::-webkit-scrollbar{width:5px;}
+.log::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px;}
+/* ===== 右侧页签 ===== */
+.tabs{display:flex;gap:8px;margin-bottom:16px;}
+.tabs button{flex:1;background:var(--ink2);border:1px solid var(--line);color:var(--dim);
+  font-family:var(--serif);font-size:15px;letter-spacing:3px;padding:10px 0;border-radius:9px;cursor:pointer;transition:all .15s;}
+.tabs button.on{color:var(--gold-hi);border-color:var(--gold);background:rgba(201,168,106,.08);font-weight:700;}
+.tabpane{display:none;}
+.tabpane.on{display:block;}
+.shopitem{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;}
+.shopitem .info{flex:1;min-width:0;}
+.shopitem .nm{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--paper);letter-spacing:1px;}
+.shopitem .nm em{font-style:normal;font-size:11px;color:var(--jade);margin-left:8px;}
+.shopitem .ds{font-size:11px;color:var(--dim);margin-top:4px;line-height:1.6;}
+.buy{flex-shrink:0;border:1px solid var(--jade-dim);background:#16211c;color:var(--jade);
+  border-radius:8px;padding:8px 14px;font-size:12px;cursor:pointer;font-family:var(--sans);transition:all .15s;min-width:104px;}
+.buy:hover:not(:disabled){border-color:var(--jade);box-shadow:0 0 12px rgba(127,182,155,.2);}
+.buy:disabled{opacity:.35;cursor:not-allowed;}
+.buy.owned{border-color:var(--gold);color:var(--gold);background:rgba(201,168,106,.08);cursor:default;opacity:.9;}
+.pillcnt{font-size:11px;color:var(--gold);margin-left:6px;}
+.note{font-size:11px;color:var(--dim);line-height:1.8;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;}
+/* ===== 页脚与弹层 ===== */
+footer{margin-top:26px;text-align:center;font-size:11px;color:#5c6a66;letter-spacing:2px;}
+footer button{background:none;border:none;color:#5c6a66;font-size:11px;cursor:pointer;text-decoration:underline;letter-spacing:1px;}
+footer button:hover{color:var(--red);}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(8,10,11,.82);display:none;
+  align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+.modal.on{display:flex;}
+.modal .box{max-width:440px;width:100%;background:linear-gradient(160deg,var(--panel2),var(--ink2));
+  border:1px solid var(--gold);border-radius:16px;padding:34px;text-align:center;
+  box-shadow:0 0 60px rgba(201,168,106,.15);}
+.modal h3{font-family:var(--serif);font-size:26px;color:var(--gold-hi);letter-spacing:6px;margin-bottom:16px;font-weight:900;}
+.modal p{font-size:13px;color:var(--dim);line-height:2;margin-bottom:20px;}
+.modal p b{color:var(--jade);font-family:var(--serif);}
+.modal .btn{width:auto;padding:12px 40px;}
+</style>
+</head>
+<body>
+
+<!-- ===== 背景：远山墨色 ===== -->
+<div class="bg">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1013"/><stop offset=".6" stop-color="#11181b"/><stop offset="1" stop-color="#152022"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#sky)"/>
+  <circle cx="1150" cy="170" r="70" fill="#e8cd92" opacity=".08"/>
+  <circle cx="1150" cy="170" r="46" fill="#e8cd92" opacity=".1"/>
+  <path d="M0 620 Q180 460 340 580 T700 540 T1080 600 T1440 520 V900 H0 Z" fill="#1a2427" opacity=".7"/>
+  <path d="M0 700 Q240 560 480 670 T960 650 T1440 690 V900 H0 Z" fill="#141d20" opacity=".9"/>
+  <path d="M0 790 Q360 680 720 770 T1440 760 V900 H0 Z" fill="#0e1517"/>
+</svg>
+</div>
+<div class="mist"></div>
+
+<div class="wrap">
+  <!-- ===== 顶栏 ===== -->
+  <header>
+    <div class="title">
+      <h1>凡心问道</h1>
+      <p>放置修仙 · 一念起，仙途开</p>
+    </div>
+    <div class="topstats">
+      <div class="chip"><div class="k">灵石</div><div class="v" id="stoneVal">0</div><div class="s" id="stoneRate">+0 / 秒</div></div>
+      <div class="chip"><div class="k">仙缘（转世加成）</div><div class="v" id="affinityVal">0 世</div><div class="s" id="affinityEff">修炼效率 +0%</div></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 左：修炼 ===== -->
+    <section class="card">
+      <h2>修 炼</h2>
+      <div class="realm-box">
+        <div class="realm-name" id="realmName">练气</div>
+        <div class="stage-name" id="stageName">一层</div>
+      </div>
+      <div class="dao-circle" id="daoCircle" title="点击打坐修炼（空格键亦可）">
+        <div class="ring"></div><div class="ring2"></div><div class="core">道</div>
+      </div>
+      <div class="click-hint">点击打坐 · 每次 +<span id="clickPow">5</span> 灵气</div>
+      <div class="qi-row"><span>灵气</span><b><span id="qiVal">0</span> / <span id="qiReq">100</span></b></div>
+      <div class="bar"><i id="qiBar"></i></div>
+      <div class="rate-line">
+        <span>吐纳速度 <b style="color:var(--jade)" id="rateVal">1</b> 灵气/秒</span>
+        <span class="buff" id="buffTag" style="display:none">凝气丹生效 <span id="buffTimer"></span></span>
+      </div>
+      <button class="btn" id="btnBreak" disabled>冲 击 瓶 颈<small id="breakInfo">灵气圆满后可突破</small></button>
+      <div class="ladder" id="ladder"></div>
+      <div class="stats">
+        <div><div class="k">累计灵气</div><div class="v" id="statTotal">0</div></div>
+        <div><div class="k">修行岁月</div><div class="v" id="statTime">0</div></div>
+        <div><div class="k">历劫机缘</div><div class="v" id="statEvents">0</div></div>
+      </div>
+      <div class="log" id="log"></div>
+    </section>
+
+    <!-- ===== 右：洞府 / 功法 / 丹房 ===== -->
+    <section class="card">
+      <div class="tabs">
+        <button class="on" data-tab="cave">洞府</button>
+        <button data-tab="tech">藏经阁</button>
+        <button data-tab="pill">丹房</button>
+      </div>
+
+      <div class="tabpane on" id="tab-cave">
+        <h2>洞 府 经 营</h2>
+        <div class="shopitem">
+          <div class="info">
+            <div class="nm">聚灵阵 <em id="arrayLv">第 0 重</em></div>
+            <div class="ds">引天地灵气入洞府，每重提升 40% 吐纳速度。</div>
+          </div>
+          <button class="buy" id="btnArray">50 灵石</button>
+        </div>
+        <div class="shopitem">
+          <div class="info">
+            <div class="nm">洗炼灵根 <em id="rootLv">凡根</em></div>
+            <div class="ds">以灵石洗髓伐骨，每次提升 25% 修炼效率（乘算）。</div>
+          </div>
+          <button class="buy" id="btnRoot">200 灵石</button>
+        </div>
+        <div class="note">
+          灵石随境界水涨船高，另有宗门俸禄按时发放。机缘事件中亦常得灵石馈赠。<br>
+          闭关离线时，修炼与灵石收益仍会按 50% 效率累积（上限 8 小时）。
+        </div>
+      </div>
+
+      <div class="tabpane" id="tab-tech">
+        <h2>藏 经 阁</h2>
+        <div id="techList"></div>
+        <div class="note">功法为永久传承，购得后修炼效率乘算叠加；转世后需重新参悟。</div>
+      </div>
+
+      <div class="tabpane" id="tab-pill">
+        <h2>丹 房</h2>
+        <div class="shopitem">
+          <div class="info">
+            <div class="nm">凝气丹 <span class="pillcnt" id="pillCondenseCnt">持有 0</span></div>
+            <div class="ds">服下后 60 秒内吐纳速度翻倍，可叠加时长。</div>
+          </div>
+          <button class="buy" id="btnBuyCondense">150 灵石</button>
+        </div>
+        <div class="shopitem">
+          <div class="info">
+            <div class="nm">&nbsp;</div>
+            <div class="ds">立即服用一枚凝气丹。</div>
+          </div>
+          <button class="buy" id="btnUseCondense">服 用</button>
+        </div>
+        <div class="shopitem">
+          <div class="info">
+            <div class="nm">破境丹 <span class="pillcnt" id="pillBreakCnt">持有 0</span></div>
+            <div class="ds">下次突破成功率 +20%（突破时自动消耗一枚，无论成败）。</div>
+          </div>
+          <button class="buy" id="btnBuyBreak">1200 灵石</button>
+        </div>
+        <div class="note">突破失败将散逸两成半灵气，道基动摇。境界越高，天劫越烈，善用法宝丹药，方为长生之道。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    凡心问道 · 存档每 5 秒自动写入本地浏览器 · <button id="btnReset">兵解重修（清空存档）</button>
+  </footer>
+</div>
+
+<!-- ===== 离线收益弹层 ===== -->
+<div class="modal" id="offModal">
+  <div class="box">
+    <h3>闭 关 归 来</h3>
+    <p id="offText"></p>
+    <button class="btn" id="offBtn">出 关</button>
+  </div>
+</div>
+
+<!-- ===== 飞升弹层 ===== -->
+<div class="modal" id="ascModal">
+  <div class="box">
+    <h3>飞 升 成 仙</h3>
+    <p id="ascText"></p>
+    <button class="btn" id="ascBtn">转世重修 · 仙缘 +1</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ================= 数据定义 ================= */
+const REALMS=[
+  {name:'练气',stages:['一层','二层','三层','四层','五层','六层','七层','八层','九层'],mult:1,req:100,growth:1.55,chance:1},
+  {name:'筑基',stages:['初期','中期','后期','圆满'],mult:8,req:3e3,growth:2.1,chance:.9},
+  {name:'金丹',stages:['初期','中期','后期','圆满'],mult:60,req:1e5,growth:2.3,chance:.8},
+  {name:'元婴',stages:['初期','中期','后期','圆满'],mult:500,req:5e6,growth:2.5,chance:.7},
+  {name:'化神',stages:['初期','中期','后期','圆满'],mult:4e3,req:3e8,growth:2.7,chance:.6},
+  {name:'炼虚',stages:['初期','中期','后期','圆满'],mult:3e4,req:2e10,growth:2.9,chance:.55},
+  {name:'合体',stages:['初期','中期','后期','圆满'],mult:2.5e5,req:1.5e12,growth:3.1,chance:.5},
+  {name:'大乘',stages:['初期','中期','后期','圆满'],mult:2e6,req:1e14,growth:3.3,chance:.45},
+  {name:'渡劫',stages:['圆满'],mult:2e7,req:1e16,growth:1,chance:.35}
+];
+const TECHS=[
+  {id:'t1',name:'长春功',cost:500,mult:1.5,desc:'木属灵根入门心法，生生不息。效率 ×1.5'},
+  {id:'t2',name:'云水诀',cost:5e3,mult:2,desc:'心如云水，聚气绵长。效率 ×2'},
+  {id:'t3',name:'太虚剑经',cost:5e4,mult:2.5,desc:'以剑意淬炼神识。效率 ×2.5'},
+  {id:'t4',name:'九转玄功',cost:5e5,mult:3,desc:'九转功成，脱胎换骨。效率 ×3'},
+  {id:'t5',name:'混元一气诀',cost:5e6,mult:4,desc:'先天一气，混元无极。效率 ×4'},
+  {id:'t6',name:'鸿蒙道章',cost:5e7,mult:5,desc:'传闻源自鸿蒙初判之时。效率 ×5'}
+];
+const ROOT_NAMES=['凡根','伪灵根','真灵根','地灵根','天灵根','变异灵根','混沌灵根','鸿蒙道根'];
+const SAVE_KEY='fanxin_wendao_v1';
+
+/* ================= 状态 ================= */
+function defaultState(){return{
+  qi:0,stones:0,realm:0,stage:0,array:0,root:0,techs:[],
+  pills:{condense:0,brk:0},buffUntil:0,ascensions:0,
+  totalQi:0,playSec:0,events:0,last:Date.now()
+};}
+let S=defaultState();
+try{
+  const raw=localStorage.getItem(SAVE_KEY);
+  if(raw){const d=JSON.parse(raw);S=Object.assign(defaultState(),d);S.pills=Object.assign({condense:0,brk:0},d.pills||{});}
+}catch(e){}
+
+/* ================= 计算 ================= */
+const $=id=>document.getElementById(id);
+function techMult(){let m=1;for(const t of TECHS)if(S.techs.includes(t.id))m*=t.mult;return m;}
+function buffOn(){return Date.now()<S.buffUntil;}
+function prod(){return REALMS[S.realm].mult*(1+.4*S.array)*Math.pow(1.25,S.root)*techMult()*(buffOn()?2:1)*(1+S.ascensions);}
+function stoneRate(){return .5*Math.pow(REALMS[S.realm].mult,.75)*(1+.5*S.ascensions);}
+function req(){return REALMS[S.realm].req*Math.pow(REALMS[S.realm].growth,S.stage);}
+function clickGain(){return prod()*2+REALMS[S.realm].mult*2;}
+function chance(){
+  const base=REALMS[S.realm].chance;
+  if(base>=1)return 1;
+  return Math.min(.95,base+(S.pills.brk>0?.2:0)+S.ascensions*.03);
+}
+function arrayCost(){return Math.floor(50*Math.pow(1.8,S.array));}
+function rootCost(){return Math.floor(200*Math.pow(2.5,S.root));}
+function fmt(n){
+  if(!isFinite(n))return '∞';
+  if(n<0)n=0;
+  if(n<1e4)return String(Math.floor(n));
+  const units=['万','亿','兆','京','垓','秭','穰','沟'];
+  let u=-1;
+  while(n>=1e4&&u<units.length-1){n/=1e4;u++;}
+  return n.toFixed(2)+units[u];
+}
+function fmtRate(n){return n<1e4?(Math.round(n*10)/10).toLocaleString():fmt(n);}
+function fmtTime(sec){
+  sec=Math.floor(sec);
+  const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);
+  if(h>0)return h+'时'+m+'分';
+  if(m>0)return m+'分'+(sec%60)+'秒';
+  return sec+'秒';
+}
+
+/* ================= 日志 ================= */
+const logs=[];
+function log(msg,cls){
+  const t=new Date();
+  const ts=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+  logs.unshift({msg,cls:cls||'',ts});
+  if(logs.length>60)logs.pop();
+  $('log').innerHTML=logs.map(l=>'<p class="'+l.cls+'"><span class="t">'+l.ts+'</span><b>'+l.msg+'</b></p>').join('');
+}
+
+/* ================= 机缘事件 ================= */
+let nextEventAt=Date.now()+(45+Math.random()*45)*1000;
+const EVENTS=[
+  {w:26,fn(){const g=Math.floor(stoneRate()*120+50);S.stones+=g;log('山间偶遇前辈坐化洞府，得灵石 '+fmt(g)+'。','gold');}},
+  {w:24,fn(){const g=prod()*90;S.qi+=g;S.totalQi+=g;log('观云海翻腾，心有所悟，顿得灵气 '+fmt(g)+'。','good');}},
+  {w:16,fn(){S.pills.condense++;log('坊市捡漏，得一枚凝气丹。','gold');}},
+  {w:8,fn(){S.pills.brk++;log('救下一只灵狐，其衔来破境丹一枚相赠。','gold');}},
+  {w:14,fn(){const g=Math.floor(stoneRate()*60+20);S.stones+=g;log('替宗门看守药园，得赏灵石 '+fmt(g)+'。','gold');}},
+  {w:12,fn(){const loss=S.qi*.05;S.qi-=loss;log('心魔侵扰，道心微颤，散逸灵气 '+fmt(loss)+'。','bad');}}
+];
+function rollEvent(){
+  const total=EVENTS.reduce((a,e)=>a+e.w,0);
+  let r=Math.random()*total;
+  for(const e of EVENTS){r-=e.w;if(r<=0){e.fn();S.events++;return;}}
+}
+
+/* ================= 核心动作 ================= */
+function meditate(){
+  const g=clickGain();
+  S.qi+=g;S.totalQi+=g;
+  const el=document.createElement('span');
+  el.className='float-qi';el.textContent='+'+fmt(g)+' 灵气';
+  el.style.left=(35+Math.random()*30)+'%';
+  $('daoCircle').appendChild(el);
+  setTimeout(()=>el.remove(),900);
+  updateHUD();
+}
+function breakthrough(){
+  const need=req();
+  if(S.qi<need)return;
+  const c=chance();
+  const hadPill=S.pills.brk>0;
+  if(hadPill)S.pills.brk--;
+  const cur=REALMS[S.realm];
+  if(Math.random()<c){
+    S.qi-=need;
+    if(S.realm===REALMS.length-1){showAscend();return;}
+    S.stage++;
+    if(S.stage>=cur.stages.length){
+      S.stage=0;S.realm++;
+      log('天降祥瑞！突破成功，晋升【'+REALMS[S.realm].name+'】境界！','gold');
+    }else{
+      log('突破成功，修为精进至'+cur.name+cur.stages[S.stage]+'。','good');
+    }
+  }else{
+    S.qi*=.75;
+    log('突破失败'+(hadPill?'（破境丹已耗）':'')+'，道基动摇，灵气散逸两成半。','bad');
+  }
+  renderAll();
+}
+function buyArray(){const c=arrayCost();if(S.stones>=c){S.stones-=c;S.array++;log('聚灵阵升至第 '+S.array+' 重，洞府灵气氤氲。','good');renderAll();}}
+function buyRoot(){const c=rootCost();if(S.stones>=c&&S.root<ROOT_NAMES.length-1){S.stones-=c;S.root++;log('洗髓伐骨成功，灵根蜕变为【'+ROOT_NAMES[S.root]+'】。','gold');renderAll();}}
+function buyTech(id){
+  const t=TECHS.find(x=>x.id===id);
+  if(!t||S.techs.includes(id)||S.stones<t.cost)return;
+  S.stones-=t.cost;S.techs.push(id);
+  log('参悟《'+t.name+'》大成，修炼效率大涨。','gold');renderAll();
+}
+function buyPill(kind){
+  const cost=kind==='condense'?150:1200;
+  if(S.stones<cost)return;
+  S.stones-=cost;
+  if(kind==='condense')S.pills.condense++;else S.pills.brk++;
+  log('购得'+(kind==='condense'?'凝气丹':'破境丹')+'一枚。');renderAll();
+}
+function useCondense(){
+  if(S.pills.condense<=0)return;
+  S.pills.condense--;
+  S.buffUntil=Math.max(Date.now(),S.buffUntil)+60000;
+  log('服下凝气丹，周身灵气如潮，吐纳翻倍！','good');renderAll();
+}
+
+/* ================= 飞升与转世 ================= */
+function showAscend(){
+  $('ascText').innerHTML='九重天劫尽数渡过，凡躯蜕尽，仙门洞开。<br>此世修行 <b>'+fmtTime(S.playSec)+'</b>，累计吐纳灵气 <b>'+fmt(S.totalQi)+'</b>。<br>转世重修可凝一世仙缘：修炼效率永久 +100%，突破成功率 +3%。';
+  $('ascModal').classList.add('on');
+}
+function rebirth(){
+  const keepAsc=S.ascensions+1,keepTotal=S.totalQi,keepTime=S.playSec,keepEvents=S.events;
+  S=defaultState();
+  S.ascensions=keepAsc;S.totalQi=keepTotal;S.playSec=keepTime;S.events=keepEvents;
+  $('ascModal').classList.remove('on');
+  log('第 '+keepAsc+' 世修行开启，仙缘加身，根骨非凡。','gold');
+  save();renderAll();
+}
+
+/* ================= 渲染 ================= */
+function renderLadder(){
+  $('ladder').innerHTML=REALMS.map((r,i)=>{
+    const cls=i<S.realm?'done':(i===S.realm?'cur':'');
+    return '<span class="'+cls+'">'+r.name+'</span>';
+  }).join('');
+}
+function renderTechs(){
+  $('techList').innerHTML=TECHS.map(t=>{
+    const owned=S.techs.includes(t.id);
+    return '<div class="shopitem"><div class="info"><div class="nm">《'+t.name+'》</div><div class="ds">'+t.desc+'</div></div>'+
+      (owned?'<button class="buy owned">已参悟</button>'
+            :'<button class="buy" data-tech="'+t.id+'" data-cost="'+t.cost+'">'+fmt(t.cost)+' 灵石</button>')+
+      '</div>';
+  }).join('');
+  $('techList').querySelectorAll('button[data-tech]').forEach(b=>{
+    b.addEventListener('click',()=>buyTech(b.dataset.tech));
+  });
+}
+function renderAll(){
+  renderLadder();renderTechs();
+  $('arrayLv').textContent='第 '+S.array+' 重';
+  $('rootLv').textContent=ROOT_NAMES[Math.min(S.root,ROOT_NAMES.length-1)];
+  updateHUD();
+}
+function updateHUD(){
+  const need=req(),r=REALMS[S.realm];
+  $('qiVal').textContent=fmt(S.qi);
+  $('qiReq').textContent=fmt(need);
+  $('qiBar').style.width=Math.min(100,S.qi/need*100)+'%';
+  $('rateVal').textContent=fmtRate(prod());
+  $('stoneVal').textContent=fmt(S.stones);
+  $('stoneRate').textContent='+'+fmtRate(stoneRate())+' / 秒';
+  $('realmName').textContent=r.name;
+  $('stageName').textContent=r.stages[S.stage]+(S.realm===REALMS.length-1?' · 仙门在望':'');
+  $('clickPow').textContent=fmt(clickGain());
+  $('affinityVal').textContent=S.ascensions+' 世';
+  $('affinityEff').textContent='修炼效率 +'+(S.ascensions*100)+'%';
+  $('statTotal').textContent=fmt(S.totalQi);
+  $('statTime').textContent=fmtTime(S.playSec);
+  $('statEvents').textContent=S.events;
+  const can=S.qi>=need;
+  const bb=$('btnBreak');
+  bb.disabled=!can;
+  const c=Math.round(chance()*100);
+  bb.querySelector('small').textContent=can
+    ?(S.realm===REALMS.length-1?'渡九重天劫，成功率 '+c+'%':'成功率 '+c+'%'+(S.pills.brk>0?'（破境丹加持）':'')+' · 失败散逸 25% 灵气')
+    :'灵气圆满后可突破（还差 '+fmt(Math.max(0,need-S.qi))+'）';
+  if(buffOn()){
+    $('buffTag').style.display='';
+    $('buffTimer').textContent=Math.ceil((S.buffUntil-Date.now())/1000)+'s';
+  }else{$('buffTag').style.display='none';}
+  $('pillCondenseCnt').textContent='持有 '+S.pills.condense;
+  $('pillBreakCnt').textContent='持有 '+S.pills.brk;
+  const ba=$('btnArray');ba.textContent=fmt(arrayCost())+' 灵石';ba.disabled=S.stones<arrayCost();
+  const br=$('btnRoot');
+  if(S.root>=ROOT_NAMES.length-1){br.textContent='已至道根';br.disabled=true;}
+  else{br.textContent=fmt(rootCost())+' 灵石';br.disabled=S.stones<rootCost();}
+  $('btnBuyCondense').disabled=S.stones<150;
+  $('btnBuyBreak').disabled=S.stones<1200;
+  $('btnUseCondense').disabled=S.pills.condense<=0;
+  $('techList').querySelectorAll('button[data-tech]').forEach(b=>{
+    b.disabled=S.stones<Number(b.dataset.cost);
+  });
+}
+
+/* ================= 存档 ================= */
+function save(){S.last=Date.now();try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
+setInterval(save,5000);
+window.addEventListener('beforeunload',save);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();});
+
+/* ================= 离线收益 ================= */
+function applyOffline(elapsedSec){
+  const t=Math.min(elapsedSec,8*3600);
+  const g=prod()*t*.5,st=stoneRate()*t*.5;
+  S.qi+=g;S.totalQi+=g;S.stones+=st;
+  $('offText').innerHTML='闭关 <b>'+fmtTime(elapsedSec)+'</b>，洞府聚灵阵运转不辍。<br>按五成效率结算，得灵气 <b>'+fmt(g)+'</b>，灵石 <b>'+fmt(st)+'</b>。';
+  $('offModal').classList.add('on');
+  log('闭关 '+fmtTime(elapsedSec)+' 归来，灵气灵石皆有进账。','good');
+}
+(function(){
+  const elapsed=(Date.now()-S.last)/1000;
+  if(elapsed>120&&S.totalQi>0)applyOffline(elapsed);
+})();
+
+/* ================= 主循环 ================= */
+let lastTick=Date.now();
+setInterval(()=>{
+  const now=Date.now();
+  let dt=(now-lastTick)/1000;
+  lastTick=now;
+  if(dt>120){applyOffline(dt);dt=1;}
+  dt=Math.min(dt,120);
+  const g=prod()*dt;
+  S.qi+=g;S.totalQi+=g;
+  S.stones+=stoneRate()*dt;
+  S.playSec+=dt;
+  if(now>=nextEventAt){rollEvent();nextEventAt=now+(45+Math.random()*45)*1000;}
+  updateHUD();
+},100);
+
+/* ================= 交互绑定 ================= */
+$('daoCircle').addEventListener('click',meditate);
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&e.target===document.body){e.preventDefault();meditate();}
+});
+$('btnBreak').addEventListener('click',breakthrough);
+$('btnArray').addEventListener('click',buyArray);
+$('btnRoot').addEventListener('click',buyRoot);
+$('btnBuyCondense').addEventListener('click',()=>buyPill('condense'));
+$('btnBuyBreak').addEventListener('click',()=>buyPill('brk'));
+$('btnUseCondense').addEventListener('click',useCondense);
+$('offBtn').addEventListener('click',()=>$('offModal').classList.remove('on'));
+$('ascBtn').addEventListener('click',rebirth);
+$('btnReset').addEventListener('click',()=>{
+  if(!confirm('兵解重修将清空全部存档（含仙缘），确定？'))return;
+  if(!confirm('此操作不可挽回，真的放下这一世修为？'))return;
+  localStorage.removeItem(SAVE_KEY);
+  S=defaultState();logs.length=0;
+  log('一缕真灵重入轮回，一切从头再来。');
+  renderAll();
+});
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.tabpane').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    $('tab-'+b.dataset.tab).classList.add('on');
+  });
+});
+
+/* ================= 启动 ================= */
+if(S.totalQi===0){log('你于青牛村醒来，掌心一缕灵气流转——仙途，自此始。','gold');}
+else{log('道途继续，当前境界：'+REALMS[S.realm].name+REALMS[S.realm].stages[S.stage]+'。');}
+renderAll();
+</script>
+</body>
+</html>

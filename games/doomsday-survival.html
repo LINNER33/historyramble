@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>余烬余生 · 末日求生</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#0a0908; font-family:"Microsoft YaHei","PingFang SC",sans-serif; user-select:none; }
+  #game { position:absolute; inset:0; display:block; cursor:crosshair; }
+  /* 暗角氛围 */
+  #vignette { position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.55) 100%); z-index:5; }
+  #grain { position:absolute; inset:0; pointer-events:none; opacity:.05; z-index:6;
+    background-image:repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px); }
+
+  /* ===== HUD ===== */
+  #hud { position:absolute; inset:0; pointer-events:none; z-index:10; display:none; }
+  .panel { background:rgba(12,10,8,.72); border:1px solid rgba(160,130,90,.25); border-radius:6px; backdrop-filter:blur(2px); }
+  #stats { position:absolute; left:16px; top:16px; padding:12px 14px; width:230px; }
+  .bar-row { display:flex; align-items:center; margin:5px 0; font-size:12px; color:#b8a888; }
+  .bar-label { width:38px; letter-spacing:2px; }
+  .bar-track { flex:1; height:9px; background:#1a1611; border:1px solid #3a3226; border-radius:3px; overflow:hidden; }
+  .bar-fill { height:100%; width:100%; transition:width .25s; border-radius:2px; }
+  #hpFill   { background:linear-gradient(90deg,#7a1f1f,#c0392b); }
+  #hungerFill{ background:linear-gradient(90deg,#8a6d1f,#d4a017); }
+  #thirstFill{ background:linear-gradient(90deg,#1f5a7a,#3498db); }
+  #stamFill { background:linear-gradient(90deg,#3d6b2f,#6aa84f); }
+  .bar-val { width:30px; text-align:right; color:#8d7f66; font-size:11px; }
+
+  #daybox { position:absolute; top:16px; left:50%; transform:translateX(-50%); padding:8px 22px; text-align:center; }
+  #dayNum { font-size:17px; color:#d8c9a3; letter-spacing:3px; font-weight:bold; }
+  #phase { font-size:11px; color:#8d7f66; letter-spacing:2px; margin-top:2px; }
+  #phase.night { color:#7a86b8; }
+
+  #inv { position:absolute; left:16px; bottom:16px; padding:10px 12px; display:flex; gap:10px; }
+  .slot { width:64px; text-align:center; padding:6px 4px; background:#16120d; border:1px solid #3a3226; border-radius:5px; }
+  .slot .ico { font-size:20px; line-height:1.2; filter:grayscale(.25); }
+  .slot .cnt { font-size:13px; color:#d8c9a3; font-weight:bold; }
+  .slot .key { font-size:10px; color:#6d604a; margin-top:1px; }
+  #ammoBox { position:absolute; right:16px; bottom:16px; padding:10px 18px; text-align:right; }
+  #ammoNum { font-size:26px; color:#d8c9a3; font-weight:bold; font-family:Consolas,monospace; }
+  #ammoLbl { font-size:11px; color:#8d7f66; letter-spacing:2px; }
+  #killBox { position:absolute; right:16px; top:16px; padding:8px 16px; text-align:right; }
+  #killNum { font-size:18px; color:#c0392b; font-weight:bold; }
+  #killLbl { font-size:10px; color:#8d7f66; letter-spacing:2px; }
+  #mini { position:absolute; right:16px; top:78px; border:1px solid rgba(160,130,90,.3); border-radius:5px; background:rgba(10,9,7,.8); }
+  #toast { position:absolute; left:50%; bottom:110px; transform:translateX(-50%); color:#d8c9a3; font-size:14px;
+    background:rgba(12,10,8,.8); border:1px solid rgba(160,130,90,.3); padding:8px 20px; border-radius:5px;
+    opacity:0; transition:opacity .4s; letter-spacing:1px; white-space:nowrap; }
+  #danger { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .5s;
+    background:radial-gradient(ellipse at center, transparent 55%, rgba(140,10,10,.45) 100%); }
+
+  /* ===== 全屏界面 ===== */
+  .screen { position:absolute; inset:0; z-index:20; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:radial-gradient(ellipse at 50% 30%, #1a140d 0%, #0a0806 70%); }
+  .screen h1 { font-size:58px; color:#d8c9a3; letter-spacing:14px; font-weight:900; text-shadow:0 0 30px rgba(200,120,40,.25); }
+  .screen .sub { color:#8d7f66; letter-spacing:6px; margin:10px 0 30px; font-size:14px; }
+  .rules { color:#a89877; font-size:13px; line-height:2.1; text-align:center; background:rgba(20,16,11,.6);
+    border:1px solid rgba(160,130,90,.2); padding:18px 36px; border-radius:8px; margin-bottom:30px; }
+  .rules b { color:#d8c9a3; }
+  .btn { pointer-events:auto; cursor:pointer; font-size:17px; letter-spacing:6px; color:#e8dcc0; padding:13px 54px;
+    background:linear-gradient(180deg,#4a3520,#2c1f12); border:1px solid #8a6d3f; border-radius:6px; transition:all .2s; }
+  .btn:hover { background:linear-gradient(180deg,#6b4d2c,#3d2c18); box-shadow:0 0 24px rgba(200,140,60,.3); }
+  #deathScreen { display:none; }
+  #deathScreen h1 { color:#a83226; text-shadow:0 0 30px rgba(180,30,20,.35); }
+  #deathStats { color:#b8a888; font-size:15px; line-height:2.2; text-align:center; margin-bottom:28px; }
+  #deathStats span { color:#e8dcc0; font-weight:bold; font-size:19px; }
+  #pauseScreen { display:none; background:rgba(6,5,4,.82); }
+  #pauseScreen h1 { font-size:36px; }
+  #muteTip { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); color:#5d5340; font-size:11px; letter-spacing:2px; z-index:21; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="vignette"></div>
+<div id="grain"></div>
+
+<!-- ===== HUD ===== -->
+<div id="hud">
+  <div id="stats" class="panel">
+    <div class="bar-row"><div class="bar-label">生命</div><div class="bar-track"><div class="bar-fill" id="hpFill"></div></div><div class="bar-val" id="hpVal"></div></div>
+    <div class="bar-row"><div class="bar-label">饥饿</div><div class="bar-track"><div class="bar-fill" id="hungerFill"></div></div><div class="bar-val" id="hungerVal"></div></div>
+    <div class="bar-row"><div class="bar-label">水分</div><div class="bar-track"><div class="bar-fill" id="thirstFill"></div></div><div class="bar-val" id="thirstVal"></div></div>
+    <div class="bar-row"><div class="bar-label">体力</div><div class="bar-track"><div class="bar-fill" id="stamFill"></div></div><div class="bar-val" id="stamVal"></div></div>
+  </div>
+  <div id="daybox" class="panel"><div id="dayNum">第 1 天</div><div id="phase">白天 · 搜寻物资</div></div>
+  <div id="killBox" class="panel"><div id="killNum">0</div><div id="killLbl">击杀</div></div>
+  <canvas id="mini" width="140" height="140"></canvas>
+  <div id="inv" class="panel">
+    <div class="slot"><div class="ico">🥫</div><div class="cnt" id="foodCnt">0</div><div class="key">按 1 进食</div></div>
+    <div class="slot"><div class="ico">💧</div><div class="cnt" id="waterCnt">0</div><div class="key">按 2 饮水</div></div>
+    <div class="slot"><div class="ico">🩹</div><div class="cnt" id="medCnt">0</div><div class="key">按 3 治疗</div></div>
+  </div>
+  <div id="ammoBox" class="panel"><div id="ammoNum">12</div><div id="ammoLbl">弹药 · 左键射击 / 空格挥击</div></div>
+  <div id="toast"></div>
+  <div id="danger"></div>
+</div>
+
+<!-- ===== 开始界面 ===== -->
+<div class="screen" id="startScreen">
+  <h1>余烬余生</h1>
+  <div class="sub">—— 废土之上 · 末日求生 ——</div>
+  <div class="rules">
+    灾变后的第 <b>47</b> 天，城市已成废墟，感染者在夜色中游荡。<br>
+    <b>WASD / 方向键</b> 移动　<b>Shift</b> 冲刺　<b>鼠标</b> 瞄准<br>
+    <b>左键</b> 开枪（弹药有限）　<b>空格</b> 撬棍挥击<br>
+    <b>1 / 2 / 3</b> 使用 罐头 / 净水 / 医疗包　靠近物资自动拾取<br>
+    饥饿与干渴会持续消耗生命，<b>夜晚感染者数量激增</b>。<br>
+    在废墟中搜寻补给，活得越久越好。
+  </div>
+  <button class="btn" id="startBtn">开 始 求 生</button>
+</div>
+
+<!-- ===== 死亡界面 ===== -->
+<div class="screen" id="deathScreen">
+  <h1>你死了</h1>
+  <div class="sub">废土不会记得任何人的名字</div>
+  <div id="deathStats"></div>
+  <button class="btn" id="retryBtn">再 次 尝 试</button>
+</div>
+
+<!-- ===== 暂停 ===== -->
+<div class="screen" id="pauseScreen">
+  <h1>已 暂 停</h1>
+  <div class="sub">按 ESC 继续</div>
+</div>
+<div id="muteTip">M 静音 · ESC 暂停</div>
+
+<script>
+"use strict";
+/* ================================================================
+   余烬余生 · 末日求生
+   2D 俯视角动作生存 / 暗黑写实废土风 / 单文件自包含
+   ================================================================ */
+
+// ===== 基础 =====
+const cvs = document.getElementById('game');
+const ctx = cvs.getContext('2d');
+const mini = document.getElementById('mini');
+const mctx = mini.getContext('2d');
+let VW = 0, VH = 0, DPR = 1;
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  VW = window.innerWidth; VH = window.innerHeight;
+  cvs.width = VW * DPR; cvs.height = VH * DPR;
+  cvs.style.width = VW + 'px'; cvs.style.height = VH + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener('resize', resize); resize();
+
+const WORLD = 2600;               // 世界边长
+const DAY_LEN = 150;              // 一天时长（秒）
+const NIGHT_AT = 0.62;            // 入夜时刻（占比）
+const rand = (a,b)=>a+Math.random()*(b-a);
+const irand = (a,b)=>Math.floor(rand(a,b+1));
+const clamp = (v,a,b)=>v<a?a:(v>b?b:v);
+const dist2 = (ax,ay,bx,by)=>{const dx=ax-bx,dy=ay-by;return dx*dx+dy*dy;};
+
+// ===== 输入 =====
+const keys = {};
+const mouse = { x: VW/2, y: VH/2, down:false, pending:false };
+window.addEventListener('keydown', e=>{
+  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
+  keys[e.code] = true;
+  if(state==='playing'){
+    if(e.code==='Digit1') useItem('food');
+    if(e.code==='Digit2') useItem('water');
+    if(e.code==='Digit3') useItem('med');
+    if(e.code==='Space') melee();
+    if(e.code==='Escape') pauseGame(true);
+  } else if(state==='paused' && e.code==='Escape') pauseGame(false);
+  if(e.code==='KeyM'){ muted = !muted; toast(muted?'已静音':'声音开启'); }
+});
+window.addEventListener('keyup', e=>keys[e.code]=false);
+cvs.addEventListener('mousemove', e=>{ mouse.x=e.clientX; mouse.y=e.clientY; });
+cvs.addEventListener('mousedown', e=>{ if(e.button===0){ mouse.down=true; mouse.pending=true; } });
+window.addEventListener('mouseup', e=>{ if(e.button===0) mouse.down=false; });
+cvs.addEventListener('contextmenu', e=>e.preventDefault());
+
+// ===== 音效（WebAudio 程序化合成）=====
+let AC = null, muted = false;
+function audio(){ if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return AC; }
+function sfx(type){
+  if(muted) return; const ac = audio(); if(!ac) return;
+  const t = ac.currentTime;
+  if(type==='shot'){
+    const buf = ac.createBuffer(1, ac.sampleRate*0.12, ac.sampleRate);
+    const d = buf.getChannelData(0);
+    for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.2);
+    const src=ac.createBufferSource(); src.buffer=buf;
+    const g=ac.createGain(); g.gain.setValueAtTime(.35,t); g.gain.exponentialRampToValueAtTime(.001,t+.12);
+    const f=ac.createBiquadFilter(); f.type='lowpass'; f.frequency.value=1600;
+    src.connect(f); f.connect(g); g.connect(ac.destination); src.start(t);
+  } else if(type==='hit' || type==='melee'){
+    const o=ac.createOscillator(), g=ac.createGain();
+    o.type='triangle'; o.frequency.setValueAtTime(type==='hit'?180:120,t);
+    o.frequency.exponentialRampToValueAtTime(50,t+.1);
+    g.gain.setValueAtTime(.22,t); g.gain.exponentialRampToValueAtTime(.001,t+.12);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.13);
+  } else if(type==='pickup'){
+    const o=ac.createOscillator(), g=ac.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(520,t); o.frequency.setValueAtTime(780,t+.07);
+    g.gain.setValueAtTime(.14,t); g.gain.exponentialRampToValueAtTime(.001,t+.18);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.2);
+  } else if(type==='hurt'){
+    const o=ac.createOscillator(), g=ac.createGain();
+    o.type='sawtooth'; o.frequency.setValueAtTime(140,t); o.frequency.exponentialRampToValueAtTime(60,t+.2);
+    g.gain.setValueAtTime(.2,t); g.gain.exponentialRampToValueAtTime(.001,t+.22);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.25);
+  } else if(type==='growl'){
+    const o=ac.createOscillator(), g=ac.createGain();
+    o.type='sawtooth'; o.frequency.setValueAtTime(rand(55,80),t);
+    o.frequency.linearRampToValueAtTime(rand(40,60),t+.5);
+    g.gain.setValueAtTime(.05,t); g.gain.exponentialRampToValueAtTime(.001,t+.55);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.6);
+  } else if(type==='empty'){
+    const o=ac.createOscillator(), g=ac.createGain();
+    o.type='square'; o.frequency.value=900;
+    g.gain.setValueAtTime(.06,t); g.gain.exponentialRampToValueAtTime(.001,t+.05);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.06);
+  }
+}
+
+// ===== 世界生成 =====
+let buildings=[], wrecks=[], trees=[], rocks=[], obstacles=[];
+let groundCvs=null;
+function genWorld(){
+  buildings=[]; wrecks=[]; trees=[]; rocks=[]; obstacles=[];
+  const cx=WORLD/2, cy=WORLD/2;
+  // 废弃建筑群（避开出生点）
+  for(let i=0;i<26;i++){
+    let tries=0, b;
+    while(tries++<40){
+      const w=rand(130,300), h=rand(110,260);
+      const x=rand(80,WORLD-80-w), y=rand(80,WORLD-80-h);
+      if(dist2(x+w/2,y+h/2,cx,cy) < 380*380) continue;
+      let ok=true;
+      for(const o of buildings){ if(x<o.x+o.w+70 && x+w+70>o.x && y<o.y+o.h+70 && y+h+70>o.y){ ok=false; break; } }
+      if(ok){ b={x,y,w,h,tone:rand(0,1),ruin:Math.random()<.4}; break; }
+    }
+    if(b) buildings.push(b);
+  }
+  // 报废车辆
+  for(let i=0;i<22;i++){
+    const x=rand(100,WORLD-100), y=rand(100,WORLD-100);
+    if(dist2(x,y,cx,cy)<260*260) continue;
+    let ok=true;
+    for(const b of buildings){ if(x>b.x-60&&x<b.x+b.w+60&&y>b.y-60&&y<b.y+b.h+60){ok=false;break;} }
+    if(!ok) continue;
+    const vert=Math.random()<.5;
+    wrecks.push({x,y,w:vert?38:82,h:vert?82:38,tone:rand(0,1),rot:rand(-.2,.2)});
+  }
+  // 枯树与碎石（装饰+部分碰撞）
+  for(let i=0;i<46;i++){
+    const x=rand(60,WORLD-60), y=rand(60,WORLD-60);
+    if(dist2(x,y,cx,cy)<200*200) continue;
+    trees.push({x,y,s:rand(.7,1.4),seed:Math.random()*10});
+  }
+  for(let i=0;i<60;i++){
+    rocks.push({x:rand(40,WORLD-40),y:rand(40,WORLD-40),r:rand(4,13),tone:rand(0,1)});
+  }
+  // 碰撞体
+  for(const b of buildings) obstacles.push({type:'rect',x:b.x,y:b.y,w:b.w,h:b.h});
+  for(const w of wrecks) obstacles.push({type:'rect',x:w.x-w.w/2,y:w.y-w.h/2,w:w.w,h:w.h});
+  for(const t of trees) obstacles.push({type:'circle',x:t.x,y:t.y,r:9*t.s});
+  buildGround();
+}
+
+// 预渲染地面：焦土、龟裂公路、弹坑与血渍
+function buildGround(){
+  groundCvs = document.createElement('canvas');
+  groundCvs.width = WORLD; groundCvs.height = WORLD;
+  const g = groundCvs.getContext('2d');
+  g.fillStyle = '#221d17'; g.fillRect(0,0,WORLD,WORLD);
+  // 大块土色斑驳
+  for(let i=0;i<240;i++){
+    const x=rand(0,WORLD), y=rand(0,WORLD), r=rand(40,180);
+    const grd=g.createRadialGradient(x,y,0,x,y,r);
+    const c=['46,38,28','32,27,21','52,44,30','26,22,18'][irand(0,3)];
+    grd.addColorStop(0,`rgba(${c},.5)`); grd.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=grd; g.beginPath(); g.arc(x,y,r,0,7); g.fill();
+  }
+  // 十字公路
+  const roadW=110, mid=WORLD/2;
+  g.fillStyle='#2a2724';
+  g.fillRect(0,mid-roadW/2,WORLD,roadW);
+  g.fillRect(mid-roadW/2,0,roadW,WORLD);
+  g.strokeStyle='rgba(120,110,90,.25)'; g.lineWidth=3; g.setLineDash([26,30]);
+  g.beginPath(); g.moveTo(0,mid); g.lineTo(WORLD,mid); g.moveTo(mid,0); g.lineTo(mid,WORLD); g.stroke();
+  g.setLineDash([]);
+  // 路面裂缝
+  g.strokeStyle='rgba(10,8,6,.6)';
+  for(let i=0;i<130;i++){
+    let x=rand(0,WORLD), y=rand(0,WORLD);
+    g.lineWidth=rand(.6,1.8); g.beginPath(); g.moveTo(x,y);
+    const n=irand(3,7);
+    for(let j=0;j<n;j++){ x+=rand(-34,34); y+=rand(-34,34); g.lineTo(x,y); }
+    g.stroke();
+  }
+  // 细颗粒噪点
+  for(let i=0;i<9000;i++){
+    g.fillStyle=`rgba(${irand(20,80)},${irand(18,66)},${irand(14,48)},${rand(.08,.3)})`;
+    g.fillRect(rand(0,WORLD),rand(0,WORLD),rand(1,2.6),rand(1,2.6));
+  }
+  // 焦黑弹坑
+  for(let i=0;i<16;i++){
+    const x=rand(100,WORLD-100), y=rand(100,WORLD-100), r=rand(18,46);
+    const grd=g.createRadialGradient(x,y,0,x,y,r);
+    grd.addColorStop(0,'rgba(8,6,5,.85)'); grd.addColorStop(.7,'rgba(14,11,8,.5)'); grd.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=grd; g.beginPath(); g.arc(x,y,r,0,7); g.fill();
+  }
+  // 陈旧血迹
+  for(let i=0;i<24;i++){
+    const x=rand(0,WORLD), y=rand(0,WORLD);
+    g.fillStyle=`rgba(${irand(52,80)},12,10,${rand(.15,.35)})`;
+    g.beginPath(); g.ellipse(x,y,rand(8,26),rand(6,18),rand(0,3),0,7); g.fill();
+  }
+}
+
+// ===== 实体 =====
+let player, zombies, bullets, items, particles, floaters;
+let state='menu', gameTime=0, day=1, kills=0, shake=0, itemTimer=0, growlTimer=0;
+const ZTYPES = {
+  walker:{ r:13, hp:40, spd:42, dmg:10, color:'#4a5240', score:10 },
+  runner:{ r:11, hp:24, spd:95, dmg:7,  color:'#5d4a38', score:15 },
+  brute: { r:19, hp:130,spd:34, dmg:22, color:'#3d4436', score:30 }
+};
+
+function resetGame(){
+  genWorld();
+  player = {
+    x:WORLD/2, y:WORLD/2, r:12, hp:100, hunger:100, thirst:100, stam:100,
+    ammo:12, food:1, water:1, med:0,
+    aim:0, shootCd:0, meleeCd:0, meleeAnim:0, hurtCd:0, flash:0, step:0
+  };
+  zombies=[]; bullets=[]; items=[]; particles=[]; floaters=[];
+  gameTime=0; day=1; kills=0; shake=0; itemTimer=0;
+  for(let i=0;i<42;i++) spawnItem();
+  for(let i=0;i<7;i++) spawnZombie(true);
+}
+
+function isBlocked(x,y,r){
+  if(x<r||y<r||x>WORLD-r||y>WORLD-r) return true;
+  for(const o of obstacles){
+    if(o.type==='rect'){
+      const nx=clamp(x,o.x,o.x+o.w), ny=clamp(y,o.y,o.y+o.h);
+      if(dist2(x,y,nx,ny)<r*r) return true;
+    } else if(dist2(x,y,o.x,o.y)<(r+o.r)*(r+o.r)) return true;
+  }
+  return false;
+}
+function resolveCollision(e){
+  e.x=clamp(e.x,e.r,WORLD-e.r); e.y=clamp(e.y,e.r,WORLD-e.r);
+  for(const o of obstacles){
+    if(o.type==='rect'){
+      const nx=clamp(e.x,o.x,o.x+o.w), ny=clamp(e.y,o.y,o.y+o.h);
+      const dx=e.x-nx, dy=e.y-ny, d2=dx*dx+dy*dy;
+      if(d2<e.r*e.r){
+        if(d2===0){ // 圆心在矩形内：往最近边推
+          const l=e.x-o.x, r2=o.x+o.w-e.x, t=e.y-o.y, b=o.y+o.h-e.y;
+          const m=Math.min(l,r2,t,b);
+          if(m===l) e.x=o.x-e.r; else if(m===r2) e.x=o.x+o.w+e.r;
+          else if(m===t) e.y=o.y-e.r; else e.y=o.y+o.h+e.r;
+        } else {
+          const d=Math.sqrt(d2);
+          e.x=nx+dx/d*e.r; e.y=ny+dy/d*e.r;
+        }
+      }
+    } else {
+      const dx=e.x-o.x, dy=e.y-o.y, rr=e.r+o.r, d2=dx*dx+dy*dy;
+      if(d2<rr*rr && d2>0){ const d=Math.sqrt(d2); e.x=o.x+dx/d*rr; e.y=o.y+dy/d*rr; }
+    }
+  }
+}
+
+function spawnZombie(initial){
+  const night = isNight();
+  let type='walker';
+  const roll=Math.random();
+  const runnerP = clamp(.12+day*.04+(night?.12:0), 0, .45);
+  const bruteP  = clamp(.04+day*.025, 0, .22);
+  if(roll<bruteP) type='brute'; else if(roll<bruteP+runnerP) type='runner';
+  const t=ZTYPES[type];
+  for(let i=0;i<50;i++){
+    const ang=rand(0,Math.PI*2);
+    const d= initial? rand(420,900) : rand(620,1050);
+    const x=clamp(player.x+Math.cos(ang)*d, 30, WORLD-30);
+    const y=clamp(player.y+Math.sin(ang)*d, 30, WORLD-30);
+    if(isBlocked(x,y,t.r+2)) continue;
+    if(dist2(x,y,player.x,player.y)<380*380) continue;
+    const hpScale = 1+(day-1)*.12;
+    zombies.push({ type, x, y, r:t.r, hp:t.hp*hpScale, maxhp:t.hp*hpScale,
+      spd:t.spd*rand(.85,1.15)*(1+(day-1)*.03), dmg:t.dmg,
+      dir:rand(0,Math.PI*2), wanderT:rand(1,4), atkCd:0, hitFlash:0, wob:rand(0,7) });
+    return;
+  }
+}
+function spawnItem(){
+  const kinds=['food','food','water','water','ammo','ammo','med'];
+  const kind=kinds[irand(0,kinds.length-1)];
+  for(let i=0;i<50;i++){
+    let x,y;
+    if(buildings.length && Math.random()<.7){
+      const b=buildings[irand(0,buildings.length-1)];
+      const side=irand(0,3);
+      if(side===0){ x=rand(b.x,b.x+b.w); y=b.y-rand(18,42); }
+      else if(side===1){ x=rand(b.x,b.x+b.w); y=b.y+b.h+rand(18,42); }
+      else if(side===2){ x=b.x-rand(18,42); y=rand(b.y,b.y+b.h); }
+      else { x=b.x+b.w+rand(18,42); y=rand(b.y,b.y+b.h); }
+    } else { x=rand(60,WORLD-60); y=rand(60,WORLD-60); }
+    x=clamp(x,30,WORLD-30); y=clamp(y,30,WORLD-30);
+    if(isBlocked(x,y,10)) continue;
+    items.push({kind,x,y,bob:rand(0,7)});
+    return;
+  }
+}
+
+// ===== 时间 =====
+function dayT(){ return (gameTime % DAY_LEN)/DAY_LEN; }
+function isNight(){ return dayT()>=NIGHT_AT; }
+function darkness(){
+  const t=dayT();
+  if(t<NIGHT_AT-.08) return .12;                       // 白天微暗
+  if(t<NIGHT_AT) return .12+((t-(NIGHT_AT-.08))/.08)*.62; // 黄昏渐暗
+  if(t<.94) return .74;                                 // 深夜
+  return .74-((t-.94)/.06)*.62;                         // 黎明
+}
+
+// ===== 行为 =====
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.style.opacity=1;
+  clearTimeout(el._t); el._t=setTimeout(()=>el.style.opacity=0, 2200);
+}
+function useItem(kind){
+  if(kind==='food'){
+    if(player.food<=0){ toast('没有罐头了'); return; }
+    if(player.hunger>92){ toast('现在还不饿'); return; }
+    player.food--; player.hunger=clamp(player.hunger+38,0,100);
+    floater(player.x,player.y-24,'+38 饱食','#d4a017'); sfx('pickup');
+  } else if(kind==='water'){
+    if(player.water<=0){ toast('没有净水了'); return; }
+    if(player.thirst>92){ toast('现在还不渴'); return; }
+    player.water--; player.thirst=clamp(player.thirst+42,0,100);
+    floater(player.x,player.y-24,'+42 水分','#3498db'); sfx('pickup');
+  } else {
+    if(player.med<=0){ toast('没有医疗包了'); return; }
+    if(player.hp>92){ toast('伤势不重'); return; }
+    player.med--; player.hp=clamp(player.hp+45,0,100);
+    floater(player.x,player.y-24,'+45 生命','#6aa84f'); sfx('pickup');
+  }
+}
+function shoot(){
+  if(player.shootCd>0) return;
+  if(player.ammo<=0){ player.shootCd=.3; sfx('empty'); toast('弹药耗尽！用空格挥击撬棍'); return; }
+  player.ammo--; player.shootCd=.34; player.flash=.06; shake=Math.max(shake,3);
+  const a=player.aim+rand(-.035,.035);
+  bullets.push({ x:player.x+Math.cos(a)*18, y:player.y+Math.sin(a)*18,
+    vx:Math.cos(a)*760, vy:Math.sin(a)*760, life:.9 });
+  sfx('shot');
+}
+function melee(){
+  if(player.meleeCd>0) return;
+  player.meleeCd=.55; player.meleeAnim=.22; sfx('melee');
+  const range=52, arc=1.15;
+  for(const z of zombies){
+    const d2v=dist2(z.x,z.y,player.x,player.y);
+    if(d2v>(range+z.r)*(range+z.r)) continue;
+    const ang=Math.atan2(z.y-player.y,z.x-player.x);
+    let diff=Math.abs(ang-player.aim);
+    if(diff>Math.PI) diff=Math.PI*2-diff;
+    if(diff<arc){
+      damageZombie(z, 34, ang, 90);
+    }
+  }
+}
+function damageZombie(z,dmg,ang,knock){
+  z.hp-=dmg; z.hitFlash=.12;
+  z.x+=Math.cos(ang)*(knock||30)*.3; z.y+=Math.sin(ang)*(knock||30)*.3;
+  resolveCollision(z);
+  blood(z.x,z.y,irand(4,8));
+  floater(z.x,z.y-z.r-6,Math.round(dmg),'#c9b98f');
+  sfx('hit');
+  if(z.hp<=0){
+    kills++;
+    blood(z.x,z.y,16);
+    zombies.splice(zombies.indexOf(z),1);
+    // 掉落
+    const roll=Math.random();
+    if(roll<.14) items.push({kind:'ammo',x:z.x,y:z.y,bob:0});
+    else if(roll<.22) items.push({kind:'food',x:z.x,y:z.y,bob:0});
+    else if(roll<.28) items.push({kind:'water',x:z.x,y:z.y,bob:0});
+    else if(roll<.31) items.push({kind:'med',x:z.x,y:z.y,bob:0});
+  }
+}
+function blood(x,y,n){
+  for(let i=0;i<n;i++){
+    const a=rand(0,Math.PI*2), s=rand(20,130);
+    particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.25,.6),max:.6,
+      size:rand(1.5,3.6),color:`rgba(${irand(90,150)},${irand(10,25)},${irand(8,18)},`});
+  }
+}
+function floater(x,y,text,color){
+  floaters.push({x,y,text:String(text),color,life:.9});
+}
+
+// ===== 更新 =====
+function update(dt){
+  gameTime+=dt;
+  const newDay=Math.floor(gameTime/DAY_LEN)+1;
+  if(newDay!==day){ day=newDay; toast(`第 ${day} 天 —— 你还活着`); }
+  const night=isNight();
+
+  // --- 玩家移动 ---
+  let mx=0,my=0;
+  if(keys['KeyW']||keys['ArrowUp'])my--;
+  if(keys['KeyS']||keys['ArrowDown'])my++;
+  if(keys['KeyA']||keys['ArrowLeft'])mx--;
+  if(keys['KeyD']||keys['ArrowRight'])mx++;
+  const moving=(mx||my);
+  const sprint=(keys['ShiftLeft']||keys['ShiftRight']) && moving && player.stam>2;
+  let spd= sprint? 235 : 148;
+  if(player.hunger<=0||player.thirst<=0) spd*=.7;
+  if(moving){
+    const l=Math.hypot(mx,my); mx/=l; my/=l;
+    player.x+=mx*spd*dt; player.y+=my*spd*dt;
+    player.step+=dt*(sprint?14:9);
+    resolveCollision(player);
+  }
+  if(sprint) player.stam=clamp(player.stam-26*dt,0,100);
+  else player.stam=clamp(player.stam+(moving?9:16)*dt,0,100);
+
+  // 瞄准（屏幕→世界）
+  const camX=player.x-VW/2, camY=player.y-VH/2;
+  player.aim=Math.atan2(mouse.y+camY-player.y, mouse.x+camX-player.x);
+  player.shootCd=Math.max(0,player.shootCd-dt);
+  player.meleeCd=Math.max(0,player.meleeCd-dt);
+  player.meleeAnim=Math.max(0,player.meleeAnim-dt);
+  player.hurtCd=Math.max(0,player.hurtCd-dt);
+  player.flash=Math.max(0,player.flash-dt);
+  if(mouse.down||mouse.pending){ shoot(); mouse.pending=false; }
+
+  // --- 生存消耗 ---
+  player.hunger=clamp(player.hunger-dt*(sprint?1.05:.62),0,100);
+  player.thirst=clamp(player.thirst-dt*(sprint?1.35:.82),0,100);
+  if(player.hunger<=0) player.hp-=2.2*dt;
+  if(player.thirst<=0) player.hp-=3*dt;
+  if(player.hunger>60&&player.thirst>60&&player.hp<100) player.hp=clamp(player.hp+.7*dt,0,100);
+
+  // --- 丧尸 ---
+  const targetCount = Math.min((7+day*3)*(night?2:1), 58);
+  if(zombies.length<targetCount && Math.random()<dt*1.6) spawnZombie(false);
+  growlTimer-=dt;
+  if(growlTimer<=0 && zombies.length){ growlTimer=rand(2.5,6); sfx('growl'); }
+  const aggro = night? 620 : 440;
+  for(const z of zombies){
+    z.hitFlash=Math.max(0,z.hitFlash-dt);
+    z.atkCd=Math.max(0,z.atkCd-dt);
+    z.wob+=dt*6;
+    const d2p=dist2(z.x,z.y,player.x,player.y);
+    let vx=0,vy=0;
+    if(d2p<aggro*aggro){
+      const d=Math.sqrt(d2p)||1;
+      vx=(player.x-z.x)/d*z.spd; vy=(player.y-z.y)/d*z.spd;
+      z.dir=Math.atan2(vy,vx);
+    } else {
+      z.wanderT-=dt;
+      if(z.wanderT<=0){ z.wanderT=rand(1.5,4.5); z.dir=rand(0,Math.PI*2); }
+      vx=Math.cos(z.dir)*z.spd*.35; vy=Math.sin(z.dir)*z.spd*.35;
+    }
+    const ox=z.x, oy=z.y;
+    z.x+=vx*dt; z.y+=vy*dt;
+    resolveCollision(z);
+    // 被障碍卡住时侧向绕行
+    if(Math.abs(z.x-ox)<Math.abs(vx*dt)*.2 && Math.abs(z.y-oy)<Math.abs(vy*dt)*.2){
+      z.dir+= (Math.random()<.5?1:-1)*1.2;
+      z.x+=Math.cos(z.dir+Math.PI/2)*z.spd*dt;
+      z.y+=Math.sin(z.dir+Math.PI/2)*z.spd*dt;
+      resolveCollision(z);
+    }
+    // 攻击
+    const rr=z.r+player.r+3;
+    if(d2p<rr*rr && z.atkCd<=0 && player.hurtCd<=0){
+      z.atkCd=1.0; player.hurtCd=.35;
+      player.hp-=z.dmg; shake=Math.max(shake,7);
+      blood(player.x,player.y,6);
+      floater(player.x,player.y-22,'-'+z.dmg,'#c0392b');
+      sfx('hurt');
+    }
+  }
+  // 丧尸间分离
+  for(let i=0;i<zombies.length;i++){
+    for(let j=i+1;j<zombies.length;j++){
+      const a=zombies[i], b=zombies[j];
+      const dx=b.x-a.x, dy=b.y-a.y, rr=a.r+b.r, d2=dx*dx+dy*dy;
+      if(d2<rr*rr&&d2>0){
+        const d=Math.sqrt(d2), push=(rr-d)/2;
+        const nx=dx/d, ny=dy/d;
+        a.x-=nx*push; a.y-=ny*push; b.x+=nx*push; b.y+=ny*push;
+      }
+    }
+  }
+
+  // --- 子弹 ---
+  for(let i=bullets.length-1;i>=0;i--){
+    const b=bullets[i];
+    b.life-=dt;
+    const steps=3;
+    let dead=b.life<=0;
+    for(let s=0;s<steps&&!dead;s++){
+      b.x+=b.vx*dt/steps; b.y+=b.vy*dt/steps;
+      if(isBlocked(b.x,b.y,1)){ dead=true; spark(b.x,b.y); break; }
+      for(const z of zombies){
+        if(dist2(b.x,b.y,z.x,z.y)<(z.r+2)*(z.r+2)){
+          damageZombie(z, irand(22,30), Math.atan2(b.vy,b.vx), 40);
+          dead=true; break;
+        }
+      }
+    }
+    if(dead) bullets.splice(i,1);
+  }
+
+  // --- 物资 ---
+  itemTimer-=dt;
+  if(itemTimer<=0){ itemTimer=4; if(items.length<34) spawnItem(); }
+  for(let i=items.length-1;i>=0;i--){
+    const it=items[i]; it.bob+=dt*3;
+    if(dist2(it.x,it.y,player.x,player.y)<(player.r+16)*(player.r+16)){
+      items.splice(i,1); sfx('pickup');
+      if(it.kind==='food'){ player.food++; floater(it.x,it.y-14,'+1 罐头','#d4a017'); }
+      else if(it.kind==='water'){ player.water++; floater(it.x,it.y-14,'+1 净水','#3498db'); }
+      else if(it.kind==='med'){ player.med++; floater(it.x,it.y-14,'+1 医疗包','#6aa84f'); }
+      else { const n=irand(4,8); player.ammo+=n; floater(it.x,it.y-14,'+'+n+' 弹药','#c9b98f'); }
+    }
+  }
+
+  // --- 粒子 / 飘字 ---
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];
+    p.life-=dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=.9; p.vy*=.9;
+    if(p.life<=0) particles.splice(i,1);
+  }
+  for(let i=floaters.length-1;i>=0;i--){
+    const f=floaters[i]; f.life-=dt; f.y-=28*dt;
+    if(f.life<=0) floaters.splice(i,1);
+  }
+  shake=Math.max(0,shake-30*dt);
+
+  // --- 死亡 ---
+  if(player.hp<=0){ player.hp=0; die(); }
+  updateHUD(night);
+}
+function spark(x,y){
+  for(let i=0;i<4;i++){
+    const a=rand(0,Math.PI*2), s=rand(30,90);
+    particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.2,max:.2,size:rand(1,2),color:'rgba(210,180,120,'});
+  }
+}
+
+// ===== HUD =====
+const $=id=>document.getElementById(id);
+function updateHUD(night){
+  $('hpFill').style.width=player.hp+'%'; $('hpVal').textContent=Math.ceil(player.hp);
+  $('hungerFill').style.width=player.hunger+'%'; $('hungerVal').textContent=Math.ceil(player.hunger);
+  $('thirstFill').style.width=player.thirst+'%'; $('thirstVal').textContent=Math.ceil(player.thirst);
+  $('stamFill').style.width=player.stam+'%'; $('stamVal').textContent=Math.ceil(player.stam);
+  $('dayNum').textContent='第 '+day+' 天';
+  const ph=$('phase');
+  ph.textContent=night?'夜晚 · 它们来了':'白天 · 搜寻物资';
+  ph.className=night?'night':'';
+  $('foodCnt').textContent=player.food;
+  $('waterCnt').textContent=player.water;
+  $('medCnt').textContent=player.med;
+  $('ammoNum').textContent=player.ammo;
+  $('killNum').textContent=kills;
+  $('danger').style.opacity=player.hp<30?1:0;
+}
+
+// ===== 渲染 =====
+function render(){
+  const shx=shake?rand(-shake,shake):0, shy=shake?rand(-shake,shake):0;
+  const camX=clamp(player.x-VW/2+shx, -80, WORLD-VW+80);
+  const camY=clamp(player.y-VH/2+shy, -80, WORLD-VH+80);
+  ctx.fillStyle='#0a0908'; ctx.fillRect(0,0,VW,VH);
+  ctx.save(); ctx.translate(-camX,-camY);
+
+  // 地面
+  ctx.drawImage(groundCvs,0,0);
+  // 世界边界
+  ctx.strokeStyle='rgba(60,50,38,.9)'; ctx.lineWidth=8;
+  ctx.strokeRect(4,4,WORLD-8,WORLD-8);
+
+  // 碎石
+  for(const r of rocks){
+    if(!inView(r.x,r.y,30,camX,camY)) continue;
+    ctx.fillStyle=`rgb(${44+r.tone*22|0},${40+r.tone*18|0},${34+r.tone*14|0})`;
+    ctx.beginPath(); ctx.arc(r.x,r.y,r.r,0,7); ctx.fill();
+    ctx.fillStyle='rgba(0,0,0,.3)';
+    ctx.beginPath(); ctx.arc(r.x+r.r*.25,r.y+r.r*.3,r.r*.7,0,7); ctx.fill();
+  }
+  // 物资
+  for(const it of items){
+    if(!inView(it.x,it.y,30,camX,camY)) continue;
+    const bobY=Math.sin(it.bob)*2.5;
+    ctx.save(); ctx.translate(it.x,it.y+bobY);
+    // 光晕提示
+    const glow=ctx.createRadialGradient(0,0,2,0,0,16);
+    const gc={food:'212,160,23',water:'52,152,219',med:'106,168,79',ammo:'201,185,143'}[it.kind];
+    glow.addColorStop(0,`rgba(${gc},.3)`); glow.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(0,0,16,0,7); ctx.fill();
+    if(it.kind==='food'){
+      ctx.fillStyle='#7d6a3a'; ctx.fillRect(-5,-7,10,14);
+      ctx.fillStyle='#a8946a'; ctx.fillRect(-5,-7,10,3);
+      ctx.fillStyle='#5d4f2c'; ctx.fillRect(-5,2,10,2);
+    } else if(it.kind==='water'){
+      ctx.fillStyle='#2e6f96'; ctx.fillRect(-4,-5,8,12);
+      ctx.fillStyle='#4a94be'; ctx.fillRect(-4,-5,8,4);
+      ctx.fillStyle='#1d4a66'; ctx.fillRect(-2,-9,4,4);
+    } else if(it.kind==='med'){
+      ctx.fillStyle='#c8c2b4'; ctx.fillRect(-7,-5,14,10);
+      ctx.fillStyle='#a83226'; ctx.fillRect(-1.5,-3.5,3,7); ctx.fillRect(-4,-1,8,2.6);
+    } else {
+      ctx.fillStyle='#6b5d42'; ctx.fillRect(-7,-4,14,8);
+      ctx.fillStyle='#c9b98f';
+      for(let k=0;k<3;k++) ctx.fillRect(-5+k*4,-2,2,4);
+    }
+    ctx.restore();
+  }
+  // 报废车辆
+  for(const w of wrecks){
+    if(!inView(w.x,w.y,80,camX,camY)) continue;
+    ctx.save(); ctx.translate(w.x,w.y); ctx.rotate(w.rot);
+    ctx.fillStyle='rgba(0,0,0,.4)'; ctx.fillRect(-w.w/2+3,-w.h/2+4,w.w,w.h);
+    const base=40+w.tone*30|0;
+    ctx.fillStyle=`rgb(${base+18},${base},${base-8})`;
+    ctx.fillRect(-w.w/2,-w.h/2,w.w,w.h);
+    ctx.fillStyle='rgba(18,16,14,.9)';
+    if(w.w>w.h){ ctx.fillRect(-w.w/2+12,-w.h/2+5,w.w-30,w.h-10); }
+    else { ctx.fillRect(-w.w/2+5,-w.h/2+12,w.w-10,w.h-30); }
+    ctx.fillStyle='rgba(90,50,28,.5)'; // 锈迹
+    ctx.fillRect(-w.w/2+2,-w.h/2+2,w.w*.3,w.h*.25);
+    ctx.fillRect(w.w/2-w.w*.35,w.h/2-w.h*.3,w.w*.3,w.h*.25);
+    ctx.restore();
+  }
+  // 建筑
+  for(const b of buildings){
+    if(!inView(b.x+b.w/2,b.y+b.h/2,Math.max(b.w,b.h),camX,camY)) continue;
+    ctx.fillStyle='rgba(0,0,0,.45)'; ctx.fillRect(b.x+6,b.y+8,b.w,b.h);
+    const base=34+b.tone*20|0;
+    ctx.fillStyle=`rgb(${base+8},${base+3},${base-4})`;
+    ctx.fillRect(b.x,b.y,b.w,b.h);
+    // 屋顶细节
+    ctx.strokeStyle='rgba(12,10,8,.7)'; ctx.lineWidth=2;
+    ctx.strokeRect(b.x+7,b.y+7,b.w-14,b.h-14);
+    ctx.fillStyle='rgba(16,13,10,.8)';
+    ctx.fillRect(b.x+b.w*.15,b.y+b.h*.2,b.w*.22,b.h*.2);
+    ctx.fillRect(b.x+b.w*.6,b.y+b.h*.55,b.w*.25,b.h*.22);
+    if(b.ruin){ // 坍塌破口
+      ctx.fillStyle='#14110d';
+      ctx.beginPath();
+      ctx.moveTo(b.x+b.w*.55,b.y);
+      ctx.lineTo(b.x+b.w,b.y);
+      ctx.lineTo(b.x+b.w,b.y+b.h*.45);
+      ctx.lineTo(b.x+b.w*.7,b.y+b.h*.2);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle='rgba(70,60,46,.8)';
+      for(let k=0;k<5;k++) ctx.fillRect(b.x+b.w*.6+k*9,b.y+b.h*.1+k*6,6,4);
+    }
+    ctx.fillStyle='rgba(90,55,30,.22)'; // 锈蚀水渍
+    ctx.fillRect(b.x,b.y+b.h*.7,b.w,b.h*.3);
+  }
+  // 枯树
+  for(const t of trees){
+    if(!inView(t.x,t.y,50,camX,camY)) continue;
+    ctx.save(); ctx.translate(t.x,t.y); ctx.scale(t.s,t.s);
+    ctx.fillStyle='rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(3,4,12,7,0,0,7); ctx.fill();
+    ctx.strokeStyle='#2e2419'; ctx.lineWidth=5; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(0,4); ctx.lineTo(0,-16); ctx.stroke();
+    ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(0,-8); ctx.lineTo(-10,-20); ctx.moveTo(0,-12); ctx.lineTo(9,-26);
+    ctx.moveTo(-5,-14); ctx.lineTo(-13,-13); ctx.moveTo(4,-19); ctx.lineTo(12,-18); ctx.stroke();
+    ctx.fillStyle='#241c13'; ctx.beginPath(); ctx.arc(0,2,7,0,7); ctx.fill();
+    ctx.restore();
+  }
+
+  // 尸体痕迹（粒子先画在实体下层的一部分）
+  // 丧尸
+  for(const z of zombies){
+    if(!inView(z.x,z.y,40,camX,camY)) continue;
+    const t=ZTYPES[z.type];
+    const wob=Math.sin(z.wob)*1.5;
+    ctx.save(); ctx.translate(z.x,z.y);
+    ctx.fillStyle='rgba(0,0,0,.4)';
+    ctx.beginPath(); ctx.ellipse(2,3,z.r,z.r*.7,0,0,7); ctx.fill();
+    ctx.rotate(z.dir);
+    // 身体
+    ctx.fillStyle=z.hitFlash>0?'#b06a5a':t.color;
+    ctx.beginPath(); ctx.arc(0,wob*.3,z.r,0,7); ctx.fill();
+    // 肩部暗面
+    ctx.fillStyle='rgba(0,0,0,.25)';
+    ctx.beginPath(); ctx.arc(-z.r*.3,wob*.3,z.r*.65,0,7); ctx.fill();
+    // 伸出的手臂
+    ctx.strokeStyle=z.hitFlash>0?'#b06a5a':t.color; ctx.lineWidth=z.r*.42; ctx.lineCap='round';
+    ctx.beginPath();
+    ctx.moveTo(z.r*.3,-z.r*.55); ctx.lineTo(z.r*1.35,-z.r*.4+wob);
+    ctx.moveTo(z.r*.3,z.r*.55); ctx.lineTo(z.r*1.35,z.r*.4-wob);
+    ctx.stroke();
+    // 头部
+    ctx.fillStyle=z.hitFlash>0?'#c08a7a':'#5a5a48';
+    ctx.beginPath(); ctx.arc(z.r*.35,0,z.r*.5,0,7); ctx.fill();
+    // 眼睛（夜里泛红）
+    ctx.fillStyle=isNight()?'#c0392b':'#3a2a20';
+    ctx.beginPath(); ctx.arc(z.r*.62,-z.r*.18,1.6,0,7); ctx.arc(z.r*.62,z.r*.18,1.6,0,7); ctx.fill();
+    ctx.restore();
+    // 血条（受伤后显示）
+    if(z.hp<z.maxhp){
+      const w=z.r*2;
+      ctx.fillStyle='rgba(10,8,6,.7)'; ctx.fillRect(z.x-w/2,z.y-z.r-9,w,3.5);
+      ctx.fillStyle='#a83226'; ctx.fillRect(z.x-w/2,z.y-z.r-9,w*clamp(z.hp/z.maxhp,0,1),3.5);
+    }
+  }
+
+  // 玩家
+  ctx.save(); ctx.translate(player.x,player.y);
+  ctx.fillStyle='rgba(0,0,0,.45)';
+  ctx.beginPath(); ctx.ellipse(2,3,13,9,0,0,7); ctx.fill();
+  ctx.rotate(player.aim);
+  const bob=movingBob();
+  // 身体（幸存者：暗色大衣）
+  ctx.fillStyle=player.hurtCd>.2?'#a06050':'#4d4438';
+  ctx.beginPath(); ctx.arc(0,bob*.2,12,0,7); ctx.fill();
+  ctx.fillStyle='rgba(0,0,0,.25)';
+  ctx.beginPath(); ctx.arc(-4,bob*.2,8,0,7); ctx.fill();
+  // 背包
+  ctx.fillStyle='#38302a'; ctx.fillRect(-13,-6,6,12);
+  // 持枪手臂
+  ctx.strokeStyle='#4d4438'; ctx.lineWidth=5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(3,-5); ctx.lineTo(15,-3); ctx.moveTo(3,5); ctx.lineTo(14,2); ctx.stroke();
+  // 枪
+  ctx.fillStyle='#1c1a17'; ctx.fillRect(12,-2.5,14,4);
+  ctx.fillStyle='#2c2822'; ctx.fillRect(12,-2.5,6,4);
+  // 枪口火光
+  if(player.flash>0){
+    ctx.fillStyle='rgba(255,200,90,.9)';
+    ctx.beginPath(); ctx.arc(29,0,rand(4,7),0,7); ctx.fill();
+    ctx.fillStyle='rgba(255,240,180,.9)';
+    ctx.beginPath(); ctx.arc(27,0,2.5,0,7); ctx.fill();
+  }
+  // 头
+  ctx.fillStyle='#8a7460';
+  ctx.beginPath(); ctx.arc(3,0,6,0,7); ctx.fill();
+  ctx.fillStyle='#3a332c'; // 兜帽
+  ctx.beginPath(); ctx.arc(1,0,6,Math.PI*.6,Math.PI*1.4); ctx.fill();
+  // 撬棍挥击
+  if(player.meleeAnim>0){
+    const prog=1-player.meleeAnim/.22;
+    const a=-1.1+prog*2.2;
+    ctx.save(); ctx.rotate(a);
+    ctx.strokeStyle='#6b5d42'; ctx.lineWidth=4; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(8,0); ctx.lineTo(46,0); ctx.stroke();
+    ctx.strokeStyle='#8a795a'; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(42,0); ctx.lineTo(48,-5); ctx.stroke();
+    ctx.restore();
+    ctx.strokeStyle=`rgba(220,200,150,${.35*(1-prog)})`; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(0,0,48,-1.1,a); ctx.stroke();
+  }
+  ctx.restore();
+
+  // 子弹
+  ctx.strokeStyle='#e8d9a0'; ctx.lineWidth=2; ctx.lineCap='round';
+  for(const b of bullets){
+    ctx.beginPath(); ctx.moveTo(b.x,b.y); ctx.lineTo(b.x-b.vx*.016,b.y-b.vy*.016); ctx.stroke();
+  }
+  // 粒子
+  for(const p of particles){
+    ctx.fillStyle=p.color+(p.life/p.max*.9)+')';
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,7); ctx.fill();
+  }
+  // 飘字
+  ctx.font='bold 13px "Microsoft YaHei",sans-serif'; ctx.textAlign='center';
+  for(const f of floaters){
+    ctx.globalAlpha=clamp(f.life/.9,0,1);
+    ctx.fillStyle=f.color; ctx.fillText(f.text,f.x,f.y);
+  }
+  ctx.globalAlpha=1;
+  ctx.restore();
+
+  // --- 昼夜光照 ---
+  const dark=darkness();
+  if(dark>.02){
+    const px=player.x-camX, py=player.y-camY;
+    const lightR= isNight()? 260 : 900;
+    const grd=ctx.createRadialGradient(px,py,40,px,py,lightR);
+    grd.addColorStop(0,'rgba(4,4,12,0)');
+    grd.addColorStop(.55,`rgba(4,4,12,${dark*.45})`);
+    grd.addColorStop(1,`rgba(4,4,12,${dark})`);
+    ctx.fillStyle=grd; ctx.fillRect(0,0,VW,VH);
+    if(isNight()){ // 手电微光
+      const warm=ctx.createRadialGradient(px,py,0,px,py,150);
+      warm.addColorStop(0,'rgba(255,220,150,.07)'); warm.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=warm; ctx.fillRect(0,0,VW,VH);
+    }
+  }
+  // 黄昏 / 黎明色调
+  const t=dayT();
+  if(t>NIGHT_AT-.1&&t<NIGHT_AT){
+    ctx.fillStyle=`rgba(160,80,30,${(t-(NIGHT_AT-.1))/.1*.1})`; ctx.fillRect(0,0,VW,VH);
+  } else if(t>.92){
+    ctx.fillStyle=`rgba(120,110,140,${(t-.92)/.08*.08})`; ctx.fillRect(0,0,VW,VH);
+  }
+  renderMini(camX,camY);
+}
+let _bobT=0;
+function movingBob(){ return Math.sin(player.step)*1.2; }
+function inView(x,y,m,camX,camY){
+  return x>camX-m && x<camX+VW+m && y>camY-m && y<camY+VH+m;
+}
+function renderMini(camX,camY){
+  const S=140/WORLD;
+  mctx.clearRect(0,0,140,140);
+  mctx.fillStyle='rgba(20,17,13,.9)'; mctx.fillRect(0,0,140,140);
+  mctx.fillStyle='rgba(90,78,58,.8)';
+  for(const b of buildings) mctx.fillRect(b.x*S,b.y*S,Math.max(b.w*S,2),Math.max(b.h*S,2));
+  mctx.fillStyle='#c9b98f';
+  for(const it of items) mctx.fillRect(it.x*S-1,it.y*S-1,2,2);
+  mctx.fillStyle='#c0392b';
+  for(const z of zombies){
+    if(dist2(z.x,z.y,player.x,player.y)<700*700) mctx.fillRect(z.x*S-1.2,z.y*S-1.2,2.4,2.4);
+  }
+  mctx.fillStyle='#6aa84f';
+  mctx.beginPath(); mctx.arc(player.x*S,player.y*S,3,0,7); mctx.fill();
+  mctx.strokeStyle='rgba(160,130,90,.35)';
+  mctx.strokeRect(camX*S,camY*S,VW*S,VH*S);
+}
+
+// ===== 流程 =====
+function startGame(){
+  audio(); if(AC&&AC.state==='suspended') AC.resume();
+  resetGame();
+  state='playing';
+  $('startScreen').style.display='none';
+  $('deathScreen').style.display='none';
+  $('hud').style.display='block';
+  toast('搜寻物资，提防夜色 —— 祝你好运');
+}
+function pauseGame(on){
+  if(on&&state==='playing'){ state='paused'; $('pauseScreen').style.display='flex'; }
+  else if(!on&&state==='paused'){ state='playing'; $('pauseScreen').style.display='none'; }
+}
+function die(){
+  state='dead';
+  $('hud').style.display='none';
+  const mins=Math.floor(gameTime/60), secs=Math.floor(gameTime%60);
+  const score=kills*10+Math.floor(gameTime)+(day-1)*100;
+  $('deathStats').innerHTML=
+    `存活 <span>${day}</span> 天（${mins} 分 ${secs} 秒）<br>`+
+    `击杀感染者 <span>${kills}</span> 个<br>`+
+    `最终得分 <span>${score}</span>`;
+  $('deathScreen').style.display='flex';
+}
+$('startBtn').addEventListener('click', startGame);
+$('retryBtn').addEventListener('click', startGame);
+
+// ===== 主循环 =====
+let last=performance.now();
+function loop(now){
+  const dt=Math.min((now-last)/1000,.05); last=now;
+  if(state==='playing'){ update(dt); render(); }
+  else if(state==='paused'||state==='dead'){ render(); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
