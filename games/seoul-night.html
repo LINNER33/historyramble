@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12·3 首尔之夜 | 12·3 서울의 밤</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#0a0d14; --panel:#111623; --panel2:#161d2e; --line:#232c42;
+  --txt:#dfe5f1; --dim:#8b96ad; --red:#e5484d; --blue:#4f8ff7; --gold:#e8b34b;
+  --green:#46c08a; --serif:'Noto Serif SC','Noto Sans KR',serif;
+  --sans:'Noto Sans SC','Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);overflow-x:hidden}
+body.ko{font-family:'Noto Sans KR','Noto Sans SC',sans-serif}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:18px 16px 60px;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:900;font-size:20px;letter-spacing:1px}
+.brand em{color:var(--red);font-style:normal}
+.hbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hbtn{background:var(--panel);border:1px solid var(--line);color:var(--dim);font-size:12px;padding:6px 12px;border-radius:20px;cursor:pointer;font-family:inherit;transition:.2s}
+.hbtn:hover{color:var(--txt);border-color:var(--blue)}
+.hbtn.lang{color:var(--gold);border-color:#4a3d20;font-weight:700}
+#hud{display:none;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0 6px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat .k{font-size:10.5px;color:var(--dim);letter-spacing:.5px}
+.stat .v{font-size:14.5px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+#clock .v{color:var(--gold)}
+#stLive .v{color:var(--red)}
+#stBat .v{color:#c9a2f7}
+#stStam .v{color:var(--green)}
+#stRisk .v{color:var(--blue)}
+#stMobil .v{color:#f78fb3}
+.bar{height:3px;background:#1c2438;border-radius:2px;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:2px;transition:width .5s}
+#items{display:none;gap:6px;flex-wrap:wrap;margin:0 0 4px;align-items:center}
+#items .ik{font-size:11px;color:var(--dim)}
+.itemchip{font-size:11.5px;background:#1a2338;border:1px solid #2c3a5c;color:var(--gold);border-radius:20px;padding:3px 10px}
+#stage{flex:1;display:flex;flex-direction:column}
+.scene{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;margin-top:14px;animation:fadein .45s}
+.scene.event{border-color:#5c2a2e;box-shadow:0 0 24px rgba(229,72,77,.12)}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;font-size:11px;color:var(--gold);border:1px solid #4a3d20;border-radius:4px;padding:2px 8px;letter-spacing:2px;margin-bottom:12px}
+.tag.ev{color:var(--red);border-color:#5c2a2e;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.scene h2{font-family:var(--serif);font-size:24px;font-weight:900;margin-bottom:14px;line-height:1.35}
+.story{font-size:15.5px;line-height:1.95;color:#c9d2e3;white-space:pre-wrap;min-height:80px}
+.skip{font-size:11px;color:var(--dim);text-align:right;margin-top:6px;cursor:pointer;user-select:none}
+.banner{border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.7;margin:0 0 14px}
+.banner.ok{background:#0e1f18;border-left:3px solid var(--green);color:#9fd8bc}
+.banner.bad{background:#241014;border-left:3px solid var(--red);color:#e8a3a6}
+.banner.warn{background:#241a10;border-left:3px solid var(--gold);color:#e8c98b}
+.choices{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.choice{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:13px 16px;cursor:pointer;text-align:left;color:var(--txt);font-family:inherit;font-size:14.5px;line-height:1.6;transition:.18s;display:flex;gap:12px;align-items:flex-start;opacity:0;animation:fadein .4s forwards}
+.choice:hover{border-color:var(--blue);background:#1a2338;transform:translateX(4px)}
+.choice .no{flex:none;width:24px;height:24px;border-radius:6px;background:#1e2942;color:var(--blue);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.choice .hint{display:block;font-size:12px;color:var(--dim);margin-top:3px}
+.choice .hint b{color:var(--gold);font-weight:500}
+.choice .hint i{color:var(--red);font-style:normal}
+.choice .hint u{color:var(--green);text-decoration:none}
+.choice.locked{opacity:.45!important;cursor:not-allowed;filter:grayscale(.6)}
+.choice.locked:hover{transform:none;border-color:var(--line);background:var(--panel2)}
+.choice.locked .no{background:#2a1e2e;color:var(--red)}
+.lockmsg{color:var(--red)}
+#home{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 10px 20px;animation:fadein .6s}
+#home .date{font-size:13px;color:var(--dim);letter-spacing:4px;margin-bottom:16px}
+#home h1{font-family:var(--serif);font-size:clamp(34px,7vw,52px);font-weight:900;line-height:1.25;margin-bottom:8px}
+#home h1 em{color:var(--red);font-style:normal}
+#home .sub{font-size:15px;color:var(--dim);margin:12px 0 6px;line-height:1.9;max-width:600px}
+#home .role{margin:18px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 24px;font-size:14px;line-height:1.9}
+#home .role b{color:var(--gold)}
+.diffs{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center}
+.diff{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;cursor:pointer;font-family:inherit;color:var(--txt);min-width:150px;transition:.2s;text-align:center}
+.diff:hover{border-color:var(--blue)}
+.diff.sel{border-color:var(--gold);background:#1c1a10;box-shadow:0 0 16px rgba(232,179,75,.15)}
+.diff .dn{font-weight:700;font-size:15px}
+.diff .dd{font-size:11.5px;color:var(--dim);margin-top:4px;line-height:1.6}
+.bigbtn{margin-top:22px;background:linear-gradient(135deg,#c93a3f,#8e2428);border:none;color:#fff;font-size:17px;font-weight:700;padding:15px 54px;border-radius:12px;cursor:pointer;font-family:inherit;letter-spacing:3px;box-shadow:0 6px 24px rgba(229,72,77,.35);transition:.2s}
+.bigbtn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(229,72,77,.5)}
+.bigbtn.cont{background:linear-gradient(135deg,#2e6bd6,#1d4390);box-shadow:0 6px 24px rgba(79,143,247,.3);letter-spacing:1px}
+.ghostbtn{margin-top:12px;background:none;border:1px solid var(--line);color:var(--dim);font-size:13px;padding:9px 26px;border-radius:10px;cursor:pointer;font-family:inherit}
+.ghostbtn:hover{color:var(--txt);border-color:var(--blue)}
+.notice{margin-top:22px;font-size:11.5px;color:#5b6579;line-height:1.8;max-width:600px}
+.ending .grade{font-family:var(--serif);font-size:50px;font-weight:900;line-height:1}
+.ending h2{margin-top:10px}
+.gS{color:var(--gold)}.gA{color:var(--green)}.gB{color:var(--blue)}.gC{color:#c98a4b}.gD{color:var(--red)}
+.fact{margin-top:18px;background:#0d1220;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 16px;font-size:13.5px;line-height:1.9;color:#aab4c8}
+.fact b{color:var(--gold);display:block;margin-bottom:4px;font-size:12px;letter-spacing:2px}
+.recap{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.recap .rk{font-size:12px;color:var(--dim);margin-right:4px}
+.chip{font-size:11.5px;background:#1a2338;border:1px solid var(--line);color:#aab4c8;border-radius:20px;padding:3px 10px}
+.endbtns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.endbtns .choice{flex:1;min-width:160px;justify-content:center;text-align:center;opacity:1;animation:none}
+#modal{display:none;position:fixed;inset:0;background:rgba(4,6,10,.8);z-index:50;backdrop-filter:blur(4px);overflow-y:auto;padding:30px 16px}
+#modal .box{max-width:760px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+#modal h3{font-family:var(--serif);font-size:20px;font-weight:900;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+#modal .x{cursor:pointer;color:var(--dim);font-size:22px;line-height:1;padding:0 4px}
+#modal .x:hover{color:var(--red)}
+.tl{list-style:none}
+.tl li{display:flex;gap:14px;padding:9px 0;border-bottom:1px dashed #1d2537;font-size:13.5px;line-height:1.7}
+.tl li:last-child{border:none}
+.tl .t{flex:none;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums;width:88px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.gcard.lock{opacity:.45}
+.gcard .g{font-family:var(--serif);font-weight:900;font-size:22px}
+.gcard .n{font-size:14px;font-weight:700;margin-top:4px}
+.gcard .d{font-size:12px;color:var(--dim);margin-top:4px;line-height:1.6}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.pcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.pcard .pn{font-weight:700;font-size:14.5px}
+.pcard .pr{font-size:12px;color:var(--gold);margin-top:2px}
+.pcard .pd{font-size:12px;color:var(--dim);margin-top:4px;line-height:1.6}
+footer{margin-top:26px;text-align:center;font-size:11px;color:#4d5668;line-height:1.8}
+@media(max-width:680px){
+  #hud{grid-template-columns:repeat(3,1fr)}
+  .scene{padding:20px 16px}
+  .scene h2{font-size:20px}
+  .story{font-size:14.5px}
+}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+  <header>
+    <div class="brand" id="brand">12·3 <em>首尔之夜</em></div>
+    <div class="hbtns">
+      <button class="hbtn" id="btnTimeline" onclick="openTimeline()">真实时间线</button>
+      <button class="hbtn" id="btnPeople" onclick="openPeople()">登场人物</button>
+      <button class="hbtn" id="btnGallery" onclick="openGallery()">结局图鉴</button>
+      <button class="hbtn lang" id="btnLang" onclick="toggleLang()">한국어</button>
+    </div>
+  </header>
+
+  <div id="hud">
+    <div class="stat" id="clock"><div class="k">时间</div><div class="v">22:27</div><div class="bar"><i style="background:var(--gold);width:0%"></i></div></div>
+    <div class="stat" id="stLive"><div class="k">直播观众</div><div class="v">—</div><div class="bar"><i style="background:var(--red);width:0%"></i></div></div>
+    <div class="stat" id="stBat"><div class="k">手机电量</div><div class="v">—</div><div class="bar"><i style="background:#c9a2f7;width:0%"></i></div></div>
+    <div class="stat" id="stStam"><div class="k">体力</div><div class="v">100</div><div class="bar"><i style="background:var(--green);width:100%"></i></div></div>
+    <div class="stat" id="stRisk"><div class="k">军警警戒</div><div class="v">低</div><div class="bar"><i style="background:var(--blue);width:10%"></i></div></div>
+    <div class="stat" id="stMobil"><div class="k">议员动员</div><div class="v">0</div><div class="bar"><i style="background:#f78fb3;width:0%"></i></div></div>
+  </div>
+  <div id="items"></div>
+
+  <div id="stage"></div>
+  <footer id="foot"></footer>
+</div>
+
+<div id="modal" onclick="if(event.target===this)closeModal()"><div class="box" id="modalBox"></div></div>
+
+<script>
+/* ================= 多语言 UI ================= */
+const UI = {
+  zh:{brand:'12·3 <em>首尔之夜</em>',timeline:'真实时间线',people:'登场人物',gallery:'结局图鉴',langBtn:'한국어',
+    hud:['时间','直播观众','手机电量','体力','军警警戒','议员动员'],risk:['低','中','高','极高'],
+    start:'开 始 游 戏',cont:'继续上次进度',skip:'点击文字可跳过打字效果 ▸',
+    homeDate:'2024年12月3日 · 首尔 · 零下2°C',
+    homeTitle:'12·3 <em>首尔之夜</em>',
+    homeSub:'22时25分，总统尹锡悦突然发表电视讲话，宣布实施「紧急戒严」。军队出动，国会将被封锁。45年来，这个国家第一次回到戒严的寒夜。',
+    homeRole:'你是 <b>李在明</b>，最大在野党共同民主党党首。<br>此刻你正在家中。国会在汝矣岛，距离你约15公里。<br>宪法第77条：国会过半数议员要求解除戒严时，总统必须解除。<br><b>你的每一个选择，都决定着韩国的命运。</b>',
+    homeNotice:'本游戏基于2024年12月3—4日韩国紧急戒严事件的公开报道改编，人物与时间线参考真实事件，情节分支、随机事件与对话为戏剧化演绎，不代表当事人真实言行。含中/韩双语，可随时切换。进度自动保存。',
+    factTitle:'史 实 对 照',
+    again:'重新开始',toGallery:'查看结局图鉴',toHome:'回到标题',
+    unlocked:'已解锁结局',lockedName:'？？？',lockedDesc:'尚未抵达的命运',
+    tlTitle:'真实事件时间线（首尔时间）',
+    pplTitle:'登场人物 · 均为当晚真实在场者',
+    galTitle:'结局图鉴',
+    voteLabel:'赞成票',need:'法定门槛：150票（在籍300席过半数）',
+    min:'分',viewers:'万',
+    hintTime:'耗时',hintStam:'体力',hintRisk:'警戒',hintLive:'直播',hintBat:'电量',hintMobil:'动员',
+    lock:'未满足：',chance:'成功率',
+    recap:'今夜足迹',peak:'直播峰值',finalTime:'抵达时刻',evCount:'遭遇突发事件',
+    foot:'12·3 首尔之夜 · 文字冒险 · 剧情改编自真实历史事件 · 仅供历史教育与反思',
+    batDead:'手机电量耗尽，直播中断了。',
+    evTag:'⚡ 突发事件',rollOk:'判定成功',rollFail:'判定失败',rollNeed:'需求',rollGot:'掷出',
+    items:'随身：',fireext:'灭火器',megaphone:'扩音器',powerbank:'充电宝',badge:'议员证',
+    diffLabel:'选择难度',
+    diffs:{easy:{n:'简单',d:'事件少·消耗低<br>适合先体验剧情'},normal:{n:'标准',d:'随机事件频发<br>资源紧张，容错有限'},hard:{n:'史实硬核',d:'事件密集·耗时×1.25<br>一步走错，满盘皆输'}},
+    mobilWarn:'动员不足，部分议员没能赶到国会。',
+    extraSpeech:'凌晨的台阶上，你向国会外的军警喊话：「违宪的戒严令已经失效。继续执行命令，就是违法。」镜头记录下了士兵们低垂的眼睛。',
+    extraSoldiers:'那晚被你劝说的年轻士兵，后来在法庭上作证：「我们没有收到实弹。枪口抬起的那一厘米，是国民给的。」'
+  },
+  ko:{brand:'12·3 <em>서울의 밤</em>',timeline:'실제 타임라인',people:'등장인물',gallery:'엔딩 도감',langBtn:'中文',
+    hud:['시각','라이브 시청자','배터리','체력','군경 경계','의원 동원'],risk:['낮음','중간','높음','최고'],
+    start:'게 임 시 작',cont:'이어서 하기',skip:'본문을 클릭하면 타이핑을 건너뜁니다 ▸',
+    homeDate:'2024년 12월 3일 · 서울 · 영하 2°C',
+    homeTitle:'12·3 <em>서울의 밤</em>',
+    homeSub:'22시 25분, 윤석열 대통령이 기습 TV 담화로 「비상계엄」을 선포했습니다. 군대가 출동하고 국회가 봉쇄됩니다. 45년 만에, 이 나라는 다시 계엄의 추운 밤으로 돌아왔습니다.',
+    homeRole:'당신은 <b>이재명</b>, 제1야당 더불어민주당 대표입니다.<br>지금 당신은 자택에 있습니다. 국회는 여의도에, 약 15km 떨어져 있습니다.<br>헌법 제77조: 국회 재적의원 과반수가 계엄 해제를 요구하면 대통령은 반드시 해제해야 합니다.<br><b>당신의 모든 선택이 대한민국의 운명을 결정합니다.</b>',
+    homeNotice:'본 게임은 2024년 12월 3~4일 비상계엄 사태에 대한 공개 보도를 바탕으로 각색했습니다. 인물과 타임라인은 실제 사건을 참고했으며, 분기·돌발 이벤트·대화는 극적 재구성일 뿐 당사자의 실제 언행을 대변하지 않습니다. 중국어/한국어 지원, 진행 자동 저장.',
+    factTitle:'실 제 사 실',
+    again:'다시 시작',toGallery:'엔딩 도감 보기',toHome:'타이틀로',
+    unlocked:'해금된 엔딩',lockedName:'？？？',lockedDesc:'아직 도달하지 못한 운명',
+    tlTitle:'실제 사건 타임라인 (서울 시각)',
+    pplTitle:'등장인물 · 모두 그날 밤 실제 현장 인물',
+    galTitle:'엔딩 도감',
+    voteLabel:'찬성표',need:'법정 정족수: 150표 (재적 300석 과반)',
+    min:'분',viewers:'만',
+    hintTime:'소요',hintStam:'체력',hintRisk:'경계',hintLive:'라이브',hintBat:'배터리',hintMobil:'동원',
+    lock:'조건 미충족: ',chance:'성공률',
+    recap:'오늘 밤의 발자취',peak:'라이브 최고 시청자',finalTime:'도달 시각',evCount:'돌발 이벤트 조우',
+    foot:'12·3 서울의 밤 · 텍스트 어드벤처 · 실제 역사 사건을 바탕으로 각색 · 역사 교육과 성찰을 위한 작품',
+    batDead:'배터리가 방전되어 라이브가 끊겼습니다.',
+    evTag:'⚡ 돌발 상황',rollOk:'판정 성공',rollFail:'판정 실패',rollNeed:'필요',rollGot:'굴림',
+    items:'소지품: ',fireext:'소화기',megaphone:'확성기',powerbank:'보조배터리',badge:'국회의원증',
+    diffLabel:'난이도 선택',
+    diffs:{easy:{n:'쉬움',d:'이벤트 적음·소모 낮음<br>스토리 체험용'},normal:{n:'표준',d:'돌발 이벤트 빈발<br>자원 빠듯, 허용 오차 적음'},hard:{n:'사실 하드코어',d:'이벤트 밀집·소요 ×1.25<br>한 수 잘못 두면 판 전체가 무너진다'}},
+    mobilWarn:'동원 부족으로 일부 의원이 국회에 도착하지 못했다.',
+    extraSpeech:'새벽 계단에서 당신은 국회 밖 군경을 향해 외쳤다. "위헌 계엄령은 이미 무효다. 명령 수행을 계속하면 그것이 불법이다." 카메라는 병사들의 내리깐 눈을 기록했다.',
+    extraSoldiers:'그날 밤 당신의 설득을 들었던 젊은 병사는 훗날 법정에서 증언했다. "실탄은 지급되지 않았습니다. 총구가 들려진 그 1센티미터는, 국민이 준 것입니다."'
+  }
+};
+/* ================= 真实时间线 ================= */
+const TIMELINE=[
+ ['22:25',{zh:'尹锡悦在龙山总统府发表紧急谈话，宣布「紧急戒严」。国防部长金龙显随后召集全军主要指挥官会议。',ko:'윤석열, 용산 대통령실에서 긴급 담화 발표, 「비상계엄」 선포. 김용현 국방부 장관, 전군 주요지휘관 회의 소집.'}],
+ ['22:40',{zh:'戒严司令部成立，陆军大将朴安洙任戒严司令官。布告令禁止国会与政党活动、管制言论出版。',ko:'계엄사령부 설치, 육군 대장 박안수 계엄사령관 임명. 포고령: 국회·정당 활동 금지, 언론·출판 통제.'}],
+ ['22:47',{zh:'共同民主党召集紧急议员会议，李在明呼吁议员和市民前往国会：「尹锡悦背叛了国民，从这一刻起他不再是韩国总统。」',ko:'더불어민주당 긴급 의원총회. 이재명, 의원과 시민들에게 국회로 향할 것을 촉구. "윤석열은 국민을 배신했다."'}],
+ ['22:55',{zh:'执政党国民力量党党首韩东勋表态：宣布戒严是「错误的」，将与国民一同阻止。',ko:'국민의힘 한동훈 대표: "계엄 선포는 잘못된 것. 국민과 함께 막겠다."'}],
+ ['23:20',{zh:'国会出入口被封锁，在野党辅佐团与警方对峙冲突。707特殊任务团等戒严兵力向汝矣岛集结，直升机飞临首尔上空。',ko:'국회 출입구 봉쇄, 야당 보좌진과 경찰 대치. 707특수임무단 등 계엄군 여의도 집결, 헬기 서울 상공 진입.'}],
+ ['23:48',{zh:'李在明乘车受阻后徒步赶到国会，通过网络直播翻墙进入国会院内，实时观众数十万，更多市民被动员赶来。',ko:'이재명, 차량이 막히자 도보로 국회 도착. 담장을 넘어 진입하는 모습을 인터넷 생중계, 수십만 명 시청.'}],
+ ['23:50',{zh:'国会议长禹元植与朝野院内代表进入国会本馆。',ko:'우원식 국회의장과 여야 원내대표, 국회 본관 진입.'}],
+ ['00:10',{zh:'戒严军直升机降落国会草坪，707特战部队士兵破窗进入国会主楼，与议员辅佐团发生推搡。',ko:'계엄군 헬기 국회 잔디밭 착륙, 707특임대원 창문 깨고 본관 진입, 보좌진과 충돌.'}],
+ ['00:45',{zh:'国会通道内，辅佐团用桌椅堵门、喷灭火器阻挡士兵。李在明与韩东勋在走廊握手，结成统一战线。',ko:'본관 복도서 보좌진, 책걸상으로 문 막고 소화기 분사하며 저지. 이재명·한동훈 복도서 악수, 공동 전선.'}],
+ ['01:00',{zh:'国会召开紧急全体会议，出席190人（在野172+国民力量18）全票赞成，通过要求解除戒严决议。禹元植宣布戒严令无效。',ko:'긴급 본회의, 출석 190명(야당 172+국민의힘 18) 전원 찬성으로 계엄 해제 요구 결의안 가결. 우원식 "계엄령 무효" 선포.'}],
+ ['01:15',{zh:'进入国会主楼的军人全部撤出。禹元植向总统与国防部发送解除戒严通知。',ko:'본관 진입 군인 전원 철수. 우원식, 대통령·국방부에 계엄 해제 통지.'}],
+ ['03:25',{zh:'国民力量党发表立场，请求总统接受国会决议。',ko:'국민의힘, 대통령에게 국회 결의 수용 요청.'}],
+ ['04:27',{zh:'尹锡悦直播宣布接受国会要求、撤回戒严部队；04:30国务会议通过解除戒严案。历时约6小时的戒严落幕。',ko:'윤석열, 국회 요구 수용·계엄군 철수 발표. 04:30 국무회의 계엄 해제안 의결. 약 6시간 만에 계엄 종료.'}],
+ ['12.14',{zh:'12天后，国会以204票赞成通过尹锡悦弹劾案。2025年4月4日，宪法法院裁定罢免。',ko:'12일 후 국회, 찬성 204표로 탄핵소추안 가결. 2025년 4월 4일 헌법재판소 파면 결정.'}]
+];
+
+/* ================= 登场人物 ================= */
+const PEOPLE=[
+ {n:{zh:'李在明',ko:'이재명'},r:{zh:'共同民主党党首（你）',ko:'더불어민주당 대표 (당신)'},d:{zh:'当晚直播翻墙进入国会，主持在野阵营表决。',ko:'그날 밤 담장 넘는 모습을 생중계하고 야당 표결을 이끌었다.'}},
+ {n:{zh:'尹锡悦',ko:'윤석열'},r:{zh:'时任总统',ko:'당시 대통령'},d:{zh:'22:25宣布戒严，次日凌晨被迫接受国会决议。',ko:'22:25 계엄 선포, 이튿날 새벽 국회 결의 수용.'}},
+ {n:{zh:'韩东勋',ko:'한동훈'},r:{zh:'国民力量党党首',ko:'국민의힘 대표'},d:{zh:'第一时间反对戒严，率18名本党议员投下赞成票。',ko:'즉시 계엄 반대, 소속 의원 18명과 찬성표 행사.'}},
+ {n:{zh:'禹元植',ko:'우원식'},r:{zh:'国会议长',ko:'국회의장'},d:{zh:'坚守本馆法定议场，敲槌宣布戒严令无效。',ko:'본관 법정 의사당을 지키고 의사봉으로 계엄 무효를 선포.'}},
+ {n:{zh:'秋庆镐',ko:'추경호'},r:{zh:'国民力量党院内代表',ko:'국민의힘 원내대표'},d:{zh:'当晚通知本党议员另行集合，被质疑意图拖延表决。',ko:'소속 의원에게 별도 집결을 통보, 표결 지연 의도 의혹.'}},
+ {n:{zh:'朴赞大',ko:'박찬대'},r:{zh:'共同民主党院内代表',ko:'더불어민주당 원내대표'},d:{zh:'组织全党议员深夜奔赴国会。',ko:'한밤중 당 전체 의원의 국회행을 조직.'}},
+ {n:{zh:'曹国',ko:'조국'},r:{zh:'祖国革新党党首',ko:'조국혁신당 대표'},d:{zh:'率本党议员赶往国会参加表决。',ko:'소속 의원들과 국회 표결 참석.'}},
+ {n:{zh:'金龙显',ko:'김용현'},r:{zh:'国防部长官',ko:'국방부 장관'},d:{zh:'戒严的核心策划者，事后因内乱罪被起诉。',ko:'계엄의 핵심 기획자, 이후 내란 혐의로 기소.'}},
+ {n:{zh:'朴安洙',ko:'박안수'},r:{zh:'戒严司令官（陆军大将）',ko:'계엄사령관 (육군 대장)'},d:{zh:'发布一号戒严布告令。',ko:'포고령 제1호 발표.'}},
+ {n:{zh:'郭种根',ko:'곽종근'},r:{zh:'陆军特战司令官',ko:'육군 특수전사령관'},d:{zh:'指挥投入国会的特战兵力，后作证未下令实弹。',ko:'국회 투입 특전병력 지휘, 실탄 명령 없었음을 증언.'}},
+ {n:{zh:'金炫兑',ko:'김현태'},r:{zh:'707特殊任务团团长',ko:'707특수임무단장'},d:{zh:'率队破窗进入国会主楼，后公开道歉。',ko:'부대를 이끌고 본관 창문 파손 진입, 이후 공개 사과.'}},
+ {n:{zh:'郑镇硕',ko:'정진석'},r:{zh:'总统秘书室长',ko:'대통령 비서실장'},d:{zh:'当晚试图联系在野党领导层「沟通」。',ko:'그날 밤 야당 지도부와 「소통」 시도.'}}
+];
+
+/* ================= 难度 ================= */
+const DIFF={
+  easy:{cost:.8,stam:.75,ev:.18,maxEv:3},
+  normal:{cost:1,stam:1,ev:.42,maxEv:6},
+  hard:{cost:1.25,stam:1.25,ev:.62,maxEv:9}
+};
+let selDiff='normal';
+
+/* ================= 游戏状态 ================= */
+let lang='zh';
+let S=null;
+function newState(){return{scene:'home',t:0,stam:100,live:0,bat:100,peak:0,risk:5,mobil:0,diff:selDiff,evCount:0,evCool:0,returnTo:null,roll:null,flags:{},path:[]};}
+const BASE=22*60+27;
+function clockStr(t){const m=(BASE+t)%1440;const h=Math.floor(m/60),mm=m%60;const day=(BASE+t)>=1440?'12.4 ':'';return day+String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');}
+const ENDN=12;
+
+/* ================= 主线场景 ================= */
+const SC={
+home:{min:0,tag:{zh:'第一章 · 寒夜惊变',ko:'제1장 · 한밤의 변고'},
+ zh:{t:'家 · 22:27',x:'电视里，尹锡悦面色阴沉地念着讲稿：「铲除从北反国家势力……宣布紧急戒严。」\n窗外首尔的夜空传来隐约的直升机声。手机开始疯狂震动——朴赞大院内代表、议员们、记者，几十通未接来电。\n戒严布告令第一条：禁止国会和一切政治活动。这意味着军队随时可以逮捕你。\n妻子担忧地看着你。你必须立刻做出决定。'},
+ ko:{t:'자택 · 22:27',x:'TV 속 윤석열이 침울한 표정으로 원고를 읽는다. "종북 반국가세력을 척결하기 위해… 비상계엄을 선포한다."\n창밖 서울의 밤하늘에 헬기 소리가 어렴풋이 들려온다. 휴대전화가 미친 듯이 진동한다 — 박찬대 원내대표, 의원들, 기자들, 부재중 전화 수십 통.\n계엄 포고령 제1호: 국회와 일체의 정치활동 금지. 군대가 언제든 당신을 체포할 수 있다는 뜻이다.\n아내가 걱정스러운 눈으로 바라본다. 지금 결정해야 한다.'},
+ ch:[
+  {zh:{l:'立即出发，同时打开手机直播',h:'让全国民众亲眼见证这一切'},ko:{l:'즉시 출발하며 휴대전화 라이브 방송 켜기',h:'온 국민이 이 상황을 두 눈으로 보게 한다'},cost:3,fx:{live:3,risk:5},set:{live:true},next:'depart'},
+  {zh:{l:'先致电朴赞大，动员全党议员赶往国会',h:'动员+30，表决需要人数'},ko:{l:'먼저 박찬대에게 전화해 당 전체 의원 국회 동원',h:'동원 +30, 표결에는 인원이 필요하다'},cost:6,fx:{mobil:30},set:{mobilize:true},next:'call'},
+  {zh:{l:'再等等，先核实消息真伪',h:'也许是假新闻？但时间正在流逝'},ko:{l:'잠시 기다리며 사실 여부부터 확인',h:'가짜 뉴스일까? 그러나 시간은 흐른다'},cost:20,fx:{},next:'hesitate'}
+ ]},
+call:{min:8,tag:{zh:'第一章 · 寒夜惊变',ko:'제1장 · 한밤의 변고'},
+ zh:{t:'电话 · 朴赞大院内代表',x:'「代表！戒严是真的。军队已经出动了。」朴赞大的声音在发抖，但很坚定。\n你下达指示：「通知全党所有议员，立刻、马上赶往汝矣岛国会本馆！不管用什么方法，翻墙也要进去。宪法规定过半数要求解除，总统就必须解除——我们的人数就是武器。」\n民主党紧急议员会议开始运转，170多名议员的手机同时亮起。'},
+ ko:{t:'전화 · 박찬대 원내대표',x:'"대표님! 계엄은 사실입니다. 군대가 이미 출동했습니다." 박찬대의 목소리가 떨리지만 단호하다.\n당신이 지시한다. "당 전체 의원에게 알려라. 당장, 즉시 여의도 국회 본관으로! 무슨 수를 쓰든, 담을 넘어서라도 들어가라. 헌법상 과반수가 해제를 요구하면 대통령은 반드시 해제해야 한다 — 우리 인원수가 곧 무기다."\n민주당 긴급 의원총회가 가동되고, 170여 명 의원의 휴대전화가 동시에 켜진다.'},
+ ch:[
+  {zh:{l:'挂断电话，出发并开启直播',h:'组织已就绪，现在轮到你到场'},ko:{l:'전화 끊고 출발, 라이브 방송 시작',h:'조직은 준비됐다, 이제 당신이 갈 차례'},cost:3,fx:{live:3,risk:5},set:{live:true},next:'depart'},
+  {zh:{l:'低调出发，不开直播',h:'避免暴露行踪，降低被拦截风险'},ko:{l:'조용히 출발, 방송은 켜지 않는다',h:'동선 노출을 피해 차단 위험을 낮춘다'},cost:3,fx:{risk:-5},next:'depart'}
+ ]},
+hesitate:{min:15,tag:{zh:'第一章 · 寒夜惊变',ko:'제1장 · 한밤의 변고'},
+ zh:{t:'家 · 22:47',x:'你刷新着新闻。所有电视台都在滚动直播——不是假新闻。戒严司令部已经成立，司令官是陆军大将朴安洙。布告令写明：违反者可不经逮捕令予以逮捕。\n电视里，韩东勋已经表态：「总统宣布戒严是错误的，我们将和国民一同阻止。」连执政党党首都反对了。\n二十分钟过去了。窗外的直升机声越来越密。'},
+ ko:{t:'자택 · 22:47',x:'뉴스를 새로고침한다. 모든 방송사가 속보를 내보낸다 — 가짜가 아니다. 계엄사령부 설치, 사령관은 육군 대장 박안수. 포고령: 위반 시 영장 없이 체포 가능.\nTV 속 한동훈이 이미 입장을 냈다. "대통령의 계엄 선포는 잘못된 것, 국민과 함께 막겠다." 여당 대표조차 반대했다.\n20분이 흘렀다. 창밖 헬기 소리가 점점 잦아진다.'},
+ ch:[
+  {zh:{l:'不能再等了，立刻出发！',h:'亡羊补牢，为时未晚'},ko:{l:'더는 못 기다린다, 즉시 출발!',h:'늦었지만 아직 만회할 수 있다'},cost:3,fx:{live:2,risk:5},set:{live:true},next:'depart'},
+  {zh:{l:'太危险了……留在家中观望',h:'也许军队会控制一切，也许明天就恢复正常'},ko:{l:'너무 위험하다… 집에서 관망',h:'군대가 상황을 정리하겠지, 내일이면 정상화되겠지'},cost:0,fx:{},next:'end_home'}
+ ]},
+depart:{min:20,tag:{zh:'第二章 · 穿越封锁线',ko:'제2장 · 봉쇄선을 넘어'},
+ zh:{t:'出发 · 选择交通方式',x:'寒风刺骨。汝矣岛方向隐约传来警笛。手机地图上，通往国会的主要道路已开始出现红色拥堵——军警正在设卡。\n辅佐官在楼下等你，手心全是汗：「代表，怎么走？」'},
+ ko:{t:'출발 · 이동 수단 선택',x:'칼바람이 분다. 여의도 방향에서 사이렌 소리가 희미하게 들려온다. 지도 앱 위 국회로 향하는 주요 도로에 붉은 정체 표시 — 군경이 검문소를 설치 중이다.\n보좌관이 현관 아래에서 기다린다. 손바닥은 식은땀투성이. "대표님, 어떻게 가시겠습니까?"'},
+ ch:[
+  {zh:{l:'乘党代表专车，走大路',h:'最快，但目标明显，可能被军警拦截'},ko:{l:'당 대표 차량으로 큰길 이용',h:'가장 빠르지만 표적이 커서 군경에 차단될 수 있다'},cost:18,fx:{risk:10},next:'checkpoint'},
+  {zh:{l:'换乘普通出租车低调前往',h:'慢一些，但不易被认出'},ko:{l:'일반 택시로 갈아타 조용히 이동',h:'느리지만 알아보기 어렵다'},cost:28,fx:{risk:-5},set:{taxi:true},next:'checkpoint'},
+  {zh:{l:'步行加共享单车，抄小路',h:'完全避开检查站，但极耗体力'},ko:{l:'도보+공유자전거로 샛길 이용',h:'검문소를 완전히 피하지만 체력 소모 극심'},cost:30,fx:{stam:-20},next:'street'}
+ ]},
+checkpoint:{min:40,tag:{zh:'第二章 · 穿越封锁线',ko:'제2장 · 봉쇄선을 넘어'},
+ zh:{t:'汉江大桥方向 · 23:0x',x:'前方警灯闪烁。警察和宪兵混编的检查站拦住了去路：「前方管制，禁止通行！请掉头！」\n司机握紧方向盘看着你。远处，装甲车正沿着江边公路向汝矣岛开进。'},
+ ko:{t:'한강대교 방향 · 23:0x',x:'전방에 경광등이 번쩍인다. 경찰과 헌병 합동 검문소가 길을 막는다. "전방 통제, 통행 금지! 돌아가십시오!"\n기사가 핸들을 움켜쥐고 당신을 본다. 저 멀리 장갑차들이 강변도로를 따라 여의도로 향한다.'},
+ ch:[
+  {zh:{l:'下车出示议员证，严正交涉',h:'「戒严令禁止不了国会议员履行宪法职责！」'},ko:{l:'내려서 국회의원증을 제시, 정면 항의',h:'"계엄령으로 국회의원의 헌법 직무를 막을 수 없다!"'},cost:10,fx:{risk:15,live:5},next:'street'},
+  {zh:{l:'让司机绕行小路',h:'多花时间，避开正面冲突'},ko:{l:'기사에게 샛길로 우회 지시',h:'시간은 더 걸리지만 정면충돌 회피'},cost:20,fx:{},next:'street'},
+  {zh:{l:'弃车！跑步前进',h:'最后两公里，用双腿抢时间'},ko:{l:'차량 포기! 뛰어서 전진',h:'마지막 2km, 두 다리로 시간을 번다'},cost:8,fx:{stam:-20,risk:-5},set:{ran:true},next:'street'}
+ ]},
+street:{min:55,tag:{zh:'第二章 · 穿越封锁线',ko:'제2장 · 봉쇄선을 넘어'},
+ zh:{t:'汝矣岛街头 · 23:1x',x:'街上人心惶惶。便利店电视前挤满了人，有人骂出声，有人呆立不语。几个市民认出了你：「是李在明代表！去国会吗？我们也去！」\n国会方向的天空，军用直升机的探照灯划破夜幕。你的手机又响了——曹国党首来电，同时辅佐官递来一个充电宝。'},
+ ko:{t:'여의도 거리 · 23:1x',x:'거리가 술렁인다. 편의점 TV 앞에 사람들이 가득하다. 욕설을 내뱉는 이, 멍하니 선 이. 몇몇 시민이 당신을 알아본다. "이재명 대표다! 국회 가시나요? 저희도 갑니다!"\n국회 방향 하늘, 군용 헬기 서치라이트가 밤을 가른다. 휴대전화가 다시 울린다 — 조국 대표의 전화, 동시에 보좌관이 보조배터리를 건넨다.'},
+ ch:[
+  {zh:{l:'边走边直播演讲：「从这一刻起，尹锡悦不再是韩国总统！」',h:'点燃舆论，动员+15'},ko:{l:'걸으며 라이브 연설: "이 순간부터 윤석열은 대한민국 대통령이 아니다!"',h:'여론 점화, 동원 +15'},cost:8,fx:{live:60,risk:10,mobil:15},set:{crowd:true},next:'call2'},
+  {zh:{l:'压低帽檐，沉默疾行',h:'保存体力，尽快抵达'},ko:{l:'모자를 눌러쓰고 말없이 빠르게 걷는다',h:'체력을 아끼며 최대한 빨리 도착'},cost:4,fx:{},next:'call2'},
+  {zh:{l:'停下与市民握手，一起步行前往',h:'获得扩音器，动员+10，但速度变慢'},ko:{l:'멈춰 시민들과 악수하고 함께 도보 이동',h:'확성기 획득, 동원 +10, 그러나 속도 저하'},cost:15,fx:{live:20,stam:-5,mobil:10},set:{crowd:true,megaphone:true},next:'call2'}
+ ]},
+call2:{min:60,tag:{zh:'第二章 · 穿越封锁线',ko:'제2장 · 봉쇄선을 넘어'},
+ zh:{t:'来电 · 曹国党首',x:'电话那头，曹国的声音急促：「李代表，祖国革新党全员正在赶往国会。请务必到场——今晚缺一票都不行。拜托了。」\n他顿了顿，压低声音：「还有……小心执政党那边，听说有人想让议员们去别的地方集合。」\n辅佐官在旁边举着充电宝，妻子也发来一条消息：「平安回来。国民在看着你。」'},
+ ko:{t:'수신 · 조국 대표',x:'수화기 너머 조국의 목소리가 다급하다. "이 대표, 조국혁신당 전원 국회로 이동 중입니다. 반드시 참석해 주십시오 — 오늘 밤은 한 표도 아쉬워요. 부탁드립니다."\n그가 잠시 말을 멈추고 목소리를 낮춘다. "그리고… 여당 쪽 조심하세요. 의원들을 다른 곳으로 모이게 하려는 움직임이 있다더군요."\n옆에서 보좌관이 보조배터리를 들어 보이고, 아내에게서도 메시지가 온다. "무사히 돌아와요. 국민이 보고 있어요."'},
+ ch:[
+  {zh:{l:'接听并承诺：「一票都不会少。」',h:'动员+10，迟到时的票数保险'},ko:{l:'받고 약속한다: "한 표도 빠지지 않는다."',h:'동원 +10, 지각 시 표수 보험'},cost:3,fx:{live:10,mobil:10},set:{cho:true},next:'gate'},
+  {zh:{l:'接过充电宝，给妻子回一个「放心」',h:'电量+50，体力+5'},ko:{l:'보조배터리를 받고 아내에게 "괜찮아" 답장',h:'배터리 +50, 체력 +5'},cost:2,fx:{stam:5,bat:50},set:{powerbank:true},next:'gate'},
+  {zh:{l:'都不停留，继续赶路',h:'时间就是一切'},ko:{l:'멈추지 않고 계속 이동',h:'시간이 곧 전부'},cost:0,fx:{},next:'gate'}
+ ]},
+gate:{min:68,tag:{zh:'第三章 · 国会围墙',ko:'제3장 · 국회의 담장'},
+ zh:{t:'国会正门 · 23:3x',x:'国会正门已被警察巴士和铁丝网封死。防暴警察排成人墙，民主党辅佐团正与他们推搡对峙，怒吼声此起彼伏：「打开大门！撤销戒严！」\n围墙内，草坪上有直升机降落的轰鸣。围墙不算太高，但墙头有铁栏，墙内站着军人。\n你的直播（如果开着）观众正在暴涨。所有人都在看你怎么办。'},
+ ko:{t:'국회 정문 · 23:3x',x:'정문은 경찰 버스와 철조망으로 봉쇄됐다. 의경이 인간 벽을 이루고, 민주당 보좌진들이 몸싸움하며 대치 중이다. "문을 열어라! 계엄을 철회하라!"\n담장 안 잔디밭에서 헬기 착륙 굉음. 담장은 그리 높지 않지만 위엔 철제 난간, 안쪽엔 군인들이 서 있다.\n라이브 시청자가 폭증하고 있다. 모두가 당신의 다음 행동을 지켜본다.'},
+ ch:[
+  {zh:{l:'翻墙！直播给全国看（史实路线）',h:'动员+15，画面将震撼全国'},ko:{l:'담을 넘는다! 전국에 생중계 (실제 경로)',h:'동원 +15, 그 장면이 전국을 흔든다'},cost:10,fx:{stam:-18,live:100,risk:10,mobil:15},set:{fence:true},req:s=>s.stam>=25,reqHint:{zh:'体力≥25',ko:'체력 25 이상'},next:'yard'},
+  {zh:{l:'到正门与警方交涉，要求放行议员',h:'讲法理，但对方可能只听戒严司令部的'},ko:{l:'정문에서 경찰과 교섭, 의원 통행 요구',h:'법리를 따지지만 상대는 계엄사령부 명령만 들을 수도'},cost:6,fx:{},next:'negotiate'},
+  {zh:{l:'跟随人潮从侧门涌入',h:'需要与你同行的市民队伍'},ko:{l:'인파를 따라 측면 출입구로 진입',h:'함께하는 시민 행렬이 필요하다'},cost:9,fx:{risk:5},req:s=>s.flags.crowd,reqHint:{zh:'需有市民同行',ko:'동행 시민 필요'},next:'yard'},
+  {zh:{l:'正面强行冲卡',h:'最危险的选择——他们接到的命令是「逮捕」'},ko:{l:'정면으로 강제 돌파',h:'가장 위험한 선택 — 그들에게 내려진 명령은 「체포」'},cost:6,fx:{stam:-35,risk:35},set:{injured:true},next:s=>s.risk>=70?'end_arrest':'yard'}
+ ]},
+negotiate:{min:76,tag:{zh:'第三章 · 国会围墙',ko:'제3장 · 국회의 담장'},
+ zh:{t:'正门交涉 · 23:4x',x:'你举起议员证：「我是国会议员李在明。宪法赋予国会解除戒严的权力，你们封锁国会本身就是违宪！」\n警方指挥官眼神动摇了一瞬，但对讲机里传来的声音让他重新绷紧脸：「抱歉，上峰命令，任何人不得进入。」\n时间在流逝。墙内传来玻璃碎裂的声音——军队开始破窗了。'},
+ ko:{t:'정문 교섭 · 23:4x',x:'의원증을 들어 보인다. "나는 국회의원 이재명이다. 헌법은 국회에 계엄 해제 권한을 부여했다. 국회 봉쇄 자체가 위헌이다!"\n경찰 지휘관의 눈빛이 한순간 흔들리지만, 무전기 너머 목소리에 다시 표정이 굳어진다. "죄송합니다. 상부 명령입니다. 누구도 출입 불가입니다."\n시간이 흐른다. 담장 안에서 유리 깨지는 소리 — 군대가 창문을 깨기 시작했다.'},
+ ch:[
+  {zh:{l:'不再废话，转身翻墙',h:'史实路线：让直播镜头记录下一切'},ko:{l:'더 말하지 않고 돌아서서 담을 넘는다',h:'실제 경로: 라이브 카메라가 모든 것을 기록한다'},cost:8,fx:{stam:-18,live:100,risk:10,mobil:15},set:{fence:true},req:s=>s.stam>=25,reqHint:{zh:'体力≥25',ko:'체력 25 이상'},next:'yard'},
+  {zh:{l:'继续等待警方请示上级',h:'赌他们会放行——但每一分钟都在流失票数'},ko:{l:'경찰의 상부 보고를 계속 기다린다',h:'통행을 도박처럼 기다린다 — 매 순간 표가 사라진다'},cost:30,fx:{risk:5},next:'yard'},
+  {zh:{l:'绕到国会后门寻找入口',h:'远路，但可能没人把守'},ko:{l:'국회 후문으로 돌아가 입구 탐색',h:'멀지만 경비 없을 수도 있다'},cost:14,fx:{stam:-8},next:'yard'}
+ ]},
+yard:{min:80,tag:{zh:'第四章 · 议事堂攻防',ko:'제4장 · 의사당 공방'},
+ zh:{t:'国会院内 · 23:5x',x:'你落地站稳。院内景象如同战地：直升机悬停在议事堂上空，全副武装的707特殊任务团士兵正沿草坪列队推进，夜视仪泛着幽绿的光。\n先到的市民和辅佐团在台阶上组成人链。一位跑丢鞋子的女市民冲士兵喊：「你们这样不尴尬吗？！军人应该守护国民才对！」\n议事堂大门就在眼前，但玻璃门内已能看到防暴警察的身影。'},
+ ko:{t:'국회 경내 · 23:5x',x:'착지한다. 경내는 전장 같다. 의사당 상공에 헬기 호버링, 완전무장한 707특수임무단 대원들이 잔디밭을 따라 대열을 지어 전진, 야간투시경이 녹색으로 번들거린다.\n먼저 도착한 시민과 보좌진이 계단에 인간 사슬을 만들었다. 신발 한 짝을 잃은 여성 시민이 군인을 향해 외친다. "이러면 안 부끄럽나요?! 군인은 국민을 지켜야지!"\n의사당 정문이 눈앞이지만, 유리문 안쪽에도 의경들이 보인다.'},
+ ch:[
+  {zh:{l:'直奔主楼入口',h:'抢在军队合围之前进入本馆'},ko:{l:'본관 입구로 직행',h:'군대 포위 전에 본관 진입'},cost:4,fx:{},next:'door'},
+  {zh:{l:'先扶起摔倒的市民，向镜头呼吁军人拒绝违宪命令',h:'动员+5，赢得人心，但耽误时间'},ko:{l:'넘어진 시민을 일으키고 카메라에 군인의 위헌 명령 거부를 호소',h:'동원 +5, 민심은 얻지만 시간 지체'},cost:12,fx:{live:30,risk:5,mobil:5},next:'door'},
+  {zh:{l:'直面士兵喊话：「放下枪，国民才是你们的主人！」',h:'可能动摇军心，也可能引火烧身'},ko:{l:'군인들에게 직언: "총을 내려라, 국민이 너희 주인이다!"',h:'군심을 흔들 수도, 화를 자초할 수도'},cost:6,fx:{live:40,risk:20,mobil:5},next:s=>s.risk>=85?'end_arrest':'door'}
+ ]},
+door:{min:88,tag:{zh:'第四章 · 议事堂攻防',ko:'제4장 · 의사당 공방'},
+ zh:{t:'议事堂入口 · 00:0x',x:'玻璃门被警方从里面顶住，只挤开一条缝。辅佐官们半个身子探进去，里面的议员和辅佐团往外拉，外面的人往里推。\n「代表！这边！抓住我的手！」一名年轻的辅佐官踩在窗台上向你伸出手。他的领带已经扯歪了，眼镜片上全是雾气。\n身后，士兵的皮靴声正逼近台阶。'},
+ ko:{t:'의사당 입구 · 00:0x',x:'유리문을 경찰이 안에서 버티고 있어 틈만 겨우 열렸다. 보좌진들이 몸을 들이밀고, 안쪽 의원과 보좌진은 당기고, 밖에서는 민다.\n"대표님! 여기요! 제 손 잡으세요!" 젊은 보좌관 하나가 창틀을 딛고 손을 내민다. 넥타이는 삐뚤어지고 안경알은 김으로 가득하다.\n등 뒤로 군화 소리가 계단을 향해 다가온다.'},
+ ch:[
+  {zh:{l:'抓住辅佐官的手，从窗台钻入（史实路线）',h:'狼狈，但有效'},ko:{l:'보좌관의 손을 잡고 창틀로 기어든다 (실제 경로)',h:'꼴사납지만 효과적이다'},cost:5,fx:{stam:-10},set:{window:true},req:s=>s.stam>=15,reqHint:{zh:'体力≥15',ko:'체력 15 이상'},next:'corridor'},
+  {zh:{l:'随议员队伍从挤开的门缝强行进入',h:'和辅佐团一起顶开警方'},ko:{l:'의원 대열과 함께 벌어진 문틈으로 강제 진입',h:'보좌진과 함께 경찰을 밀어낸다'},cost:7,fx:{stam:-15,risk:10},next:'corridor'},
+  {zh:{l:'寻找无人把守的侧门',h:'安静迂回，但要多绕十分钟'},ko:{l:'경비 없는 측면 출입구 탐색',h:'조용한 우회, 그러나 10분 추가'},cost:18,fx:{stam:-5},next:'corridor'}
+ ]},
+corridor:{min:100,tag:{zh:'第四章 · 议事堂攻防',ko:'제4장 · 의사당 공방'},
+ zh:{t:'本馆走廊 · 00:1x',x:'走廊里人影幢幢，议员们抱着文件奔跑。忽然，一个熟悉的身影迎面而来——国民力量党党首<b>韩东勋</b>。\n几个小时前你们还是不共戴天的政敌。此刻他停下脚步，看着你。随行记者的镜头立刻对准了你们。\n他伸出手。'},
+ ko:{t:'본관 복도 · 00:1x',x:'복도에 인영이 어지럽다. 의원들이 서류를 안고 뛴다. 그때 낯익은 인물이 마주 걸어온다 — 국민의힘 대표 <b>한동훈</b>.\n몇 시간 전만 해도 불공대천의 정적이었다. 그가 걸음을 멈추고 당신을 본다. 수행 기자들의 카메라가 즉시 두 사람을 향한다.\n그가 손을 내민다.'},
+ ch:[
+  {zh:{l:'握住他的手：「今晚没有朝野，只有国民。」（史实路线）',h:'动员+10，执政党18票的关键'},ko:{l:'손을 잡는다: "오늘 밤 여야는 없다, 국민만 있을 뿐." (실제 경로)',h:'동원 +10, 여당 18표의 열쇠'},cost:3,fx:{live:30,mobil:10},set:{han:true},next:'crisis'},
+  {zh:{l:'握手，但对着镜头谴责：「贵党的总统犯下了内乱罪。」',h:'统一战线成立，但留下裂痕——部分执政党议员将缺席'},ko:{l:'악수하되 카메라에 규탄: "귀당 대통령이 내란죄를 저질렀다."',h:'공동 전선은 성립, 그러나 균열 — 일부 여당 의원 불참'},cost:5,fx:{live:40,risk:5,mobil:5},set:{han:true,scar:true},next:'crisis'},
+  {zh:{l:'无视他，径直走向议事堂',h:'不原谅。但执政党议员可能因此缺席表决'},ko:{l:'못 본 척하고 의사당으로 직행',h:'용서 못 한다. 그러나 여당 의원이 표결에 불참할 수도'},cost:2,fx:{},next:'crisis'}
+ ]},
+crisis:{min:115,tag:{zh:'第五章 · 最后一小时',ko:'제5장 · 마지막 한 시간'},
+ zh:{t:'议事堂门前 · 00:2x',x:'「哐——！」主楼另一侧传来玻璃爆碎的巨响。707特战部队已经破窗而入，正沿着走廊向议事堂推进。辅佐团们搬来桌椅堵住通道，有人抄起灭火器，白色粉末喷满走廊。\n就在此时，消息传来：执政党院内代表<b>秋庆镐</b>通知本党议员到别处集合——意图让表决因人数不足流产！\n禹元植议长正在议事堂内准备敲槌，但军人随时可能冲进来把他架走。\n你必须选择最关键的战场。'},
+ ko:{t:'의사당 앞 · 00:2x',x:'"쾅——!" 본관 반대편에서 유리 파쇄 굉음. 707특임대가 창문을 깨고 진입, 복도를 따라 의사당으로 전진 중이다. 보좌진들이 책걸상을 날라 통로를 막고, 누군가 소화기를 집어 들어 흰 분말이 복도에 자욱하다.\n그때 소식: 여당 원내대표 <b>추경호</b>가 소속 의원들에게 다른 장소 집결을 통보 — 정족수 미달로 표결을 무산시키려는 의도!\n우원식 의장은 의사당 안에서 의사봉을 준비 중이지만, 군인이 들이닥쳐 그를 끌어낼 수 있다.\n가장 결정적인 전장을 골라야 한다.'},
+ ch:[
+  {zh:{l:'加入人墙，用灭火器和桌椅堵住通道',h:'获得灭火器，动员+5，为表决争取时间'},ko:{l:'인간 벽에 합류, 소화기와 책걸상으로 통로 봉쇄',h:'소화기 획득, 동원 +5, 표결 시간 확보'},cost:8,fx:{stam:-20,risk:10,mobil:5},set:{barricade:true,fireext:true},next:'offer'},
+  {zh:{l:'带辅佐官护送禹元植议长守住议长席',h:'议长在，法统就在'},ko:{l:'보좌진과 함께 우원식 의장을 호위해 의장석 사수',h:'의장이 있으면 법통이 있다'},cost:6,fx:{risk:5},set:{speaker:true},next:'offer'},
+  {zh:{l:'独自迎向士兵，正面对峙',h:'枪口就在眼前——也许能让它们抬高一厘米'},ko:{l:'홀로 군인들을 향해 정면 대치',h:'총구가 눈앞 — 어쩌면 1센티미터 들리게 할 수 있다'},cost:2,fx:{risk:10},next:'standoff'},
+  {zh:{l:'听从秋庆镐的集合通知，转移会场',h:'等等……为什么执政党要另设会场？'},ko:{l:'추경호의 집결 통보를 따라 회의장 이동',h:'잠깐… 왜 여당이 다른 장소를 잡지?'},cost:5,fx:{},next:'trap'}
+ ]},
+standoff:{min:120,tag:{zh:'第五章 · 最后一小时',ko:'제5장 · 마지막 한 시간'},
+ zh:{t:'走廊对峙 · 00:2x',x:'你一个人站在走廊中央。面前是七八名707特战队员，黑色面罩上方，是一双双年轻的眼睛。步枪横在胸前，红色激光点在墙面游走。\n带队的军官喉结动了动：「请让开。我们在执行命令。」\n他的声音很紧。你注意到——没有一个士兵打开保险。\n走廊尽头，辅佐团们屏住呼吸看着你。直播镜头（如果还开着）正对着这里。'},
+ ko:{t:'복도 대치 · 00:2x',x:'당신이 홀로 복도 한복판에 선다. 앞엔 707특임대원 대여섯 명, 검은 방탄면 위로 젊은 눈동자들. 소총은 가슴에 가로로, 붉은 레이저 점이 벽을 훑는다.\n인솔 장교의 목젖이 움직인다. "비켜주십시오. 명령 수행 중입니다."\n목소리가 팽팽하다. 당신은 알아챈다 — 어느 병사도 안전장치를 풀지 않았다.\n복도 끝, 보좌진들이 숨죽여 당신을 본다. 라이브 카메라가 (아직 켜져 있다면) 이곳을 향한다.'},
+ ch:[
+  {zh:{l:'举起手机对准他们：「全国几十万人正在看着你们。历史会记下每一张脸。」',h:'需要直播观众≥80万——让舆论成为盾牌'},ko:{l:'휴대전화를 들어 그들을 비춘다: "전국 수십만 명이 보고 있다. 역사가 모든 얼굴을 기록할 것이다."',h:'라이브 시청자 80만 이상 필요 — 여론을 방패로'},cost:5,fx:{live:50,risk:-25,mobil:5},set:{soldiers:true},req:s=>s.flags.live&&s.live>=80,reqHint:{zh:'需直播中且观众≥80万',ko:'라이브 중 & 시청자 80만 이상'},next:'offer'},
+  {zh:{l:'背诵宪法第77条：「你们效忠的是宪法，不是某个人。」',h:'以法理动摇军心——判定：动员越高越容易成功'},ko:{l:'헌법 제77조를 외운다: "너희가 충성할 대상은 헌법이지 개인이 아니다."',h:'법리로 군심 흔들기 — 판정: 동원이 높을수록 성공'},cost:6,fx:{risk:-10,mobil:5},check:{zh:'法理说服',ko:'법리 설득',fn:s=>45+s.mobil/2-s.risk/4},failFx:{risk:25},failNext:s=>s.risk>=80?'end_arrest':'offer',next:'offer'},
+  {zh:{l:'不逞强，退回人墙继续堵门',h:'保命要紧，表决交给人数'},ko:{l:'무리하지 않고 인간 벽으로 복귀해 문 사수',h:'목숨이 먼저, 표결은 인원에 맡긴다'},cost:4,fx:{stam:-10},set:{barricade:true,fireext:true},next:'offer'}
+ ]},
+trap:{min:125,tag:{zh:'第五章 · 最后一小时',ko:'제5장 · 마지막 한 시간'},
+ zh:{t:'别馆走廊 · 00:3x',x:'你跟着指示走到别馆，却发现这里只有寥寥十几名执政党议员，秋庆镐在门口踱步，反复说着「再等等，再等等」。\n一名民主党议员冲过来抓住你的胳膊：「代表！这是陷阱！禹元植议长在本馆议事堂等着开会，法定议场只有那里！来这里的人越多，本馆越凑不齐150人！」\n窗外，士兵的队列正朝本馆正门推进。'},
+ ko:{t:'별관 복도 · 00:3x',x:'안내를 따라 별관에 도착했지만 여기엔 여당 의원 십여 명뿐. 추경호가 문 앞을 서성이며 "좀 더 기다리자"만 반복한다.\n민주당 의원 한 명이 달려와 팔을 붙잡는다. "대표님! 함정입니다! 우원식 의장은 본관 의사당에서 회의를 기다립니다. 법정 의사당은 거기뿐입니다! 여기로 오는 사람이 많을수록 본관은 150명을 못 채웁니다!"\n창밖, 군인 대열이 본관 정문으로 전진한다.'},
+ ch:[
+  {zh:{l:'识破陷阱！立刻带所有人返回本馆',h:'把能带走的人都带回去'},ko:{l:'함정 간파! 즉시 모두를 데리고 본관 복귀',h:'데려갈 수 있는 사람은 모두 데려간다'},cost:18,fx:{stam:-10},set:{han:false},next:'offer'},
+  {zh:{l:'留在别馆，坚持在这里开会',h:'也许能就地表决？——不，法定议场只有一个'},ko:{l:'별관에 남아 여기서 회의 강행',h:'여기서 표결? — 아니다, 법정 의사당은 하나뿐'},cost:0,fx:{},next:'end_split'}
+ ]},
+offer:{min:128,tag:{zh:'第五章 · 最后一小时',ko:'제5장 · 마지막 한 시간'},
+ zh:{t:'来电 · 总统秘书室长',x:'手机再次震动。屏幕上是一个陌生的号码。你接起，那头传来总统秘书室长<b>郑镇硕</b>的声音，客气得近乎温柔：\n「李代表，深夜打扰。总统愿意与在野党沟通……只要您现在离开国会，一切都可以谈。您的安全、贵党的存续，都可以保障。」\n走廊里，灭火器的白雾还没散。远处传来禹元植议长催促议员入场的声音。\n你听见自己的心跳。'},
+ ko:{t:'수신 · 대통령 비서실장',x:'휴대전화가 다시 진동한다. 낯선 번호. 받자 대통령 비서실장 <b>정진석</b>의 목소리가 들려온다. 이상할 만큼 부드럽다.\n"이 대표, 심야에 실례합니다. 대통령께서 야당과 소통할 의향이 있습니다… 지금 국회에서 떠나주시면 모든 것을 논의할 수 있습니다. 대표님의 안전도, 귀당의 존속도 보장하겠습니다."\n복도엔 소화기 흰 안개가 아직 걷히지 않았다. 저 멀리 우원식 의장이 의원 입장을 재촉하는 소리.\n자기 심장 소리가 들린다.'},
+ ch:[
+  {zh:{l:'对着直播镜头拒绝：「不与内乱者交易。宪法不在谈判桌上。」',h:'动员+5，把这次通话钉在历史的耻辱柱上'},ko:{l:'라이브 카메라 앞에서 거절: "내란 세력과 거래하지 않는다. 헌법은 협상 테이블에 없다."',h:'동원 +5, 이 통화를 역사의 수치에 못 박는다'},cost:3,fx:{live:40,risk:10,mobil:5},next:'speaker'},
+  {zh:{l:'一言不发，直接挂断',h:'沉默就是回答'},ko:{l:'말없이 끊는다',h:'침묵이 곧 대답'},cost:1,fx:{},next:'speaker'},
+  {zh:{l:'虚与委蛇，试探对方条件拖延时间',h:'也许能套出戒严的部署……但非常耗时'},ko:{l:'적당히 응대하며 조건을 떠보고 시간을 끈다',h:'계엄 배치를 캐낼 수도… 그러나 시간 소모 극심'},cost:12,fx:{risk:-5},next:'speaker'},
+  {zh:{l:'接受条件，离开国会',h:'保住自己和政党——但今晚的表决怎么办？'},ko:{l:'조건을 수락하고 국회를 떠난다',h:'자신과 당은 지킨다 — 그러나 오늘 밤 표결은?'},cost:0,fx:{},next:'end_deal'}
+ ]},
+speaker:{min:135,tag:{zh:'终章 · 190人的重量',ko:'최종장 · 190명의 무게'},
+ zh:{t:'本馆议事堂 · 00:4x',x:'议事堂的灯全部亮着。<b>禹元植</b>议长站上议长席，整理了一下领带。台下，民主党、祖国革新党的议员们陆续落座，有人喘着粗气，有人西装上还沾着灭火器的白粉。\n门外的撞击声一下一下传来。辅佐团在门口死死顶住。\n书记官清点人数，向你递来眼神——执政党到底来多少人，取决于你今晚是否握住了那只手。\n议长看向你：「李代表，表决前，说两句吧。」'},
+ ko:{t:'본관 의사당 · 00:4x',x:'의사당에 모든 조명이 켜졌다. <b>우원식</b> 의장이 의장석에 올라 넥타이를 매만진다. 아래엔 민주당·조국혁신당 의원들이 속속 착석. 헐떡이는 이, 정장에 소화기 흰 분말이 묻은 이.\n문밖에서 쿵, 쿵 충돌음이 들려온다. 보좌진들이 문 앞에서 필사적으로 버틴다.\n사무처가 인원을 집계하고 당신에게 눈짓 — 여당 참석 인원은 오늘 밤 당신이 그 손을 잡았느냐에 달렸다.\n의장이 당신을 본다. "이 대표, 표결 전에 한마디 하시죠."'},
+ ch:[
+  {zh:{l:'简短演说：「大韩民国的主人是国民。请按下赞成键。」',h:'动员+5，30秒直击人心，立刻表决'},ko:{l:'짧은 연설: "대한민국의 주인은 국민이다. 찬성 버튼을 눌러 주십시오."',h:'동원 +5, 30초로 심장을 친다, 즉시 표결'},cost:3,fx:{live:20,mobil:5},next:'vote'},
+  {zh:{l:'长篇控诉尹锡悦的内乱罪行',h:'字字千钧——但门外的士兵不会等你'},ko:{l:'윤석열의 내란 죄행을 장황히 규탄',h:'말 한마디가 천 근 — 그러나 문밖 군인은 기다려주지 않는다'},cost:16,fx:{live:40,risk:10},next:'vote'},
+  {zh:{l:'放弃演说：「议长，直接表决！」',h:'把每一秒留给票数'},ko:{l:'연설 포기: "의장님, 바로 표결하시죠!"',h:'모든 순간을 표수에'},cost:1,fx:{},next:'vote'}
+ ]},
+vote:{min:150,tag:{zh:'终章 · 190人的重量',ko:'최종장 · 190명의 무게'},
+ zh:{t:'表决 · 01:00',x:'禹元植议长举起议事槌。\n「现在表决『要求解除紧急戒严决议案』。请出席议员投票。」\n电子屏上的数字开始跳动。门外，撞击声戛然而止——所有人屏住呼吸。\n咚。槌落。'},
+ ko:{t:'표결 · 01:00',x:'우원식 의장이 의사봉을 든다.\n"지금부터 『비상계엄 해제 요구 결의안』을 표결합니다. 출석 의원께서는 투표해 주십시오."\n전광판의 숫자가 요동치기 시작한다. 문밖 충돌음이 뚝 멎는다 — 모두가 숨을 죽인다.\n탕. 봉이 내려친다.'},
+ ch:[
+  {zh:{l:'注视计票屏……',h:'命运揭晓'},ko:{l:'집계 화면을 응시한다…',h:'운명의 발표'},cost:2,fx:{},next:s=>{
+    const v=calcVotes(s);s.votes=v;
+    if(s.t>172||(s.risk>=85&&!s.flags.barricade&&!s.flags.speaker&&!s.flags.soldiers))return 'end_seized';
+    if(v.total<150)return 'end_failed';
+    if(v.total>=188&&s.t<=160)return (s.flags.soldiers&&s.live>=150)?'end_soldiers':'end_historic';
+    return 'aftermath';
+  }}
+ ]},
+aftermath:{min:156,tag:{zh:'终章 · 190人的重量',ko:'최종장 · 190명의 무게'},
+ zh:{t:'槌落之后 · 01:0x',x:'决议通过了——虽然不是完美的190比0，但法定门槛已经跨过。议事堂里响起疲惫的欢呼。\n禹元植议长向你点头：「李代表，接下来怎么办？军警还在外面。」\n辅佐官递来水，你的手在抖。窗外，汝矣岛的呐喊声隐约可闻。凌晨还很长。'},
+ ko:{t:'의사봉 이후 · 01:0x',x:'결의안은 가결됐다 — 완벽한 190대0은 아니지만 법정 문턱은 넘었다. 의사당에 지친 환호가 퍼진다.\n우원식 의장이 당신에게 고개를 끄덕인다. "이 대표, 이제 어쩝니까? 군경이 아직 밖에 있습니다."\n보좌관이 물을 건넨다. 손이 떨린다. 창밖으로 여의도의 함성이 어렴풋이 들린다. 새벽은 아직 길다.'},
+ ch:[
+  {zh:{l:'走到门外，向军警喊话：「戒严令已失效，继续执行就是违法！」',h:'史实中李在明的选择——加速军队撤离'},ko:{l:'밖으로 나가 군경에게 외친다: "계엄령은 무효다, 계속 수행하면 불법이다!"',h:'실제 이재명의 선택 — 군 철수 가속'},cost:6,fx:{live:30,risk:-10},set:{speech:true},next:s=>finalPick(s)},
+  {zh:{l:'留下来，拥抱精疲力竭的辅佐团',h:'今晚每个普通人都值得被记住'},ko:{l:'남아서 탈진한 보좌진들을 안아준다',h:'오늘 밤의 모든 평범한 사람이 기억될 자격이 있다'},cost:2,fx:{stam:5},next:s=>finalPick(s)},
+  {zh:{l:'立刻召开记者会，宣布推动弹劾',h:'把今夜变成明天的政治议程'},ko:{l:'즉시 기자회견을 열어 탄핵 추진 선언',h:'오늘 밤을 내일의 정치 의제로'},cost:4,fx:{live:20},set:{impeach:true},next:s=>finalPick(s)}
+ ]}
+};
+function finalPick(s){
+  if(s.peak===0)return 'end_quiet';
+  if(s.flags.injured&&s.stam<35)return 'end_wounded';
+  return 'end_narrow';
+}
+function calcVotes(s){
+  let opp = s.t<=158?172 : s.t<=168?(s.flags.cho?164:158) : (s.flags.cho?147:141);
+  if(s.mobil<20)opp-=12; else if(s.mobil<40)opp-=6;
+  opp=Math.max(0,opp);
+  const ppp = s.flags.han?(s.flags.scar?12:18):6;
+  return {opp,ppp,total:opp+ppp};
+}
+
+/* ================= 随机事件（12种） ================= */
+/* phase: travel / inside / vote; when(S)  eligibility; ch.check = 概率判定 */
+const EV=[
+{id:'armored',phase:'travel',when:s=>true,
+ zh:{t:'装甲车封路',x:'两辆装甲车横在路中央，士兵正逐车检查。你的车被拦在队列里，前方至少还有十几辆。无线电里传出戒严司令部的通报：「所有车辆接受检查。」'},
+ ko:{t:'장갑차 도로 봉쇄',x:'장갑차 두 대가 도로 한복판을 막고 병사들이 차량을 일일이 검사한다. 당신의 차는 대열에 갇혔다. 앞엔 십여 대. 무전에서 계엄사령부 통보: "모든 차량 검사 실시."'},
+ ch:[
+  {zh:{l:'弃车翻越中央隔离带抄近路',h:'判定：体力越高越容易'},ko:{l:'차량 포기, 중앙분리대 넘어 지름길',h:'판정: 체력이 높을수록 유리'},cost:6,fx:{stam:-8},check:{zh:'翻越',ko:'월담',fn:s=>35+s.stam/2},failFx:{stam:-18},next:null},
+  {zh:{l:'让司机绕远路',h:'稳妥，但耗时'},ko:{l:'기사에게 먼 길로 우회 지시',h:'안전하지만 시간 소모'},cost:14,fx:{},next:null},
+  {zh:{l:'亮出议员证要求放行',h:'警戒上升'},ko:{l:'의원증 제시하고 통행 요구',h:'경계 상승'},cost:5,fx:{risk:15},next:null}
+ ]},
+{id:'idcheck',phase:'travel',when:s=>true,
+ zh:{t:'宪兵盘查',x:'一名宪兵少尉敲了敲车窗，目光在你脸上停了两秒：「请出示证件。戒严期间，所有人员接受身份核查。」他的手按在腰间的对讲机上。'},
+ ko:{t:'헌병 신분 검사',x:'헌병 소위가 차창을 두드리고 당신의 얼굴에서 2초간 시선을 멈춘다. "신분증 제시 바랍니다. 계엄 기간 전 인원 신분 확인." 손이 허리 무전기에 얹혀 있다.'},
+ ch:[
+  {zh:{l:'坦然出示议员证',h:'「国会议员李在明，前往国会履职。」'},ko:{l:'당당히 국회의원증 제시',h:'"국회의원 이재명, 국회 직무 수행하러 간다."'},cost:5,fx:{risk:15,live:5},next:null},
+  {zh:{l:'压低帽檐假装普通市民',h:'判定：警戒越低越容易蒙混'},ko:{l:'모자 눌러쓰고 일반 시민 행세',h:'판정: 경계가 낮을수록 속이기 쉽다'},cost:3,fx:{},check:{zh:'伪装',ko:'위장',fn:s=>75-s.risk/2},failFx:{risk:30},failNext:null,next:null},
+  {zh:{l:'让司机突然掉头狂奔',h:'甩掉盘查，但体力与风险并存'},ko:{l:'기사에게 급유턴 질주 지시',h:'검문을 떨치지만 체력·위험 동반'},cost:8,fx:{stam:-15,risk:10},next:null}
+ ]},
+{id:'moto',phase:'travel',when:s=>true,
+ zh:{t:'市民的摩托车',x:'一个戴头盔的年轻人骑着摩托停在你旁边，掀起面罩：「代表nim！我看了直播！上车，我抄小路送您去国会！」他的车后座很小，而小路没有路灯。'},
+ ko:{t:'시민의 오토바이',x:'헬멧 쓴 청년이 오토바이를 옆에 세우고 안면 가리개를 올린다. "대표님! 라이브 봤어요! 타세요, 샛길로 국회까지 모실게요!" 뒷자리는 좁고 샛길엔 가로등이 없다.'},
+ ch:[
+  {zh:{l:'跳上后座！',h:'判定：警戒越低越安全；失败会摔伤'},ko:{l:'뒷자리에 올라탄다!',h:'판정: 경계 낮을수록 안전, 실패 시 부상'},cost:0,fx:{},check:{zh:'夜路疾驰',ko:'야간 질주',fn:s=>85-s.risk/3},failFx:{stam:-22,risk:10},failSet:{injured:true},next:null},
+  {zh:{l:'婉拒，继续步行',h:'稳妥'},ko:{l:'정중히 거절하고 계속 도보',h:'안전'},cost:6,fx:{},next:null}
+ ]},
+{id:'press',phase:'travel',when:s=>true,
+ zh:{t:'记者围堵',x:'三名记者不知从哪里冒出来，话筒几乎戳到你脸上：「代表！您认为总统会被弹劾吗？」「军队会开枪吗？」镜头红灯亮着，全国都在等你的回答。'},
+ ko:{t:'기자단 에워싸기',x:'기자 세 명이 어디선가 나타나 마이크를 얼굴 앞으로 들이민다. "대표! 대통령 탄핵 가능합니까?" "군이 발포할까요?" 카메라 빨간 불이 켜져 있다. 전국이 당신의 답을 기다린다.'},
+ ch:[
+  {zh:{l:'停下正面回答：「历史会审判今晚。」',h:'直播+25，动员+5，但耗时'},ko:{l:'멈춰 정면 답변: "역사가 오늘 밤을 심판할 것이다."',h:'라이브 +25, 동원 +5, 시간 소모'},cost:8,fx:{live:25,mobil:5},next:null},
+  {zh:{l:'边走边喊一句口号',h:'快速表态'},ko:{l:'걸으며 구호 한마디',h:'신속한 입장 표명'},cost:3,fx:{live:10},next:null},
+  {zh:{l:'沉默穿过人群',h:'不浪费时间'},ko:{l:'말없이 인파를 헤친다',h:'시간 절약'},cost:1,fx:{},next:null}
+ ]},
+{id:'throttle',phase:'travel',when:s=>s.flags.live,
+ zh:{t:'直播被限流',x:'手机屏幕弹出提示：「当前直播涉嫌违反相关规定，已被限制推荐。」观众数开始往下掉。戒严布告令第四条：所有言论出版受戒严司令部管控——平台动手了。'},
+ ko:{t:'라이브 추천 제한',x:'화면에 알림: "해당 라이브는 관련 규정 위반 소지로 추천 제한." 시청자가 떨어지기 시작한다. 포고령 제4호: 모든 언론·출판 계엄사 통제 — 플랫폼이 움직였다.'},
+ ch:[
+  {zh:{l:'立刻换平台重新开播',h:'耗时，但保住大部分观众'},ko:{l:'즉시 다른 플랫폼에서 재방송',h:'시간 소모, 시청자 대부분 유지'},cost:6,fx:{live:-25},next:null},
+  {zh:{l:'举高手机寻找信号',h:'判定：电量越足越容易'},ko:{l:'휴대전화 높이 들어 신호 탐색',h:'판정: 배터리 넉넉할수록 유리'},cost:3,fx:{},check:{zh:'信号',ko:'신호',fn:s=>40+s.bat/2},failFx:{live:-50},next:null},
+  {zh:{l:'不管它，继续赶路',h:'观众流失'},ko:{l:'무시하고 계속 이동',h:'시청자 유실'},cost:0,fx:{live:-20},next:null}
+ ]},
+{id:'teargas',phase:'travel',when:s=>s.risk>25,
+ zh:{t:'催泪弹',x:'「砰！砰！」两声闷响，白色烟雾在人群里炸开。催泪弹！眼睛像被撒了辣椒粉，喉咙火烧一样。人群尖叫着四散，有人摔倒在地。'},
+ ko:{t:'최루탄',x:'"펑! 펑!" 둔탁한 두 발, 흰 연기가 인파 속에서 터진다. 최루탄! 눈에 고춧가루를 뿌린 듯하고 목이 타는다. 인파가 비명을 지르며 흩어지고 누군가 쓰러진다.'},
+ ch:[
+  {zh:{l:'捂住口鼻硬冲过去',h:'判定：体力越高越容易；失败受伤'},ko:{l:'입·코 막고 강제 돌파',h:'판정: 체력 높을수록 유리, 실패 시 부상'},cost:3,fx:{},check:{zh:'冲烟',ko:'연기 돌파',fn:s=>30+s.stam/2},failFx:{stam:-25},failSet:{injured:true},next:null},
+  {zh:{l:'绕到上风向',h:'稳妥但绕远'},ko:{l:'바람 위쪽으로 우회',h:'안전하지만 먼 길'},cost:10,fx:{stam:-5},next:null},
+  {zh:{l:'接过市民递来的湿毛巾',h:'需要市民队伍'},ko:{l:'시민이 건넨 젖은 수건을 받는다',h:'시민 행렬 필요'},cost:3,fx:{stam:-5},req:s=>s.flags.crowd,reqHint:{zh:'需有市民同行',ko:'동행 시민 필요'},next:null}
+ ]},
+{id:'plainclothes',phase:'inside',when:s=>true,
+ zh:{t:'便衣抓捕',x:'两个穿黑色羽绒服的男人突然从两侧夹住你，一人亮出证件：「首都防卫司令部。李在明先生，请跟我们走一趟。」他们的手劲很大，周围的辅佐官还没反应过来。'},
+ ko:{t:'사복 체포조',x:'검은 패딩 차림의 남자 둘이 양옆에서 갑자기 당신을 협공한다. 한 명이 신분증을 내민다. "수도방위사령부입니다. 이재명 씨, 같이 가시죠." 손아귀 힘이 세다. 주변 보좌진들은 아직 반응하지 못했다.'},
+ ch:[
+  {zh:{l:'高举议员证大喊：「国会议员在此！谁敢逮捕？！」',h:'判定：直播观众越多、警戒越低越容易脱身'},ko:{l:'의원증 높이 들고 외친다: "국회의원이다! 누가 체포하나?!"',h:'판정: 시청자 많고 경계 낮을수록 탈출 유리'},cost:4,fx:{risk:10},check:{zh:'脱身',ko:'탈출',fn:s=>55+s.live/5-s.risk/2},failFx:{},failNext:'end_arrest',next:null},
+  {zh:{l:'闪身躲进市民人墙',h:'需要市民队伍'},ko:{l:'몸을 피해 시민 인간 벽 속으로',h:'시민 행렬 필요'},cost:5,fx:{risk:-10},req:s=>s.flags.crowd,reqHint:{zh:'需有市民同行',ko:'동행 시민 필요'},next:null},
+  {zh:{l:'奋力挣脱硬闯',h:'消耗大量体力'},ko:{l:'필사적으로 뿌리치고 돌파',h:'체력 대량 소모'},cost:5,fx:{stam:-20,risk:20},next:null}
+ ]},
+{id:'sentry',phase:'inside',when:s=>true,
+ zh:{t:'士兵哨卡',x:'走廊拐角，四名士兵用防暴盾组成临时哨卡，盾后是上了刺刀的步枪。一名中尉举手：「前方管制。任何人不得通过。」他身后就是通往议事堂的必经之路。'},
+ ko:{t:'병력 초소',x:'복도 모퉁이, 병사 넷이 방패로 임시 초소를 쌓았다. 방패 뒤로 총검 장착 소총. 중위가 손을 든다. "전방 통제. 통행 불가." 그 뒤가 의사당으로 가는 유일한 길이다.'},
+ ch:[
+  {zh:{l:'掏出灭火器喷射制造混乱',h:'需要灭火器'},ko:{l:'소화기 분사로 혼란 조성',h:'소화기 필요'},cost:3,fx:{risk:-15},req:s=>s.flags.fireext,reqHint:{zh:'需持有灭火器',ko:'소화기 소지 필요'},set:{fireext:false},next:null},
+  {zh:{l:'直视中尉：「你的命令违反宪法第77条。」',h:'判定：动员越高越容易'},ko:{l:'중위를 응시: "당신 명령은 헌법 77조 위반이다."',h:'판정: 동원 높을수록 유리'},cost:5,fx:{},check:{zh:'对峙',ko:'대치',fn:s=>45+s.mobil/3},failFx:{risk:20},next:null},
+  {zh:{l:'绕行另一条走廊',h:'耗时'},ko:{l:'다른 복도로 우회',h:'시간 소모'},cost:10,fx:{stam:-5},next:null}
+ ]},
+{id:'aide',phase:'inside',when:s=>true,
+ zh:{t:'辅佐官受伤',x:'一名年轻辅佐官被推搡中撞倒了文件柜，额头划开一道口子，血顺着脸颊往下淌。他还在挣扎着要爬起来去堵门。其他人都抽不开身。'},
+ ko:{t:'보좌관 부상',x:'젊은 보좌관 하나가 몸싸움 중 서류장에 부딪혀 이마가 찢어졌다. 피가 뺨을 타고 흐른다. 그래도 문 막으러 일어나려 한다. 다른 이들은 손쓸 겨를이 없다.'},
+ ch:[
+  {zh:{l:'撕下衬衫给他包扎，背他到安全处',h:'体力-15，直播+20，动员+5'},ko:{l:'셔츠를 찢어 지혈하고 업어 안전한 곳으로',h:'체력 -15, 라이브 +20, 동원 +5'},cost:6,fx:{stam:-15,live:20,mobil:5},next:null},
+  {zh:{l:'交给赶来的同伴处理',h:'继续前进'},ko:{l:'뒤따라온 동료에게 맡긴다',h:'계속 전진'},cost:2,fx:{},next:null},
+  {zh:{l:'对直播镜头呼救医生',h:'直播+15'},ko:{l:'라이브 카메라에 의료진 호출',h:'라이브 +15'},cost:4,fx:{live:15},next:null}
+ ]},
+{id:'rumor',phase:'inside',when:s=>true,
+ zh:{t:'假消息：军队已撤',x:'走廊里有人奔走相告：「军队撤了！戒严解除了！」几个议员停下脚步开始往外走。你的手机同时收到三条互相矛盾的消息。禹元植议长的秘书逆行跑来：「别信！议长还在等开会！」'},
+ ko:{t:'가짜 뉴스: 군 철수',x:'복도에서 누군가 외치며 뛴다. "군대 철수! 계엄 해제!" 몇몇 의원이 걸음을 멈추고 밖으로 향한다. 휴대전화엔 서로 모순되는 메시지 세 통. 우원식 의장 비서관이 거꾸로 달려온다. "믿지 마세요! 의장님 아직 회의 기다립니다!"'},
+ ch:[
+  {zh:{l:'相信消息，原地等待确认',h:'如果是假的，你将浪费宝贵时间'},ko:{l:'소식을 믿고 제자리에서 확인 대기',h:'가짜라면 귀중한 시간 낭비'},cost:15,fx:{risk:5},next:null},
+  {zh:{l:'当场辟谣：「议长还在！都回议事堂！」',h:'动员+5，直播+10'},ko:{l:'즉시 반박: "의장님 계신다! 모두 의사당으로!"',h:'동원 +5, 라이브 +10'},cost:3,fx:{mobil:5,live:10},next:null},
+  {zh:{l:'不理会，继续前进',h:'专注自己的路'},ko:{l:'무시하고 계속 전진',h:'자기 길에 집중'},cost:1,fx:{},next:null}
+ ]},
+{id:'blackout',phase:'vote',when:s=>true,
+ zh:{t:'议事堂断电',x:'「啪」的一声，整个议事堂的灯全部熄灭。黑暗里有人惊呼。门外传来士兵的吼声和玻璃碎裂声——有人切断了电源。电子表决屏黑了，禹元植的声音在黑暗里响起：「不要慌！都留在座位上！」'},
+ ko:{t:'의사당 정전',x:'"팟" 하고 의사당 전체 조명이 꺼진다. 어둠 속 비명. 문밖 군인 고함과 유리 깨지는 소리 — 누군가 전원을 끊었다. 전자 표결판이 꺼지고 어둠 속 우원식의 목소리: "침착하세요! 모두 자리 지키세요!"'},
+ ch:[
+  {zh:{l:'打开手机手电筒照明，高喊「宪法不会断电」',h:'判定：电量越足越容易稳住局面'},ko:{l:'휴대전화 손전등 켜고 외친다 "헌법은 정전되지 않는다"',h:'판정: 배터리 넉넉할수록 수습 유리'},cost:3,fx:{live:20,mobil:5},check:{zh:'稳场',ko:'수습',fn:s=>50+s.bat/3},failFx:{risk:15},next:null},
+  {zh:{l:'摸黑守住议长席',h:'稳妥但耗时'},ko:{l:'어둠 속 의장석 사수',h:'안전하지만 시간 소모'},cost:10,fx:{risk:5},set:{speaker:true},next:null},
+  {zh:{l:'要求议长暂停等待恢复供电',h:'危险：军队不会等你'},ko:{l:'의장에게 전원 복구까지 일시 정지 요청',h:'위험: 군대는 기다려주지 않는다'},cost:14,fx:{risk:10},next:null}
+ ]},
+{id:'shield',phase:'inside',when:s=>s.flags.crowd,
+ zh:{t:'市民人墙',x:'几十个先到的市民手挽手在你周围组成人墙。「代表nim，我们送您进去！」一个中年男人说：「我参加过光州民主化运动。今晚，轮到我们守护你们了。」'},
+ ko:{t:'시민 인간 방패',x:'먼저 도착한 시민 수십 명이 팔짱을 끼고 당신 주위에 인간 벽을 만든다. "대표님, 저희가 모셔드릴게요!" 중년 남성이 말한다. "저는 광주 민주화운동에 참여했습니다. 오늘 밤은 저희가 여러분을 지킬 차례입니다."'},
+ ch:[
+  {zh:{l:'接受护送，人墙开路',h:'警戒-20，动员+5'},ko:{l:'호위 수용, 인간 벽이 길을 연다',h:'경계 -20, 동원 +5'},cost:2,fx:{risk:-20,mobil:5},next:null},
+  {zh:{l:'让他们留在安全处，独自前进',h:'不想连累市民'},ko:{l:'시민들은 안전한 곳에, 홀로 전진',h:'시민을 말려들게 하고 싶지 않다'},cost:1,fx:{risk:5},next:null}
+ ]}
+];
+/* ================= 结局（12种） ================= */
+const END={
+end_soldiers:{g:'S',
+ zh:{n:'枪口抬高一厘米 · 完美之夜',x:'电子屏定格：<b>出席190人，赞成190，反对0</b>。\n而比票数更早松动的是枪口。走廊里那几分钟的对峙画面，通过你的直播传遍全国——年轻士兵们垂下的眼睛、始终没有打开的保险，成为这个夜晚最深的注脚。\n凌晨1时15分，军人全部撤出。4时27分，尹锡悦宣布接受国会要求；4时30分，戒严解除。汝矣岛的市民相拥而泣。\n多年后，707部队指挥官在法庭上作证：士兵未获实弹，也未真正执行逮捕。历史学家写道：<b>「那一夜，宪法赢了。但真正扣住扳机的，是每一个把镜头举向枪口、把身体挡在门前的普通人。」</b>\n12天后，弹劾案以204票通过。你复刻了历史，并且比历史更完整地赢下了人心。',f:'史实中李在明直播翻墙、与韩东勋握手、190票全票通过；707团长金炫兑与特战司令官郭种根事后均作证未获实弹、未执行逮捕。本结局把「军队的犹豫」与「舆论的注视」推到了极致——那是真实存在过的另一种可能。'},
+ ko:{n:'총구를 1센티미터 들다 · 완전한 밤',x:'전광판이 멈춘다: <b>출석 190명, 찬성 190, 반대 0</b>.\n표수보다 먼저 풀린 것은 총구였다. 복도에서의 몇 분간 대치 장면이 당신의 라이브로 전국에 퍼졌다 — 젊은 병사들의 내리깐 눈, 끝내 풀리지 않은 안전장치가 이 밤의 가장 깊은 주석이 되었다.\n새벽 1시 15분 군인 전원 철수. 4시 27분 윤석열 국회 요구 수용, 4시 30분 계엄 해제. 여의도 시민들이 부둥켜안고 운다.\n훗날 707 지휘관이 법정에서 증언한다: 실탄 미지급, 체포 미집행. 역사학자는 적는다. <b>「그날 밤, 헌법이 이겼다. 그러나 방아쇠를 실제로 붙든 것은 카메라를 총구로 향하고 몸을 문 앞에 던진 평범한 사람들 하나하나였다.」</b>\n12일 후 탄핵안 찬성 204표 가결. 당신은 역사를 재현했고, 역사보다 더 완전하게 민심을 얻었다.',f:'실제 이재명은 생중계로 담을 넘고 한동훈과 악수, 190표 전원 찬성. 707단장 김현태와 특전사령관 곽종근 모두 실탄 미지급·체포 미집행을 증언했다. 이 엔딩은 「군대의 망설임」과 「여론의 응시」를 극한까지 밀어붙인, 실재했던 또 하나의 가능성이다.'}},
+end_historic:{g:'S',
+ zh:{n:'历史之夜 · 190:0',x:'电子屏定格：<b>出席190人，赞成190，反对0</b>。在野172人，加上韩东勋带领的国民力量党18人。\n议事堂爆发出的欢呼穿透了门窗。禹元植议长宣布：「根据国会表决，紧急戒严令无效。请国民放心，国会将守护民主。」\n门外的人墙外，士兵们面面相觑，缓缓放下了枪口。凌晨1时15分，军人全部撤出主楼。4时27分，尹锡悦直播宣布接受国会要求；4时30分，国务会议解除戒严。\n汝矣岛的寒风里，市民们相拥而泣，高喊的声音传遍汉江两岸。你站在台阶上，直播镜头对着你——数百万人见证了这个夜晚。\n<b>12天后，国会以204票通过弹劾案。历史记住了12月3日夜晚，每一个赶往国会的人。</b>',f:'真实历史正是如此：李在明直播翻墙进入国会，与韩东勋走廊握手，190名议员凌晨1时全票通过解除戒严决议，6小时戒严落幕。2025年4月4日，宪法法院裁定罢免尹锡悦。你复刻了历史最完整的胜利。'},
+ ko:{n:'역사의 밤 · 190:0',x:'전광판이 멈춘다: <b>출석 190명, 찬성 190, 반대 0</b>. 야당 172명에 한동훈이 이끈 국민의힘 18명이 더해졌다.\n의사당의 환호가 문과 창을 뚫고 나온다. 우원식 의장 선언: "국회 표결에 따라 비상계엄령은 무효입니다. 국민께서는 안심하십시오. 국회가 민주주의를 지키겠습니다."\n문밖 인간 벽 너머, 군인들이 서로를 바라보며 천천히 총구를 내린다. 새벽 1시 15분 군인 전원 본관 철수. 4시 27분 윤석열 국회 요구 수용 발표, 4시 30분 국무회의 계엄 해제.\n여의도의 칼바람 속에서 시민들이 서로 부둥켜안고 운다. 당신이 계단에 서자 라이브 카메라가 향한다 — 수백만 명이 이 밤을 지켜봤다.\n<b>12일 후 국회, 찬성 204표로 탄핵안 가결. 역사는 12월 3일 밤 국회로 향했던 모든 이를 기억한다.</b>',f:'실제 역사가 그랬다: 이재명은 담장 넘는 모습을 생중계했고, 한동훈과 복도서 악수했으며, 190명 의원이 새벽 1시 전원 찬성으로 계엄 해제 요구안을 가결, 6시간 계엄이 막을 내렸다. 2025년 4월 4일 헌법재판소 파면 결정. 당신은 역사의 가장 완전한 승리를 재현했다.'}},
+end_narrow:{g:'A',
+ zh:{n:'惊险过半 · 惨胜',x:'计票屏闪烁良久——赞成票勉强越过150的门槛。没有190比0的完美画面，执政党大部分议员缺席了历史，但法定人数够了。\n禹元植敲槌的手在抖：「决议案……通过。」门外士兵接到撤退命令时，天边已泛起灰白。尹锡悦拖延了更久才低头，街头对峙持续到清晨，多人受伤。\n戒严最终解除了，但分裂更深了。你在日记里写道：「我们赢了今晚，却差点输掉国家。如果那只手握得更早一点……」',f:'史实中出席190人、全票通过。你的路线因迟到、动员不足或朝野裂痕损失了票数——现实中若表决拖延至军队控制议场，结局可能完全不同。'},
+ ko:{n:'아슬아슬 과반 · 신승',x:'집계 화면이 오래 깜빡인다 — 찬성표가 간신히 150 문턱을 넘었다. 190대0의 완벽한 장면은 없다. 여당 의원 대부분이 역사의 자리에 불참했지만, 법정 정족수는 채웠다.\n우원식의 의사봉 든 손이 떨린다. "결의안… 가결." 문밖 군인들이 철수 명령을 받았을 때 하늘은 이미 잿빛이다. 윤석열은 더 오래 버티다 고개를 숙였고, 거리 대치는 새벽까지 이어져 다수가 다쳤다.\n계엄은 결국 해제됐지만 분열은 더 깊어졌다. 당신은 일기에 쓴다. "오늘 밤은 이겼지만 나라를 잃을 뻔했다. 그 손을 조금만 더 일찍 잡았더라면…"',f:'실제로는 190명 출석 전원 찬성이었다. 당신의 경로는 지각·동원 부족·여야 균열로 표를 잃었다 — 표결이 군대의 의사당 장악까지 지연됐다면 결말은 전혀 달랐을 수 있다.'}},
+end_quiet:{g:'B',
+ zh:{n:'沉默的胜利',x:'决议通过了。没有直播，没有翻墙的画面，没有数百万人的注视——你像一个普通的赶夜路的人，安静地完成了宪法交给你的事。\n清晨的新闻里，主角是禹元植的议事槌和韩东勋的握手。你的名字出现在第三段。党内有人委婉地说：「代表，今晚如果您开个直播，历史会不一样。」\n你没有回答。你知道票数是真的，戒严解除是真的，这就够了。\n只是很多年后，纪录片导演反复问你同一个问题：「那晚，您为什么不让更多人看见？」',f:'史实中李在明的直播是当晚最重要的动员引擎之一——数十万观众因此涌向国会。沉默的胜利也是胜利，但可见性本身就是民主的一部分。'},
+ ko:{n:'침묵의 승리',x:'결의안이 가결됐다. 라이브도, 담장 넘는 장면도, 수백만 명의 응시도 없었다 — 당신은 그저 밤길을 서두르는 평범한 사람처럼, 헌법이 맡긴 일을 해냈다.\n아침 뉴스의 주인공은 우원식의 의사봉과 한동훈의 악수. 당신 이름은 세 번째 문단에 나온다. 당에서 누군가 완곡하게 말한다. "대표님, 오늘 밤 라이브를 켜셨다면 역사가 달라졌을 겁니다."\n당신은 대답하지 않는다. 표수는 진짜, 계엄 해제도 진짜. 그걸로 충분하다.\n다만 오랜 세월 뒤, 다큐멘터리 감독이 같은 질문을 반복한다. "그날 밤, 왜 더 많은 사람에게 보여주지 않으셨습니까?"',f:'실제 이재명의 라이브는 그날 밤 가장 중요한 동원 엔진 중 하나였다 — 수십만 시청자가 국회로 향했다. 침묵의 승리도 승리지만, 가시성 자체가 민주주의의 일부다.'}},
+end_wounded:{g:'C',
+ zh:{n:'绷带上的胜利',x:'决议通过时，你正靠在议事堂后排，肋骨处缠着辅佐官撕开的衬衫布条——冲卡时被警棍击中的地方，每呼吸一次都疼。\n计票屏跳过150的那一刻，欢呼声像隔着水传来。有人要背你去医院，你摆摆手：「先看完……槌还没落。」\n咚。禹元植的槌落下。你这才允许自己闭上眼睛。\n你在医院病床上迎来戒严解除的新闻。X光片上有一道裂纹，新闻标题里有一行字：<b>「他带伤投下了那一票。」</b>这道裂纹后来长好了，但那晚的疼痛，你记了一辈子。',f:'史实中李在明翻墙入院并未受伤，但当晚确有大量市民与辅佐人员在冲突中受轻伤。胜利从来不是无代价的——只是那晚的代价，由更多无名者分担了。'},
+ ko:{n:'붕대 위의 승리',x:'가결 순간 당신은 의사당 뒤편에 기대어 있다. 갈비뼈엔 보좌관이 찢어 감아준 셔츠 천 — 돌파 때 경찰봉에 맞은 곳, 숨 쉴 때마다 아프다.\n집계 화면이 150을 넘는 순간 환호가 물속처럼 들린다. 누군가 병원으로 업고 가려 하자 손사래친다. "먼저 끝까지… 봉이 아직 안 떨어졌다."\n탕. 우원식의 의사봉이 내려친다. 그제야 눈을 감는 것을 허락한다.\n병원 병상에서 계엄 해제 뉴스를 맞는다. 엑스레이엔 금 한 줄, 뉴스 제목엔 한 줄: <b>「그는 부상을 안고 그 한 표를 던졌다.」</b> 금은 나중에 붙었지만 그날 밤의 통증은 평생 기억했다.',f:'실제 이재명은 담을 넘으며 다치지 않았지만, 그날 밤 충돌로 다친 시민과 보좌진이 많았다. 승리에 대가가 없었던 적은 없다 — 다만 그날의 대가는 더 많은 무명씨가 나누어 졌다.'}},
+end_failed:{g:'D',
+ zh:{n:'未达门槛 · 长夜',x:'计票屏上的数字停住了：<b>赞成票不足150</b>。\n禹元植议长闭上眼，久久没有敲槌。议事堂里死一般寂静，只能听见门外军靴的脚步声。有人一拳砸在桌板上，有人掩面失声。\n戒严司令部宣布「国会乱局已平定」。军队接管了议事堂，广播里开始循环播放戒严布告令。你被「请」出大楼时，看见汝矣岛的天空亮如白昼——探照灯下，市民的抗议人潮望不到尽头。\n这一夜没有结束。接下来的日子，抗争从这个城市的每个角落生长出来。历史将付出更漫长的代价。',f:'史实中190人及时赶到、全票通过。若人数不足150，宪法第77条的解除机制便无法启动——这正是当晚议员们冒死翻墙也要进场的原因。'},
+ ko:{n:'정족수 미달 · 긴 밤',x:'집계 화면의 숫자가 멈춘다: <b>찬성표 150 미만</b>.\n우원식 의장이 눈을 감고 오래도록 의사봉을 내리치지 못한다. 의사당은 죽음처럼 고요하고 문밖 군화 소리만 들린다. 누군가 책상을 내리치고, 누군가 얼굴을 감싸고 흐느낀다.\n계엄사령부 발표: "국회 난국 평정." 군대가 의사당을 접수하고 방송이 포고령을 반복한다. 당신이 건물 밖으로 「안내」될 때, 여의도 하늘은 서치라이트로 대낮처럼 밝다 — 시민 항의 인파가 끝없이 밀려온다.\n이 밤은 끝나지 않았다. 이후의 날들, 저항이 도시 구석구석에서 자라난다. 역사는 더 긴 대가를 치르게 된다.',f:'실제로는 190명이 제때 도착해 전원 찬성했다. 150명 미만이면 헌법 제77조 해제 절차가 작동하지 못한다 — 그날 밤 의원들이 목숨을 걸고 담을 넘은 이유다.'}},
+end_seized:{g:'D',
+ zh:{n:'议场沦陷 · 铁幕',x:'你们终究晚了一步。表决尚未完成，议事堂的大门被轰然撞开。707特战队员的激光瞄准点在墙壁上游走，扩音器里传出戒严司令官朴安洙的声音：「根据戒严布告令第一条，本次集会非法。全体人员立即离开。」\n禹元植被军人「护送」出议长席，电子表决屏熄灭。你最后回望了一眼那面太极旗——它还在，但旗杆下的议场已不属于国民。\n戒严进入第二天、第三天……新闻停播，网络管制。但地下印刷的传单开始流传，标题只有四个字：<b>「记住今晚」</b>。',f:'史实中军人在1时表决完成后于1时15分撤出。当晚707部队指挥官事后作证：未收到实弹，也未真正执行逮捕议员——军队的犹豫给了历史一个机会。你的时间线里，机会耗尽了。'},
+ ko:{n:'의사당 함락 · 철의 장막',x:'결국 한발 늦었다. 표결이 끝나기 전 의사당 정문이 굉음과 함께 열린다. 707특임대원의 레이저 조준점이 벽을 훑고, 확성기에서 박안수 계엄사령관의 목소리: "포고령 제1호에 의거 본 집회는 불법이다. 전원 즉시 퇴거하라."\n우원식이 군인에게 「호송」되어 의장석을 떠나고 전광판이 꺼진다. 당신이 마지막으로 태극기를 돌아본다 — 깃발은 여전하지만 그 아래 의사당은 더 이상 국민의 것이 아니다.\n계엄 2일째, 3일째… 뉴스는 송출 중단, 인터넷은 통제된다. 그러나 지하 인쇄 전단이 돌기 시작한다. 제목은 단 네 글자: <b>「오늘 밤을 기억하라」</b>.',f:'실제로는 1시 표결 완료 후 군인이 1시 15분 철수했다. 707 지휘관은 사후 실탄 미지급·의원 체포 미집행을 증언했다 — 군대의 망설임이 역사에 기회를 주었다. 당신의 시간선에서 그 기회는 소진됐다.'}},
+end_arrest:{g:'D',
+ zh:{n:'被捕 · 无名之火',x:'黑色头套罩下来的前一秒，你看见宪兵袖章上的太极图案。\n「李在明，依据戒严布告令，你涉嫌违反第一条，现予以逮捕。」冰冷的手铐。车厢颠簸，你不知道自己被带往哪里——果川？首都防卫司令部？\n但他们在逮捕你的那一刻犯了一个错误：<b>你的直播还开着。</b>数十万人亲眼看着党首被拖进黑色车辆。首尔的怒火瞬间燎原，前往国会的人潮翻了十倍。\n没有你的国会里，朴赞大和议员们继续奔走。你坐在审讯室里，听见远处隐约的、海啸般的呐喊。你笑了。火种已经撒出去了。',f:'史实中戒严军未实际逮捕任何议员，李在明顺利进入国会主持大局。你的路线选择了更激烈的对抗——历史没有如果，但游戏让你看见另一种代价。'},
+ ko:{n:'체포 · 무명의 불꽃',x:'검은 두건이 씌워지기 직전, 헌병 완장의 태극 문양이 보인다.\n"이재명, 포고령 제1호 위반 혐의로 체포한다." 차가운 수갑. 차가 덜컹인다. 어디로 가는지 모른다 — 과천? 수도방위사령부?\n그러나 그들은 당신을 체포하는 순간 실수했다: <b>라이브가 아직 켜져 있었다.</b> 수십만 명이 당대표가 검은 차량에 끌려가는 것을 두 눈으로 봤다. 서울의 분노가 삽시간에 들불처럼 번져 국회로 향하는 인파가 열 배로 늘었다.\n당신 없는 국회에서 박찬대와 의원들이 계속 뛴다. 조사실에 앉아 저 멀리 해일 같은 함성을 듣는다. 당신은 웃는다. 불씨는 이미 뿌려졌다.',f:'실제로 계엄군은 어떤 의원도 체포하지 못했고 이재명은 무사히 국회에 진입했다. 당신의 경로는 더 격렬한 대치를 택했다 — 역사에 만약은 없지만, 게임은 다른 대가를 보여준다.'}},
+end_home:{g:'D',
+ zh:{n:'家中的旁观者',x:'你关掉了电视，拉上窗帘。直升机声、警笛声、远处隐约的呐喊，都被隔在玻璃之外。\n「会过去的。」你对自己说。「政治嘛，从来都是这样。」\n凌晨1点，国会190名议员在没有你的情况下通过了决议——禹元植议长和韩东勋撑住了这个夜晚。戒严解除了，国家得救了。\n但第二天的头条上没有你的名字，只有党内议员意味深长的沉默。数年后你退出政坛，回忆录里那一夜只写了一句话：<b>「12月3日，我在家。这是我一生中最漫长的缺席。」</b>',f:'史实中李在明第一时间直播呼吁国民守护国会，并冒险翻墙入场。领导者的在场与否，本身就是历史的一部分。'},
+ ko:{n:'집 안의 방관자',x:'TV를 끄고 커튼을 친다. 헬기 소리, 사이렌, 저 멀리 함성 — 모두 유리 밖에 갇힌다.\n"지나갈 거야." 스스로에게 말한다. "정치란 늘 이런 거지."\n새벽 1시, 국회 190명 의원이 당신 없이 결의안을 가결했다 — 우원식과 한동훈이 이 밤을 버텨냈다. 계엄은 해제되고 나라는 구원받았다.\n하지만 이튿날 헤드라인에 당신 이름은 없다. 당 의원들의 의미심장한 침묵뿐. 수년 후 정계를 은퇴하며 회고록에 그날 밤을 한 줄로 적는다: <b>「12월 3일, 나는 집에 있었다. 내 생애 가장 긴 부재였다.」</b>',f:'실제의 이재명은 즉시 생중계로 국민의 국회 수호를 호소하고 담을 넘어 진입했다. 지도자의 현장 존재 여부 자체가 역사의 일부다.'}},
+end_split:{g:'D',
+ zh:{n:'分裂的议场',x:'别馆的小会议室里，十几个人面面相觑。没有议长，没有电子表决系统，没有法定议场——这不是国会，这只是一场谈话。\n本馆方向传来消息：因大批议员滞留别馆，出席人数始终在150以下徘徊。禹元植的议事槌举了又放，放了又举。秋庆镐还在说「再等等」。\n凌晨2点，军队控制了本馆。你在别馆的窗前看着探照灯扫过草坪，终于明白：<b>把戏拖延的每一分钟，都是政变者最需要的弹药。</b>\n多年后的教科书这样写道：「12·3之夜，戒严方最初的胜利，不是来自军队，而是来自那间永远『再等等』的会议室。」',f:'史实中禹元植坚持在本馆法定议场开会，韩东勋拒绝转移，190人及时凑齐。当晚确有执政党人士试图变更集合地点——议场在哪里，法统就在哪里。'},
+ ko:{n:'분열된 의사당',x:'별관 소회의실, 십여 명이 서로 얼굴만 본다. 의장도, 전자 표결 시스템도, 법정 의사당도 없다 — 이건 국회가 아니라 담소일 뿐.\n본관에서 소식이 온다. 다수 의원이 별관에 머물며 출석이 계속 150 아래를 맴돈다. 우원식의 의사봉이 올라갔다 내려갔다. 추경호는 여전히 "좀 더 기다리자".\n새벽 2시, 군대가 본관을 장악한다. 별관 창가에서 서치라이트가 잔디밭을 훑는 것을 보며 당신은 깨닫는다: <b>지연 술수의 매 순간이 쿠데타 세력에게 가장 필요한 탄약이었다.</b>\n훗날 교과서는 이렇게 적는다. "12·3의 밤, 계엄 세력의 최초 승리는 군대가 아니라 영원히 『좀 더 기다리자』는 그 회의실에서 왔다."',f:'실제의 우원식은 본관 법정 의사당을 고수했고 한동훈은 이동을 거부, 190명이 제때 집결했다. 그날 밤 실제로 여당 인사의 집결지 변경 시도가 있었다 — 의사당이 있는 곳에 법통이 있다.'}},
+end_deal:{g:'D',
+ zh:{n:'午夜交易',x:'你坐进了总统府派来的黑色轿车。暖气很足，皮革座椅很软。郑镇硕递来一份没有抬头的备忘录：「总统欣赏务实的人。」\n车窗外，汝矣岛方向的探照灯把夜空割成碎片。你想起走廊里那些年轻辅佐官的眼睛，想起灭火器的白雾，想起议长举起的槌。\n凌晨1点，没有你的国会凑不齐150人。禹元植的槌最终没能落下。\n第二天，你的名字和「稳定政局有功」一起出现在总统府通稿里。街上的人看见你，会先沉默，然后绕开走。\n<b>你保住了一切，除了那个晚上本可以成为的自己。</b>',f:'史实中在野党领导层无一人接受总统府「沟通」，郑镇硕等人的联络尝试全部落空。政治交易在平常日子里是常态，但在宪法悬置的夜晚，接受交易就是共谋。'},
+ ko:{n:'한밤의 거래',x:'대통령실이 보낸 검은 승용차에 오른다. 히터는 따뜻하고 가죽 시트는 푹신하다. 정진석이 제목 없는 메모를 건넨다. "대통령께서는 실용적인 분을 높이 삽니다."\n차창 밖, 여의도 방향 서치라이트가 밤하늘을 조각낸다. 복도에서 본 젊은 보좌관들의 눈, 소화기의 흰 안개, 의장이 들었던 봉이 떠오른다.\n새벽 1시, 당신 없는 국회는 150명을 채우지 못한다. 우원식의 봉은 끝내 내려치지 못한다.\n이튿날 당신 이름은 「정국 안정에 기여」와 함께 대통령실 보도자료에 오른다. 거리의 사람들은 당신을 보면 먼저 침묵하고, 그다음 피해 걸어간다.\n<b>당신은 모든 것을 지켰다. 그날 밤 될 수 있었던 자기 자신만 빼고.</b>',f:'실제 야당 지도부 중 누구도 대통령실의 「소통」에 응하지 않았고 정진석 등의 접촉 시도는 모두 불발됐다. 평시의 정치 거래는 일상이지만, 헌법이 정지된 밤의 거래 수용은 곧 공모다.'}},
+end_collapse:{g:'C',
+ zh:{n:'力竭 · 台阶上的身影',x:'你的膝盖一软，栽倒在国会前的台阶上。寒夜里的奔跑、翻墙、推搡耗尽了身体里最后一丝力气。辅佐官们惊呼着围上来，直播镜头剧烈晃动。\n「代表！叫救护车！」\n「不……」你抓住辅佐官的衣领，「先把我抬进去……表决……票数……」\n你被抬进本馆时，表决恰好开始。你躺在议事堂后排的长椅上，看着计票屏的数字跳过150——通过了。欢呼声像隔着水传来。\n你在医院病床上迎来了戒严解除的新闻。护士说，那一夜首尔所有医院的急诊室，都挤满了从汝矣岛送来的轻伤市民。',f:'史实中1954年出生的李在明当时已满70岁，翻墙动作依然利落。游戏将体力戏剧化为可耗尽的资源——现实中那一夜，无数普通人也在寒风里透支着自己。'},
+ ko:{n:'탈진 · 계단 위의 그림자',x:'무릎이 꺾이며 국회 앞 계단에 쓰러진다. 한밤의 질주, 담장, 몸싸움이 마지막 힘까지 앗아갔다. 보좌진들이 비명을 지르며 달려오고 라이브 카메라가 거칠게 흔들린다.\n"대표님! 구급차 부르세요!"\n"아니…" 보좌관의 옷깃을 붙잡는다. "먼저 안으로… 표결… 표수…"\n들것에 실려 본관으로 들어갔을 때 마침 표결이 시작된다. 의사당 뒤편 긴 의자에 누워 집계 화면의 숫자가 150을 넘는 것을 본다 — 가결. 환호가 물속처럼 아득하게 들린다.\n병원 병상에서 계엄 해제 뉴스를 맞는다. 간호사 말로는 그날 밤 서울 모든 응급실에 여의도에서 실려온 경상 시민들이 가득했다고 한다.',f:'실제의 이재명은 담장을 훌쩍 넘었다. 게임은 체력을 소모 가능한 자원으로 극화했다 — 그 밤, 수많은 평범한 사람들도 칼바람 속에서 자신을 소진하고 있었다.'}}
+};
+
+/* ================= 存档 ================= */
+function saveGame(){try{localStorage.setItem('seoul123_save',JSON.stringify({S,lang}));}catch(e){}}
+function loadSave(){try{const d=JSON.parse(localStorage.getItem('seoul123_save')||'null');return d&&d.S&&(SC[d.S.scene]||EV.some(e=>'ev_'+e.id===d.S.scene))&&typeof d.S.bat==='number'&&typeof d.S.mobil==='number'&&typeof d.S.diff==='string'&&!d.S.scene.startsWith('end_')?d:null;}catch(e){return null;}}
+function clearSave(){try{localStorage.removeItem('seoul123_save');}catch(e){}}
+
+/* ================= 引擎 ================= */
+const stage=document.getElementById('stage');
+let typeTimer=null,fullText='',typing=false;
+function T(o){return o[lang];}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+
+function applyHud(){
+  const u=UI[lang];
+  document.getElementById('hud').style.display=S?'grid':'none';
+  const it=document.getElementById('items');
+  if(!S){it.style.display='none';return;}
+  const cs=document.getElementById('clock');
+  cs.querySelector('.k').textContent=u.hud[0];
+  cs.querySelector('.v').textContent=clockStr(S.t);
+  cs.querySelector('.bar i').style.width=Math.min(100,S.t/185*100)+'%';
+  const lv=document.getElementById('stLive');
+  lv.querySelector('.k').textContent=u.hud[1];
+  lv.querySelector('.v').textContent=S.flags.live?(Math.max(0,S.live).toFixed(1)+u.viewers):(S.peak>0?S.peak.toFixed(1)+u.viewers+' ✕':'—');
+  lv.querySelector('.bar i').style.width=Math.min(100,Math.max(0,S.live)/300*100)+'%';
+  const bt=document.getElementById('stBat');
+  bt.querySelector('.k').textContent=u.hud[2];
+  bt.querySelector('.v').textContent=S.flags.live||S.peak>0?Math.max(0,Math.round(S.bat))+'%':'—';
+  bt.querySelector('.bar i').style.width=Math.max(0,S.bat)+'%';
+  const st=document.getElementById('stStam');
+  st.querySelector('.k').textContent=u.hud[3];
+  st.querySelector('.v').textContent=Math.max(0,S.stam)+(S.stam<=25?' ⚠':'');
+  st.querySelector('.bar i').style.width=Math.max(0,S.stam)+'%';
+  const rk=document.getElementById('stRisk');
+  rk.querySelector('.k').textContent=u.hud[4];
+  const ri=S.risk<30?0:S.risk<55?1:S.risk<80?2:3;
+  rk.querySelector('.v').textContent=u.risk[ri];
+  rk.querySelector('.bar i').style.width=Math.min(100,S.risk)+'%';
+  const mb=document.getElementById('stMobil');
+  mb.querySelector('.k').textContent=u.hud[5];
+  mb.querySelector('.v').textContent=Math.min(100,S.mobil)+(S.mobil<40?' ⚠':'');
+  mb.querySelector('.bar i').style.width=Math.min(100,S.mobil)+'%';
+  const chips=[`<span class="ik">${u.items}</span>`,`<span class="itemchip">${u.badge}</span>`];
+  if(S.flags.fireext)chips.push(`<span class="itemchip">${u.fireext}</span>`);
+  if(S.flags.megaphone)chips.push(`<span class="itemchip">${u.megaphone}</span>`);
+  if(S.flags.powerbank)chips.push(`<span class="itemchip">${u.powerbank}</span>`);
+  it.innerHTML=chips.join('');it.style.display='flex';
+}
+
+function renderChrome(){
+  const u=UI[lang];
+  document.getElementById('brand').innerHTML=u.brand;
+  document.getElementById('btnTimeline').textContent=u.timeline;
+  document.getElementById('btnPeople').textContent=u.people;
+  document.getElementById('btnGallery').textContent=u.gallery;
+  document.getElementById('btnLang').textContent=u.langBtn;
+  document.getElementById('foot').textContent=u.foot;
+  document.body.classList.toggle('ko',lang==='ko');
+  document.documentElement.lang=lang==='ko'?'ko':'zh';
+}
+
+function showTitle(){
+  S=null;document.getElementById('hud').style.display='none';document.getElementById('items').style.display='none';
+  const u=UI[lang],sv=loadSave();
+  const diffs=['easy','normal','hard'].map(d=>`<button class="diff ${selDiff===d?'sel':''}" onclick="selDiff='${d}';showTitle()"><div class="dn">${u.diffs[d].n}</div><div class="dd">${u.diffs[d].d}</div></button>`).join('');
+  stage.innerHTML=`<div id="home">
+    <div class="date">${u.homeDate}</div>
+    <h1>${u.homeTitle}</h1>
+    <div class="sub">${u.homeSub}</div>
+    <div class="role">${u.homeRole}</div>
+    <div style="font-size:12px;color:var(--dim);margin-top:16px;letter-spacing:2px">${u.diffLabel}</div>
+    <div class="diffs">${diffs}</div>
+    <button class="bigbtn" onclick="startGame()">${u.start}</button>
+    ${sv?`<button class="bigbtn cont" onclick="continueGame()">${u.cont} · ${clockStr(sv.S.t)}</button>`:''}
+    <button class="ghostbtn" onclick="openGallery()">${u.gallery} · ${unlockedCount()}/${ENDN}</button>
+    <div class="notice">${u.homeNotice}</div>
+  </div>`;
+}
+
+function startGame(){S=newState();goto('home',true);}
+function continueGame(){
+  const sv=loadSave();if(!sv){startGame();return;}
+  S=sv.S;lang=sv.lang||lang;renderChrome();
+  S.path.pop();goto(S.scene,true);
+}
+
+/* 事件触发判定 */
+function shouldEvent(target){
+  if(!S||S.evCool>0||S.evCount>=DIFF[S.diff].maxEv)return false;
+  const phase=['speaker','vote','aftermath'].includes(target)?'vote':['checkpoint','street','call2','gate','negotiate','yard'].includes(target)?'travel':['door','corridor','crisis','standoff','trap','offer'].includes(target)?'inside':null;
+  if(!phase)return false;
+  if(Math.random()>=DIFF[S.diff].ev)return false;
+  const pool=EV.filter(e=>(e.phase===phase||(phase==='vote'&&e.phase==='inside'))&&e.when(S)&&!S.flags['ev_'+e.id]);
+  if(!pool.length)return false;
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+
+function goto(id,noEvent){
+  if(id.startsWith('end_')){showEnding(id);return;}
+  if(id.startsWith('ev_')){renderScene(id,findScene(id),true);return;}
+  /* 随机事件拦截 */
+  if(!noEvent&&!id.startsWith('ev_')){
+    const ev=shouldEvent(id);
+    if(ev){
+      S.returnTo=id;S.evCount++;S.evCool=2;S.flags['ev_'+ev.id]=true;
+      renderScene('ev_'+ev.id,ev,true);
+      return;
+    }
+  }
+  if(S.evCool>0)S.evCool--;
+  const sc=SC[id];
+  S.scene=id;S.path.push(id);
+  if(sc.min&&S.t<sc.min)S.t=sc.min;
+  renderScene(id,sc,false);
+}
+
+function renderScene(id,sc,isEvent){
+  S.scene=id;
+  saveGame();applyHud();
+  const u=UI[lang],c=T(sc);
+  let banners='';
+  if(S.roll){
+    const r=S.roll;
+    banners+=`<div class="banner ${r.ok?'ok':'bad'}">${r.ok?'✔ '+u.rollOk:'✘ '+u.rollFail} · ${r.name} — ${u.rollGot} ${r.roll} / ${u.rollNeed} ≤${r.chance}</div>`;
+    S.roll=null;
+  }
+  if(S.flags.batdeadNew){banners+=`<div class="banner bad">⚠ ${u.batDead}</div>`;S.flags.batdeadNew=false;}
+  if(id==='vote'&&S.mobil<40){banners+=`<div class="banner warn">⚠ ${u.mobilWarn}</div>`;}
+  const chHtml=sc.ch.map((ch,i)=>{
+    const t=T(ch);
+    const locked=ch.req&&!ch.req(S);
+    let hints=[];
+    const cost=adjCost(ch.cost||0);
+    if(cost)hints.push(`<b>${u.hintTime} ${cost}${u.min}</b>`);
+    if(ch.fx){
+      if(ch.fx.stam)hints.push(`<i>${u.hintStam} ${ch.fx.stam>0?'+':''}${adjStam(ch.fx.stam)}</i>`);
+      if(ch.fx.risk>0)hints.push(`<i>${u.hintRisk} +${ch.fx.risk}</i>`);
+      if(ch.fx.live)hints.push(`<b>${u.hintLive} ${ch.fx.live>0?'+':''}${ch.fx.live}${u.viewers}</b>`);
+      if(ch.fx.bat)hints.push(`<b>${u.hintBat} +${ch.fx.bat}</b>`);
+      if(ch.fx.mobil)hints.push(`<b>${u.hintMobil} +${ch.fx.mobil}</b>`);
+    }
+    if(ch.check)hints.push(`<u>${u.chance} ~${Math.round(clamp(ch.check.fn(S),5,95))}%</u>`);
+    if(locked)hints.push(`<span class="lockmsg">🔒 ${u.lock}${T(ch.reqHint)}</span>`);
+    const inner=`${t.l}${t.h?`<span class="hint">${t.h}　${hints.join(' · ')}</span>`:(hints.length?`<span class="hint">${hints.join(' · ')}</span>`:'')}`;
+    return locked
+      ?`<button class="choice locked" style="animation-delay:${.15+i*.1}s" disabled><span class="no">🔒</span><span>${inner}</span></button>`
+      :`<button class="choice" style="animation-delay:${.15+i*.1}s" onclick="pick('${id}',${i})"><span class="no">${i+1}</span><span>${inner}</span></button>`;
+  }).join('');
+  const tag=isEvent?`<span class="tag ev">${u.evTag}</span>`:`<span class="tag">${T(sc.tag)}</span>`;
+  stage.innerHTML=`<div class="scene ${isEvent?'event':''}">
+    ${tag}
+    <h2>${c.t}</h2>
+    ${banners}
+    <div class="story" id="story" onclick="skipType()"></div>
+    <div class="skip" onclick="skipType()">${u.skip}</div>
+    <div class="choices" id="choices" style="visibility:hidden">${chHtml}</div>
+  </div>`;
+  typeText(c.x);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function adjCost(c){return Math.round(c*DIFF[S.diff].cost);}
+function adjStam(v){return v<0?-Math.round(-v*DIFF[S.diff].stam):v;}
+
+function typeText(txt){
+  fullText=txt;typing=true;
+  const el=document.getElementById('story');
+  let i=0;
+  clearInterval(typeTimer);
+  typeTimer=setInterval(()=>{
+    i+=2;
+    if(i>=txt.length){finishType();return;}
+    el.innerHTML=fmt(txt.slice(0,i));
+  },18);
+}
+function fmt(s){return s.replace(/\n/g,'<br>');}
+function skipType(){if(typing)finishType();}
+function finishType(){
+  clearInterval(typeTimer);typing=false;
+  const el=document.getElementById('story');
+  if(el)el.innerHTML=fmt(fullText);
+  const ch=document.getElementById('choices');
+  if(ch)ch.style.visibility='visible';
+  const sk=document.querySelector('.skip');if(sk)sk.style.display='none';
+}
+
+function findScene(id){
+  if(id.startsWith('ev_'))return EV.find(e=>'ev_'+e.id===id);
+  return SC[id];
+}
+
+function pick(id,i){
+  const sc=findScene(id);
+  const ch=sc.ch[i];
+  if(ch.req&&!ch.req(S))return;
+  const isEvent=id.startsWith('ev_');
+  S.t+=adjCost(ch.cost||0);
+  /* 概率判定 */
+  let ok=true;
+  if(ch.check){
+    const chance=clamp(ch.check.fn(S),5,95);
+    const roll=Math.floor(Math.random()*100)+1;
+    ok=roll<=chance;
+    S.roll={name:T(ch.check),chance:Math.round(chance),roll,ok};
+  }
+  if(ok&&ch.set)Object.assign(S.flags,ch.set);
+  if(!ok&&ch.failSet)Object.assign(S.flags,ch.failSet);
+  const fx=ok?ch.fx:(ch.failFx||{});
+  if(fx){
+    if(fx.stam)S.stam=Math.min(100,S.stam+adjStam(fx.stam));
+    if(fx.bat)S.bat=Math.min(100,S.bat+fx.bat);
+    if(fx.mobil)S.mobil=Math.min(100,S.mobil+fx.mobil);
+    if(fx.live&&S.flags.live)S.live=Math.max(0,S.live+fx.live);
+    if(fx.live&&!S.flags.live&&fx.live>=30&&S.bat>0){S.flags.live=true;S.live+=fx.live;}
+    if(fx.risk)S.risk=Math.max(0,S.risk+fx.risk);
+  }
+  /* 电量消耗 */
+  if(S.flags.live){
+    S.bat-=4+(fx&&fx.live>0?Math.round(fx.live/25):0);
+    if(S.bat<=0){S.bat=0;S.flags.live=false;S.flags.batdead=true;S.flags.batdeadNew=true;}
+  }
+  S.peak=Math.max(S.peak,S.live);
+  S.risk=Math.min(100,S.risk);
+  if(S.stam<=10){showEnding('end_collapse');return;}
+  let next;
+  if(!ok&&ch.failNext!==undefined)next=typeof ch.failNext==='function'?ch.failNext(S):ch.failNext;
+  else next=typeof ch.next==='function'?ch.next(S):ch.next;
+  if(isEvent){
+    /* 事件结束回到主线（失败可直接跳结局） */
+    if(next&&next.startsWith&&next.startsWith('end_')){goto(next);return;}
+    if(!ok&&ch.failNext==='end_arrest'){goto('end_arrest');return;}
+    const ret=S.returnTo||'depart';
+    S.returnTo=null;
+    goto(ret,true);
+    return;
+  }
+  if(next===null||next===undefined){goto(S.returnTo||'depart',true);return;}
+  goto(next);
+}
+
+/* ================= 结局 ================= */
+function unlockedCount(){return getUnlocked().length;}
+function getUnlocked(){try{return JSON.parse(localStorage.getItem('seoul123_end')||'[]');}catch(e){return[];}}
+function unlock(id){const a=getUnlocked();if(!a.includes(id)){a.push(id);localStorage.setItem('seoul123_end',JSON.stringify(a));}}
+
+function showEnding(id){
+  unlock(id);clearSave();
+  S.scene=id;applyHud();
+  const e=END[id],c=T(e),u=UI[lang];
+  let voteHtml='';
+  if(['end_historic','end_soldiers','end_narrow','end_quiet','end_wounded','end_failed'].includes(id)){
+    const v=S.votes||calcVotes(S);
+    voteHtml=`<div class="fact" style="border-left-color:var(--blue)"><b>${u.voteLabel}</b>${lang==='zh'?`在野 ${v.opp} 票 + 国民力量 ${v.ppp} 票 = <b style="display:inline;font-size:16px">${v.total}</b> 票　·　${u.need}`:`야당 ${v.opp}표 + 국민의힘 ${v.ppp}표 = <b style="display:inline;font-size:16px">${v.total}</b>표　·　${u.need}`}</div>`;
+  }
+  let extra='';
+  if(S.flags.speech&&['end_narrow','end_quiet','end_wounded'].includes(id))extra+=`<div class="story" style="margin-top:12px">${u.extraSpeech}</div>`;
+  if(S.flags.soldiers&&['end_historic','end_narrow'].includes(id))extra+=`<div class="story" style="margin-top:12px">${u.extraSoldiers}</div>`;
+  const chips=S.path.map(pid=>SC[pid]?`<span class="chip">${T(SC[pid]).t}</span>`:'').join('');
+  const recap=`<div class="recap"><span class="rk">${u.recap}：</span>${chips}</div>
+  <div class="recap"><span class="rk">${u.peak}：</span><span class="chip">${S.peak.toFixed(1)}${u.viewers}</span><span class="rk">${u.finalTime}：</span><span class="chip">${clockStr(S.t)}</span><span class="rk">${u.evCount}：</span><span class="chip">${S.evCount}</span></div>`;
+  stage.innerHTML=`<div class="scene ending">
+    <span class="tag">${lang==='zh'?'结局达成':'엔딩 도달'} · ${unlockedCount()}/${ENDN} · ${u.diffs[S.diff].n}</span>
+    <div class="grade g${e.g}">${e.g}</div>
+    <h2>${c.n}</h2>
+    <div class="story">${fmt(c.x)}</div>
+    ${extra}
+    ${voteHtml}
+    <div class="fact"><b>${u.factTitle}</b>${c.f}</div>
+    ${recap}
+    <div class="endbtns">
+      <button class="choice" onclick="startGame()"><span>${u.again}</span></button>
+      <button class="choice" onclick="openGallery()"><span>${u.toGallery}</span></button>
+      <button class="choice" onclick="showTitle()"><span>${u.toHome}</span></button>
+    </div>
+  </div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ================= 弹窗 ================= */
+function openTimeline(){
+  const u=UI[lang];
+  const items=TIMELINE.map(([t,o])=>`<li><span class="t">${t}</span><span>${o[lang]}</span></li>`).join('');
+  document.getElementById('modalBox').innerHTML=`<h3>${u.tlTitle}<span class="x" onclick="closeModal()">×</span></h3><ul class="tl">${items}</ul>`;
+  document.getElementById('modal').style.display='block';
+}
+function openPeople(){
+  const u=UI[lang];
+  const cards=PEOPLE.map(p=>`<div class="pcard"><div class="pn">${p.n[lang]}</div><div class="pr">${p.r[lang]}</div><div class="pd">${p.d[lang]}</div></div>`).join('');
+  document.getElementById('modalBox').innerHTML=`<h3>${u.pplTitle}<span class="x" onclick="closeModal()">×</span></h3><div class="people">${cards}</div>`;
+  document.getElementById('modal').style.display='block';
+}
+function openGallery(){
+  const u=UI[lang],un=getUnlocked();
+  const cards=Object.keys(END).map(id=>{
+    const e=END[id],c=T(e),ok=un.includes(id);
+    return `<div class="gcard ${ok?'':'lock'}"><div class="g g${e.g}">${ok?e.g:'?'}</div><div class="n">${ok?c.n:u.lockedName}</div><div class="d">${ok?c.n.split('·')[0]:u.lockedDesc}</div></div>`;
+  }).join('');
+  document.getElementById('modalBox').innerHTML=`<h3>${u.galTitle} · ${u.unlocked} ${un.length}/${ENDN}<span class="x" onclick="closeModal()">×</span></h3><div class="gal">${cards}</div>`;
+  document.getElementById('modal').style.display='block';
+}
+function closeModal(){document.getElementById('modal').style.display='none';}
+
+function toggleLang(){
+  lang=lang==='zh'?'ko':'zh';
+  renderChrome();
+  if(!S){showTitle();return;}
+  if(S.scene.startsWith('end_')){showEnding(S.scene);return;}
+  if(S.scene.startsWith('ev_')){renderScene(S.scene,findScene(S.scene),true);return;}
+  const id=S.scene;S.path.pop();goto(id,true);
+}
+
+/* ================= 雪花 ================= */
+const cv=document.getElementById('snow'),cx=cv.getContext('2d');
+let flakes=[];
+function resize(){cv.width=innerWidth;cv.height=innerHeight;}
+resize();addEventListener('resize',resize);
+for(let i=0;i<70;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.6,s:Math.random()*.5+.25,w:Math.random()*1.2-.6,o:Math.random()*.4+.15});
+(function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  cx.fillStyle='#cdd7e8';
+  for(const f of flakes){
+    cx.globalAlpha=f.o;
+    cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill();
+    f.y+=f.s;f.x+=f.w*.3+Math.sin(f.y*.01)*.3;
+    if(f.y>cv.height){f.y=-4;f.x=Math.random()*cv.width;}
+  }
+  cx.globalAlpha=1;
+  requestAnimationFrame(loop);
+})();
+
+/* ================= 启动 ================= */
+renderChrome();
+showTitle();
+</script>
+</body>
+</html>
