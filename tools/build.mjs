@@ -113,7 +113,9 @@ ${toolItems}
     ['echo-apartment.html', '回声公寓'],
     ['chess.html', '中国象棋'],
     ['chess-korean.html', '朝鲜象棋'],
+    ['tang-goguryeo.html', '唐征高句丽'],
     ['history-quiz.html', '中国史闯关'],
+    ['korean-history.html', '韩国历史闯关'],
   ];
   const isGame = GAMES.some(([href]) => href === active);
   const gameItems = GAMES.map(
@@ -963,6 +965,8 @@ const staticPages = [
   ['minesweeper.html', '0.3'],
   ['echo-apartment.html', '0.3'],
   ['history-quiz.html', '0.3'],
+  ['tang-goguryeo.html', '0.3'],
+  ['korean-history.html', '0.3'],
   ['mahjong.html', '0.3'],
   ['about.html', '0.5'],
   ['subscribe.html', '0.4'],

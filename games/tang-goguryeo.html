@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>唐征高句丽 · 放置远征</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --bg:#17120d; --bg2:#211a12;
+  --panel:#262016; --panel2:#2f2618; --line:#4a3b22;
+  --gold:#d4a94e; --gold2:#f0cd82; --red:#a63a2e; --red2:#d05a44;
+  --ink:#e8dcc0; --ink2:#b3a482; --dim:#8a7c5e;
+  --green:#7fa653; --blue:#5b8ba6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(ellipse at 20% 0%,rgba(166,58,46,.08),transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(212,169,78,.06),transparent 50%);
+  color:var(--ink);
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+  min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:12px 16px 40px}
+/* ===== 顶栏 ===== */
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 4px 14px;border-bottom:2px solid var(--line);margin-bottom:14px}
+.title{font-size:26px;font-weight:900;color:var(--gold2);letter-spacing:2px}
+.title small{font-size:12px;color:var(--dim);font-weight:400;letter-spacing:1px;display:block}
+.res{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.resbox{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 14px;min-width:130px}
+.resbox .lab{font-size:11px;color:var(--dim)}
+.resbox .val{font-size:18px;font-weight:700;color:var(--gold2)}
+.resbox .sub{font-size:11px;color:var(--ink2)}
+/* ===== 主布局 ===== */
+.main{display:grid;grid-template-columns:minmax(340px,460px) 1fr;gap:14px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h3{color:var(--gold);font-size:15px;letter-spacing:2px;margin-bottom:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+/* ===== 战场 ===== */
+.stage-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stage-name{font-size:19px;font-weight:900;color:var(--gold2)}
+.stage-year{font-size:12px;color:var(--dim)}
+.stage-desc{font-size:12px;color:var(--ink2);margin:6px 0 10px;line-height:1.7}
+.field{position:relative;background:linear-gradient(180deg,#1d1710,#241c11);border:1px solid var(--line);border-radius:10px;padding:14px 12px;overflow:hidden;min-height:190px}
+.sides{display:flex;justify-content:space-between;align-items:center}
+.side{text-align:center;width:42%}
+.flag{width:64px;height:64px;margin:0 auto;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;border:2px solid}
+.flag.tang{background:linear-gradient(135deg,#8e2f22,#a63a2e);border-color:var(--gold);color:#ffe9b8;box-shadow:0 0 18px rgba(212,169,78,.25)}
+.flag.gog{background:linear-gradient(135deg,#28405c,#33517a);border-color:#7fa3c9;color:#dceaff}
+.side .nm{font-size:13px;margin-top:6px;color:var(--ink)}
+.side .hp-txt{font-size:11px;color:var(--ink2);margin-top:3px}
+.vs{font-size:22px;color:var(--dim);font-weight:900}
+.hpbar{height:12px;background:#141009;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:5px}
+.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#c25040,#e07050);transition:width .15s}
+.hpbar.boss i{background:linear-gradient(90deg,#8a2f8f,#c050c8)}
+.wave-row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:10px}
+.bosstimer{color:var(--red2);font-weight:700}
+.shake{animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hitflash{animation:hitflash .25s}
+@keyframes hitflash{0%{filter:brightness(2)}100%{filter:brightness(1)}}
+.float{position:absolute;font-weight:900;color:var(--gold2);pointer-events:none;animation:floatup .9s forwards;font-size:16px;text-shadow:0 1px 3px #000;z-index:5}
+.float.crit{color:var(--red2);font-size:20px}
+@keyframes floatup{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-46px)}}
+.drum-row{display:flex;gap:10px;margin-top:12px;align-items:stretch}
+.drum{flex:1;background:radial-gradient(circle at 50% 35%,#b8483a,#7e2418);border:2px solid var(--gold);color:#ffe9b8;border-radius:12px;font-size:19px;font-weight:900;letter-spacing:4px;padding:13px;transition:transform .06s;box-shadow:0 4px 0 #4d160d}
+.drum:active{transform:translateY(3px);box-shadow:0 1px 0 #4d160d}
+.drum small{display:block;font-size:11px;font-weight:400;letter-spacing:1px;color:#f3cf9a}
+.skillbtn{width:118px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;font-size:12px;padding:6px;line-height:1.5}
+.skillbtn b{color:var(--gold2);display:block;font-size:13px}
+.skillbtn:disabled{opacity:.45;cursor:not-allowed}
+.skillbtn.ready{border-color:var(--gold);box-shadow:0 0 10px rgba(212,169,78,.25)}
+.battle-stats{display:flex;gap:14px;font-size:12px;color:var(--ink2);margin-top:10px;flex-wrap:wrap}
+.battle-stats b{color:var(--gold2)}
+/* ===== 战报 ===== */
+.log{max-height:170px;overflow-y:auto;font-size:12px;line-height:1.9;color:var(--ink2)}
+.log div{border-bottom:1px dotted #35291a;padding:2px 0}
+.log .t{color:var(--dim);margin-right:6px;font-size:11px}
+.log .good{color:var(--green)} .log .bad{color:var(--red2)} .log .gold{color:var(--gold2)}
+/* ===== 标签页 ===== */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--ink2);border-radius:8px;padding:8px 16px;font-size:14px;letter-spacing:2px}
+.tab.on{background:linear-gradient(180deg,#8e2f22,#6e2418);color:#ffe9b8;border-color:var(--gold);font-weight:700}
+.buyrow{display:flex;gap:6px;margin-bottom:10px;align-items:center;font-size:12px;color:var(--dim)}
+.buyamt{background:var(--panel2);border:1px solid var(--line);color:var(--ink2);border-radius:6px;padding:4px 12px;font-size:12px}
+.buyamt.on{border-color:var(--gold);color:var(--gold2)}
+/* ===== 列表项 ===== */
+.item{display:flex;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.item .ico{width:46px;height:46px;flex:none;border-radius:8px;background:#1c1610;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--gold2)}
+.item .info{flex:1;min-width:0}
+.item .nm{font-size:14px;font-weight:700;color:var(--ink)}
+.item .nm em{font-style:normal;font-size:11px;color:var(--dim);margin-left:6px}
+.item .ds{font-size:11px;color:var(--ink2);margin-top:2px;line-height:1.6}
+.item .own{font-size:12px;color:var(--gold2);margin-top:2px}
+.buy{flex:none;min-width:110px;background:linear-gradient(180deg,#3d331f,#2c2414);border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5}
+.buy b{display:block;font-size:13px}
+.buy:disabled{border-color:var(--line);color:var(--dim);cursor:not-allowed;opacity:.6}
+.buy.max{border-color:var(--green);color:#cfe3ae}
+.locked{opacity:.55}
+.sect-note{font-size:12px;color:var(--dim);line-height:1.8;margin-bottom:10px}
+/* ===== 封禅 ===== */
+.prestige-hero{text-align:center;padding:16px 8px}
+.prestige-hero .big{font-size:34px;font-weight:900;color:var(--gold2)}
+.prestige-hero p{font-size:12px;color:var(--ink2);line-height:1.9;margin:8px 0}
+.pbtn{background:linear-gradient(180deg,#8e2f22,#6e2418);border:2px solid var(--gold);color:#ffe9b8;font-size:16px;font-weight:900;letter-spacing:3px;border-radius:10px;padding:12px 34px}
+.pbtn:disabled{opacity:.45;cursor:not-allowed}
+/* ===== 成就 ===== */
+.ach{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:6px;font-size:12px}
+.ach.done{border-color:var(--gold)}
+.ach .st{width:30px;text-align:center;font-size:16px}
+.ach .nm{font-weight:700;color:var(--ink)}
+.ach .ds{color:var(--ink2);font-size:11px}
+.ach.done .nm{color:var(--gold2)}
+/* ===== 史鉴 ===== */
+.hist p{font-size:13px;line-height:2;color:var(--ink2);margin-bottom:10px}
+.hist b{color:var(--gold2)}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:10px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--ink2)}
+.stat b{display:block;font-size:16px;color:var(--gold2)}
+/* ===== 设置 ===== */
+.setrow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dotted #35291a;font-size:13px}
+.tgl{background:var(--panel2);border:1px solid var(--line);color:var(--ink2);border-radius:6px;padding:5px 16px;font-size:12px}
+.tgl.on{border-color:var(--green);color:#cfe3ae}
+textarea{width:100%;height:90px;background:#141009;color:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:11px;font-family:monospace;margin:8px 0}
+.sbtn{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 16px;font-size:12px;margin-right:8px}
+.sbtn.warn{border-color:var(--red);color:var(--red2)}
+/* ===== 弹窗 ===== */
+.modal-bg{position:fixed;inset:0;background:rgba(10,7,4,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal-bg.show{display:flex}
+.modal{background:var(--panel);border:2px solid var(--gold);border-radius:14px;max-width:480px;width:100%;padding:24px;text-align:center}
+.modal h2{color:var(--gold2);letter-spacing:3px;margin-bottom:12px}
+.modal p{font-size:13px;color:var(--ink2);line-height:2;margin-bottom:8px}
+.modal .gain{font-size:16px;color:var(--gold2);font-weight:700}
+.modal button{margin-top:14px;background:linear-gradient(180deg,#8e2f22,#6e2418);border:1px solid var(--gold);color:#ffe9b8;border-radius:8px;padding:9px 30px;font-size:14px;letter-spacing:2px}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:9px 22px;font-size:13px;z-index:60;display:none;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+footer{text-align:center;font-size:11px;color:var(--dim);margin-top:26px;line-height:1.9}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#4a3b22;border-radius:4px}::-webkit-scrollbar-track{background:#1c1610}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="title">唐征高句丽<small>放置远征 · 贞观十九年 — 总章元年（645–668）</small></div>
+  <div class="res">
+    <div class="resbox"><div class="lab">军粮</div><div class="val" id="r-grain">0</div><div class="sub" id="r-pps">+0/秒</div></div>
+    <div class="resbox"><div class="lab">铜钱（开元通宝）</div><div class="val" id="r-copper">0</div><div class="sub" id="r-cps">战利品</div></div>
+    <div class="resbox"><div class="lab">功勋</div><div class="val" id="r-merit">0</div><div class="sub" id="r-meritbuff">全军 +0%</div></div>
+  </div>
+</header>
+
+<div class="main">
+  <!-- ===== 左：战场 ===== -->
+  <div>
+    <div class="card">
+      <div class="stage-head"><span class="stage-name" id="st-name">—</span><span class="stage-year" id="st-year"></span></div>
+      <div class="stage-desc" id="st-desc"></div>
+      <div class="field" id="field">
+        <div class="sides">
+          <div class="side">
+            <div class="flag tang" id="flag-tang">唐</div>
+            <div class="nm">大唐远征军</div>
+            <div class="hp-txt" id="army-dps">兵锋 0</div>
+          </div>
+          <div class="vs">⚔</div>
+          <div class="side">
+            <div class="flag gog" id="flag-gog">丽</div>
+            <div class="nm" id="en-name">—</div>
+            <div class="hp-txt" id="en-hp-txt">—</div>
+            <div class="hpbar" id="en-hpbar"><i id="en-hp" style="width:100%"></i></div>
+          </div>
+        </div>
+        <div class="wave-row"><span id="wave-txt">第 1 / 10 阵</span><span id="boss-timer" class="bosstimer"></span></div>
+      </div>
+      <div class="drum-row">
+        <button class="drum" id="drum">击鼓进军<small id="click-info">每次进击造成 1 伤害</small></button>
+        <button class="skillbtn" id="sk0" disabled><b>三箭定天山</b><span>需招募薛仁贵</span></button>
+        <button class="skillbtn" id="sk1" disabled><b>激励三军</b><span>需拜李勣为帅</span></button>
+      </div>
+      <div class="battle-stats">
+        <span>斩馘 <b id="bs-kills">0</b></span>
+        <span>克城 <b id="bs-stage">0</b></span>
+        <span>最高兵锋 <b id="bs-maxdps">0</b></span>
+        <span id="buff-txt" style="color:var(--green)"></span>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3>军情战报</h3>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+
+  <!-- ===== 右：功能页 ===== -->
+  <div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-tab="army">军营</button>
+      <button class="tab" data-tab="hero">武将</button>
+      <button class="tab" data-tab="tech">内政</button>
+      <button class="tab" data-tab="prestige">封禅</button>
+      <button class="tab" data-tab="ach">成就</button>
+      <button class="tab" data-tab="hist">史鉴</button>
+      <button class="tab" data-tab="set">设置</button>
+    </div>
+    <div class="card" id="tab-body"></div>
+  </div>
+</div>
+
+<footer>本作为历史题材放置游戏，人物、城寨与战事取材两《唐书》《资治通鉴》《三国史记》，情节与数值为游戏演绎。<br>存档自动保存在本机浏览器（localStorage），可在「设置」中导出备份。</footer>
+</div>
+
+<div class="modal-bg" id="modal-bg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= 数据定义 ================= */
+const UNITS=[
+ {n:"府兵",     i:"卒", c:15,     d:1,      ds:"番上宿卫之兵，自备弓矢资粮。"},
+ {n:"伏远弩手", i:"弩", c:100,    d:6,      ds:"擘张强弩，射程三百步，辽东攻坚之利器。"},
+ {n:"明光铠骑", i:"铠", c:1200,   d:34,     ds:"胸背圆护映日生辉，甲骑具装冲阵。"},
+ {n:"陌刀队",   i:"刀", c:14000,  d:190,    ds:"如墙而进，人马俱碎——李嗣业部之遗风。"},
+ {n:"蕃部突骑", i:"蕃", c:170000, d:1100,   ds:"契苾何力所领铁勒、突厥蕃骑，轻剽善驰。"},
+ {n:"楼船水军", i:"舟", c:2.1e6,  d:6600,   ds:"张亮率江淮劲卒四万，泛海自莱州趋平壤。"},
+ {n:"抛车营",   i:"砲", c:2.6e7,  d:40000,  ds:"抛车飞石三百斤，坠城屋皆碎。"},
+ {n:"玄甲精骑", i:"玄", c:3.3e8,  d:260000, ds:"千余骑皆皂衣玄甲，秦王破阵之旧部。"}
+];
+const HEROES=[
+ {n:"薛仁贵", t:"白衣先锋", c:400,   b:0.30, ds:"著白衣持戟腰鞬两弓，呼而驰，所向披靡。每级全军兵锋 +30%。解锁「三箭定天山」。", sk:0},
+ {n:"程知节", t:"宿将·卢国公", c:2600, b:0.25, ds:"原名咬金，从破宋金刚、擒窦建德。每级全军兵锋 +25%。"},
+ {n:"契苾何力", t:"铁勒酋长·蕃将", c:16000, b:0.35, ds:"率众内附，忠勇冠诸蕃将，先登新城。每级全军兵锋 +35%。"},
+ {n:"刘仁轨", t:"白江口之帅", c:1e5,  b:0.30, ds:"焚倭船四百艘，海水皆赤。每级兵锋与军粮 +30%。", grain:true},
+ {n:"苏定方", t:"灭国名将", c:650000, b:0.50, ds:"前后灭三国，皆生擒其主。每级全军兵锋 +50%。"},
+ {n:"李勣",   t:"辽东道行军大总管", c:5e6, b:1.00, ds:"本姓徐，赐姓李。太宗托孤之臣，总章元年克平壤。每级全军兵锋 +100%。解锁「激励三军」。", sk:1}
+];
+const STAGES=[
+ {n:"盖牟城", y:"贞观十九年·645", boss:"盖牟城守将", hp:12,
+  ds:"李勣自柳城出其不意趋辽东，四月克盖牟城，获户口二万、粮十万石。",
+  en:["高句丽守卒","高句丽弓手","城头礌石队"]},
+ {n:"辽东城", y:"贞观十九年·645", boss:"辽东城守将", hp:70,
+  ds:"汉魏以来辽东重镇。唐军抛车飞石、撞车坏堞，五月城陷，置辽州。",
+  en:["高句丽守卒","高句丽弩手","铠马武士"]},
+ {n:"白岩城", y:"贞观十九年·645", boss:"白岩城主 孙代音", hp:420,
+  ds:"城主请降而复叛，李勣怒请屠城，太宗不许，终纳其降，置岩州。",
+  en:["白岩城守军","高句丽铠马","城主亲兵"]},
+ {n:"驻跸山之战", y:"贞观十九年·645", boss:"高延寿 · 高惠真", hp:2800,
+  ds:"高句丽北部耨萨高延寿、南部耨萨高惠真率十五万众来援，太宗设伏夹击，薛仁贵白衣陷阵，三万余众请降。",
+  en:["靺鞨前锋","高句丽援军","耨萨亲卫铠马"]},
+ {n:"安市城", y:"贞观十九年·645", boss:"安市城主（后世传称杨万春）", hp:36000,
+  ds:"城小而坚，攻之六十余日不下。江夏王道宗筑土山临城，山颓城崩而终不克。九月天寒粮尽，太宗班师。「杨万春」之名出自后世传说，正史失载。",
+  en:["安市守军","安市劲弩","城主亲兵","城头火油队"]},
+ {n:"新城", y:"乾封元年·666", boss:"新城守将", hp:1.6e5,
+  ds:"渊盖苏文死，诸子内讧，男生投唐。契苾何力、李勣再征，先拔高句丽西陲门户新城。",
+  en:["渊氏部曲","新城守军","铠马具装骑"]},
+ {n:"扶余城", y:"乾封三年·668", boss:"扶余城守将", hp:9e5,
+  ds:"薛仁贵以二千骑破扶余城，杀获万余人，扶余川四十余城望风请服。",
+  en:["扶余精兵","扶余铠马","大兄亲卫"]},
+ {n:"大行城", y:"总章元年·668", boss:"大行城守将", hp:5.5e6,
+  ds:"薛仁贵拔大行城，诸军会师，乘胜而进，兵锋直指鸭绿水。",
+  en:["大行城守军","山城弩手","大对卢亲兵","重装铠马"]},
+ {n:"鸭绿栅", y:"总章元年·668", boss:"鸭绿栅守军统帅", hp:3.4e7,
+  ds:"唐军进至鸭绿水，高句丽发兵拒战，李勣奋击大破之，追击二百里，至于辱夷城。",
+  en:["鸭绿水师","栅垒弩手","渊男建援军"]},
+ {n:"平壤城", y:"总章元年·668", boss:"渊男建", hp:2.2e8,
+  ds:"诸军合围平壤月余。渊男建闭门拒守，其下信诚开门纳唐军，男建自刺不死被擒，高藏王出降。高句丽平，唐置安东都护府。",
+  en:["平壤禁军","渊氏死士","大模达亲卫","王都铠马"]}
+];
+const TECHS=[
+ {n:"屯田制",   i:"田", c:25,   g:2.2, ds:"且耕且战，军粮产出 +1.5/秒·级。"},
+ {n:"百炼锻铁", i:"锻", c:120,  g:2.5, ds:"灌钢百炼，全军兵锋 +20%/级。"},
+ {n:"强弓劲弩", i:"弓", c:80,   g:2.4, ds:"击鼓进击伤害 +100%/级。"},
+ {n:"明光铠坊", i:"坊", c:900,  g:3.0, ds:"官坊造甲，全军兵锋 +35%/级。"},
+ {n:"转漕之法", i:"漕", c:350,  g:2.6, ds:"江淮租米转输辽东，战利铜钱 +15%/级。"},
+ {n:"烽堠传信", i:"烽", c:600,  g:2.8, ds:"离线收益效率 +10%/级（上限90%）。"}
+];
+const PUPS=[
+ {n:"贞观之治", c:3,  g:2.0, ds:"每级：转世后初始军粮 ×10，另 +500。", k:"start"},
+ {n:"开元通宝", c:4,  g:2.2, ds:"每级：战利铜钱 +25%。", k:"copper"},
+ {n:"兵贵神速", c:5,  g:2.4, ds:"每级：攻城限时 +5 秒。", k:"timer"},
+ {n:"粮道通畅", c:5,  g:2.2, ds:"每级：离线收益上限 +2 小时。", k:"offline"},
+ {n:"天可汗",   c:8,  g:2.6, ds:"每级：全军兵锋 +50%。", k:"dps"}
+];
+const SKILLS=[
+ {n:"三箭定天山", cd:120, ds:"立发三矢，即刻造成相当于 90 秒兵锋的伤害。"},
+ {n:"激励三军",   cd:180, ds:"大总管临阵誓师，30 秒内全军兵锋 ×3。"}
+];
+const ACHS=[
+ {id:"k1",  n:"初阵告捷", d:"斩馘 1 人",            f:s=>s.kills>=1,        r:10},
+ {id:"k2",  n:"百人斩",   d:"累计斩馘 100",         f:s=>s.kills>=100,      r:200},
+ {id:"k3",  n:"千人斩",   d:"累计斩馘 1,000",       f:s=>s.kills>=1000,     r:3000},
+ {id:"k4",  n:"万馘之威", d:"累计斩馘 10,000",      f:s=>s.kills>=10000,    r:50000},
+ {id:"k5",  n:"京观",     d:"累计斩馘 100,000",     f:s=>s.kills>=100000,   r:1e6},
+ {id:"u1",  n:"成军",     d:"募兵总数达 25",        f:s=>totalUnits()>=25,  r:300},
+ {id:"u2",  n:"六军之盛", d:"募兵总数达 150",       f:s=>totalUnits()>=150, r:20000},
+ {id:"u3",  n:"带甲百万", d:"募兵总数达 500",       f:s=>totalUnits()>=500, r:2e6},
+ {id:"s1",  n:"初克坚城", d:"攻克白岩城",           f:s=>s.maxStage>=3,     r:2000},
+ {id:"s2",  n:"安市之憾", d:"兵临安市城并克之",     f:s=>s.maxStage>=5,     r:80000},
+ {id:"s3",  n:"犁庭扫穴", d:"攻克平壤，高句丽平",   f:s=>s.maxStage>=10,    r:1e8},
+ {id:"h1",  n:"白衣从军", d:"招募第一位武将",       f:s=>s.heroes.some(v=>v>0), r:500},
+ {id:"h2",  n:"猛将如云", d:"六将齐聚",             f:s=>s.heroes.every(v=>v>0), r:5e6},
+ {id:"c1",  n:"闻鼓而进", d:"击鼓 500 次",          f:s=>s.clicks>=500,     r:5000},
+ {id:"p1",  n:"凯旋封禅", d:"完成首次封禅转世",     f:s=>s.prestiges>=1,    r:0},
+ {id:"p2",  n:"功盖凌烟", d:"累计功勋达 100",       f:s=>s.meritTotal>=100, r:0},
+ {id:"t1",  n:"富国强兵", d:"任一内政科技达 10 级", f:s=>s.techs.some(v=>v>=10), r:1e5}
+];
+/* ================= 存档 ================= */
+const KEY="tang_goguryeo_idle_v1";
+function fresh(){return{
+ grain:20,copper:0,merit:0,meritTotal:0,
+ units:UNITS.map(()=>0),heroes:HEROES.map(()=>0),techs:TECHS.map(()=>0),pups:PUPS.map(()=>0),
+ stage:0,wave:1,enHp:null,bossLeft:0,auto:true,
+ kills:0,clicks:0,maxStage:0,maxDps:0,prestiges:0,runCopper:0,lifeCopper:0,
+ achs:[],skCd:[0,0],buffT:0,cps:0,lastSeen:Date.now(),
+ sound:true,floats:true,buyAmt:1,log:[],won:false,playT:0
+};}
+let S=fresh();
+function save(){S.lastSeen=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){
+ try{const raw=localStorage.getItem(KEY);if(!raw)return false;
+  const d=JSON.parse(raw);const f=fresh();
+  for(const k in f){if(d[k]!==undefined)f[k]=d[k];}
+  ["units","heroes","techs","pups"].forEach(k=>{const len=fresh()[k].length;while(f[k].length<len)f[k].push(0);});
+  S=f;return true;
+ }catch(e){return false;}
+}
+/* ================= 计算 ================= */
+function totalUnits(){return S.units.reduce((a,b)=>a+b,0);}
+function achMult(){return 1+0.05*S.achs.length;}
+function meritMult(){return 1+0.02*S.merit;}
+function heroMult(){let m=1;HEROES.forEach((h,i)=>{m*=1+h.b*S.heroes[i];});return m;}
+function grainHeroMult(){return 1+0.3*S.heroes[3];}
+function techDps(){return (1+0.2*S.techs[1])*(1+0.35*S.techs[3]);}
+function buffMult(){return S.buffT>0?3:1;}
+function dps(){
+ let base=0;UNITS.forEach((u,i)=>{base+=u.d*S.units[i]*Math.pow(2,Math.floor(S.units[i]/25));});
+ return base*techDps()*heroMult()*meritMult()*achMult()*(1+0.5*S.pups[4])*buffMult();
+}
+function pps(){return (1+1.5*S.techs[0])*meritMult()*achMult()*grainHeroMult();}
+function clickDmg(){return (1+dps()*0.08)*(1+S.techs[2])*meritMult();}
+function copperMult(){return (1+0.15*S.techs[4])*(1+0.25*S.pups[1])*meritMult();}
+function stageInfo(i){
+ if(i<STAGES.length)return STAGES[i];
+ const k=i-STAGES.length+1;
+ return {n:"辽东残部 · 第"+k+"战",y:"总章二年以后",boss:"残部渠帅",hp:STAGES[9].hp*Math.pow(5,k),
+  ds:"高句丽既平，剑牟岑等拥立安胜，聚残部于辽东故地，唐军留镇讨之。",en:["高句丽残部","山地伏兵","残部铠马"]};
+}
+function enemyHp(i,wave,boss){
+ const st=stageInfo(i);const hp=st.hp*Math.pow(1.28,wave-1);
+ return boss?hp*12:hp;
+}
+function killReward(i,wave,boss){
+ const r=(1+wave*0.15)*Math.pow(3.4,Math.min(i,40))*copperMult();
+ return boss?r*15:r;
+}
+function bossTime(){return 30+5*S.pups[2];}
+function unitCost(i,n){const u=UNITS[i],o=S.units[i];return u.c*Math.pow(1.15,o)*(Math.pow(1.15,n)-1)/0.15;}
+function unitMax(i){const u=UNITS[i],o=S.units[i],c=u.c*Math.pow(1.15,o);
+ const n=Math.floor(Math.log(S.grain*0.15/c+1)/Math.log(1.15));return Math.max(0,n);}
+function heroCost(i){return HEROES[i].c*Math.pow(2.8,S.heroes[i]);}
+function techCost(i){return TECHS[i].c*Math.pow(TECHS[i].g,S.techs[i]);}
+function pupCost(i){return Math.ceil(PUPS[i].c*Math.pow(PUPS[i].g,S.pups[i]));}
+function meritGain(){return Math.floor(Math.pow(S.maxStage,1.8)*0.6+Math.sqrt(S.runCopper/1e5));}
+/* ================= 工具 ================= */
+function fmt(n){
+ if(!isFinite(n))return"∞";
+ if(n<0)return"-"+fmt(-n);
+ if(n<1000)return (Math.floor(n*10)/10).toString();
+ if(n<1e4)return Math.floor(n).toString();
+ const u=["万","亿","兆","京","垓","秭","穰"];let i=-1;
+ while(n>=1e4&&i<u.length-1){n/=1e4;i++;}
+ if(n>=1e4)return n.toExponential(2);
+ return (n>=100?n.toFixed(1):n.toFixed(2))+u[i];
+}
+function now(){const d=new Date();return d.getHours().toString().padStart(2,"0")+":"+d.getMinutes().toString().padStart(2,"0");}
+const $=id=>document.getElementById(id);
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2200);}
+let AC=null;
+function beep(f,d,type){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),g=AC.createGain();o.type=type||"triangle";o.frequency.value=f;
+ g.gain.setValueAtTime(.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);
+ o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+function addLog(t,cls){S.log.unshift({t:now(),m:t,c:cls||""});if(S.log.length>60)S.log.pop();renderLog();}
+function renderLog(){$("log").innerHTML=S.log.map(l=>`<div><span class="t">${l.t}</span><span class="${l.c}">${l.m}</span></div>`).join("");}
+function floatDmg(v,crit){
+ if(!S.floats)return;const f=$("field");if(f.querySelectorAll(".float").length>14)return;
+ const e=document.createElement("span");e.className="float"+(crit?" crit":"");
+ e.textContent="-"+fmt(v);e.style.left=(58+Math.random()*30)+"%";e.style.top=(20+Math.random()*40)+"%";
+ f.appendChild(e);setTimeout(()=>e.remove(),900);
+}
+function modal(html){$("modal").innerHTML=html;$("modal-bg").classList.add("show");}
+function closeModal(){$("modal-bg").classList.remove("show");}
+$("modal-bg").addEventListener("click",e=>{if(e.target.id==="modal-bg"||e.target.dataset.close)closeModal();});
+/* ================= 战斗 ================= */
+function isBoss(){return S.wave>10;}
+function spawn(){
+ const boss=isBoss();
+ S.enHp=enemyHp(S.stage,S.wave>10?10:S.wave,boss);
+ if(boss){S.bossLeft=bossTime();addLog("【攻坚】"+stageInfo(S.stage).boss+" 登城督战！限时 "+bossTime()+" 秒。","bad");beep(220,.3,"sawtooth");}
+}
+function enemyName(){
+ const st=stageInfo(S.stage);
+ if(isBoss())return st.boss;
+ return st.en[(S.wave-1)%st.en.length];
+}
+function dealDmg(v){
+ if(S.enHp===null)spawn();
+ S.enHp-=v;
+ if(S.enHp<=0)kill();
+}
+function kill(){
+ const boss=isBoss();
+ const r=killReward(S.stage,Math.min(S.wave,10),boss);
+ S.copper+=r;S.runCopper+=r;S.lifeCopper+=r;S.kills++;
+ cpsAcc+=r;
+ if(boss){
+  const st=stageInfo(S.stage);
+  addLog("【克捷】攻克 "+st.n+"！阵斩/生擒 "+st.boss+"，缴获铜钱 "+fmt(r)+"。","gold");
+  beep(523,.15);setTimeout(()=>beep(659,.15),120);setTimeout(()=>beep(784,.3),240);
+  S.stage++;S.wave=1;
+  if(S.stage>S.maxStage){S.maxStage=S.stage;}
+  if(S.stage===10&&!S.won){S.won=true;victory();}
+  if(!S.auto){S.stage--;S.wave=1;addLog("驻军原地屯守（自动推进已关闭）。");}
+  spawn();
+ }else{
+  S.wave++;
+  if(S.wave===11){spawn();}
+  else{S.enHp=enemyHp(S.stage,S.wave,false);}
+  if(S.kills%50===0)beep(660,.06);
+ }
+ checkAch();
+}
+function bossFail(){
+ addLog("【失利】攻城限时已至，敌援军登陴，暂退整军，卷土重来！","bad");
+ beep(180,.4,"sawtooth");
+ S.wave=1;spawn();
+}
+function victory(){
+ modal(`<h2>平壤大捷 · 高句丽平</h2>
+ <p>总章元年（668）九月，李勣拔平壤。渊男建被擒，高藏王出降。</p>
+ <p>唐分其地置九都督府、四十二州、百县，设<b style="color:var(--gold2)">安东都护府</b>于平壤，薛仁贵将兵二万镇之。</p>
+ <p>高句丽自朱蒙建国，历七百余年而亡。</p>
+ <p class="gain">远征仍可继续：辽东残部叛乱迭起，且镇且战。亦可于「封禅」中凯旋转世，换取永久功勋。</p>
+ <button data-close="1">受降入城</button>`);
+ addLog("【史册】总章元年，高句丽平。置安东都护府。","gold");
+}
+/* ================= 技能 ================= */
+function useSkill(i){
+ const h=i===0?0:5;
+ if(S.heroes[h]<=0||S.skCd[i]>0)return;
+ S.skCd[i]=SKILLS[i].cd;
+ if(i===0){const d=dps()*90;addLog("【三箭定天山】薛仁贵发三矢，敌阵溃乱，重创 "+fmt(d)+"！","gold");floatDmg(d,true);dealDmg(d);beep(880,.2);}
+ else{S.buffT=30;addLog("【激励三军】李勣誓师，三十秒内全军兵锋三倍！","gold");beep(440,.3);}
+}
+/* ================= 购买 ================= */
+function buyUnit(i){
+ let n=S.buyAmt==="max"?unitMax(i):S.buyAmt;
+ if(n<=0)return;
+ const cost=unitCost(i,n);
+ if(S.grain<cost){if(S.buyAmt!=="max")toast("军粮不足");return;}
+ S.grain-=cost;S.units[i]+=n;
+ beep(392,.08);
+ if(S.units[i]%25===0)addLog("【军制】"+UNITS[i].n+" 满 25 之倍数，战力翻倍！","good");
+ checkAch();renderTab();
+}
+function buyHero(i){
+ const c=heroCost(i);if(S.copper<c){toast("铜钱不足");return;}
+ S.copper-=c;S.heroes[i]++;
+ if(S.heroes[i]===1)addLog("【拜将】"+HEROES[i].n+"（"+HEROES[i].t+"）入幕效命！","gold");
+ beep(523,.1);checkAch();renderTab();
+}
+function buyTech(i){
+ const c=techCost(i);if(S.copper<c){toast("铜钱不足");return;}
+ S.copper-=c;S.techs[i]++;beep(494,.08);checkAch();renderTab();
+}
+function buyPup(i){
+ const c=pupCost(i);if(S.merit<c){toast("功勋不足");return;}
+ S.merit-=c;S.pups[i]++;beep(587,.1);renderTab();
+}
+/* ================= 封禅 ================= */
+function doPrestige(){
+ const g=meritGain();
+ if(S.maxStage<5){toast("至少攻克安市城（第5城）方可封禅");return;}
+ modal(`<h2>凯旋封禅</h2><p>班师献捷，告功于天地。此番远征所得 <b style="color:var(--gold2)">${g}</b> 功勋将永存军册。</p>
+ <p>转世后：军队、武将、内政与当前战线重置；<br>功勋、封禅加成、成就保留。每点功勋使兵锋与军粮 +2%。</p>
+ <button id="confirm-p">受钺班师</button> <button data-close="1" style="background:var(--panel2)">再战一阵</button>`);
+ $("confirm-p").onclick=()=>{
+  S.merit+=g;S.meritTotal+=g;S.prestiges++;
+  const keep={merit:S.merit,meritTotal:S.meritTotal,pups:S.pups,achs:S.achs,kills:S.kills,clicks:S.clicks,
+   prestiges:S.prestiges,lifeCopper:S.lifeCopper,maxDps:S.maxDps,sound:S.sound,floats:S.floats,buyAmt:S.buyAmt,
+   log:S.log,won:S.won,playT:S.playT};
+  const ns=fresh();Object.assign(ns,keep);
+  ns.grain=20*Math.pow(10,S.pups[0])+500*S.pups[0];
+  S=ns;spawn();
+  addLog("【封禅】凯旋转世，获功勋 "+g+"。全军再造，征程重启！","gold");
+  closeModal();checkAch();save();renderTab();
+ };
+}
+/* ================= 成就 ================= */
+function checkAch(){
+ ACHS.forEach(a=>{
+  if(S.achs.includes(a.id))return;
+  if(a.f(S)){S.achs.push(a.id);
+   if(a.r>0)S.copper+=a.r;
+   addLog("【成就】达成「"+a.n+"」！全军兵锋与军粮 +5%"+(a.r>0?"，赏铜钱 "+fmt(a.r):"")+"。","good");
+   toast("成就达成："+a.n);beep(784,.15);
+  }
+ });
+}
+/* ================= 渲染 ================= */
+let curTab="army";
+function renderTab(){
+ const b=$("tab-body");
+ if(curTab==="army"){
+  let h=`<h3>军营 · 募兵</h3><div class="buyrow">购买数量：
+   ${[1,10,25,"max"].map(v=>`<button class="buyamt ${S.buyAmt===v?"on":""}" data-amt="${v}">${v==="max"?"最大":"×"+v}</button>`).join("")}
+   <span style="margin-left:auto">每满 25 人该部战力×2</span></div>`;
+  UNITS.forEach((u,i)=>{
+   const unlocked=i===0||S.units[i-1]>0||S.units[i]>0||S.grain>=u.c*0.5;
+   if(!unlocked){h+=`<div class="item locked"><div class="ico">?</div><div class="info"><div class="nm">未解锁兵种</div><div class="ds">扩充前军后解锁</div></div></div>`;return;}
+   const n=S.buyAmt==="max"?Math.max(1,unitMax(i)):S.buyAmt;
+   const cost=unitCost(i,n);const can=S.grain>=cost;
+   const each=u.d*Math.pow(2,Math.floor(S.units[i]/25));
+   h+=`<div class="item"><div class="ico">${u.i}</div><div class="info">
+    <div class="nm">${u.n}<em>单兵兵锋 ${fmt(each)}</em></div>
+    <div class="ds">${u.ds}</div>
+    <div class="own">现有 ${S.units[i]} 人 · 该部合计 ${fmt(each*S.units[i])}</div></div>
+    <button class="buy ${can?"":"x"}" data-buy="unit:${i}" ${can?"":"disabled"}>募 ${n} 人<b>${fmt(cost)} 粮</b></button></div>`;
+  });
+  b.innerHTML=h;
+ }else if(curTab==="hero"){
+  let h=`<h3>武将 · 拜将封侯</h3><div class="sect-note">武将加成互相乘算，等级越高兵锋越盛。部分武将解锁主动战法。</div>`;
+  HEROES.forEach((x,i)=>{
+   const lv=S.heroes[i],c=heroCost(i),can=S.copper>=c;
+   h+=`<div class="item"><div class="ico">${x.n[0]}</div><div class="info">
+    <div class="nm">${x.n}<em>${x.t}</em></div><div class="ds">${x.ds}</div>
+    <div class="own">${lv>0?"等级 "+lv+" · 当前加成 +"+Math.round(x.b*lv*100)+"%":"尚未入幕"}</div></div>
+    <button class="buy" data-buy="hero:${i}" ${can?"":"disabled"}>${lv>0?"晋升":"招募"}<b>${fmt(c)} 钱</b></button></div>`;
+  });
+  h+=`<h3 style="margin-top:14px">主动战法</h3>`;
+  SKILLS.forEach((k,i)=>{
+   const need=i===0?"薛仁贵":"李勣";const own=S.heroes[i===0?0:5]>0;
+   h+=`<div class="item ${own?"":"locked"}"><div class="ico">策</div><div class="info">
+    <div class="nm">${k.n}<em>冷却 ${k.cd} 秒</em></div><div class="ds">${k.ds}（需${need}入幕，于战场左侧施放）</div></div></div>`;
+  });
+  b.innerHTML=h;
+ }else if(curTab==="tech"){
+  let h=`<h3>内政 · 富国强兵</h3><div class="sect-note">以战养战：铜钱取自战利，用以兴屯田、造甲兵、通漕运。</div>`;
+  TECHS.forEach((t,i)=>{
+   const lv=S.techs[i],c=techCost(i),can=S.copper>=c;
+   h+=`<div class="item"><div class="ico">${t.i}</div><div class="info">
+    <div class="nm">${t.n}<em>等级 ${lv}</em></div><div class="ds">${t.ds}</div></div>
+    <button class="buy" data-buy="tech:${i}" ${can?"":"disabled"}>兴办<b>${fmt(c)} 钱</b></button></div>`;
+  });
+  b.innerHTML=h;
+ }else if(curTab==="prestige"){
+  const g=meritGain(),ok=S.maxStage>=5;
+  let h=`<h3>封禅 · 凯旋转世</h3>
+  <div class="prestige-hero"><div class="big">${g}</div>
+  <p>本次远征可获功勋（依据克城数与本轮战利累计）<br>当前功勋 <b style="color:var(--gold2)">${S.merit}</b> · 全军兵锋与军粮 +${Math.round(S.merit*2)}% · 已转世 ${S.prestiges} 次</p>
+  <button class="pbtn" id="pbtn" ${ok?"":"disabled"}>${ok?"凯旋封禅":"需攻克安市城（第5城）"}</button></div>
+  <h3 style="margin-top:12px">封赏 · 永久加成</h3>`;
+  PUPS.forEach((p,i)=>{
+   const lv=S.pups[i],c=pupCost(i),can=S.merit>=c;
+   h+=`<div class="item"><div class="ico">赏</div><div class="info">
+    <div class="nm">${p.n}<em>等级 ${lv}</em></div><div class="ds">${p.ds}</div></div>
+    <button class="buy" data-buy="pup:${i}" ${can?"":"disabled"}>受封<b>${c} 功勋</b></button></div>`;
+  });
+  b.innerHTML=h;
+  const pb=$("pbtn");if(pb)pb.onclick=doPrestige;
+ }else if(curTab==="ach"){
+  let h=`<h3>成就 · 凌烟阁</h3><div class="sect-note">每项成就使全军兵锋与军粮永久 +5%（转世不重置）。已达成 ${S.achs.length} / ${ACHS.length}，当前加成 +${S.achs.length*5}%。</div>`;
+  ACHS.forEach(a=>{
+   const done=S.achs.includes(a.id);
+   h+=`<div class="ach ${done?"done":""}"><div class="st">${done?"★":"☆"}</div><div><div class="nm">${a.n}</div><div class="ds">${a.d}${a.r>0?" · 赏钱 "+fmt(a.r):""}</div></div></div>`;
+  });
+  b.innerHTML=h;
+ }else if(curTab==="hist"){
+  b.innerHTML=`<h3>史鉴 · 战局与史实</h3><div class="hist">
+  <p><b>战争脉络</b>：隋四征高句丽而国敝。贞观十九年（645），唐太宗亲征，克盖牟、辽东、白岩等城，驻跸山大破高延寿、高惠真十五万援军，然顿兵安市城下六十余日，天寒粮尽而还。乾封元年（666）渊盖苏文死，长子男生与弟男建、男产相攻，男生投唐为向导。唐以李勣为辽东道行军大总管，薛仁贵、契苾何力等佐之，连拔新城、扶余、大行诸城。总章元年（668）九月克平壤，高藏王降，高句丽亡，唐置安东都护府。</p>
+  <p><b>安市城主</b>：两《唐书》《通鉴》皆失其名，「杨万春」（或作梁万春）出自朝鲜半岛后世传说，本作战役标注从之而注明。</p>
+  <p><b>渊盖苏文</b>：高句丽莫离支（大对卢），642 年弑荣留王立高藏，专国政。666 年病死，非阵亡，故本作中不设为可斩之将，其势力以「渊氏部曲」呈现于新城以后。</p>
+  <p><b>兵种小考</b>：陌刀为唐步兵长刀，「如墙而进」见于李嗣业传（安史之乱时），本作提前用于辽东为游戏演绎；玄甲军为秦王李世民精锐骑队；高句丽以「铠马」（具装骑兵）著称，隋唐两代皆惮之。</p>
+  <p><b>史料</b>：《旧唐书·高丽传》《新唐书·东夷传》《资治通鉴》卷一九七—二〇一、《三国史记·高句丽本纪》。</p></div>
+  <h3 style="margin-top:12px">军旅档案</h3>
+  <div class="statgrid">
+   <div class="stat">累计斩馘<b>${fmt(S.kills)}</b></div>
+   <div class="stat">击鼓次数<b>${fmt(S.clicks)}</b></div>
+   <div class="stat">攻克城寨<b>${S.maxStage}</b></div>
+   <div class="stat">累计战利<b>${fmt(S.lifeCopper)} 钱</b></div>
+   <div class="stat">转世次数<b>${S.prestiges}</b></div>
+   <div class="stat">累计功勋<b>${S.meritTotal}</b></div>
+   <div class="stat">最高兵锋<b>${fmt(S.maxDps)}</b></div>
+   <div class="stat">在册兵员<b>${fmt(totalUnits())}</b></div>
+   <div class="stat">征战时长<b>${Math.floor(S.playT/3600)}时${Math.floor(S.playT%3600/60)}分</b></div>
+  </div>`;
+ }else if(curTab==="set"){
+  b.innerHTML=`<h3>设置</h3>
+  <div class="setrow"><span>音效</span><button class="tgl ${S.sound?"on":""}" data-set="sound">${S.sound?"开":"关"}</button></div>
+  <div class="setrow"><span>伤害飘字</span><button class="tgl ${S.floats?"on":""}" data-set="floats">${S.floats?"开":"关"}</button></div>
+  <div class="setrow"><span>攻克后自动推进</span><button class="tgl ${S.auto?"on":""}" data-set="auto">${S.auto?"开":"关"}</button></div>
+  <div class="setrow"><span>存档（每 15 秒自动保存）</span><button class="sbtn" id="save-now">立即保存</button></div>
+  <h3 style="margin-top:14px">存档备份</h3>
+  <div class="sect-note">导出存档码妥善保存；换机或清缓存后可导入恢复。</div>
+  <textarea id="save-io" placeholder="存档码"></textarea>
+  <button class="sbtn" id="exp">导出存档</button><button class="sbtn" id="imp">导入存档</button>
+  <h3 style="margin-top:14px">危险操作</h3>
+  <button class="sbtn warn" id="wipe">焚毁军册（清除全部进度）</button>`;
+  $("save-now").onclick=()=>{save();toast("已保存");};
+  $("exp").onclick=()=>{$("save-io").value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));toast("存档码已生成，请复制保存");};
+  $("imp").onclick=()=>{
+   try{const d=JSON.parse(decodeURIComponent(escape(atob($("save-io").value.trim()))));
+    if(typeof d.grain!=="number")throw 0;
+    localStorage.setItem(KEY,JSON.stringify(d));load();spawn();renderTab();renderLog();toast("存档已导入");
+   }catch(e){toast("存档码无效");}
+  };
+  $("wipe").onclick=()=>{
+   modal(`<h2>焚毁军册</h2><p>此举将清除全部进度（含功勋与成就），不可恢复。确定？</p>
+   <button id="wipe-y" style="background:#6e2418">尽付一炬</button> <button data-close="1">作罢</button>`);
+   $("wipe-y").onclick=()=>{localStorage.removeItem(KEY);S=fresh();spawn();closeModal();renderTab();renderLog();toast("军册已焚，重整旗鼓");};
+  };
+ }
+}
+/* ================= 战场渲染 ================= */
+function renderBattle(){
+ const st=stageInfo(S.stage);
+ $("st-name").textContent="第 "+(S.stage+1)+" 城 · "+st.n;
+ $("st-year").textContent=st.y;
+ $("st-desc").textContent=st.ds;
+ $("en-name").textContent=enemyName();
+ const boss=isBoss();
+ const maxHp=enemyHp(S.stage,Math.min(S.wave,10),boss);
+ const pct=Math.max(0,Math.min(100,S.enHp/maxHp*100));
+ $("en-hp").style.width=pct+"%";
+ $("en-hpbar").className="hpbar"+(boss?" boss":"");
+ $("en-hp-txt").textContent=fmt(Math.max(0,S.enHp))+" / "+fmt(maxHp);
+ $("wave-txt").textContent=boss?"【守将亲战 · 破之即克城】":"第 "+S.wave+" / 10 阵";
+ $("boss-timer").textContent=boss?"攻城限时 "+Math.ceil(S.bossLeft)+" 秒":"";
+ $("army-dps").textContent="兵锋 "+fmt(dps())+"/秒";
+ $("click-info").textContent="每次进击造成 "+fmt(clickDmg())+" 伤害";
+ $("bs-kills").textContent=fmt(S.kills);
+ $("bs-stage").textContent=S.maxStage;
+ $("bs-maxdps").textContent=fmt(S.maxDps);
+ $("buff-txt").textContent=S.buffT>0?"激励三军 ×3（"+Math.ceil(S.buffT)+"s）":"";
+ [0,1].forEach(i=>{
+  const btn=$("sk"+i),own=S.heroes[i===0?0:5]>0,cd=S.skCd[i];
+  btn.disabled=!own||cd>0;
+  btn.className="skillbtn"+(own&&cd<=0?" ready":"");
+  btn.querySelector("span").textContent=!own?("需"+(i===0?"招募薛仁贵":"拜李勣为帅")):(cd>0?"冷却 "+Math.ceil(cd)+" 秒":"可施放");
+ });
+}
+function renderRes(){
+ $("r-grain").textContent=fmt(S.grain);
+ $("r-pps").textContent="+"+fmt(pps())+"/秒";
+ $("r-copper").textContent=fmt(S.copper);
+ $("r-cps").textContent="约 "+fmt(S.cps)+"/秒";
+ $("r-merit").textContent=S.merit;
+ $("r-meritbuff").textContent="全军 +"+Math.round(S.merit*2)+"%";
+}
+/* ================= 主循环 ================= */
+let last=performance.now(),cpsAcc=0,cpsTimer=0,achTimer=0,saveTimer=0,uiTimer=0,atkTimer=0;
+function tick(){
+ const t=performance.now();let dt=(t-last)/1000;last=t;
+ if(dt>5)dt=5;
+ S.playT+=dt;
+ S.grain+=pps()*dt;
+ const d=dps();
+ if(d>S.maxDps)S.maxDps=d;
+ if(d>0)dealDmg(d*dt);
+ if(isBoss()){S.bossLeft-=dt;if(S.bossLeft<=0)bossFail();}
+ S.skCd=S.skCd.map(v=>Math.max(0,v-dt));
+ S.buffT=Math.max(0,S.buffT-dt);
+ cpsTimer+=dt;
+ if(cpsTimer>=3){S.cps=S.cps*0.5+(cpsAcc/cpsTimer)*0.5;cpsAcc=0;cpsTimer=0;}
+ atkTimer+=dt;
+ if(atkTimer>=2.2){atkTimer=0;const f=$("flag-tang");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");
+  const g=$("flag-gog");if(d>0){g.classList.remove("hitflash");void g.offsetWidth;g.classList.add("hitflash");}}
+ achTimer+=dt;if(achTimer>=2){achTimer=0;checkAch();}
+ saveTimer+=dt;if(saveTimer>=15){saveTimer=0;save();}
+ uiTimer+=dt;
+ renderBattle();renderRes();
+ if(uiTimer>=0.5){uiTimer=0;if(curTab!=="set"&&curTab!=="hist")renderTab();}
+ requestAnimationFrame(tick);
+}
+/* ================= 事件 ================= */
+$("drum").addEventListener("click",()=>{
+ S.clicks++;const v=clickDmg();floatDmg(v,false);dealDmg(v);beep(300+Math.random()*80,.05,"square");
+});
+$("sk0").addEventListener("click",()=>useSkill(0));
+$("sk1").addEventListener("click",()=>useSkill(1));
+$("tabs").addEventListener("click",e=>{
+ const t=e.target.closest(".tab");if(!t)return;
+ curTab=t.dataset.tab;
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
+ renderTab();
+});
+$("tab-body").addEventListener("click",e=>{
+ const amt=e.target.closest("[data-amt]");
+ if(amt){S.buyAmt=amt.dataset.amt==="max"?"max":parseInt(amt.dataset.amt);renderTab();return;}
+ const b=e.target.closest("[data-buy]");
+ if(b&&!b.disabled){const[k,i]=b.dataset.buy.split(":");const idx=parseInt(i);
+  if(k==="unit")buyUnit(idx);else if(k==="hero")buyHero(idx);else if(k==="tech")buyTech(idx);else if(k==="pup")buyPup(idx);return;}
+ const s=e.target.closest("[data-set]");
+ if(s){const k=s.dataset.set;S[k]=!S[k];renderTab();save();}
+});
+window.addEventListener("beforeunload",save);
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){save();return;}
+ const gap=(Date.now()-S.lastSeen)/1000;
+ if(gap>10){
+  const capSec=(8+2*S.pups[3])*3600;
+  const sec=Math.min(gap,capSec),eff=Math.min(0.9,0.5+0.1*S.techs[5]);
+  const g=pps()*sec*eff,c=S.cps*sec*eff*0.6;
+  S.grain+=g;S.copper+=c;S.runCopper+=c;S.lifeCopper+=c;
+  if(gap>120)addLog("【军报】离营 "+Math.floor(sec/60)+" 分，留守部队得粮 "+fmt(g)+"、钱 "+fmt(c)+"。","good");
+ }
+ last=performance.now();
+});
+/* ================= 离线收益 ================= */
+function offline(){
+ const el=(Date.now()-S.lastSeen)/1000;
+ if(el<120)return;
+ const capH=8+2*S.pups[3];
+ const sec=Math.min(el,capH*3600);
+ const eff=Math.min(0.9,0.5+0.1*S.techs[5]);
+ const g=pps()*sec*eff,c=S.cps*sec*eff*0.6;
+ S.grain+=g;S.copper+=c;S.runCopper+=c;S.lifeCopper+=c;
+ const hrs=Math.floor(sec/3600),mins=Math.floor(sec%3600/60);
+ modal(`<h2>离线军报</h2>
+ <p>离营 ${hrs} 小时 ${mins} 分（收益上限 ${capH} 小时，效率 ${Math.round(eff*100)}%）。<br>留守部队且耕且战，缴获如下：</p>
+ <p class="gain">军粮 +${fmt(g)}<br>铜钱 +${fmt(c)}</p>
+ <button data-close="1">收讫入库</button>`);
+ addLog("【军报】离营期间屯田练兵，得粮 "+fmt(g)+"、钱 "+fmt(c)+"。","good");
+}
+/* ================= 启动 ================= */
+const had=load();
+if(S.enHp===null||S.enHp<=0)spawn();
+renderLog();renderTab();renderBattle();renderRes();
+if(had){offline();addLog("【归营】大总管归营，远征继续。");}
+else{addLog("【誓师】贞观十九年，太宗下诏亲征辽东。募府兵、兴屯田，击鼓进军！","gold");
+ toast("欢迎，大总管！点击「击鼓进军」开始征战");}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
