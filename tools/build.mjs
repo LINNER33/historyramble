@@ -76,7 +76,7 @@ const NAV = [
 const navHtml = (prefix, active) => {
   // 「工具」做成下拉：繁简转换 + 中日韩年表 + 三个纪年/度量工具
   const TOOLS = [
-    ['tools.html', '繁简转换'],
+    ['hanzi.html', '繁简转换'],
     ['jinian.html', '纪年换算'],
     ['nianhao.html', '年号速查'],
     ['chronology.html', '中日韩年表'],
@@ -124,7 +124,7 @@ ${toolItems}
     idx,
     0,
     `            <div class="nav-dropdown">
-                <a href="${prefix}chess.html" class="dropbtn${isGame ? ' active' : ''}" aria-haspopup="true" aria-expanded="false">闲暇</a>
+                <a href="${prefix}games.html" class="dropbtn${isGame ? ' active' : ''}" aria-haspopup="true" aria-expanded="false">闲暇</a>
                 <div class="dropdown-content">
 ${gameItems}
                 </div>
@@ -953,6 +953,8 @@ const staticPages = [
   ['duliang.html', '0.5'],
   ['romaji.html', '0.5'],
   ['tools.html', '0.5'],
+  ['hanzi.html', '0.5'],
+  ['games.html', '0.3'],
   ['chess.html', '0.3'],
   ['chess-korean.html', '0.3'],
   ['gomoku.html', '0.3'],

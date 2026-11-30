@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>繁简转换工具 — 循史漫记</title>
-<link rel="stylesheet" href="css/style.css?v=cc25f3b9">
+<title>工具 — 循史漫记</title>
+<link rel="stylesheet" href="css/style.css?v=e46a938e">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="description" content="完全离线运行的繁简转换工具：词组级转换、实时字数统计，支持简体转繁体与繁体转简体，可打开与保存 TXT 文件。">
+<meta name="description" content="六个小工具：繁简转换、纪年换算、年号速查、中日韩年表、度量衡换算、罗马音转换，全部离线可用。">
 <link rel="canonical" href="https://historyramble.org/tools.html">
 <link rel="alternate" type="application/rss+xml" title="循史漫记 · 文章" href="https://historyramble.org/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="循史漫记">
-<meta property="og:title" content="繁简转换工具 — 循史漫记">
-<meta property="og:description" content="完全离线运行的繁简转换工具：词组级转换、实时字数统计，支持简体转繁体与繁体转简体。">
+<meta property="og:title" content="工具 — 循史漫记">
+<meta property="og:description" content="六个小工具：繁简转换、纪年换算、年号速查、中日韩年表、度量衡换算、罗马音转换，全部离线可用。">
 <meta property="og:url" content="https://historyramble.org/tools.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://historyramble.org/images/og-default.png">
@@ -42,7 +42,7 @@
             <a href="resources.html">资源</a>
             <a href="downloads.html">下载</a>
             <div class="nav-dropdown">
-                <a href="tools.html" class="dropbtn active" aria-haspopup="true" aria-expanded="false" aria-current="page">工具</a>
+                <a href="tools.html" class="dropbtn active" aria-haspopup="true" aria-expanded="false">工具</a>
                 <div class="dropdown-content">
                     <a href="tools.html" class="active" aria-current="page">繁简转换</a>
                     <a href="jinian.html">纪年换算</a>
@@ -53,7 +53,7 @@
 </div>
             </div>
             <div class="nav-dropdown">
-                <a href="chess.html" class="dropbtn" aria-haspopup="true" aria-expanded="false">闲暇</a>
+                <a href="games.html" class="dropbtn" aria-haspopup="true" aria-expanded="false">闲暇</a>
                 <div class="dropdown-content">
                     <a href="minesweeper.html">扫雷</a>
                         <a href="weiqi.html">围棋</a>
@@ -76,60 +76,40 @@
 
 <main id="main-content">
     <div class="wrapper">
-        <h1 class="section-title">繁简转换工具</h1>
-        <h2 class="visually-hidden">繁简转换工具</h2>
-        <p style="margin-bottom:16px;color:#6f6253;">完全离线运行 · 词组级智能转换 · 实时字数统计。所有转换都在浏览器本地完成，文字不会上传到任何服务器。</p>
-        <p style="margin-bottom:24px;font-size:14px;">同一栏目：<a href="chronology.html">中日韩年表</a>（三国年代并列对照） · <a href="jinian.html">纪年换算</a>（公元年→干支与在位君主） · <a href="nianhao.html">年号速查</a>（按年号或年份查） · <a href="duliang.html">度量衡换算</a>（尺、升、斤、亩折合公制）</p>
-
-        <div class="hz-tool">
-            <div class="hz-head">
-                <strong>简体 ⇄ 繁体</strong>
-                <span class="hz-sub">词典内置（OpenCC），无需联网</span>
-            </div>
-
-            <div class="hz-toolbar">
-                <div class="hz-seg" role="group" aria-label="转换方向">
-                    <button id="m-s2t" class="on">简体 → 繁体</button>
-                    <button id="m-t2s">繁体 → 简体</button>
-                </div>
-                <button id="convert" class="hz-primary">转换</button>
-                <button id="swap" title="把右侧结果放回左侧，并切换方向">⇄ 互换</button>
-                <label class="hz-chk"><input type="checkbox" id="auto" checked> 输入时自动转换</label>
-            </div>
-
-            <div class="hz-grid">
-                <section class="hz-card">
-                    <div class="hz-card-head">
-                        <strong id="in-title">原文（简体）</strong>
-                        <div class="hz-acts">
-                            <label class="hz-filebtn">打开 .txt<input type="file" id="file" accept=".txt,text/plain"></label>
-                            <button id="paste">粘贴</button>
-                            <button id="clear">清空</button>
-                        </div>
-                    </div>
-                    <textarea id="input" placeholder="在此输入或粘贴文字……" spellcheck="false"></textarea>
-                    <div class="hz-stats" id="stats-in"></div>
-                </section>
-
-                <section class="hz-card">
-                    <div class="hz-card-head">
-                        <strong id="out-title">结果（繁体）</strong>
-                        <div class="hz-acts">
-                            <button id="copy">复制</button>
-                            <button id="save">保存 .txt</button>
-                        </div>
-                    </div>
-                    <textarea id="output" placeholder="转换结果会显示在这里" spellcheck="false"></textarea>
-                    <div class="hz-stats" id="stats-out"></div>
-                </section>
-            </div>
-
-            <div class="hz-foot">
-                字数说明：「字数」= 汉字 + 英文单词 + 数字串（与常见文字处理软件的算法接近）；「字符」为不含空白的全部字符。
-                转换词典来自开源项目 OpenCC（Apache-2.0），已内置于本站，无需联网。
-            </div>
-
-            <div class="hz-toast" id="toast" role="status" aria-live="polite"></div>
+        <h1 class="section-title">工具</h1>
+        <h2 class="visually-hidden">工具</h2>
+        <p class="page-lead">六个小工具，都和读史、查年、写字有关，全部离线运行，不保存你输入的内容。</p>
+        <div class="hub-list">
+        <a class="hub-item" href="hanzi.html">
+            <span class="hub-name">繁简转换</span>
+            <span class="hub-desc">简体与繁体互转，内置 OpenCC 词组词典，离线可用，带字数统计。</span>
+            <span class="hub-go">进去看 →</span>
+        </a>
+        <a class="hub-item" href="jinian.html">
+            <span class="hub-name">纪年换算</span>
+            <span class="hub-desc">输入公元年份，查干支、生肖与当年中日朝三国的在位君主。</span>
+            <span class="hub-go">进去看 →</span>
+        </a>
+        <a class="hub-item" href="nianhao.html">
+            <span class="hub-name">年号速查</span>
+            <span class="hub-desc">按年号查君主与年代，也可由年份反查当年的年号与在位者。</span>
+            <span class="hub-go">进去看 →</span>
+        </a>
+        <a class="hub-item" href="chronology.html">
+            <span class="hub-name">中日韩年表</span>
+            <span class="hub-desc">从上古到当代的对照年表，中国、朝鲜半岛、日本三列并排。</span>
+            <span class="hub-go">进去看 →</span>
+        </a>
+        <a class="hub-item" href="duliang.html">
+            <span class="hub-name">度量衡换算</span>
+            <span class="hub-desc">汉唐宋明清的尺、升、斤、亩折合公制，并列出同制其他单位。</span>
+            <span class="hub-go">进去看 →</span>
+        </a>
+        <a class="hub-item" href="romaji.html">
+            <span class="hub-name">罗马音转换</span>
+            <span class="hub-desc">中文、日文汉字与韩文的罗马音转换，离线词典驱动。</span>
+            <span class="hub-go">进去看 →</span>
+        </a>
         </div>
     </div>
 </main>
