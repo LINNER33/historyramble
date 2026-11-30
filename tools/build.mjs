@@ -77,9 +77,9 @@ const navHtml = (prefix, active) => {
   // 「工具」做成下拉：繁简转换 + 中日韩年表 + 三个纪年/度量工具
   const TOOLS = [
     ['tools.html', '繁简转换'],
-    ['chronology.html', '中日韩年表'],
     ['jinian.html', '纪年换算'],
     ['nianhao.html', '年号速查'],
+    ['chronology.html', '中日韩年表'],
     ['duliang.html', '度量衡换算'],
     ['romaji.html', '罗马音转换'],
   ];
@@ -106,14 +106,14 @@ ${toolItems}
   const idx = NAV.findIndex(([href]) => href === 'about.html');
   const GAMES = [
     ['minesweeper.html', '扫雷'],
-    ['echo-apartment.html', '回声公寓'],
-    ['history-quiz.html', '中国史闯关'],
-    ['chess.html', '中国象棋'],
-    ['chess-korean.html', '朝鲜象棋'],
-    ['gomoku.html', '五子棋'],
     ['weiqi.html', '围棋'],
     ['junqi.html', '军棋'],
     ['mahjong.html', '麻将'],
+    ['gomoku.html', '五子棋'],
+    ['echo-apartment.html', '回声公寓'],
+    ['chess.html', '中国象棋'],
+    ['chess-korean.html', '朝鲜象棋'],
+    ['history-quiz.html', '中国史闯关'],
   ];
   const isGame = GAMES.some(([href]) => href === active);
   const gameItems = GAMES.map(
