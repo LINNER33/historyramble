@@ -110,14 +110,13 @@ ${toolItems}
     ['junqi.html', '军棋'],
     ['mahjong.html', '麻将'],
     ['gomoku.html', '五子棋'],
-    ['echo-apartment.html', '回声公寓'],
     ['chess.html', '中国象棋'],
     ['chess-korean.html', '朝鲜象棋'],
-    ['seoul-night.html', '首尔之夜'],
-    ['haedong-cheongoek.html', '海东千古'],
     ['tang-goguryeo.html', '唐征高句丽'],
-    ['history-quiz.html', '中国史闯关'],
-    ['korean-history.html', '韩国历史闯关'],
+    ['history-quiz.html', '中国通史闯关'],
+    ['korean-history.html', '韩国通史闯关'],
+    ['haedong-cheongoek.html', '韩国古代史闯关'],
+    ['seoul-night.html', '12·3国会之夜'],
   ];
   const isGame = GAMES.some(([href]) => href === active);
   const gameItems = GAMES.map(
@@ -965,7 +964,6 @@ const staticPages = [
   ['weiqi.html', '0.3'],
   ['junqi.html', '0.3'],
   ['minesweeper.html', '0.3'],
-  ['echo-apartment.html', '0.3'],
   ['history-quiz.html', '0.3'],
   ['seoul-night.html', '0.3'],
   ['haedong-cheongoek.html', '0.3'],
