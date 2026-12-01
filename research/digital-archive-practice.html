@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数字档案的整理与使用 — 循史漫记</title>
+<meta name="description" content="数字档案改变了整理与使用的分工。文章以地方志的检索需求切入，讨论扫描识别的误差与字段设计如何决定检索的可能，指出便利提高了使用频率，也让人容易忽略版本与残缺，结论是检索替代不了校勘，工具只能加快判断，却不能代替判断。这一…">
+<link rel="canonical" href="https://historyramble.org/research/digital-archive-practice.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="循史漫记">
+<meta property="og:title" content="数字档案的整理与使用">
+<meta property="og:description" content="数字档案改变了整理与使用的分工。文章以地方志的检索需求切入，讨论扫描识别的误差与字段设计如何决定检索的可能，指出便利提高了使用频率，也让人容易忽略版本与残缺，结论是检索替代不了校勘，工具只能加快判断，却不能代替判断。这一…">
+<meta property="og:url" content="https://historyramble.org/research/digital-archive-practice.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://historyramble.org/images/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="循史漫记：以史的眼光，看人间事">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://historyramble.org/images/og-default.png">
+<link rel="alternate" type="application/rss+xml" title="循史漫记 · 文章" href="https://historyramble.org/feed.xml">
+<meta name="theme-color" content="#2c2416">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"数字档案的整理与使用","description":"数字档案改变了整理与使用的分工。文章以地方志的检索需求切入，讨论扫描识别的误差与字段设计如何决定检索的可能，指出便利提高了使用频率，也让人容易忽略版本与残缺，结论是检索替代不了校勘，工具只能加快判断，却不能代替判断。这一…","url":"https://historyramble.org/research/digital-archive-practice.html","mainEntityOfPage":"https://historyramble.org/research/digital-archive-practice.html","image":["https://historyramble.org/images/og-default.png"],"inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"循史漫记","url":"https://historyramble.org/"},"publisher":{"@type":"Organization","name":"循史漫记","url":"https://historyramble.org/"},"datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Organization","name":"循史漫记","url":"https://historyramble.org/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://historyramble.org/"},{"@type":"ListItem","position":2,"name":"专题","item":"https://historyramble.org/research.html"},{"@type":"ListItem","position":3,"name":"数字档案的整理与使用","item":"https://historyramble.org/research/digital-archive-practice.html"}]}]}</script>
+<link rel="stylesheet" href="../css/style.css?v=e46a938e">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到正文</a>
+
+<header>
+    <div class="header-inner">
+        <input type="checkbox" id="navToggle" class="nav-toggle" aria-label="展开导航菜单">
+        <label for="navToggle" class="nav-toggle-label" aria-hidden="true"><span></span></label>
+        <div class="site-title"><a href="../index.html">循史漫记</a> <small>历史学读书与思考</small></div>
+        <nav aria-label="主导航">
+            <a href="../index.html">首页</a>
+            <a href="../articles.html">文章</a>
+            <a href="../books.html">书单</a>
+            <a href="../research.html" class="active" aria-current="page">专题</a>
+            <a href="../snippets.html">史料</a>
+            <a href="../biographies.html">人物</a>
+            <a href="../resources.html">资源</a>
+            <a href="../downloads.html">下载</a>
+            <div class="nav-dropdown">
+                <a href="../tools.html" class="dropbtn" aria-haspopup="true" aria-expanded="false">工具</a>
+                <div class="dropdown-content">
+                    <a href="../hanzi.html">繁简转换</a>
+                    <a href="../jinian.html">纪年换算</a>
+                    <a href="../nianhao.html">年号速查</a>
+                    <a href="../chronology.html">中日韩年表</a>
+                    <a href="../duliang.html">度量衡换算</a>
+                    <a href="../romaji.html">罗马音转换</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="../games.html" class="dropbtn" aria-haspopup="true" aria-expanded="false">闲暇</a>
+                <div class="dropdown-content">
+                    <a href="../minesweeper.html">扫雷</a>
+                    <a href="../weiqi.html">围棋</a>
+                    <a href="../junqi.html">军棋</a>
+                    <a href="../mahjong.html">麻将</a>
+                    <a href="../gomoku.html">五子棋</a>
+                    <a href="../echo-apartment.html">回声公寓</a>
+                    <a href="../chess.html">中国象棋</a>
+                    <a href="../chess-korean.html">朝鲜象棋</a>
+                    <a href="../seoul-night.html">首尔之夜</a>
+                    <a href="../tang-goguryeo.html">唐征高句丽</a>
+                    <a href="../history-quiz.html">中国史闯关</a>
+                    <a href="../korean-history.html">韩国历史闯关</a>
+                </div>
+            </div>
+            <a href="../about.html">关于</a>
+        </nav>
+        <a class="header-search" href="../search.html" aria-label="站内搜索" title="站内搜索">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.5" y1="15.5" x2="21" y2="21"></line></svg>
+        </a>
+    </div>
+</header>
+
+<main id="main-content">
+    <div class="wrapper">
+        <div class="article-page">
+
+            <nav class="breadcrumb" aria-label="面包屑">
+                <a href="../index.html">首页</a>
+                <span aria-hidden="true">/</span>
+                <a href="../research.html">专题</a>
+                <span aria-hidden="true">/</span>
+                <span>数字档案的整理与使用</span>
+            </nav>
+            <h1>数字档案的整理与使用</h1>
+            <div class="article-meta">
+                <time datetime="2026-12-08">2026-12-08</time>
+                <span><span class="tag">史学史</span><span class="tag">数字人文</span><span class="tag">档案</span></span>
+            </div>
+            <div class="article-body">
+            <p>在全文数据库里检索一个词，命中三千余条，逐条打开却发现其中近半是同一部书的后续翻刻与摘编。数字化把找到变得容易，却没有把判断变得容易；检索结果的排序，往往替代了版本谱系的清理。</p>
+            <p>档案数字化大致经过采集、描述、发布三段。早期以缩微胶卷代替原件，解决的是保存与调阅的矛盾；九十年代以后扫描与存储成本下降，影像库成为主流；再往后光学字符识别与全文检索，把看影像变成搜文字。每一次技术替换，都改变了研究者与材料之间的距离。</p>
+            <p>采集环节的技术选择会留在影像里。分辨率不足，批注与版心细字便无法辨认；色彩管理不当，朱笔、墨色与纸张老化混为一谈；拍摄时的压平与补光，可能遮住装订处的文字。写本与刻本对扫描的要求不同，手写文书又需要红外或紫外成像才能读出叠写的字。</p>
+            <p>描述环节决定材料能否被再次找到。档案遵循全宗、系列、案卷、件的层级，图书馆遵循书目记录，两者在同一平台上往往打架。元数据不是中性的标签：题名的拟定、时间的判定、人物名的规范化，每一步都是一次解释。通用的核心元素集便于交换，却常常丢失档案原有的层级信息。</p>
+            <p>检索工具的能力与限度同样明显。全文检索对异体字、避讳字与通假字几乎无能为力；人名规范档可以把散落的字号、别名归并，但归并本身可能张冠李戴。地理信息系统能把方志与档案落到坐标上，前提是历史地名已经被考订。工具越强，前置的考订工作越不能省。</p>
+            <p>同一部书常有多个库的影像，库与库之间的差异不只是清晰度。底本不同，批注不同，缺卷的配补也不同；有的库以通行整理本为准，有的库直接扫描善本。研究者若只认库名不认底本，引用时就会出现版本错位，校勘异文也无从谈起。</p>
+            <p>数字化的顺序也值得注意。多数项目先做名家名著，再做簿册文书；先做易识别的印刷本，再做写本。这一顺序由经费与可见度决定，结果是研究热点与库的覆盖高度重合。意识到这一点，才不至于把库的目录当作<a href="../tags.html#tag-%E5%8F%B2%E6%96%99">史料</a>的全部。</p>
+            <p>技术之外还有人的判断。扫描员、标引员与校对员的取舍进入数据：一处模糊的字被标成哪个字，一个人名被归到哪个规范档，都影响后续检索。这些判断很少署名，也难以追溯，却是数字史料批判应当追问的一层。</p>
+            <p>新问题随之出现。检索界面的默认排序、分面筛选与推荐，塑造了问题意识，研究者倾向于研究搜得到的题目。数据库的覆盖不均，又让空白被误认为不存在。年轻研究者若只在一个库里做研究，很容易把该库的编纂偏向当作历史的轮廓。</p>
+            <p>保存与替代的争论由来已久。支持数字化的一方强调调阅量与原件的保护；谨慎的一方指出，影像不能替代原件提供的物质信息，纸张帘纹、墨的渗透、装帧方式、虫蛀与修补的痕迹，都只在原件上可见。版本鉴定在影像上只能做到一半，剩下的必须回库房。</p>
+            <p>史料批判的重心因此发生转移。过去是精读一份文书，逐字逐句地校；现在是面对一万份文书，先做统计再抽样精读。统计口径必须公开：哪些字段被抽取，错字如何计，重复件如何去重。因此，使用全文库做统计时，第一件事是交代语料的边界与来源，而不是急着报告比例。没有这层交代，远读的结论无法复核。</p>
+            <p>引用规范也需要更新。数字资源要注明库名、影像编号与访问日期，因为链接会失效、库会改版、影像会重新扫描。同一份档案在不同库中的编号可能不同，跨库引用应保留原藏机构的档号。这些细节看似繁琐，却是数字时代史料批判的基本功。</p>
+            <p>还有一层常被忽略：档案的开放与隐私。数字化让远程访问成为常态，也让涉及个人信息、民族与宗教的材料更容易被复制传播。库方的授权协议、原藏机构的阅览规则、被记录者的权益，三者常常不一致。研究者在下载之前，最好先弄清自己拿到的是哪一种授权。</p>
+            <p>长期保存是另一重隐忧。格式会过时，存储介质会损坏，机构会合并，项目会断资；十年前的专题库今天打不开，并非罕见。把数字化等同于永久保存，是常见的误解。真正的保存需要迁移计划、校验机制与元数据的持续维护，迁移一次，编目数据就可能丢一层；丢失往往在几年后才被发现。这些工作没有学术产出，却决定了材料能否留给下一代。</p>
+            <p>教学因此也要调整。学生需要的不只是检索技巧，还有对库的来历、底本与编纂意图的判断力。一门史料课的作业，不妨要求学生为同一条材料找出三个库的影像，比较其差异并说明取舍。做过这件事，才会明白检索框背后站着编辑者。</p>
+            <p>适用限度在于材料类型。印刷刻本经过训练的模型识别率已相当可观，敦煌写本、满文档案与徽州契约的识别仍不稳定；表格、地图与印章的自动化处理更弱。对物质性与空间关系的把握，数字影像始终隔了一层。</p>
+            <p>回到那三千条命中。可行的顺序是：先按版本归并，剔除翻刻与摘编；再按时间与地域分层；最后才做词频与共现。数字化并没有降低史料批判的门槛，它只是把门槛从找得到移到了分得清。</p>
+        </div>
+            <div class="post-footer">
+                <a href="../research.html">← 返回专题列表</a>
+            </div>
+            <div class="post-nav">
+                <a href="../research/oral-history-method.html">← 口述史方法再论：记忆、权力与档案</a>
+                <a href="../research/museum-narrative-design.html" style="text-align:right">博物馆叙事：空间如何讲历史 →</a>
+            </div>
+            <aside class="related">
+                <h2 class="related-title">相关阅读</h2>
+                <ul>
+                    <li><a href="../snippets/shutong-six-families.html">史通六家：刘知几的史体分类</a><span class="related-label">史料</span></li>
+                    <li><a href="../research/war-chronicle-compilation.html">战史编纂：唐丽战争如何被记录</a><span class="related-label">专题</span></li>
+                    <li><a href="../research/oral-history-method.html">口述史方法再论：记忆、权力与档案</a><span class="related-label">专题</span></li>
+                    <li><a href="../research/museum-narrative-design.html">博物馆叙事：空间如何讲历史</a><span class="related-label">专题</span></li>
+                </ul>
+            </aside><section class="refs"><h2 class="refs-title">参考出处</h2><ul class="refs-list"><li>《隋书·经籍志》</li><li>《四库全书总目·史部总叙》</li><li>张舜徽《中国文献学》</li><li>安妮·伯迪克等《数字人文》</li></ul><p class="refs-note">引用依通行点校本；卷次之外的页码从略。</p></section>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="wrapper">
+        <p>© 2026 循史漫记 · 读书笔记与史学随笔 · <a href="../tags.html">标签索引</a> · <a href="../subscribe.html">订阅</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
