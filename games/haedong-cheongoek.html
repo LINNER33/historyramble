@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海东千古 · 韩国古代史竞答</title>
+<style>
+/* 海东千古 · 韩国古代史竞答 — 水墨纸卷风 */
+:root {
+  --paper: #f7f1e3;
+  --paper2: #efe6d0;
+  --ink: #3b2f24;
+  --ink-soft: #7a6a55;
+  --cinnabar: #b03a2e;
+  --cheong: #3e6b6b;
+  --gold: #a8842c;
+  --line: #d8cdae;
+  --ok: #3e7a4e;
+  --bad: #b03a2e;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  background: var(--paper);
+  color: var(--ink);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(168,132,44,.06), transparent 30%),
+    radial-gradient(circle at 88% 92%, rgba(62,107,107,.07), transparent 32%);
+}
+#app { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+.lang-switch {
+  position: fixed; top: 14px; right: 16px; z-index: 10;
+  font-family: inherit; font-size: 13px; letter-spacing: 1px;
+  padding: 6px 14px; border-radius: 20px; cursor: pointer;
+  background: var(--cinnabar); color: #fdf9ef; border: none;
+  box-shadow: 0 2px 8px rgba(176,58,46,.25);
+}
+.hud-item i { font-style: normal; }
+.screen { display: none; animation: fadeIn .3s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
+
+/* 首页 */
+.masthead { text-align: center; margin: 18px 0 22px; }
+.seal {
+  width: 64px; height: 64px; margin: 0 auto 12px;
+  border: 3px solid var(--cinnabar); color: var(--cinnabar);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 700; letter-spacing: 2px;
+  transform: rotate(-4deg);
+  box-shadow: 2px 2px 0 rgba(176,58,46,.15);
+}
+.masthead h1 { font-size: 42px; letter-spacing: 10px; text-indent: 10px; }
+.masthead .sub { color: var(--ink-soft); margin-top: 8px; font-size: 14px; letter-spacing: 1px; }
+
+.panel {
+  background: #fdf9ef;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 4px 18px rgba(59,47,36,.08);
+}
+.panel.wide { max-width: 860px; margin: 0 auto; }
+.panel-title {
+  font-size: 18px; letter-spacing: 4px; text-align: center;
+  border-bottom: 2px solid var(--line); padding-bottom: 12px; margin-bottom: 16px;
+}
+.panel-title::before, .panel-title::after { content: "❖"; color: var(--gold); font-size: 12px; margin: 0 8px; }
+
+/* 模式卡片 */
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mode-card {
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 12px;
+  cursor: pointer;
+  display: flex; flex-direction: column; gap: 6px; align-items: center;
+  transition: all .18s;
+  font-family: inherit;
+}
+.mode-card:hover { border-color: var(--cinnabar); transform: translateY(-3px); box-shadow: 0 6px 14px rgba(176,58,46,.12); }
+.mode-name { font-size: 18px; letter-spacing: 3px; }
+.mode-desc { font-size: 12px; color: var(--ink-soft); }
+.mode-desc b { color: var(--cinnabar); }
+
+.filter-bar { margin: 18px 0 6px; display: flex; align-items: center; gap: 12px; justify-content: center; }
+.filter-label { font-size: 13px; color: var(--ink-soft); letter-spacing: 2px; }
+.diff-picker { display: flex; gap: 6px; }
+.diff-picker button {
+  padding: 5px 14px; border-radius: 20px; border: 1px solid var(--line);
+  background: transparent; cursor: pointer; font-family: inherit; font-size: 13px;
+}
+.diff-picker button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.home-links { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+.lnk {
+  background: none; border: none; color: var(--cheong); cursor: pointer;
+  font-family: inherit; font-size: 14px; letter-spacing: 1px;
+  border-bottom: 1px dashed var(--cheong); padding: 2px 0;
+}
+.total-line { text-align: center; margin-top: 14px; font-size: 12px; color: var(--ink-soft); }
+.total-line b { color: var(--cinnabar); }
+
+/* 分类选择 */
+.cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cat-cell {
+  background: var(--paper2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 14px; cursor: pointer; text-align: center; font-family: inherit;
+  transition: all .18s;
+}
+.cat-cell:hover { border-color: var(--gold); }
+.cat-cell .c-name { font-size: 16px; letter-spacing: 2px; }
+.cat-cell .c-info { font-size: 12px; color: var(--ink-soft); margin-top: 4px; display: block; }
+
+/* 答题页 */
+.quiz-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.quit { background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; color: var(--ink-soft); cursor: pointer; font-family: inherit; font-size: 13px; }
+.hud { display: flex; gap: 14px; align-items: center; font-size: 13px; color: var(--ink-soft); flex-wrap: wrap; }
+.hud b { color: var(--ink); }
+.hud-item.lives b { color: var(--cinnabar); letter-spacing: 2px; }
+
+.timer-wrap { margin: 12px 0 0; height: 22px; background: var(--paper2); border-radius: 11px; position: relative; overflow: hidden; border: 1px solid var(--line); }
+.timer-bar { height: 100%; width: 100%; background: linear-gradient(90deg, var(--cheong), #6c9a8f); transition: width .25s linear; }
+.timer-bar.danger { background: linear-gradient(90deg, var(--cinnabar), #d9534f); }
+.timer-num { position: absolute; right: 8px; top: 2px; font-size: 12px; color: var(--ink); font-weight: 700; }
+
+.quiz-card {
+  margin-top: 14px; background: #fdf9ef; border: 1px solid var(--line);
+  border-radius: 12px; padding: 22px; box-shadow: 0 4px 18px rgba(59,47,36,.08);
+}
+.q-meta { display: flex; gap: 10px; align-items: center; }
+.q-cat { font-size: 12px; color: var(--cheong); border: 1px solid var(--cheong); border-radius: 4px; padding: 2px 8px; letter-spacing: 1px; }
+.q-diff { font-size: 12px; color: var(--gold); letter-spacing: 1px; }
+.q-text { font-size: 21px; line-height: 1.6; margin: 16px 0 20px; }
+
+.options { display: grid; gap: 10px; }
+.opt {
+  text-align: left; font-family: inherit; font-size: 15.5px; line-height: 1.5;
+  background: var(--paper2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 13px 14px 13px 44px; cursor: pointer; position: relative;
+  transition: all .15s;
+}
+.opt::before {
+  content: attr(data-key); position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--ink-soft);
+  display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--ink-soft);
+}
+.opt:hover:not(.locked) { border-color: var(--cheong); transform: translateX(4px); }
+.opt.correct { background: #e3efe0; border-color: var(--ok); font-weight: 700; }
+.opt.correct::before { content: "✓"; border-color: var(--ok); color: var(--ok); background: #fff; }
+.opt.wrong { background: #f5e2df; border-color: var(--bad); }
+.opt.wrong::before { content: "✕"; border-color: var(--bad); color: var(--bad); background: #fff; }
+.opt.locked { cursor: default; opacity: .92; }
+.opt.dimmed { opacity: .35; pointer-events: none; }
+
+.lifelines { display: flex; gap: 8px; margin-top: 16px; }
+.lifelines button {
+  font-family: inherit; font-size: 13px; padding: 6px 14px; border-radius: 20px;
+  border: 1px dashed var(--gold); background: transparent; color: var(--gold);
+  cursor: pointer; letter-spacing: 1px;
+}
+.lifelines button:disabled { opacity: .35; cursor: not-allowed; border-color: var(--line); color: var(--ink-soft); }
+.lifelines button.used { text-decoration: line-through; }
+
+.explain { display: none; margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.explain.show { display: block; animation: fadeIn .25s; }
+#verdict { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+#verdict.ok { color: var(--ok); }
+#verdict.bad { color: var(--bad); }
+.exp-text { font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+.btn {
+  font-family: inherit; font-size: 15px; letter-spacing: 2px; cursor: pointer;
+  background: var(--cinnabar); color: #fdf9ef; border: none; border-radius: 8px;
+  padding: 11px 26px; margin-top: 14px; transition: all .15s;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.ghost:hover { border-color: var(--ink); }
+.btn.danger { background: transparent; color: var(--bad); border: 1px solid var(--bad); }
+.btn.back { margin-top: 18px; }
+#btnNext { display: block; margin-left: auto; }
+
+.kbd-tip { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 10px; }
+
+/* 结算 */
+.result-panel { text-align: center; max-width: 460px; margin: 40px auto 0; }
+.grade {
+  width: 92px; height: 92px; margin: 6px auto 14px; border-radius: 50%;
+  border: 4px double var(--gold); color: var(--gold); font-size: 46px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  animation: pop .5s cubic-bezier(.2,1.6,.4,1);
+}
+@keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); } }
+.res-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 14px; }
+.res-grid .cell { background: var(--paper2); border-radius: 8px; padding: 12px 6px; }
+.res-grid .cell b { display: block; font-size: 22px; }
+.res-grid .cell span { font-size: 12px; color: var(--ink-soft); }
+.record-flag { color: var(--gold); font-weight: 700; margin-top: 12px; min-height: 20px; }
+.res-btns { display: flex; gap: 10px; justify-content: center; }
+
+/* 浏览 / 列表 */
+#searchInput {
+  width: 100%; padding: 10px 14px; font-family: inherit; font-size: 14px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fdf9ef; margin-bottom: 14px;
+}
+.brow-cat { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
+.brow-cat > .b-head {
+  display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+  background: var(--paper2); padding: 12px 14px; font-size: 15px; letter-spacing: 2px;
+}
+.b-head .arrow { transition: transform .2s; color: var(--ink-soft); }
+.brow-cat.open .arrow { transform: rotate(90deg); }
+.b-body { display: none; padding: 6px 14px 10px; }
+.brow-cat.open .b-body { display: block; }
+.brow-q { border-bottom: 1px dashed var(--line); padding: 10px 2px; font-size: 13.5px; }
+.brow-q:last-child { border-bottom: none; }
+.brow-q .bt { font-weight: 700; }
+.brow-q .ba { color: var(--ok); font-weight: 700; }
+.brow-q .be { color: var(--ink-soft); font-size: 12.5px; display: block; margin-top: 3px; }
+
+/* 排行榜 */
+.board-row { display: flex; align-items: center; gap: 12px; padding: 10px 8px; border-bottom: 1px dashed var(--line); font-size: 14px; }
+.board-row .rank { width: 30px; text-align: center; font-weight: 700; color: var(--gold); }
+.board-row .bm { flex: 1; }
+.board-row .bs { font-weight: 700; }
+.board-row .bd { font-size: 12px; color: var(--ink-soft); }
+.board-modes { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.board-modes button { padding: 4px 12px; border-radius: 16px; border: 1px solid var(--line); background: none; font-family: inherit; cursor: pointer; font-size: 13px; }
+.board-modes button.on { background: var(--ink); color: var(--paper); }
+.empty-tip { text-align: center; color: var(--ink-soft); font-size: 13px; padding: 26px 0; }
+
+/* 战绩 */
+.stat-sum { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 16px; text-align: center; }
+.stat-sum .cell { background: var(--paper2); border-radius: 8px; padding: 12px 6px; }
+.stat-sum b { display: block; font-size: 20px; }
+.stat-sum span { font-size: 12px; color: var(--ink-soft); }
+.stat-cat { margin-bottom: 10px; }
+.stat-cat .sc-name { font-size: 14px; display: flex; justify-content: space-between; }
+.stat-cat .sc-name span { color: var(--ink-soft); font-size: 12px; }
+.sc-bar { height: 10px; background: var(--paper2); border-radius: 5px; margin-top: 5px; overflow: hidden; }
+.sc-bar i { display: block; height: 100%; background: var(--cheong); }
+.sc-bar.acc i { background: var(--gold); }
+
+/* 设置 */
+.set-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px; border-bottom: 1px dashed var(--line); }
+.toggle {
+  width: 52px; height: 26px; border-radius: 13px; border: 1px solid var(--line);
+  background: var(--paper2); cursor: pointer; position: relative; font-family: inherit;
+}
+.toggle::after {
+  content: ""; position: absolute; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--ink-soft); top: 2px; left: 3px; transition: all .18s;
+}
+.toggle.on { background: var(--cheong); border-color: var(--cheong); }
+.toggle.on::after { left: 27px; background: #fdf9ef; }
+#setSecs { font-family: inherit; font-size: 14px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fdf9ef; }
+
+@media (max-width: 620px) {
+  .modes { grid-template-columns: 1fr; }
+  .cat-grid { grid-template-columns: 1fr; }
+  .masthead h1 { font-size: 32px; letter-spacing: 6px; }
+  .q-text { font-size: 18px; }
+  .stat-sum { grid-template-columns: repeat(2,1fr); }
+  .res-grid { grid-template-columns: repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+<button class="lang-switch" id="btnLang">한국어</button>
+<div id="app">
+  <!-- 首页 -->
+  <section id="scr-home" class="screen active">
+    <header class="masthead">
+      <div class="seal">海東</div>
+      <h1>海东千古</h1>
+      <p class="sub">韩国古代史知识竞答 · 古朝鲜 三韩 高句丽 百济 新罗 伽倻 渤海 夫余</p>
+    </header>
+    <div class="panel mode-panel">
+      <h2 class="panel-title">选择模式</h2>
+      <div class="modes">
+        <button class="mode-card" data-mode="quick">
+          <span class="mode-name">快问快答</span>
+          <span class="mode-desc">10 题 · 经典挑战</span>
+        </button>
+        <button class="mode-card" data-mode="survival">
+          <span class="mode-name">无尽求生</span>
+          <span class="mode-desc">3 条命 · 战至倒下</span>
+        </button>
+        <button class="mode-card" data-mode="category">
+          <span class="mode-name">分类专练</span>
+          <span class="mode-desc">按板块 · 逐个击破</span>
+        </button>
+        <button class="mode-card" data-mode="wrong">
+          <span class="mode-name">错题重练</span>
+          <span class="mode-desc">温故知新 <b id="wrongCount"></b></span>
+        </button>
+      </div>
+      <div class="filter-bar">
+        <span class="filter-label">难度</span>
+        <div class="diff-picker" id="diffPicker">
+          <button data-diff="0" class="on">混合</button>
+          <button data-diff="1">简单</button>
+          <button data-diff="2">普通</button>
+          <button data-diff="3">困难</button>
+        </div>
+      </div>
+      <div class="home-links">
+        <button class="lnk" data-nav="browse">题库浏览</button>
+        <button class="lnk" data-nav="board">排行榜</button>
+        <button class="lnk" data-nav="stats">我的战绩</button>
+        <button class="lnk" data-nav="settings">设置</button>
+      </div>
+      <p class="total-line">题库共 <b id="qTotal">300</b> 题 · 数据保存在本机浏览器</p>
+    </div>
+  </section>
+
+  <!-- 分类选择 -->
+  <section id="scr-cat" class="screen">
+    <div class="panel">
+      <h2 class="panel-title">选择板块</h2>
+      <div class="cat-grid" id="catGrid"></div>
+      <button class="btn ghost back" data-nav="home">← 返回</button>
+    </div>
+  </section>
+
+  <!-- 答题 -->
+  <section id="scr-quiz" class="screen">
+    <div class="quiz-top">
+      <button class="quit" id="btnQuit">✕ 退出</button>
+      <div class="hud">
+        <span id="hudMode">快问快答</span>
+        <span class="hud-item"><i id="lblProg">进度</i> <b id="hudProg">1/10</b></span>
+        <span class="hud-item"><i id="lblScore">得分</i> <b id="hudScore">0</b></span>
+        <span class="hud-item"><i id="lblStreak">连击</i> <b id="hudStreak">0</b></span>
+        <span class="hud-item lives" id="hudLives"></span>
+      </div>
+    </div>
+    <div class="timer-wrap" id="timerWrap">
+      <div class="timer-bar" id="timerBar"></div>
+      <span class="timer-num" id="timerNum">20</span>
+    </div>
+    <div class="quiz-card">
+      <div class="q-meta">
+        <span class="q-cat" id="qCat">古朝鲜</span>
+        <span class="q-diff" id="qDiff">普通</span>
+      </div>
+      <h2 class="q-text" id="qText">……</h2>
+      <div class="options" id="optBox"></div>
+      <div class="lifelines">
+        <button id="llHalf" title="排除两个错误选项">½ 五五开</button>
+        <button id="llSkip" title="跳过本题不计分">↷ 跳过</button>
+        <button id="llTime" title="本题加 10 秒">＋10 秒</button>
+      </div>
+      <div class="explain" id="explainBox">
+        <p id="verdict"></p>
+        <p class="exp-text" id="expText"></p>
+        <button class="btn" id="btnNext">下一题 →</button>
+      </div>
+    </div>
+    <p class="kbd-tip">键盘：1-4 选择答案 · 回车 下一题</p>
+  </section>
+
+  <!-- 结算 -->
+  <section id="scr-result" class="screen">
+    <div class="panel result-panel">
+      <div class="grade" id="grade">S</div>
+      <h2 id="resTitle">挑战完成</h2>
+      <div class="res-grid" id="resGrid"></div>
+      <p class="record-flag" id="recordFlag"></p>
+      <div class="res-btns">
+        <button class="btn" id="btnAgain">再来一局</button>
+        <button class="btn ghost" data-nav="home">回首页</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 题库浏览 -->
+  <section id="scr-browse" class="screen">
+    <div class="panel wide">
+      <h2 class="panel-title">题库浏览</h2>
+      <input type="search" id="searchInput" placeholder="搜索题目关键词……">
+      <div id="browseList"></div>
+      <button class="btn ghost back" data-nav="home">← 返回</button>
+    </div>
+  </section>
+
+  <!-- 排行榜 -->
+  <section id="scr-board" class="screen">
+    <div class="panel">
+      <h2 class="panel-title">排行榜</h2>
+      <div id="boardList"></div>
+      <button class="btn ghost back" data-nav="home">← 返回</button>
+    </div>
+  </section>
+
+  <!-- 战绩统计 -->
+  <section id="scr-stats" class="screen">
+    <div class="panel wide">
+      <h2 class="panel-title">我的战绩</h2>
+      <div class="stat-sum" id="statSum"></div>
+      <div id="statCats"></div>
+      <button class="btn danger" id="btnResetStats">清空战绩</button>
+      <button class="btn ghost back" data-nav="home">← 返回</button>
+    </div>
+  </section>
+
+  <!-- 设置 -->
+  <section id="scr-settings" class="screen">
+    <div class="panel">
+      <h2 class="panel-title">设置</h2>
+      <div class="set-row"><label>音效</label><button class="toggle" id="setSound"></button></div>
+      <div class="set-row"><label>答题计时</label><button class="toggle" id="setTimer"></button></div>
+      <div class="set-row"><label>每题秒数</label><select id="setSecs"><option>10</option><option selected>20</option><option>30</option></select></div>
+      <button class="btn danger" id="btnClearAll">清空错题本</button>
+      <button class="btn ghost back" data-nav="home">← 返回</button>
+    </div>
+  </section>
+</div>
+<script>
+// 题库 A：古朝鲜(30) 三韩(25) 扶余与高句丽(55)
+// 格式："难度|题干|正确答案|错1|错2|错3|解析"
+window.QB_A = {
+"古朝鲜": [
+"1|檀君神话最早见于哪部史书？|《三国遗事》|《三国史记》|《高丽史》|《朝鲜王朝实录》|高丽僧一然在《三国遗事》中首次记录檀君建国神话。",
+"1|檀君的父亲是谁？|桓雄|桓因|解慕漱|朱蒙|桓因之孙桓雄下凡，与熊女所生即檀君王俭。",
+"2|神话中熊变成人，吃了什么并在山洞里待了多少天？|艾草和大蒜，100天|大蒜和洋葱，21天|艾草和生姜，1000天|大米和大蒜，7天|桓雄给熊艾草和大蒜，避光百日化为人身。",
+"1|传说中檀君建立的都城是？|王俭城|国内城|金城|慰礼城|王俭城即今平壤一带。",
+"2|桓雄降世的神檀树所在的山是？|太白山|白头山|汉拿山|金刚山|《三国遗事》记太白山（一般认为是妙香山）。",
+"1|韩国纪念檀君建国的节日是？|开天节|制宪节|光复节|三一节|阴历10月3日开天节，相传为檀君即位之日。",
+"1|箕子是从哪个王朝来到古朝鲜的？|商（殷）|周|秦|汉|殷贵族箕子，周武王灭商后东走朝鲜。",
+"2|记录箕子「走之朝鲜」的中国史书是？|《史记》|《左传》|《战国策》|《竹书纪年》|见《史记·宋微子世家》。",
+"2|箕子朝鲜最后一位王是？|准王|右渠王|卫满|箕子|准王被卫满夺位后逃往马韩，自称韩王。",
+"1|卫满是来自哪一国的人？|燕|齐|赵|秦|燕王卢绾叛汉失败后，卫满随之东渡浿水。",
+"2|卫满朝鲜建立的年份是？|公元前194年|公元前108年|公元前37年|公元前18年|卫满率千余人东渡，夺古朝鲜自立。",
+"2|卫满朝鲜的都城是？|王险城|纥升骨城|慰礼城|长安城|王险城在今平壤。",
+"1|卫满朝鲜末代王是？|右渠王|准王|卫满|卢绾|右渠王因阻隔邻国朝汉引来汉武帝征伐。",
+"1|汉武帝灭卫满朝鲜的年份是？|公元前108年|公元前195年|公元前109年|公元313年|前109年发兵，前108年灭之。",
+"2|下列哪一项不属于汉武帝设立的「汉四郡」？|带方郡|乐浪郡|玄菟郡|真番郡|带方郡是204年公孙康分乐浪南部而设。",
+"2|汉四郡中设于平壤附近、存在最久的是？|乐浪郡|临屯郡|真番郡|玄菟郡|乐浪郡直到313年才被高句丽攻占。",
+"3|公元前82年被并入乐浪、玄菟的是哪两郡？|临屯、真番|乐浪、带方|玄菟、真番|临屯、带方|汉四郡后整合为两郡。",
+"2|率军灭卫满朝鲜的两位汉将是？|杨仆、荀彘|卫青、霍去病|李广、程不识|陈汤、甘延寿|楼船将军杨仆、左将军荀彘分海陆进攻。",
+"3|杀死右渠王降汉的朝鲜臣下是？|尼溪相参|王险令|韩阴|长降|见《史记·朝鲜列传》。",
+"2|《汉书·地理志》记载的古朝鲜法律称为？|犯禁八条|十二律|约法三章|唐律|相杀偿死，相伤以谷偿，盗者没为奴婢。",
+"3|「朝鲜」这一名称最早见于哪部中国文献？|《山海经》|《诗经》|《尚书》|《左传》|《山海经·海内经》：「东海之内，北海之隅，有国名曰朝鲜」。",
+"1|准王失国后逃到何处自称韩王？|马韩|辰韩|弁韩|扶余|准王「居海上，为韩王」。",
+"3|卫满与汉朝约定「外臣」地位，需承担什么义务？|保卫塞外蛮夷不侵扰汉朝边塞|每年进贡千金|送质子入汉|开放关市|见《史记·朝鲜列传》。",
+"2|箕子向周武王陈述的治国大法是？|《洪范》|《禹贡》|《吕刑》|《周礼》|见《尚书·洪范》。",
+"2|古朝鲜代表性的青铜武器是？|细形铜剑|环头大刀|铁戟|复合弓|由辽宁式琵琶形铜剑演变为细形铜剑。",
+"3|古朝鲜及辽东地区代表性的青铜镜是？|多钮细纹镜|规矩纹镜|海兽葡萄镜|昭明镜|多钮细纹镜是朝鲜式青铜器的代表。",
+"1|古朝鲜时期流行、用巨大石块搭建的墓葬是？|支石墓|瓮棺墓|砖室墓|封土石室墓|北部以桌式（北方式）支石墓为主。",
+"2|313年攻占乐浪郡的是？|高句丽美川王|百济近肖古王|新罗真兴王|靺鞨|汉四郡在朝鲜半岛的统治至此结束。"
+],
+"三韩": [
+"1|「三韩」指的是？|马韩、辰韩、弁韩|高句丽、百济、新罗|扶余、沃沮、东濊|前后百济、新罗|三韩位于朝鲜半岛南部。",
+"2|记录三韩最详细的文献是？|《三国志·魏书·东夷传》|《隋书》|《旧唐书》|《明史》|陈寿《三国志》东夷传详载三韩风俗。",
+"2|马韩共有多少个国家？|54国|12国|70国|78国|马韩为三韩中最大联盟。",
+"2|辰韩共有多少个国家？|12国|54国|36国|78国|辰韩十二国，新罗前身斯卢国即其一。",
+"2|弁韩共有多少个国家？|12国|54国|36国|68国|弁韩十二国后来发展为伽倻。",
+"3|三韩国家总数是？|78国|66国|54国|100国|54+12+12=78。",
+"1|三韩中面积最大、国家最多的是？|马韩|辰韩|弁韩|沃沮|马韩位于半岛西部。",
+"3|马韩联盟的首领称为？|辰王|臣智|邑借|加耶|《三国志》：「马韩最大，共立其种为辰王」。",
+"3|辰王居住的都邑是？|目支国|王险城|金城|慰礼城|「都目支国」。",
+"2|辰韩的别称是？|秦韩|倭韩|燕韩|齐韩|秦亡人避役来韩，故名秦韩。",
+"2|辰韩之名与哪国遗民有关？|秦|燕|齐|楚|「秦亡人，避役来适韩国」。",
+"3|三韩基层首领中，大者自名为？|臣智|辰王|苏途|大加|其次为邑借。",
+"2|三韩祭天神、立大木悬铃鼓的场所叫？|苏涂|神檀树|瞻星台|社稷|「立大木，悬铃鼓，事鬼神」。",
+"2|马韩五月播种后、十月农事结束后举行的活动是？|祭鬼神，群聚歌舞饮酒|科举考试|跑马比赛|摔跤大会|昼夜无休，谓之舞天。",
+"2|《三国志》称「国出铁，韩、濊、倭皆从取之」的是？|辰韩|马韩|弁韩|沃沮|三韩地区产铁丰富，远销濊与倭。",
+"2|马韩人典型的墓葬形式是？|瓮棺墓|支石墓|砖室墓|石室封土墓|马韩流行以大瓮为棺的瓮棺葬。",
+"1|辰韩十二国中后来发展为新罗的是？|斯卢国|伯济国|驾洛国|目支国|斯卢（斯罗）即新罗前身。",
+"1|弁韩十二国后来发展为？|伽倻|百济|高句丽|东濊|弁韩故地形成六伽倻。",
+"1|马韩故地最终被谁统一？|百济|新罗|伽倻|高句丽|4世纪百济统一马韩。",
+"1|三韩位于朝鲜半岛的哪一部分？|南部|北部|西部|东部|大同江以南。",
+"3|《三国志》称弁韩与辰韩杂居，但哪方面有差异？|祭祀鬼神|语言|衣服|居住|「语言法俗相似，祠祭鬼神有异」。",
+"2|《三国志》记载马韩没有的是什么？|牢狱|铁器|农业|村落|「无牢狱，有罪诸加评议」。",
+"2|三韩中土地宜五谷、产桑蚕缣布的是？|辰韩|马韩|弁韩|沃沮|《三国志》记辰韩「宜五谷，有桑，作缣布」。",
+"1|三韩中位置最靠东海岸的是？|辰韩|马韩|弁韩|东濊|辰韩在洛东江东侧，濒临日本海方向。",
+"2|弁韩、辰韩人用铁与何国交易最多？|倭|秦|楚|匈奴|铁器经海路输往日本列岛。"
+],
+"扶余与高句丽": [
+"1|扶余位于今天的哪个流域？|松花江|大同江|汉江|洛东江|扶余在今中国吉林省中部。",
+"2|《后汉书》记载的扶余始祖神是？|东明|朱蒙|温祚|赫居世|东明传说后为高句丽继承。",
+"2|扶余正月祭天、连日饮酒歌舞的盛会叫？|迎鼓|八关会|燃灯会|苏涂|「国中大会，连日饮食歌舞，名曰迎鼓」。",
+"3|扶余最终亡于哪一年？|494年|475年|313年|668年|扶余王被勿吉驱逐，投奔高句丽，扶余灭亡。",
+"2|朱蒙的养父金蛙王是哪国国王？|扶余|高句丽|沃沮|东濊|金蛙王抚养河伯女柳花之子朱蒙。",
+"1|高句丽建国于哪一年？|公元前37年|公元前108年|公元前57年|公元前18年|朱蒙于前37年建国。",
+"1|高句丽始祖王是？|朱蒙（东明王）|温祚王|朴赫居世|首露王|又称邹牟王、东明圣王。",
+"2|高句丽最初的都城是？|纥升骨城|国内城|长安城|王险城|今辽宁桓仁五女山城。",
+"3|纥升骨城位于今天的哪里？|辽宁桓仁|吉林集安|平壤|首尔|五女山城即其遗址。",
+"2|公元3年迁都国内城（今集安）的王是？|琉璃明王|大武神王|长寿王|广开土王|琉璃明王名类利，朱蒙之子。",
+"2|高句丽迁都平壤（长安城）的年份是？|427年|414年|475年|313年|长寿王迁都，推行南进政策。",
+"1|朱蒙的生母是？|柳花（河伯女）|召西奴|许黄玉|阏英|柳花被太阳照射而孕朱蒙。",
+"2|高句丽早期五部中王族所属的是？|桂娄部（内部）|消奴部|顺奴部|绝奴部|五部为桂娄、绝奴、顺奴、灌奴、消奴。",
+"2|公元20年攻扶余、杀带素王的王是？|大武神王|琉璃明王|太祖大王|东川王|大武神王名无恤。",
+"2|作四言汉诗《黄鸟歌》的王是？|琉璃明王|大武神王|广开土王|长寿王|《黄鸟歌》是高句丽现存最早的诗歌。",
+"2|246年攻破丸都山城的魏国将领是？|毌丘俭|司马懿|公孙康|曹操|毌丘俭纪功碑清末在集安出土。",
+"2|毌丘俭纪功碑出土于今天的哪里？|集安|平壤|桓仁|首尔|碑记正始年间攻高句丽之功。",
+"3|371年攻破平壤、使故国原王战死的百济王是？|近仇首王|近肖古王|枕流王|盖卤王|故国原王是唯一战死沙场的高句丽王。",
+"2|高句丽唯一战死沙场的王是？|故国原王|东川王|美川王|荣留王|371年死于百济之手。",
+"1|372年派僧顺道送佛像佛经到高句丽的是？|前秦苻坚|东晋孝武帝|北魏道武帝|隋文帝|佛教经中国正式传入高句丽。",
+"2|372年设立太学的高句丽王是？|小兽林王|故国原王|广开土王|长寿王|传授儒家经典与汉学。",
+"2|高句丽建立的第一座佛寺是？|省门寺|金刚寺|皇龙寺|定林寺|375年建省门寺，以顺道居之。",
+"3|375年为僧阿道所建的高句丽佛寺是？|伊弗兰寺|省门寺|皇龙寺|兴轮寺|与省门寺同年建立。",
+"2|好太王碑立于哪一年？|414年|396年|413年|427年|长寿王为父广开土王所立，在集安。",
+"1|好太王碑主要记载什么？|广开土王的功绩|长寿王迁都|佛教传入|隋唐战争|碑文约1700余字，涉及高句丽建国与征伐。",
+"2|好太王碑记载396年高句丽攻破的百济都城是？|汉城|熊津|泗沚|金城|攻取五十八城，逼百济王盟誓。",
+"2|400年广开土王援助谁击退倭军？|新罗|百济|伽倻|扶余|碑文记「救新罗」。",
+"2|475年攻破百济汉城、杀盖卤王的王是？|长寿王|广开土王|文咨明王|安藏王|百济被迫迁都熊津。",
+"1|高句丽末期掌握大权的「大莫离支」是？|渊盖苏文|乙支文德|乙巴素|温达|渊盖苏文642年发动政变。",
+"2|渊盖苏文政变中弑杀的王是？|荣留王|宝藏王|婴阳王|平原王|随后立宝藏王为傀儡。",
+"1|高句丽末代王是？|宝藏王|荣留王|婴阳王|长寿王|668年降唐，高句丽灭亡。",
+"1|高句丽灭亡于哪一年？|668年|660年|663年|676年|唐与新罗联军攻陷平壤。",
+"2|高句丽从建国到灭亡大约多少年？|705年|500年|600年|1000年|前37年至668年，共28代王。",
+"2|668年率唐军最终攻灭高句丽的主将是？|李勣|苏定方|薛仁贵|刘仁轨|李勣围平壤月余，宝藏王出降。",
+"1|612年萨水大捷的高句丽名将是？|乙支文德|渊盖苏文|乙巴素|温达|隋军30余万渡辽，生还者极少。",
+"2|612年隋炀帝征高句丽号称的大军规模是？|约113万|50万|200万|10万|据《隋书》记载号称一百一十三万。",
+"2|萨水是今天的哪条江？|清川江|大同江|汉江|洛东江|乙支文德在萨水大败隋军。",
+"2|645年唐太宗亲征久攻不下的城是？|安市城|辽东城|白岩城|乌骨城|唐军围攻两月不下，被迫撤军。",
+"3|666年渊盖苏文死后降唐的儿子是？|泉男生|泉男建|泉男产|渊净土|诸子内讧，唐趁势进攻。",
+"2|被称为「东方金字塔」的高句丽王陵是？|将军坟|太王陵|天马冢|武宁王陵|将军坟在集安，七级阶梯石筑。",
+"2|集安的舞踊冢、角抵冢属于什么类型遗迹？|壁画古坟|佛寺|山城|宫殿|壁画描绘舞蹈、摔跤等生活场景。",
+"1|高句丽壁画中的「四神」是？|青龙、白虎、朱雀、玄武|麒麟、凤凰、龟、龙|貔貅、白泽、天马、青鸟|日、月、星、云|后期古坟以四神图为主要题材。",
+"2|平壤近郊以精美四神图著称的高句丽古坟是？|江西大墓|舞踊冢|双楹冢|角抵冢|江西大墓的中室四壁绘四神。",
+"3|黄海道安岳3号坟的墓主是？|冬寿|广开土王|长寿王|美川王|冬寿是从前燕亡命高句丽的人物，墓建于357年。",
+"2|高句丽城郭的特点是？|平地城与山城相结合|全是平地土城|只筑山城|不筑城|战时避入山城，平时居平地城。",
+"2|高句丽的婚俗是？|男子住进女家屋后的「婿屋」|男子娶入男家|夫妻居住在男方父母家|婚后分居|「女家作小屋于屋后，名婿屋」。",
+"3|高句丽后期最高官职是？|大对卢|太学|褥萨|先人|「大对卢」总领国政。",
+"3|高句丽地方城主的官名是？|褥萨|对卢|皂衣|先人|地方设城，置褥萨。",
+"3|《三国史记》记载19岁被故国川王拜为国相的是？|乙巴素|乙支文德|明临答夫|温达|「年虽少，可与谋国事」。",
+"2|「愚温达」传说中，温达最终成为什么？|骑马将军|高僧|宰相|唐朝将军|平原王时武将，后战死。",
+"2|温达娶的公主是？|平冈公主|善花公主|乐浪公主|昭明公主|平冈公主主动下嫁温达。",
+"2|高句丽的「扃堂」是做什么的地方？|贵族子弟读书|拜佛|交易|监禁|《旧唐书》：「子弟读书，习射于扃堂」。",
+"2|698年高句丽遗民参与建立的政权是？|渤海|后高句丽|后百济|高丽|大祚荣建渤海，含大量高句丽遗民。",
+"2|高句丽灭亡后唐在其故地设置的机构是？|安东都护府|熊津都督府|鸡林都督府|安西都护府|初期治所设于平壤，后迁辽东。",
+"3|高句丽语一般被认为与哪一族语言相近？|扶余语|新罗语|汉语|突厥语|同属扶余语系，与三韩语言不同。",
+"3|1979年忠州出土、记录高句丽与新罗关系的石碑是？|中原高句丽碑|好太王碑|毌丘俭碑|北汉山碑|碑文记高句丽王与新罗王盟誓之事。",
+"1|广开土王的名讳是？|谈德|巨连|无恤|类利|谈德，谥号国冈上广开土境平安好太王。",
+"2|高句丽人的名字中，唐朝为避李渊讳而改姓的是？|渊盖苏文改姓泉|乙支文德改姓李|温达改姓平|朱蒙改姓高|唐文献中作「泉盖苏文」。",
+"2|好太王碑发现于今天的哪个城市？|集安|平壤|桓仁|首尔|碑在集安东，高约6.4米。",
+"2|高句丽的建国神话中，朱蒙因善于什么而被带素王猜忌？|射箭|骑马|游泳|辩论|「射矢百发百中」。",
+"3|《三国史记》记载，高句丽故国川王时期实施的救济政策是？|设立赈济粮仓|发放铁农具|减免兵役|开凿运河|194年禁民间私自酿酒，以粮救荒。"
+]
+};
+</script>
+<script>
+// 题库 B：百济(40) 新罗(50)
+// 格式："难度|题干|正确答案|错1|错2|错3|解析"
+window.QB_B = {
+"百济": [
+"1|百济建国于哪一年？|公元前18年|公元前57年|公元前37年|公元前108年|温祚王在汉山建慰礼城。",
+"1|百济的始祖王是？|温祚王|朱蒙|朴赫居世|首露王|《三国史记》记温祚为朱蒙之子。",
+"2|百济最初的都城是？|慰礼城（汉城）|熊津|泗沚|王险城|汉城时期约持续近五百年。",
+"1|按《三国史记》，百济始祖温祚的父亲是？|朱蒙|金蛙王|东明王臣|带素王|温祚与沸流同为朱蒙之子。",
+"3|温祚王的生母是？|召西奴|柳花|阏英|许黄玉|召西奴为朱蒙在扶余时所娶。",
+"2|《三国遗事》记载，温祚的兄长沸流前往哪里？|弥邹忽（仁川）|熊津|泗沚|辽东|沸流在弥邹忽立国失败而死。",
+"1|百济王族的姓氏是？|扶余氏|高氏|金氏|朴氏|以始祖出自扶余王族而姓扶余。",
+"1|百济脱胎于三韩中的哪一支？|马韩|辰韩|弁韩|东濊|百济以马韩伯济国为基础发展壮大。",
+"2|百济都城变迁的正确顺序是？|汉城→熊津→泗沚|熊津→汉城→泗沚|泗沚→汉城→熊津|汉城→泗沚→熊津|475年汉城失陷后南迁。",
+"2|475年迁都熊津（今公州）的百济王是？|文周王|盖卤王|圣王|武宁王|高句丽攻破汉城后百济南迁。",
+"2|538年迁都泗沚（今扶余）的百济王是？|圣王|文周王|法王|义慈王|圣王时期泗沚成为最后的都城。",
+"2|384年佛教传入百济时在位的王是？|枕流王|近肖古王|近仇首王|阿莘王|枕流王遣使迎东晋僧摩罗难陀。",
+"2|把佛教传入百济的僧人是谁？|摩罗难陀|顺道|阿道|谦益|从东晋来的胡僧，次年建佛寺。",
+"3|近肖古王时开始撰写百济史书《书记》的博士是？|高兴|王仁|阿直岐|黑齿常之|「始有书记」自此百济有史。",
+"2|百济最早的史书是？|《书记》|《百济本记》|《三国史记》|《书记集》|近肖古王时博士高兴所撰。",
+"1|百济博士王仁带到日本的两部书是？|《论语》和《千字文》|《诗经》和《易经》|《史记》和《汉书》|《孝经》和《尔雅》|日本儒学相传由此开始。",
+"3|百济赠给倭、今藏于日本石上神宫的宝刀是？|七支刀|三尺剑|八角镜|铜印|刀身两侧分出三支枝刃。",
+"3|相传赠送七支刀的百济王是？|近肖古王|枕流王|盖卤王|武宁王|约在369年前后，见于刀身铭文与《日本书纪》。",
+"2|灭马韩、将百济推向鼎盛的王是？|近肖古王|温祚王|毗有王|东城王|346-375年在位，史称海东强国。",
+"1|475年汉城陷落时被高句丽所杀的百济王是？|盖卤王|文周王|圣王|武宁王|长寿王攻破汉城，百济几乎亡国。",
+"2|554年百济圣王战死的地方是？|管山城|熊津城|泗沚城|白江口|圣王攻新罗，中伏战死。",
+"2|551年新罗与百济联军夺取的汉江流域原属哪国？|高句丽|伽倻|马韩|倭|联军击败高句丽夺得汉江上游。",
+"3|新罗背弃盟约独占汉江流域是在哪一年？|553年|551年|554年|475年|新罗设新州，罗济同盟破裂。",
+"2|扶余定林寺址五层石塔塔身上刻有什么铭文？|「大唐平百济国」铭|「好太王」铭|「重修」铭|「泗沚」铭|唐军灭百济后刻石记功。",
+"2|益山弥勒寺址石塔的形制特点是？|东西两座并列|九层木塔|七层砖塔|仅存基座|百济现存最大石塔遗迹。",
+"2|益山弥勒寺相传由哪位百济王创建？|武王|圣王|法王|义慈王|武王时期益山是重要王城。",
+"3|599年下令断杀生的百济王是？|法王|武王|威德王|惠王|法王崇佛，禁杀生。",
+"2|百济的最高官职是？|上佐平|大等|大对卢|大莫离支|佐平总掌国政，上佐平为其首。",
+"3|百济中央行政机构共分多少部司？|22部司|16部司|9部司|6部司|6世纪后中央官署分22部司。",
+"3|下列哪个姓氏不属于百济「大姓八族」？|金氏|真氏|燕氏|解氏|八族为沙、燕、刕、解、真、国、木、苫。",
+"1|660年率唐军灭百济的主帅是？|苏定方|李勣|刘仁轨|薛仁贵|苏定方率水军自成山渡海。",
+"1|百济的末代王是？|义慈王|武王|圣王|盖卤王|660年泗沚陷落后降唐。",
+"2|660年与苏定方配合作战的新罗王是？|太宗武烈王（金春秋）|真平王|文武王|真德女王|金春秋与唐军会师，百济亡。",
+"2|百济复国运动的两位领袖是？|鬼室福信、道琛|黑齿常之、沙吒忠义|扶余丰、迟受信|王仁、阿直岐|660年起兵据周留城等反抗唐军。",
+"1|唐与倭海军决战的白江口之战发生在哪一年？|663年|660年|668年|676年|唐军四战皆捷，倭军大败。",
+"2|白江口之战的唐军主将是？|刘仁轨|苏定方|郭待封|孙仁师|刘仁轨以少胜多，焚倭船四百余艘。",
+"2|1971年发掘、墓主身份确凿无疑的百济王陵是？|武宁王陵|将军坟|天马冢|皇南大冢|出土志石明确记「宁东大将军百济斯麻王」。",
+"2|武宁王陵的墓室形式是？|砖室墓|瓮棺墓|支石墓|木椁墓|用砖砌筑，是百济成熟的砖筑技术代表。",
+"3|百济金铜大香炉1993年出土于哪里？|扶余（泗沚王宫遗址附近）|公州|益山|首尔|高约61.8厘米，国宝级熏香器。"
+],
+"新罗": [
+"1|新罗建国于哪一年？|公元前57年|公元前37年|公元前18年|公元前108年|朴赫居世在辰韩故地建国。",
+"1|新罗的始祖王是？|朴赫居世居西干|温祚王|朱蒙|首露王|「居西干」意为王。",
+"1|新罗的都城金城在今天的哪里？|庆州|首尔|公州|金海|金城又称月城。",
+"2|朴赫居世的出生传说是？|从大卵中诞生|从石头中诞生|从树上诞生|从龙腹中诞生|卵如瓠，故以朴为姓。",
+"2|朴赫居世的王妃是？|阏英|召西奴|许黄玉|善花公主|阏英夫人与赫居世同日而生。",
+"1|新罗三大王族姓氏是？|朴、昔、金|高、李、朴|金、崔、李|朴、金、李|三姓轮流继承王位。",
+"2|昔氏的始祖王是哪位？|脱解尼师今|儒理尼师今|南解次次雄|味邹尼师今|脱解从东海上而来。",
+"2|金氏的始祖是？|金阏智|金春秋|金庾信|金仁问|脱解王时在林中金盒中发现婴儿。",
+"3|脱解王时因金盒中有鸡鸣声而改的国号是？|鸡林|斯卢|新罗|唐国|公元65年改称鸡林。",
+"2|正式定国号「新罗」、始称「王」的是哪位王？|法兴王|真兴王|智证王|味邹王|503年定国号称王。",
+"3|新罗王号演变顺序正确的是？|居西干→次次雄→尼师今→麻立干→王|王→麻立干→尼师今|尼师今→居西干→王|麻立干→居西干→次次雄|王号由神圣化向世俗化演变。",
+"3|「次次雄」一词的原义是？|巫|王|将军|圣骨|古代巫者地位崇高。",
+"2|设十七等官制的新罗王是？|儒理尼师今|脱解尼师今|南解次次雄|法兴王|儒理王九年定17等官阶。",
+"1|新罗的身份等级制度叫什么？|骨品制|科举制|班爵制|种姓制|骨品决定官职与婚姻。",
+"2|「圣骨」是指什么样的人？|父母皆王族血统|父系为王族|地方豪族|六头品|圣骨可继承王位。",
+"3|新罗最后一位圣骨出身的王是？|真德女王|善德女王|真圣女王|惠恭王|此后由真骨王族即位。",
+"3|六头品能担任的最高官职是第几等？|第六等（阿飡）|第一等|第三等|第十七等|骨品与官等挂钩。",
+"1|新罗官职共分多少等？|17等|9等|12等|16等|从伊伐飡到一级大舍。",
+"3|新罗统一前的最高官职是？|上大等|伊伐飡|兵部令|侍中|由贵族和白会议推举。",
+"2|新罗贵族会议的名称是？|和白|执事部|正衙|国仙会|议事不合则不执行。",
+"1|新罗的前身是辰韩十二国中的哪一国？|斯卢国|伯济国|驾洛国|目支国|斯卢（斯罗）即新罗。",
+"2|527年为佛教公认可殉教的少年是？|异次顿|居柒夫|斯多含|真平王|被法兴王大臣所杀，传说天降花雨。",
+"2|新罗佛教获得国家公认是在哪一年？|527年|528年|384年|372年|法兴王时异次顿殉教后正式公认。",
+"1|设立花郎道的新罗王是？|真兴王|法兴王|真平王|善德女王|花郎制是培养人才的武士团体。",
+"2|《三国史记》评价花郎「什么从此而出」？|贤佐忠臣|大国名臣|百战勇士|文章大家|「良将勇卒由此而生」。",
+"2|花郎团体的成员通称什么？|郎徒|花徒|国徒|香徒|首领称花郎或国仙。",
+"2|名将金庾信出身于什么团体？|花郎（国仙）|僧侣|留学生|弓手|十五岁为花郎，号龙华香徒。",
+"2|648年亲自入唐缔结同盟的新罗王族是？|金春秋|金庾信|金仁问|金春秋之子|即后来的太宗武烈王。",
+"2|罗唐同盟缔结于哪一年？|648年|660年|635年|668年|金春秋入唐，唐允出兵相助。",
+"2|660年与唐军配合作战灭亡百济的新罗名将是？|金庾信|金仁问|斯多含|温达|金庾信率陆路大军北上。",
+"1|668年灭高句丽时在位的新罗王是？|文武王|太宗武烈王|神文王|真德女王|文武王名金法敏。",
+"2|罗唐战争爆发与结束的年代是？|670-676年|660-668年|676-685年|663-670年|统一后唐罗反目争地。",
+"1|新罗完成三国统一是在哪一年？|676年|668年|660年|672年|唐撤安东都护府，新罗控制半岛南部。",
+"3|735年唐正式承认新罗领土到哪条江以南？|大同江（浿江）|清川江|汉江|临津江|唐玄宗以浿江为新罗界。",
+"1|新罗第一位女王是？|善德女王|真德女王|真圣女王|惠恭王|632年即位，名德曼。",
+"3|新罗第一个真骨出身的王是？|太宗武烈王|文武王|神文王|孝昭王|圣骨断绝后金春秋以真骨即位。",
+"1|庆州瞻星台建于哪位女王时期？|善德女王|真德女王|真圣女王|昭德女王|634年建，现存东亚最古老天文台。",
+"2|皇龙寺九层木塔落成于哪位女王时期？|善德女王|真德女王|真平王|文武王|645年建成，祈镇九韩。",
+"2|文武王遗愿把自己的陵建在哪里？|东海之中（大王岩）|金城城中|吐含山|北汉山|愿死后化作海中龙护国。",
+"2|庆州雁鸭池建于哪位王时期？|文武王|神文王|孝昭王|景文王|679年建成，又称月池。",
+"3|545年主持编撰新罗《国史》的大臣是？|居柒夫|异次顿|乙餐|金庾信|真兴王时居柒夫监修国史。",
+"2|真兴王巡境碑中保存最完整的是哪一座？|昌宁碑|黄草岭碑|磨云岭碑|北汉山碑|4座碑铭刻开疆拓土之功。",
+"1|562年攻灭大伽倻的新罗王是？|真兴王|法兴王|真平王|善德女王|伽倻诸国至此尽入新罗。",
+"3|金官伽倻并入新罗是在哪一年？|532年|562年|512年|576年|法兴王时金官伽倻王举国来降。",
+"2|512年异斯夫征服的海岛小国是？|于山国|耽罗|州胡|对马岛|于山国即郁陵岛一带。",
+"2|433年新罗与百济结盟的主要目的是？|共同对抗高句丽|共同对抗倭|联合讨伐伽倻|共分马韩|史称罗济同盟。",
+"3|僧圆光授给花郎贵山等人的教诲是？|世俗五戒|菩萨十戒|八正道|四弘誓愿|事君以忠、事亲以孝等五条。",
+"3|下列哪一条不属于圆光的「世俗五戒」？|事师以敬|事君以忠|临战无退|杀生有择|五戒为忠、孝、信、不退、择杀。",
+"3|金庾信一生所得的最高官职是？|太大角干|伊伐飡|上大等|兵部令|668年受太大角干，武臣之极。"
+]
+};
+</script>
+<script>
+// 题库 C：统一新罗(35) 伽倻与其他小国(20) 三国争雄与对外关系(20) 渤海与夫余(15) 考古与文化遗产(10)
+// 格式："难度|题干|正确答案|错1|错2|错3|解析"
+window.QB_C = {
+"统一新罗": [
+"1|682年设立国学的新罗王是？|神文王|文武王|孝昭王|圣德王|国学教授儒学经典。",
+"3|747年将国学改称「太学监」的王是？|景德王|神文王|惠恭王|宣德王|景德王完善国学制度。",
+"2|788年设「读书三品科」选官的新罗王是？|元圣王|宣德王|宪德王|兴德王|以儒学考试选拔人才。",
+"2|「吏读」是什么？|用汉字记录朝鲜语的文书体系|新罗的官阶名称|汉文的一种字体|新罗的税册|公文书写中夹用朝鲜语助词。",
+"3|乡歌采用的汉字标记法叫？|乡札|口诀|吏读|篆书|乡札用汉字音记朝鲜语。",
+"2|874年在唐朝宾贡科及第的新罗人是？|崔致远|崔承祐|崔彦撝|薛聪|十二岁渡海入唐求学。",
+"3|崔致远几岁入唐留学？|12岁|18岁|8岁|20岁|自幼随商船入唐。",
+"2|崔致远的个人文集是？|《桂苑笔耕集》|《东文选》|《三国史记》|《破闲集》|二十卷，在唐幕府时所作诗文。",
+"2|崔致远被朝鲜后世尊称为？|东国文宗|海东诗圣|文章祖宗|国学之祖|新罗文章大家之始。",
+"1|828年在莞岛设清海镇的人是？|张保皋|崔致远|弓裔|王建|平定海盗，垄断海上贸易。",
+"2|清海镇设在今天的哪里？|莞岛|釜山|济州|丽水|扼黄海航路要冲。",
+"3|张保皋在唐朝建立的寺院是？|赤山法华院|开元寺|青龙寺|大兴善寺|在山东赤山浦，为新罗人集会之所。",
+"3|唐代哪位文人为张保皋立传？|杜牧|韩愈|柳宗元|白居易|杜牧作《张保皋郑年传》。",
+"2|唐朝沿海城市里新罗人的聚居区叫？|新罗坊|新罗村|番坊|高丽营|楚州、涟水等地尤多。",
+"3|日本为新罗商人旅居设置的设施叫？|新罗院|新罗坊|鸿胪馆|唐坊|大宰府等地有新罗院遗迹。",
+"1|新罗华严宗的初祖是？|义湘|元晓|慈藏|圆光|入唐师从智俨，回国传华严。",
+"2|义湘创建的著名寺院是？|浮石寺|海印寺|通度寺|梵鱼寺|在太白山，华严宗本山。",
+"3|义湘的代表作是？|《华严一乘法界图》|《金刚三昧经论》|《大乘起信论疏》|《往五天竺国传》|以图解概括华严教理。",
+"2|韩国佛教史上「海东宗」之祖是？|元晓|义湘|慈藏|圆测|元晓融通诸宗，影响深远。",
+"3|元晓与义湘结伴入唐，元晓中途返回的原因是？|途中悟「心净则国土净」|染病回国|奉王命召回|遭遇风浪|在墓地饮水后大悟。",
+"2|玄奘门下的新罗唯识学高僧是？|圆测|义湘|元晓|慧超|圆测与窥基并称奘门双璧。",
+"2|慧超留下的旅行记录是？|《往五天竺国传》|《大唐西域记》|《南海寄归传》|《入唐求法巡礼行记》|敦煌残卷中发现。",
+"2|新罗王子金乔觉在中国哪座山修行，被奉为地藏菩萨？|九华山|五台山|峨眉山|普陀山|今安徽九华山肉身殿。",
+"3|把禅宗最初传入新罗的僧人是？|道义|洪陟|梵日|无染|约820年前后自唐归国。",
+"1|石窟庵开凿于哪一年？|751年|674年|628年|780年|相传由金大城主持营造。",
+"2|石窟庵的本尊佛像是什么如来？|释迦如来|阿弥陀如来|毗卢遮那佛|弥勒如来|面向东海，雕工精绝。",
+"1|佛国寺大雄殿前的双塔是？|多宝塔与释迦塔|金塔与银塔|东塔与西塔|三层塔与五层塔|一石一塑，风格迥异。",
+"3|1966年在佛国寺释迦塔内发现的佛经是？|《无垢净光大陀罗尼经》|《金刚经》|《法华经》|《心经》|为现存世界最早雕版印刷品之一。",
+"3|通往佛国寺紫霞门的石桥是？|青云桥与白云桥|七宝桥与莲花桥|大雄桥与般若桥|金桥与玉桥|桥梯合一，象征渡越迷津。",
+"2|庆州芬皇寺模砖塔建于哪位女王时期？|善德女王|真德女王|真圣女王|昭德女王|用磨砖砌成，仿木构塔。",
+"3|圣德大王神钟的铸造传说与什么有关？|少女投炉（麻面女）|龙王托梦|金鸡报晓|石头自鸣|传说少女投身为钟声始成。",
+"2|685年设置九州的新罗王是？|神文王|文武王|孝昭王|圣德王|全国划九州，州置州主。",
+"3|新罗在九州之外所设的副都称？|五小京|东西两京|四大都督府|十二府|中原京、金海京等。",
+"2|889年在尚州一带揭竿而起的农民领袖是？|元宗、哀奴|甄萱、弓裔|金宪昌|竹州贼|统一新罗末期民变的开端。"
+],
+"伽倻与其他小国": [
+"1|六伽倻联盟的核心、位于金海的是？|金官伽倻|大伽倻|阿罗伽倻|星山伽倻|驾洛国即金官伽倻。",
+"1|「大伽倻」的故地在今天的哪里？|高灵|金海|咸安|固城|大伽倻联盟的中心。",
+"2|金官伽倻的始祖王是？|首露王|温祚王|赫居世王|金阏智|金海金氏奉首露王为始祖。",
+"3|传说中首露王的王妃许黄玉来自哪里？|印度阿踰陀国|中国江南|倭国|波斯|《驾洛国记》所载传说。",
+"2|金官伽倻王举国降附新罗是在哪一年？|532年|562年|512年|553年|法兴王时来降，金海金氏入新罗。",
+"2|大伽倻被新罗攻灭是在哪一年？|562年|532年|545年|576年|真兴王时斯多含参与其役。",
+"3|攻灭大伽倻时立功的新罗少年花郎是？|斯多含|钦春|竹竹|麻利头|十四岁为将，威震伽倻。",
+"1|伽倻地区最重要的出产是？|铁|金|马|盐|「铁之谷」以产铁著称，行销四方。",
+"1|伽倻最具代表性的乐器是？|伽倻琴|玄琴|大笒|琵琶|相传依伽倻古制仿造。",
+"3|把伽倻琴带进新罗宫廷的乐师是？|于勒|王山岳|味摩之|龟兹乐师|真兴王时入新罗传乐。",
+"3|日本史书中对伽倻故地的称呼是？|任那|白济|沙罗|南韩|「任那日本府」之说争议极大。",
+"2|金海大城洞、高灵池山洞的遗迹属于什么？|伽倻古坟群|百济王陵|新罗王陵|高句丽山城|伽倻文明的代表性遗存。",
+"2|《三国志》记载东濊的著名物产是？|檀弓|铁剑|水牛|漆器|濊地檀弓为古代名器。",
+"3|《三国志》说东濊的语言习俗与哪国「大抵相同」？|高句丽|辰韩|倭|扶余|「言语法俗，大抵与句丽同」。",
+"2|汉魏时期臣属于高句丽的小国是？|东沃沮|耽罗|伽倻|辰国|沃沮受高句丽役使。",
+"1|「耽罗」是今天的哪里？|济州岛|郁陵岛|独岛|巨济岛|岛上有三姓建国神话。",
+"3|耽罗三姓神话中的三个始祖姓氏是？|高、梁、夫|金、朴、昔|高、李、朴|梁、张、朴|从汉拿山涌出的三神人。",
+"2|512年被新罗异斯夫征服的于山国包括哪些岛屿？|郁陵岛与独岛|济州岛与牛岛|独岛与竹岛|郁陵岛与观目岛|新罗史称于山国岁岁入贡。",
+"3|汉初《史记》记载、位于半岛南部的部落联盟是？|辰国|真番|马韩|辰国（辰王国）|「辰国欲上书见天子」。",
+"2|伽倻的铁主要销往哪些地方？|倭、乐浪、带方等地|只销新罗|西域诸国|草原民族|铁器贸易是伽倻立国基础。"
+],
+"三国争雄与对外关系": [
+"2|三国之中建国最晚的是？|百济|高句丽|新罗|伽倻|公元前18年温祚建国。",
+"2|598年隋文帝派谁率军讨伐高句丽？|汉王杨谅|杨素|宇文述|来护儿|水陆三十万，因疫与风失利。",
+"2|隋炀帝亲征高句丽共几次？|三次|两次|四次|一次|612、613、614年三征皆无功。",
+"3|613年隋炀帝二征高句丽时，后方发生了什么？|杨玄感叛乱|瓦岗起义|突厥南侵|晋阳兵变|被迫仓促退兵。",
+"2|645年唐太宗亲征高句丽的名义是？|为盖苏文弑君讨逆|夺回辽东故土|救援百济|惩罚通突厥|「问弑君夺权之罪」。",
+"2|663年白江口之战的战场在今天的哪里？|锦江入海口|汉江口|洛东江口|大同江口|唐军焚倭船四百余艘。",
+"3|白江口之战中战船数量多却大败的一方是？|倭军|唐军|新罗军|百济军|倭军千艘不敌唐军百七十艘。",
+"3|663年唐朝授予文武王的职衔是？|鸡林州都督|安东都护|熊津都督|开府仪同三司|唐与新罗时战时和的羁縻手段。",
+"2|676年罗唐战争的转折性大捷发生在哪里？|买肖城|泗沚城|平壤城|牙山城|唐军大败，退保辽东。",
+"2|罗唐战争后唐安东都护府最终迁到了哪里？|辽东|平壤|登州|营州|新罗实控大同江以南。",
+"2|好太王碑中，高句丽在半岛南部与之角力的外来势力是？|倭军|隋军|唐军|突厥|「倭以卯年来渡海」等句。",
+"3|圣德太子的老师、渡海赴日的僧人是哪国人？|高句丽僧慧慈|百济僧观勒|新罗僧慈藏|任那僧|慧慈595年抵日传佛法。",
+"3|655年新罗向唐告急的原因是？|百济与高句丽联兵夺其城|倭寇袭其海岸|唐索其贡赋|渤海侵其北境|唐借机转向攻百济。",
+"2|义慈王被俘后的结局是？|被押送洛阳，老死于唐|软禁于长安|即位为唐官|流放岭南|百济王室数十人同迁中原。",
+"2|百济复国军从倭迎回拥立的王是？|扶余丰|扶余隆|扶余忠胜|扶余文林|在倭为人质的王子。",
+"3|663年百济复国军与倭联军最后据守的城是？|周留城|任存城|泗沚城|熊津城|城破国复无望。",
+"3|百济出身、降唐后成为唐朝名将的是？|黑齿常之|沙吒忠义|阶信|成忠|黑齿常之百济西部人，唐高宗名将。",
+"2|901年弓裔建立后高句丽，都城在？|松岳（今开城）|铁原|平壤|汉城|后据铁原，改国号泰封。",
+"2|900年甄萱建立后百济，都城在？|完山（今全州）|泗沚|熊津|罗州|后三国鼎立格局形成。"
+],
+"渤海与夫余": [
+"1|698年建立渤海国的人是？|大祚荣|大武艺|乞乞仲象|大钦茂|高句丽灭亡后率众东走建国。",
+"3|渤海国最初建国的国号是？|震国（振国）|靺鞨国|东牟国|卫韩国|「震」取自《周易》帝出于震。",
+"2|713年唐朝册封大祚荣的爵号是？|渤海郡王|高句丽王|辽东郡公|靺鞨都督|自此国号称渤海。",
+"1|渤海国灭亡于哪一年？|926年|918年|936年|826年|契丹耶律阿保机攻灭之。",
+"3|渤海国的末代王是？|大諲撰|大玮瑎|大玄锡|大明俊|926年降契丹。",
+"2|「海东盛国」指的是？|渤海|高句丽|新罗|百济|唐末五代对渤海的称誉。",
+"2|渤海上京龙泉府故城在今天的哪里？|黑龙江宁安|吉林敦化|辽宁朝阳|吉林和龙|五京之首，仿长安营造。",
+"3|渤海的地方行政仿唐设立的制度是？|五京制|九州区郡制|六镇制|郡县两级制|五京十五府六十二州。",
+"2|渤海的主体民族是？|靺鞨人（兼有高句丽遗民）|高句丽人|契丹人|扶余人|粟末靺鞨与高句丽遗民融合。",
+"2|韩国史学界称统一新罗与渤海并立的时期为？|南北国时代|东西国时代|后三国时代|前三国时代|新罗为南国，渤海为北国。",
+"3|渤海在位最久、文治最盛的文王是？|大钦茂|大祚荣|大武艺|大元瑜|五迁都城，兴文教佛寺。",
+"2|《三国志》记载扶余官名的特点是？|以六畜为号（马加、牛加等）|以五行命名|以天干命名|以颜色区分|诸加分主四方部落。",
+"3|《三国志》记载扶余的名产是？|名马、赤玉、貂裘|青铜剑|海盐|生铁|「其国善养牲，出名马」。",
+"2|扶余岁末举行的祭祀叫？|腊祭|迎鼓|苏涂|大祭|「腊月祭天」与正月迎鼓相接。",
+"2|渤海与日本之间的往来以什么为主？|互遣使节通商联使|战争攻伐|和亲通婚|朝贡称藩|二百余年遣使频繁，通使结好。"
+],
+"考古与文化遗产": [
+"1|支石墓属于哪个时代的墓葬？|新石器末至青铜时代|旧石器时代|铁器时代|三国时代|巨石文化遗迹遍布半岛。",
+"2|世界上支石墓数量最多的国家是？|韩国|中国|日本|法国|韩国约有三分之一存世支石墓。",
+"2|韩国支石墓的两大类型是？|北方式（桌式）与南方式（基岩式）|方形与圆形|单石与多石|地上式与地下式|北部桌式，南部基岩式。",
+"1|2000年列入世界遗产的支石墓遗址是？|高敞、和顺、江华|和顺、顺天、南海|江华、金浦、坡州|高敞、潭阳、谷城|全罗道与京畿江华的巨石墓群。",
+"1|佛国寺与石窟庵哪一年列入世界文化遗产？|1995年|2000年|1972年|2010年|韩国首批世界遗产之一。",
+"2|庆州「历史遗迹地区」哪一年整体列入世界遗产？|2000年|1995年|2015年|2005年|含瞻星台、雁鸭池、大陵苑等。",
+"2|百济历史遗迹地区（公州、扶余、益山）哪年列入世遗？|2015年|2000年|2010年|2019年|含武宁王陵、泗沚遗迹等。",
+"2|2004年列入世界遗产的集安「高句丽王城王陵与贵族墓葬」属哪国申报？|中国|韩国|朝鲜|中日联合|集安高句丽遗迹。",
+"3|1973年发掘的天马冢以什么出土物命名？|天马图障泥|金铜马具|马形金冠|陶马 |马鞍饰绘天马，藏于大陵苑。",
+"2|佛国寺释迦塔发现的《无垢净光大陀罗尼经》在世界印刷史上的地位是？|现存最早雕版印刷品之一|最早的活字印刷品|最早的纸钞|最早的抄本佛经|雕版年代约在8世纪初。"
+]
+};
+</script>
+<script>
+// 韩文题库 A：与中文题库逐题同序对应
+// 格式："题干|正确答案|错1|错2|错3|解析"（难度沿用中文版）
+window.QB_KO_A = {
+"古朝鲜": [
+"단군 신화가 최초로 기록된 역사서는?|삼국유사|삼국사기|고려사|조선왕조실록|고려 승려 일연이 삼국유사에 단군 건국 신화를 처음 기록했다.",
+"단군의 아버지는 누구인가?|환웅|환인|핵모수|주몽|환인의 손자 환웅이 하강하여 곰녀와 낳은 아이가 단군 왕검이다.",
+"신화에서 곰이 사람이 되기 위해 먹은 것과 굴에 있던 날 수는?|쑥과 마늘, 100일|마늘과 양파, 21일|쑥과 생강, 1000일|쌀과 마늘, 7일|환웅이 쑥과 마늘을 주고 백 일 동안 빛을 보지 않게 하여 여인이 되었다.",
+"전설 속 단군이 세운 도읍은?|왕검성|국내성|금성|위례성|왕검성은 지금의 평양 일대이다.",
+"환웅이 강림한 신단수가 있던 산은?|태백산|백두산|한라산|금강산|삼국유사에는 태백산(일반적으로 묘향산으로 해석)으로 기록되어 있다.",
+"단군 건국을 기념하는 한국의 명절은?|개천절|제헌절|광복절|삼일절|음력 10월 3일 개천절, 단군이 즉위한 날로 전한다.",
+"기자는 어느 왕조에서 고조선으로 왔는가?|상(은)나라|주나라|진나라|한나라|은나라 귀족 기자는 주 무왕이 상을 멸한 뒤 조선으로 갔다.",
+"기자가 조선으로 갔다는 기록이 있는 중국 사서는?|사기|좌전|전국책|죽서기년|사기 송미자세가에 나온다.",
+"기자조선의 마지막 왕은?|준왕|우거왕|위만|기자|준왕은 위만에게 왕위를 빼앗긴 뒤 마한으로 도망쳐 한왕이라 칭했다.",
+"위만은 어느 나라 사람이었는가?|연나라|제나라|조나라|진나라|연왕 노관이 한나라에 반란을 일으켜 패한 뒤 위만도 동쪽 패수를 도하했다.",
+"위만조선이 건국된 해는?|기원전 194년|기원전 108년|기원전 37년|기원전 18년|위만은 천여 명을 이끌고 동쪽으로 옮겨 고조선을 빼앗아 왕이 되었다.",
+"위만조선의 도읍은?|왕험성|졸본성|위례성|장안성|왕험성은 지금의 평양이다.",
+"위만조선의 마지막 왕은?|우거왕|준왕|위만|노관|우거왕이 이웃 나라의 한나라 조공을 막아 한무제의 토벌을 불렀다.",
+"한무제가 위만조선을 멸망시킨 해는?|기원전 108년|기원전 195년|기원전 109년|서기 313년|기원전 109년 병력을 본내고 기원전 108년에 멸망시켰다.",
+"다음 중 한무제가 설치한 「한사군」에 속하지 않는 것은?|대방군|낙랑군|현도군|진번군|대방군은 204년 공손강이 낙랑군 남부를 나누어 설치한 것이다.",
+"한사군 중 평양 부근에 설치되어 가장 오래 존속한 것은?|낙랑군|임둔군|진번군|현도군|낙랑군은 313년에야 고구려에 점령되었다.",
+"기원전 82년 낙랑과 현도에 통합된 두 군은?|임둔, 진번|낙랑, 대방|현도, 진번|임둔, 대방|한사군은 이후 두 군으로 정리되었다.",
+"위만조선을 멸망시키기 위해 병력을 이끈 두 한나라 장수는?|양박, 순치|위청, 곽거병|이광, 정불식|진탕, 감연수|누선장군 양박과 좌장군 순치가 수륙으로 나뉘어 공격했다.",
+"우거왕을 죽이고 한나라에 항복한 조선 신하는?|니계상참|왕험령|한음|장항|사기 조선열전에 나온다.",
+"한서 지리지에 기록된 고조선의 법률은?|범금팔조|십이율|약법삼장|당율|살인자는 사형, 상해자는 곡물로 배상, 도둑은 노비로 삼았다.",
+"「조선」이라는 명칭이 최초로 보이는 중국 문헌은?|산해경|시경|상서|좌전|산해경 핵내경: 「동해의 안쪽, 북해의 귀퉁이에 조선이라는 나라가 있다」.",
+"준왕이 나라를 잃은 뒤 어디로 도망쳐 한왕이라 칭했는가?|마한|진한|변한|부여|준왕은 「바다 위에 살며 한왕이 되었다」.",
+"위만이 한나라와 「외신」 지위를 약속하며 부담한 의무는?|새외 오랑캐가 한나라 변경을 침범하지 못하게 지키는 것|매년 천 금을 조공하는 것|인질을 한나라로 복내는 것|관시를 여는 것|사기 조선열전에 나온다.",
+"기자가 주 무왕에게 진술한 나라 다스리는 대법은?|홍범|우공|여형|주례|상서 홍범에 나온다.",
+"고조선의 대표적인 청동 무기는?|세형동검|환두대도|철극|복합궁|요령식 비파형 동검에서 세형동검으로 발전했다.",
+"고조선 및 요동 지역의 대표적인 청동 거울은?|다뉴세문경|규거문경|핵수포도경|소명경|다뉴세문경은 조선식 청동기의 대표이다.",
+"고조선 시기에 유행한 거대한 돌로 만든 묘는?|지석묘|옹관묘|전실묘|봉토석실묘|북부에는 탁자식(북방식) 지석묘가 주를 이룬다.",
+"313년 낙랑군을 점령한 것은?|고구려 미천왕|백제 근초고왕|신라 진흥왕|말갈|한사군의 한반도 지배가 이로써 끝났다."
+],
+"三韩": [
+"「삼한」이 가리키는 것은?|마한, 진한, 변한|고구려, 백제, 신라|부여, 옥저, 동예|후백제, 신라|삼한은 한반도 남부에 있었다.",
+"삼한을 가장 자세히 기록한 문헌은?|삼국지 위서 동이전|수서|구당서|명사|진수의 삼국지 동이전에 삼한 풍속이 자세히 실렸다.",
+"마한에는 모두 몇 개의 나라가 있었는가?|54국|12국|70국|78국|마한은 삼한 중 가장 큰 연맹이었다.",
+"진한에는 모두 몇 개의 나라가 있었는가?|12국|54국|36국|78국|진한 12국 중 사로국이 신라의 전신이다.",
+"변한에는 모두 몇 개의 나라가 있었는가?|12국|54국|36국|68국|변한 12국은 뒤에 가야로 발전했다.",
+"삼한의 나라 총수는?|78국|66국|54국|100국|54+12+12=78이다.",
+"삼한 중 면적이 가장 넓고 나라가 가장 많은 것은?|마한|진한|변한|옥저|마한은 반도 서부에 있었다.",
+"마한 연맹의 우두머리를 무엇이라 했는가?|진왕|신지|읍차|가야|삼국지: 「마한이 가장 크므로 그 종족을 세워 진왕으로 삼았다」.",
+"진왕이 거주한 읍은?|목지국|왕험성|금성|위례성|「목지국에 도읍했다」.",
+"진한의 다른 이름은?|진한(秦韓)|왜한|연한|제한|진나라 망명인이 역을 피해 한에 왔으므로 진한이라 했다.",
+"진한이라는 이름은 어느 나라 유민과 관련이 있는가?|진나라|연나라|제나라|초나라|「진나라 망명인이 역을 피해 한나라에 왔다」.",
+"삼한의 기층 우두머리 중 큰 자의 자칭은?|신지|진왕|소도|대가|그 다음이 읍차이다.",
+"삼한에서 하늘 신에게 제사하고 큰 나무에 방울과 북을 매단 장소는?|소도|신단수|첨성대|사직|「큰 나무를 세우고 방울과 북을 달아 귀신을 섬겼다」.",
+"마한에서 5월 파종 후와 10월 농사가 끝난 뒤 열린 행사는?|귀신에게 제사하고 모여 노래·춤·술을 즐김|과거 시험|경마 대회|씨름 대회|밤낮없이 계속했으며 무천이라 했다.",
+"삼국지에서 「철이 나며 한, 예, 왜가 모두 여기서 가져간다」고 한 곳은?|진한|마한|변한|옥저|삼한 지역은 철이 풍부해 예와 왜에 멀리 팔렸다.",
+"마한 사람들의 전형적인 묘 형식은?|옹관묘|지석묘|전실묘|석실봉토분|마한은 큰 항아리를 관으로 쓰는 옹관장이 유행했다.",
+"진한 12국 중 뒤에 신라로 발전한 나라는?|사로국|백제국|가락국|목지국|사로(사라)가 곧 신라의 전신이다.",
+"변한 12국은 뒤에 무엇으로 발전했는가?|가야|백제|고구려|동예|변한 옛 땅에 육가야가 형성되었다.",
+"마한 옛 땅을 최종적으로 통일한 나라는?|백제|신라|가야|고구려|4세기에 백제가 마한을 통일했다.",
+"삼한은 한반도의 어느 부분에 위치했는가?|남부|북부|서부|동부|대동강 이남이다.",
+"삼국지에서 변한과 진한이 섞여 살지만 어떤 면이 달랐다고 했는가?|귀신 제사|언어|옷차림|주거|「언어와 법속은 비슷하나 귀신 제사는 달랐다」.",
+"삼국지에 마한에 없다고 기록된 것은?|옥(감옥)|철기|농업|촌락|「감옥이 없고 죄가 있으면 제가들이 논의하여 결정했다」.",
+"삼한 중 땅이 오곡에 알맞고 누에와 견포를 생산한 곳은?|진한|마한|변한|옥저|삼국지에 진한은 「오곡에 알맞고 뽕나무가 있어 견포를 짠다」.",
+"삼한 중 가장 동해안 쪽에 위치한 것은?|진한|마한|변한|동예|진한은 낙동강 동쪽, 동해 방면에 있었다.",
+"변한과 진한 사람들이 철을 주로 어떤 나라와 교역했는가?|왜|진나라|초나라|흉노|철기는 해로를 통해 일본 염도로 수출되었다."
+],
+"扶余与高句丽": [
+"부여는 오늘날 어느 유역에 있었는가?|송화강|대동강|한강|낙동강|부여는 지금의 중국 지린성 중부에 있었다.",
+"후한서에 기록된 부여의 시조신은?|동명|주몽|온조|혁거세|동명 전설은 뒤에 고구려가 계승했다.",
+"부여에서 정월에 하늘에 제사하고 연일 술을 마시고 노래·춤을 즐긴 성회는?|영고|팔관회|연등회|소도|「나라 안에서 큰 모임을 열어 연일 술을 마시고 노래·춤을 즐기니 영고라 했다」.",
+"부여가 최종적으로 멸망한 해는?|494년|475년|313년|668년|부여왕이 물길에 쫓겨 고구려로 망명하며 부여가 멸망했다.",
+"주몽의 양아버지 금와왕은 어느 나라 왕이었는가?|부여|고구려|옥저|동예|금와왕은 하백의 딸 유화부인이 낳은 주몽을 길렀다.",
+"고구려는 몇 년에 건국되었는가?|기원전 37년|기원전 108년|기원전 57년|기원전 18년|주몽이 기원전 37년에 건국했다.",
+"고구려의 시조왕은?|주몽(동명왕)|온조왕|박혁거세|수로왕|추모왕, 동명성왕이라고도 한다.",
+"고구려의 최초 도읍은?|졸본성|국내성|장안성|왕험성|지금의 랴오닝 환인 오녀산성이다.",
+"졸본성은 오늘날 어디에 있는가?|랴오닝 환인|지린 지안|평양|서울|오녀산성이 곧 그 유적이다.",
+"서기 3년에 국내성(지금의 지안)으로 천도한 왕은?|유리명왕|대무신왕|장수왕|광개토왕|유리명왕은 이름이 유리이고 주몽의 아들이다.",
+"고구려가 평양(장안성)으로 천도한 해는?|427년|414년|475년|313년|장수왕이 천도하며 남진 정책을 추진했다.",
+"주몽의 친어머니는?|유화(하백의 딸)|소서노|허황옥|알영|유화가 태양 빛을 받아 주몽을 임신했다.",
+"고구려 초기 오부 중 왕족이 속한 부는?|계루부(남부)|소노부|순노부|절노부|오부는 계루, 절노, 순노, 관노, 소노이다.",
+"서기 20년에 부여를 공격해 대소왕을 죽인 왕은?|대무신왕|유리명왕|태조대왕|동천왕|대무신왕의 이름은 무휼이다.",
+"사언 한시 「황조가」를 지은 왕은?|유리명왕|대무신왕|광개토왕|장수왕|황조가는 고구려에 현존하는 가장 오래된 시가이다.",
+"246년 환도산성을 함락시킨 위나라 장수는?|관구검|사마의|공손강|조조|관구검 기공비가 청말에 지안에서 출토되었다.",
+"관구검 기공비가 출토된 오늘날의 장소는?|지안|평양|환인|서울|정시 연간 고구려를 친 공을 기록한 비이다.",
+"371년 평양을 함락시켜 고국원왕이 전사하게 한 백제왕은?|근초수왕|근초고왕|침류왕|개로왕|고국원왕은 전장에서 전사한 유일한 고구려 왕이다.",
+"전장에서 전사한 유일한 고구려 왕은?|고국원왕|동천왕|미천왕|영류왕|371년 백제의 손에 죽었다.",
+"372년 승려 순도를 본내 불상과 불경을 고구려에 복낸 인물은?|전진 부견|동진 효무제|북위 도무제|수문제|불교가 중국을 거쳐 정식으로 고구려에 전해졌다.",
+"372년에 태학을 설립한 고구려 왕은?|소수림왕|고국원왕|광개토왕|장수왕|유교 경전과 한학을 가르쳤다.",
+"고구려에 세워진 첫 불교 사찰은?|초문사|금강사|황룡사|정림사|375년에 초문사를 짓고 순도를 머물게 했다.",
+"375년 승려 아도를 위해 지은 고구려 사찰은?|이불란사|초문사|황룡사|흥륜사|초문사와 같은 해에 세워졌다.",
+"호태왕비는 몇 년에 세워졌는가?|414년|396년|413년|427년|장수왕이 아버지 광개토왕을 위해 지안에 세웠다.",
+"호태왕비가 주로 기록하는 내용은?|광개토왕의 공적|장수왕의 천도|불교 전래|수·당 전쟁|비문은 약 1700여 자로 건국과 정벌을 다룬다.",
+"호태왕비에 396년 고구려가 함락시킨 백제 도읍은?|한성|웅진|사비|금성|58성을 취하고 백제왕에게 맹세하게 했다.",
+"400년 광개토왕이 원조하여 왜군을 물리친 나라는?|신라|백제|가야|부여|비문에 「신라를 구했다」고 기록되어 있다.",
+"475년 백제 한성을 함락시키고 개로왕을 죽인 왕은?|장수왕|광개토왕|문자명왕|안장왕|백제는 웅진으로 천도할 수밖에 없었다.",
+"고구려 말기에 대권을 쥔 「대막리지」는?|연개소문|을지문덕|을파소|온달|연개소문은 642년에 쿠데타를 일으켰다.",
+"연개소문 쿠데타에서 시살당한 왕은?|영류왕|보장왕|영양왕|평원왕|이후 보장왕을 허수아비로 세웠다.",
+"고구려의 마지막 왕은?|보장왕|영류왕|영양왕|장수왕|668년 당나라에 항복하며 고구려가 멸망했다.",
+"고구려가 멸망한 해는?|668년|660년|663년|676년|당나라와 신라 연합군이 평양을 함락시켰다.",
+"고구려는 건국부터 멸망까지 약 몇 년이었는가?|705년|500년|600년|1000년|기원전 37년부터 668년까지 총 28대 왕이었다.",
+"668년 당군을 이끌고 최종적으로 고구려를 멸망시킨 주장은?|이적|소정방|설인귀|유인궤|이적이 평양을 한 달여 포위하자 보장왕이 항복했다.",
+"612년 살수 대첩을 이끈 고구려 명장은?|을지문덕|연개소문|을파소|온달|수군 30여 만이 요하를 도하했으나 살아 돌아온 자는 극소수였다.",
+"612년 수양제의 고구려 정벌 때 대군의 규모는?|약 113만|50만|200만|10만|수서 기록에 113만이라고 나온다.",
+"살수는 오늘날 어느 강인가?|청천강|대동강|한강|낙동강|을지문덕이 살수에서 수군을 크게 무찔렀다.",
+"645년 당태종이 친정했으나 오랫동안 함락하지 못한 성은?|안시성|요동성|백암성|오골성|당군이 두 달을 포위핵도 함락하지 못하고 철수했다.",
+"666년 연개소문이 죽은 뒤 당나라에 항복한 아들은?|연남생|연남건|연남산|연정토|아들들이 다투는 틈을 타 당나라가 공격했다.",
+"「동방의 피라미드」로 불리는 고구려 왕릉은?|장군총|태왕릉|천마총|무령왕릉|장군총은 지안에 있고 7단 계단식 석축이다.",
+"지안의 무용총과 각저총은 어떤 유적에 속하는가?|벽화고분|사찰|산성|궁전|벽화에는 춤, 씨름 등 생활 장면이 그려져 있다.",
+"고구려 벽화의 「사신」은?|청룡, 백호, 주작, 현무|기린, 봉황, 거북, 용|삼족오, 백택, 천마, 청조|해, 달, 별, 구름|후기 고분에는 사신도가 주요 소재였다.",
+"평양 근교에서 정교한 사신도로 유명한 고구려 고분은?|강서대묘|무용총|쌍영총|각저총|강서대묘 중실 사면에 사신이 그려져 있다.",
+"황핵도 안악 3호분의 묘주는?|동수|광개토왕|장수왕|미천왕|동수는 전연에서 고구려로 망명한 인물로 357년에 조성되었다.",
+"고구려 성곽의 특징은?|평지성과 산성의 결합|모두 평지 토성|산성만 축조|성을 쌓지 않음|전시에는 산성으로, 평시에는 평지성에 살았다.",
+"고구려의 혼속은?|남자가 여자 집 뒤의 「서옥」에 사는 것|남자 집으로 장가드는 것|부부가 남편 부모 집에 사는 것|혼후 각자 사는 것|「여자 집이 집 뒤에 작은 집을 지어 서옥이라 했다」.",
+"고구려 후기의 최고 관직은?|대대로|태학|욕살|선인|대대로가 국정을 총괄했다.",
+"고구려 지방 성주의 관명은?|욕살|대로|조의|선인|지방에 성을 두고 욕살을 두었다.",
+"삼국사기에서 19세에 고국천왕에게 국상으로 임명된 인물은?|을파소|을지문덕|명림답부|온달|「나이는 적으나 함께 국사를 논할 만하다」.",
+"「우운달」 전설에서 온달이 최종적으로 된 것은?|기마장군|고승|재상|당나라 장군|평원왕 때 무장으로 뒤에 전사했다.",
+"온달이 맞이한 공주는?|평강공주|선화공주|낙랑공주|소명공주|평강공주가 스스로 온달에게 시집갔다.",
+"고구려의 「경당」은 무엇을 하던 곳인가?|귀족 자제의 독서|예불|거래|감금|구당서: 「자제들이 경당에서 독서하고 활쏘기를 익혔다」.",
+"698년 고구려 유민이 참여하여 건국한 정권은?|발해|후고구려|후백제|고려|대조영이 발해를 세웠고 많은 고구려 유민이 포함되었다.",
+"고구려 멸망 후 당나라가 그 옛 땅에 설치한 기구는?|안동도호부|웅진도독부|계림도독부|안서도호부|초기 치소는 평양이었고 뒤에 요동으로 옮겼다.",
+"고구려어는 일반적으로 어느 계열 언어와 가깝다고 여겨지는가?|부여어|신라어|한어|돌궐어|부여어계에 속하며 삼한 언어와는 다르다.",
+"1979년 충주에서 출토되어 고구려와 신라의 관계를 기록한 석비는?|중원고구려비|호태왕비|관구검비|북한산비|비문에 고구려왕과 신라왕의 맹서가 기록되어 있다.",
+"광개토왕의 휘는?|답덕|거련|무휼|유리|답덕, 시호는 국강상광개토경평안호태왕이다.",
+"당나라가 이연의 이름을 피하기 위해 성을 바꾼 고구려 인물은?|연개소문이 천씨로 개성|을지문덕이 이씨로 개성|온달이 평씨로 개성|주몽이 고씨로 개성|당나라 문헌에는 「천개소문」으로 기록되어 있다.",
+"호태왕비가 발견된 오늘날의 도시는?|지안|평양|환인|서울|비는 지안 동쪽에 있고 높이 약 6.4m이다.",
+"고구려 건국 신화에서 주몽이 무엇을 잘하여 대소왕의 질투를 받았는가?|활쏘기|승마|수영|논변|「활을 쏘면 백발백중이었다」.",
+"삼국사기에 고구려 고국천왕 시기에 시행된 구제 정책은?|구제 창고 설립|철제 농기구 지급|병역 감면|운하 개착|194년 민간의 사사로운 양주를 금하고 곡식으로 기근을 구했다."
+]
+};
+</script>
+<script>
+// 韩文题库 B：百济(39) 新罗(49)，与中文版逐题同序
+window.QB_KO_B = {
+"百济": [
+"백제는 몇 년에 건국되었는가?|기원전 18년|기원전 57년|기원전 37년|기원전 108년|온조왕이 한산에 위례성을 세웠다.",
+"백제의 시조왕은?|온조왕|주몽|박혁거세|수로왕|삼국사기에는 온조를 주몽의 아들로 기록했다.",
+"백제의 최초 도읍은?|위례성(한성)|웅진|사비|왕험성|한성 시기는 약 500년 가까이 지속되었다.",
+"삼국사기에 따륵면 백제 시조 온조의 아버지는?|주몽|금와왕|동명왕 신|대소왕|온조와 비류는 모두 주몽의 아들이다.",
+"온조왕의 친어머니는?|소서노|유화|알영|허황옥|소서노는 주몽이 부여에 있을 때 맞이한 아내이다.",
+"삼국유사에 따륵면 온조의 형 비류는 어디로 갔는가?|미추홀(인천)|웅진|사비|요동|비류는 미추홀에서 나라를 세우려다 실패하고 죽었다.",
+"백제 왕족의 성씨는?|부여씨|고씨|김씨|박씨|시조가 부여 왕족 출신이어서 부여씨를 썼다.",
+"백제는 삼한 중 어느 갈래에서 나왔는가?|마한|진한|변한|동예|백제는 마한의 백제국을 바탕으로 성장했다.",
+"백제 도읍 변천의 올바른 순서는?|한성→웅진→사비|웅진→한성→사비|사비→한성→웅진|한성→사비→웅진|475년 한성 함락 후 남쪽으로 옮겼다.",
+"475년 웅진(지금의 공주)으로 천도한 백제왕은?|문주왕|개로왕|성왕|무령왕|고구려가 한성을 함락시킨 뒤 백제가 남쪽으로 옮겼다.",
+"538년 사비(지금의 부여)로 천도한 백제왕은?|성왕|문주왕|법왕|의자왕|성왕 시기 사비가 마지막 도읍이 되었다.",
+"384년 불교가 백제에 전해질 때 재위한 왕은?|침류왕|근초고왕|근초수왕|아신왕|침류왕이 사신을 본내 동진 승려 마라난타를 맞이했다.",
+"백제에 불교를 전한 승려는?|마라난타|순도|아도|겸익|동진에서 온 호승으로 이듬해 사찰을 세웠다.",
+"근초고왕 때 백제 사서 「서기」를 쓰기 시작한 박사는?|고흥|왕인|아직기|흑치상지|「비로소 서기가 있었다」에서 백제의 역사 기록이 시작되었다.",
+"백제의 가장 오래된 사서는?|서기|백제본기|삼국사기|서기집|근초고왕 때 박사 고흥이 지었다.",
+"백제 박사 왕인이 일본으로 가져간 두 책은?|논어와 천자문|시경과 역경|사기와 한서|효경과 이아|일본 유학은 이로부터 시작되었다고 전한다.",
+"백제가 왜에 주어 현재 일본 이소노칼 신궁에 소장된 보도는?|칠지도|삼척검|팔각경|동인|도신 양옆에 세 개의 가지 날이 뻗어 있다.",
+"칠지도를 복냈다고 전하는 백제왕은?|근초고왕|침류왕|개로왕|무령왕|약 369년 전후로 도신 명문과 일본서기에 보인다.",
+"마한을 멸하고 백제를 전성기로 이끈 왕은?|근초고왕|온조왕|비유왕|동성왕|346-375년 재위, 핵동의 강국으로 불렸다.",
+"475년 한성 함락 때 고구려에 살핵당한 백제왕은?|개로왕|문주왕|성왕|무령왕|장수왕이 한성을 함락시켜 백제는 거의 망할 뻔했다.",
+"554년 백제 성왕이 전사한 곳은?|관산성|웅진성|사비성|백강구|성왕이 신라를 공격하다 복병을 만나 전사했다.",
+"551년 신라와 백제 연합군이 빼앗은 한강 유역은 원래 어느 나라 땅이었는가?|고구려|가야|마한|왜|연합군이 고구려를 물리치고 한강 상류를 차지했다.",
+"신라가 맹약을 어기고 한강 유역을 독점한 해는?|553년|551년|554년|475년|신라가 신주를 설치하며 나제동맹이 깨졌다.",
+"부여 정림사지 오층석탑 탑신에 새겨진 명문은?|「대당평백제국」 명|「호태왕」 명|「중수」 명|「사비」 명|당군이 백제를 멸한 뒤 공을 기록하기 위해 새겼다.",
+"익산 미륵사지 석탑의 형식상 특징은?|동서로 두 탑이 나란히 섬|구층 목탑|칠층 전탑|기단만 남음|백제에 현존하는 가장 큰 석탑 유적이다.",
+"익산 미륵사는 어떤 백제왕이 창건했다고 전하는가?|무왕|성왕|법왕|의자왕|무왕 시기 익산은 중요한 왕성이었다.",
+"599년에 살생 금지령을 내린 백제왕은?|법왕|무왕|위덕왕|혜왕|법왕은 불교를 숭상해 살생을 금했다.",
+"백제의 최고 관직은?|상좌평|대등|대대로|대막리지|좌평이 국정을 총괄하고 상좌평이 그 우두머리다.",
+"백제 중앙 행정 기구는 모두 몇 부사로 나뉘었는가?|22부사|16부사|9부사|6부사|6세기 이후 중앙 관서는 22부사로 나뉘었다.",
+"다음 중 백제 「대성팔족」에 속하지 않는 성씨는?|김씨|진씨|연씨|해씨|팔족은 사, 연, 렬, 해, 진, 국, 목, 고이다.",
+"660년 당군을 이끌고 백제를 멸망시킨 주장은?|소정방|이적|유인궤|설인귀|소정방이 성산에서 수군을 이끌고 바다를 도하했다.",
+"백제의 마지막 왕은?|의자왕|무왕|성왕|개로왕|660년 사비 함락 후 당나라에 항복했다.",
+"660년 소정방과 협력 작전한 신라왕은?|태종무열왕(김춘추)|진평왕|문무왕|진덕여왕|김춘추가 당군과 회합하여 백제가 멸망했다.",
+"백제 부흥 운동의 두 지도자는?|귀실복신, 도침|흑치상지, 사찰충의|부여풍, 지수신|왕인, 아직기|660년 주류성 등을 거점으로 당군에 항거했다.",
+"당나라와 왜 해군이 결전한 백강구 전투는 몇 년인가?|663년|660년|668년|676년|당군이 사전사승하여 왜군이 대패했다.",
+"백강구 전투의 당군 주장은?|유인궤|소정방|곽대봉|손인사|유인궤가 적은 병력으로 이겨 왜 선박 사백여 척을 불태웠다.",
+"1971년 발굴에서 묘주가 확실히 확인된 백제 왕릉은?|무령왕릉|장군총|천마총|황남대총|출토 지석에 「녕동대장군 백제사마왕」이라 명기되어 있다.",
+"무령왕릉의 묘실 형식은?|전실묘|옹관묘|지석묘|목곽묘|벽돌로 쌓아 백제의 성숙한 전축 기술을 보여준다.",
+"백제 금동대향로가 1993년에 출토된 곳은?|부여(사비 왕궁 유적 부근)|공주|익산|서울|높이 약 61.8cm의 국보급 향로이다."
+],
+"新罗": [
+"신라는 몇 년에 건국되었는가?|기원전 57년|기원전 37년|기원전 18년|기원전 108년|박혁거세가 진한 옛 땅에 나라를 세웠다.",
+"신라의 시조왕은?|박혁거세 거서간|온조왕|주몽|수로왕|「거서간」은 왕이라는 뜻이다.",
+"신라의 도읍 금성은 오늘날 어디인가?|경주|서울|공주|김해|금성은 월성이라고도 한다.",
+"박혁거세의 출생 전설은?|큰 알에서 태어남|돌에서 태어남|나무에서 태어남|용의 뱃속에서 태어남|알이 박과 같아 박씨로 삼았다.",
+"박혁거세의 왕비는?|알영|소서노|허황옥|선화공주|알영 부인은 혁거세와 같은 날 태어났다.",
+"신라 3대 왕족 성씨는?|박, 석, 김|고, 이, 박|김, 최, 이|박, 김, 이|세 성씨가 번갈아 왕위를 이었다.",
+"석씨의 시조왕은 누구인가?|탈해이사금|유리이사금|남해차차웅|미추이사금|탈해는 동해에서 왔다.",
+"김씨의 시조는?|김알지|김춘추|김유신|김인문|탈해왕 때 숲 속 금합에서 갓난아이를 발견했다.",
+"탈해왕 때 금합에서 닭 울음소리가 나서 바꾼 국호는?|계림|사로|신라|당국|서기 65년에 계림으로 개칭했다.",
+"국호를 「신라」로 정하고 비로소 「왕」이라 칭한 왕은?|법흥왕|진흥왕|지증왕|미추왕|503년에 국호를 정하고 왕이라 칭했다.",
+"신라 왕호 변천의 올바른 순서는?|거서간→차차웅→이사금→마립간→왕|왕→마립간→이사금|이사금→거서간→왕|마립간→거서간→차차웅|왕호가 신성한 것에서 세속적인 것으로 변했다.",
+"「차차웅」이라는 말의 원래 뜻은?|무당|왕|장군|성골|고대 무당의 지위가 높았다.",
+"17등 관직제를 설치한 신라왕은?|유리이사금|탈해이사금|남해차차웅|법흥왕|유리왕 9년에 17등 관계를 정했다.",
+"신라의 신분 등급 제도를 무엇이라 하는가?|골품제|과거제|반작제|카스트제|골품이 관직과 혼인을 결정했다.",
+"「성골」은 어떤 사람을 가리키는가?|부모 모두 왕족 혈통인 사람|부계만 왕족인 사람|지방 호족|육두품|성골은 왕위를 계승할 수 있었다.",
+"신라의 마지막 성골 출신 왕은?|진덕여왕|선덕여왕|진성여왕|혜공왕|이후 진골 왕족이 즉위했다.",
+"육두품이 오를 수 있는 최고 관직은 몇 등인가?|6등(아찬)|1등|3등|17등|골품과 관등이 연동되었다.",
+"신라 관직은 모두 몇 등으로 나뉘었는가?|17등|9등|12등|16등|이벌찬부터 일급 대사까지이다.",
+"신라 통일 이전의 최고 관직은?|상대등|이벌찬|병부령|시중|귀족 화백 회의에서 추천했다.",
+"신라 귀족 회의의 이름은?|화백|집사부|정아|국선회|의논이 맞지 않으면 집행하지 않았다.",
+"신라의 전신은 진한 12국 중 어느 나라인가?|사로국|백제국|가락국|목지국|사로(사라)가 곧 신라이다.",
+"527년 불교 공인을 위해 순교한 소년은?|이차돈|거칠부|사다함|진평왕|법흥왕 대신에게 살해당했고 하늘에서 꽃비가 날렸다고 전한다.",
+"신라 불교가 국가 공인을 받은 해는?|527년|528년|384년|372년|법흥왕 때 이차돈 순교 후 정식으로 공인되었다.",
+"화랑도를 설립한 신라왕은?|진흥왕|법흥왕|진평왕|선덕여왕|화랑제는 인재를 기르는 무사 단체였다.",
+"삼국사기가 화랑을 평가해 「무엇이 여기서 나온다」고 했는가?|현좌충신|대국명신|백전용사|문장대가|「양장용졸도 여기서 생겼다」.",
+"화랑 단체의 구성원을 통틀어 무엇이라 했는가?|낭도|화도|국도|향도|우두머리를 화랑 또는 국선이라 했다.",
+"명장 김유신이 출신한 단체는?|화랑(국선)|승려|유학생|궁수|15세에 화랑이 되어 용화향도라 했다.",
+"648년 직접 당나라에 들어가 동맹을 맺은 신라 왕족은?|김춘추|김유신|김인문|김춘추의 아들|후일의 태종무열왕이다.",
+"나당동맹이 체결된 해는?|648년|660년|635년|668년|김춘추가 당에 들어가자 당이 출병을 허락했다.",
+"660년 당군과 협력하여 백제를 멸망시킨 신라 명장은?|김유신|김인문|사다함|온달|김유신이 육로 대군을 이끌고 북상했다.",
+"668년 고구려를 멸망시킬 때 재위한 신라왕은?|문무왕|태종무열왕|신문왕|진덕여왕|문무왕의 이름은 김법민이다.",
+"나당전쟁의 발발과 종결 연대는?|670-676년|660-668년|676-685년|663-670년|통일 후 당과 신라가 땅을 두고 반목했다.",
+"신라가 삼국 통일을 완성한 해는?|676년|668년|660년|672년|당이 안동도호부를 철수하고 신라가 반도 남부를 지배했다.",
+"735년 당나라가 신라의 영토로 공식 인정한 범위는 어느 강 이남인가?|대동강(패강)|청천강|한강|임진강|당 현종이 패강을 신라의 경계로 삼았다.",
+"신라의 첫 여왕은?|선덕여왕|진덕여왕|진성여왕|혜공왕|632년 즉위, 이름은 덕만이다.",
+"신라 최초의 진골 출신 왕은?|태종무열왕|문무왕|신문왕|효소왕|성골이 끊긴 뒤 김춘추가 진골로 즉위했다.",
+"경주 첨성대는 어느 여왕 시기에 세워졌는가?|선덕여왕|진덕여왕|진성여왕|소덕여왕|634년 건립, 현존 동아시아 최고(最古) 천문대이다.",
+"황룡사 구층 목탑이 완성된 여왕 시기는?|선덕여왕|진덕여왕|진평왕|문무왕|645년에 준공되어 구한을 진압하길 기원했다.",
+"문무왕이 자신의 능을 어디에 세우길 원했는가?|동해 속(대왕암)|금성 성안|토함산|북한산|죽은 뒤 바다의 용이 되어 나라를 지키고자 했다.",
+"경주 안압지는 어느 왕 시기에 세워졌는가?|문무왕|신문왕|효소왕|경문왕|679년에 준공, 월지라고도 한다.",
+"545년 신라 「국사」 편찬을 주관한 대신은?|거칠부|이차돈|을찬|김유신|진흥왕 때 거칠부가 국사를 감수했다.",
+"진흥왕 순경비 중 가장 온전히 보존된 것은?|창녕비|황초령비|마울령비|북한산비|네 개 비에 개척의 공이 새겨져 있다.",
+"562년 대가야를 공격해 멸망시킨 신라왕은?|진흥왕|법흥왕|진평왕|선덕여왕|가야 제국이 이로써 모두 신라에 들어갔다.",
+"금관가야가 신라에 병합된 해는?|532년|562년|512년|576년|법흥왕 때 금관가야왕이 나라를 들여 항복했다.",
+"512년 이사부가 정복한 섬나라는?|우산국|탐라|주호|대마도|우산국은 울릉도 일대이다.",
+"433년 신라가 백제와 동맹한 주요 목적은?|고구려에 공동 대항|왜에 공동 대항|가야를 연합 토벌|마한 분할|나제동맹이라 부른다.",
+"승려 원광이 화랑 귀산 등에게 준 가르침은?|세속오계|보살십계|팔정도|사홍서원|사군이충, 사친이효 등 다섯 조목이다.",
+"다음 중 원광의 「세속오계」에 속하지 않는 것은?|사사이경|사군이충|임전무퇴|살생유택|오계는 충, 효, 신, 불퇴, 택살이다.",
+"김유신이 일생 받은 최고 관직은?|태대각간|이벌찬|상대등|병부령|668년 태대각간을 받아 무신의 극에 달했다."
+]
+};
+</script>
+<script>
+// 韩文题库 C：统一新罗(34) 伽倻与其他小国(20) 三国争雄与对外关系(19) 渤海与夫余(15) 考古与文化遗产(10)
+window.QB_KO_C = {
+"统一新罗": [
+"682년 국학을 설립한 신라왕은?|신문왕|문무왕|효소왕|성덕왕|국학에서 유교 경전을 가르쳤다.",
+"747년 국학을 「태학감」으로 개칭한 왕은?|경덕왕|신문왕|혜공왕|선덕왕|경덕왕이 국학 제도를 완비했다.",
+"788년 「독서삼품과」를 설치해 관리를 뽑은 신라왕은?|원성왕|선덕왕|헌덕왕|흥덕왕|유학 시험으로 인재를 선발했다.",
+"「이두」란 무엇인가?|한자로 한국어를 기록하는 문서 체계|신라의 관계 명칭|한문의 한 서체|신라의 세금 장부|공문서에 한국어 조사를 섞어 쓴 것이다.",
+"향가에 쓰인 한자 표기법을 무엇이라 하는가?|향찰|구결|이두|전서|향찰은 한자 음으로 한국어를 적는다.",
+"874년 당나라 빈공과에 급제한 신라인은?|최치원|최승우|최언위|설총|12세에 바다를 도하해 당나라로 유학했다.",
+"최치원은 몇 살에 당나라로 유학을 떠났는가?|12세|18세|8세|20세|어린 나이에 상선을 따라 당으로 갔다.",
+"최치원의 개인 문집은?|계원필경집|동문선|삼국사기|파한집|20권으로 당나라 막부 시절의 시문이다.",
+"최치원이 후대 조선에서 받은 존칭은?|동국문종|핵동시성|문장조종|국학지조|신라 문장가의 시조로 꼽힌다.",
+"828년 완도에 청해진을 설치한 인물은?|장보고|최치원|궁예|왕건|해적을 평정하고 해상 무역을 장악했다.",
+"청해진은 오늘날 어디에 설치되었는가?|완도|부산|제주|여수|황해 항로의 요충지를 지켰다.",
+"장보고가 당나라에 세운 사찰은?|적산법화원|개원사|청룡사|대흥선사|산둥 적산포에 있으며 신라인의 집회 장소였다.",
+"당나라 어느 문인이 장보고의 전기를 지었는가?|두목|한유|류종원|백거이|두목이 「장보고 정년전」을 지었다.",
+"당나라 연안 도시에서 신라인의 집거구를 무엇이라 불렀는가?|신라방|신라촌|번방|고려영|초주, 연수 등지에 많았다.",
+"일본이 신라 상인의 숙박을 위해 설치한 시설은?|신라원|신라방|홍려관|당방|다자이후 등지에 신라원 유적이 있다.",
+"신라 화엄종의 초조는?|의상|원효|자장|원광|당나라에 들어가 지엄에게 배우고 돌아와 화엄을 전했다.",
+"의상이 창건한 유명한 사찰은?|부석사|해인사|통도사|범어사|태백산에 있으며 화엄종 본산이다.",
+"의상의 대표작은?|화엄일승법계도|금강삼매경론|대승기신론소|왕오천축국전|도식으로 화엄 교리를 요약했다.",
+"한국 불교사에서 「핵동종」의 시조는?|원효|의상|자장|원측|원효는 여러 종을 융통하여 영향이 깊었다.",
+"원효가 의상과 함께 당으로 가다가 중도에 돌아온 이유는?|도중에 「마음이 깨끗하면 국토도 깨끗하다」를 깨달음|병으로 귀국|왕명 소환|풍랑을 만남|묘지에서 물을 마신 뒤 크게 깨달았다.",
+"현장 문하의 신라 유식학 고승은?|원측|의상|원효|혜초|원측은 규기와 함께 현장 문하 쌍벽으로 꼽힌다.",
+"혜초가 남긴 여행 기록은?|왕오천축국전|대당서역기|남해기귀전|입당구법순례행기|둔황에서 잔권이 발견되었다.",
+"신라 왕자 김교각은 중국 어느 산에서 수행하여 지장보살로 봉해졌는가?|구화산|오대산|아미산|보타산|지금의 안후이 구화산 육신전이다.",
+"선종을 최초로 신라에 전한 승려는?|도의|홍척|범일|무염|약 820년 전후 당나라에서 귀국했다.",
+"석굴암이 조성된 해는?|751년|674년|628년|780년|김대성이 조성을 주관했다고 전한다.",
+"석굴암의 본존 불상은 어떤 여래인가?|석가여래|아미타여래|비로자나불|미륵여래|동해를 향하고 조각이 정교하다.",
+"불국사 대웅전 앞의 쌍탑은?|다보탑과 석가탑|금탑과 은탑|동탑과 서탑|삼층탑과 오층탑|하나는 석재, 하나는 소조로 풍격이 다르다.",
+"1966년 불국사 석가탑 안에서 발견된 불경은?|무구정광대다라니경|금강경|법화경|반야심경|현존 세계 최고(最古) 목판 인쇄물 중 하나이다.",
+"불국사 자하문으로 통하는 석교는?|청운교와 백운교|칠보교와 연화교|대웅교와 반야교|금교와 옥교|다리와 계단이 합쳐져 미진을 넘는 상징이다.",
+"경주 분황사 모전탑은 어느 여왕 시기에 세워졌는가?|선덕여왕|진덕여왕|진성여왕|소덕여왕|벽돌을 갈아 쌓아 목조 탑을 모방했다.",
+"성덕대왕신종 주조 전설과 관련된 것은?|소녀가 용광로에 뛰어듦(마면녀)|용왕의 탁몽|금계의 보효|돌이 저절로 울림|소녀가 몸을 던져야 종소리가 완성되었다는 전설이다.",
+"685년 구주를 설치한 신라왕은?|신문왕|문무왕|효소왕|성덕왕|전국을 구주로 나누고 주에 주주를 두었다.",
+"신라가 구주 외에 설치한 부도를 무엇이라 했는가?|오소경|동서양경|사대도독부|십이부|중원경, 금해경 등이다.",
+"889년 상주 일대에서 봉기한 농민 지도자는?|원종, 애노|견훤, 궁예|김헌창|죽주적|통일신라 말기 민변의 시작이다."
+],
+"伽倻与其他小国": [
+"육가야 연맹의 핵심으로 김해에 있던 것은?|금관가야|대가야|아라가야|성산가야|가락국이 곧 금관가야이다.",
+"「대가야」의 옛 땅은 오늘날 어디인가?|고령|김해|함안|고성|대가야 연맹의 중심이었다.",
+"금관가야의 시조왕은?|수로왕|온조왕|혁거세왕|김알지|김해 김씨가 수로왕을 시조로 모신다.",
+"전설 속 수로왕의 왕비 허황옥은 어디에서 왔는가?|인도 아유타국|중국 강남|왜국|페르시아|가락국기에 실린 전설이다.",
+"금관가야왕이 나라를 들여 신라에 항복한 해는?|532년|562년|512년|553년|법흥왕 때 항복하여 김해 김씨가 신라에 들어갔다.",
+"대가야가 신라에 공격당해 멸망한 해는?|562년|532년|545년|576년|진흥왕 때 사다함이 이 전투에 참여했다.",
+"대가야를 공격해 멸망시킬 때 공을 세운 신라 소년 화랑은?|사다함|흠춘|죽죽|마리두|14세에 장군이 되어 가야에 위명을 떨쳤다.",
+"가야 지역에서 가장 중요한 산물은?|철|금|말|소금|「철의 골짜기」로 유명하여 사방에 팔렸다.",
+"가야의 가장 대표적인 악기는?|가야금|거문고|대금|비파|가야 고제를 모방해 만들었다고 전한다.",
+"가야금을 신라 궁정으로 가져온 악사는?|우륵|왕산악|미마지|구자악사|진흥왕 때 신라에 들어와 음악을 전했다.",
+"일본 사서에서 가야 옛 땅을 부른 명칭은?|임나|백제|사라|남한|「임나일본부」설은 논란이 매우 크다.",
+"김해 대성동과 고령 지산동의 유적은 무엇인가?|가야 고분군|백제 왕릉|신라 왕릉|고구려 산성|가야 문명의 대표적 유존이다.",
+"삼국지에 기록된 동예의 유명한 산물은?|단궁|철검|물소|칠기|예땅의 단궁은 고대 명기였다.",
+"삼국지에서 동예의 언어와 풍속이 어느 나라와 「대체로 같다」고 했는가?|고구려|진한|왜|부여|「언어와 법속이 대체로 구려와 같다」.",
+"한·위 시기 고구려에 신속되었던 소국은?|동옥저|탐라|가야|진국|옥저는 고구려의 부역을 받았다.",
+"「탐라」는 오늘날 어디인가?|제주도|울릉도|독도|거제도|섬에는 삼성 건국 신화가 있다.",
+"탐라 삼성 신화의 세 시조 성씨는?|고, 양, 부|김, 박, 석|고, 이, 박|양, 장, 박|한라산에서 솟아난 세 신인이다.",
+"512년 신라 이사부가 정복한 우산국은 어떤 섬들을 포함했는가?|울릉도와 독도|제주도와 우도|독도와 죽도|울릉도와 관목도|신라사에 우산국이 핵마다 조공했다고 한다.",
+"한초 사기에 기록된 반도 남부의 부락 연맹은?|진국|진번|마한|진국(진왕국)|「진국이 상서하여 천자를 보고자 했다」.",
+"가야의 철은 주로 어디로 팔렸는가?|왜, 낙랑, 대방 등지|신라에만|서역 제국|초원 민족|철기 무역이 가야의 입국 기반이었다."
+],
+"三国争雄与对外关系": [
+"삼국 중 가장 늦게 건국된 나라는?|백제|고구려|신라|가야|기원전 18년 온조가 건국했다.",
+"598년 수문제가 누구를 본내 고구려를 토벌하게 했는가?|한왕 양량|양소|우문술|내호아|수륙 30만이 질병과 바람으로 실리했다.",
+"수양제는 고구려를 몇 차례 친정했는가?|세 차례|두 차례|네 차례|한 차례|612, 613, 614년 세 차례 모두 성과가 없었다.",
+"613년 수양제의 2차 고구려 정벌 때 후방에서 무슨 일이 일어났는가?|양현감의 반란|와강 봉기|돌궐 남침|진양 병변|급히 퇴군할 수밖에 없었다.",
+"645년 당태종이 고구려를 친정한 명분은?|개소문의 시군 토역|요동 옛 땅 회복|백제 구원|돌궐과 통한 죄 묻기|「군주를 죽이고 권력을 빼앗은 죄를 묻는다」.",
+"663년 백강구 전투의 전장은 오늘날 어디인가?|금강 하구|한강 하구|낙동강 하구|대동강 하구|당군이 왜 선박 사백여 척을 불태웠다.",
+"백강구 전투에서 전선 수가 많았으나 대패한 쪽은?|왜군|당군|신라군|백제군|왜군 천여 척이 당군 170척에 졌다.",
+"663년 당나라가 문무왕에게 준 직함은?|계림주 도독|안동 도호|웅진 도독|개부의동삼사|당과 신라가 전쟁과 화친을 오갈 때의 견제 수단이다.",
+"676년 나당전쟁의 전환점이 된 대승의 장소는?|매소성|사비성|평양성|아산성|당군이 대패하여 요동으로 물러났다.",
+"나당전쟁 후 당나라 안동도호부가 최종적으로 옮겨간 곳은?|요동|평양|등주|영주|신라가 대동강 이남을 실질 지배했다.",
+"호태왕비에서 고구려가 반도 남부에서 대결한 외부 세력은?|왜군|수군|당군|돌궐|「왜가 묘년에 바다를 도하했다」 등의 문구가 있다.",
+"성덕태자의 스승으로 바다를 도하해 일본에 간 승려는 어느 나라 사람인가?|고구려 승려 혜자|백제 승려 관륵|신라 승려 자장|임나 승려|혜자가 595년에 일본에 도착해 불법을 전했다.",
+"655년 신라가 당나라에 구원을 요청한 이유는?|백제와 고구려가 연합해 성을 빼앗음|왜구가 해안을 습격|당이 조공을 요구|발해가 북경을 침입|당이 이를 계기로 백제를 공격하기로 했다.",
+"의자왕이 포로가 된 뒤의 결말은?|낙양으로 압송되어 당에서 노사|장안에 연금|당나라 관리로 즉위|영남으로 유배|백제 왕실 수십 명이 함께 중원으로 옮겨졌다.",
+"백제 부흥군이 왜에서 맞아와 옹립한 왕은?|부여풍|부여융|부여충승|부여문림|왜에서 인질로 있던 왕자였다.",
+"663년 백제 부흥군과 왜 연합군이 최후로 지킨 성은?|주류성|임존성|사비성|웅진성|성이 함락되어 부흥의 희망이 사라졌다.",
+"백제 출신으로 당나라에 항복한 뒤 당나라 명장이 된 인물은?|흑치상지|사찰충의|계신|성충|흑치상지는 백제 서부 사람으로 당 고종의 명장이다.",
+"901년 궁예가 후고구려를 세웠을 때 도읍은?|송악(지금의 개성)|철원|평양|한성|뒤에 철원을 근거지로 삼고 국호를 태봉으로 바꿨다.",
+"900년 견훤이 후백제를 세웠을 때 도읍은?|완산(지금의 전주)|사비|웅진|나주|후삼국 정립의 구도가 형성되었다."
+],
+"渤海与夫余": [
+"698년 발해국을 세운 인물은?|대조영|대무예|걸걸중상|대흠무|고구려 멸망 후 무리를 이끌고 동쪽으로 가 건국했다.",
+"발해국이 최초 건국할 때의 국호는?|진국(진)|말갈국|동모국|위한국|「진」은 주역의 「제가 진에서 나온다」에서 따왔다.",
+"713년 당나라가 대조영에게 준 작호는?|발해군왕|고구려왕|요동군공|말갈 도독|이때부터 국호를 발해라 했다.",
+"발해국이 멸망한 해는?|926년|918년|936년|826년|거란 야율아보기가 공격해 멸망시켰다.",
+"발해국의 마지막 왕은?|대인선|대위해|대현석|대명준|926년에 거란에 항복했다.",
+"「핵동성국」이 가리키는 나라는?|발해|고구려|신라|백제|당말 오대의 발해에 대한 칭찬이다.",
+"발해 상경용천부 옛성은 오늘날 어디인가?|헤이룽장 녕안|지린 둔화|랴오닝 차오양|지린 허룽|오경의 으뜸으로 장안을 모방해 조성했다.",
+"발해의 지방 행정이 당나라를 본떠 설치한 제도는?|오경제|구주구군제|육진제|군현 2급제|오경 십오부 육십이주이다.",
+"발해의 주체 민족은?|말갈인(고구려 유민 포함)|고구려인|거란인|부여인|속말 말갈과 고구려 유민이 융합되었다.",
+"한국 사학계에서 통일신라와 발해가 병립한 시기를 부르는 명칭은?|남북국 시대|동서국 시대|후삼국 시대|전삼국 시대|신라를 남국, 발해를 북국이라 한다.",
+"발해에서 재위가 가장 길고 문치가 가장 성했던 문왕은?|대흠무|대조영|대무예|대원유|도읍을 옮기고 문교와 불사를 일으켰다.",
+"삼국지에 기록된 부여 관명의 특징은?|육축의 이름을 붙임(마가, 우가 등)|오행으로 명명|천간으로 명명|색깔로 구분|제가들이 사방 부락을 나누어 다스렸다.",
+"삼국지에 기록된 부여의 명산물은?|명마, 적옥, 가죽|청동검|해염|생철|「그 나라는 가축을 잘 길러 명마가 난다」.",
+"부여에서 연말에 열린 제사는?|납제|영고|소도|대제|「납월에 하늘에 제사」가 정월 영고와 이어졌다.",
+"발해와 일본 사이의 왕래는 주로 무엇이었는가?|사절 파견과 통상|전쟁 공벌|화친 통혼|조공 칭번|이백여 년 동안 사절을 자주 복내어 친교를 맺었다."
+],
+"考古与文化遗产": [
+"지석묘는 어느 시대의 묘인가?|신석기 말기에서 청동기 시대|구석기 시대|철기 시대|삼국 시대|거석 문화 유적이 반도 전역에 퍼져 있다.",
+"세계에서 지석묘 수가 가장 많은 나라는?|한국|중국|일본|프랑스|한국에 현존 지석묘의 약 3분의 1이 있다.",
+"한국 지석묘의 두 가지 유형은?|북방식(탁자식)과 남방식(기반식)|방형과 원형|단석과 다석|지상식과 지하식|북부는 탁자식, 남부는 기반식이다.",
+"2000년 세계문화유산에 등재된 지석묘 유적은?|고창, 화순, 강화|화순, 순천, 남해|강화, 김포, 파주|고창, 담양, 곡성|전라도와 경기 강화의 거석 묘군이다.",
+"불국사와 석굴암이 세계문화유산에 등재된 해는?|1995년|2000년|1972년|2010년|한국 최초의 세계유산 중 하나이다.",
+"경주 「역사유적지구」가 세계유산에 통째로 등재된 해는?|2000년|1995년|2015년|2005년|첨성대, 안압지, 대릉원 등을 포함한다.",
+"백제역사유적지구(공주, 부여, 익산)가 세계유산에 등재된 해는?|2015년|2000년|2010년|2019년|무령왕릉, 사비 유적 등을 포함한다.",
+"2004년 세계유산에 등재된 지안 「고구려 왕성 왕릉과 귀족 묘장」은 어느 나라가 신청했는가?|중국|한국|조선|중·일 공동|지안 고구려 유적이다.",
+"1973년 발굴의 천마총은 어떤 출토물로 이름 붙었는가?|천마도 장니|금동 마구|말 모양 금관|토마|안장 장식에 천마가 그려져 있고 대릉원에 소장되어 있다.",
+"불국사 석가탑에서 발견된 「무구정광대다라니경」의 세계 인쇄사상 지위는?|현존 최고 목판 인쇄물 중 하나|최초의 활자 인쇄물|최초의 지폐|최초의 필사본 불경|목판 연대는 약 8세기 초이다."
+]
+};
+</script>
+<script>
+/* 海东千古 · 核心逻辑（中韩双语） */
+(function () {
+"use strict";
+
+// ---------- 数据 ----------
+var DIFF_NAME = { 1: "简单", 2: "普通", 3: "困难" };
+var DIFF_NAME_KO = { 1: "쉬움", 2: "보통", 3: "어려움" };
+var DIFF_BASE = { 1: 100, 2: 150, 3: 200 };
+var CAT_KO = {
+  "古朝鲜": "고조선", "三韩": "삼한", "扶余与高句丽": "부여와 고구려",
+  "百济": "백제", "新罗": "신라", "统一新罗": "통일신라",
+  "伽倻与其他小国": "가야와 소국", "三国争雄与对外关系": "삼국 경쟁과 대외 관계",
+  "渤海与夫余": "발해와 부여", "考古与文化遗产": "고고학과 문화유산"
+};
+
+var UI = {
+  zh: {
+    title: "海东千古 · 韩国古代史竞答", brand: "海东千古",
+    sub: "韩国古代史知识竞答 · 古朝鲜 三韩 高句丽 百济 新罗 伽倻 渤海 夫余",
+    chooseMode: "选择模式", diff: "难度", browse: "题库浏览", board: "排行榜",
+    stats: "我的战绩", settings: "设置",
+    totalLine: "题库共 <b id=\"qTotal\">{N}</b> 题 · 数据保存在本机浏览器",
+    chooseCat: "选择板块", back: "← 返回", quit: "✕ 退出",
+    prog: "进度", score: "得分", streak: "连击", lives: "生命",
+    half: "½ 五五开", skip: "↷ 跳过", time: "＋10 秒",
+    halfTip: "排除两个错误选项", skipTip: "跳过本题不计分", timeTip: "本题加 10 秒",
+    kbd: "键盘：1-4 选择答案 · 回车 下一题",
+    next: "下一题 →", seeResult: "查看结算 →", again: "再来一局", home: "回首页",
+    browseTitle: "题库浏览", searchPh: "搜索题目关键词……", boardTitle: "排行榜",
+    statsTitle: "我的战绩", settingsTitle: "设置", sound: "音效", timerOn: "答题计时",
+    secs: "每题秒数", clearWrong: "清空错题本", resetStats: "清空战绩",
+    mQuick: "快问快答", mSurvival: "无尽求生", mCategory: "分类专练", mWrong: "错题重练",
+    mdQuick: "10 题 · 经典挑战", mdSurvival: "3 条命 · 战至倒下",
+    mdCategory: "按板块 · 逐个击破", mdWrong: "温故知新",
+    diffAll: "混合",
+    verdictOk: "✔ 答对了", verdictOkSuffix: "分", streakSuffix: "连击！",
+    verdictBad: "✘ 答错了，正确答案是「", verdictBadEnd: "」",
+    timeUp: "⏰ 时间到！正确答案是「",
+    resDone: "挑战完成", resDead: "力竭而止", resClear: "无尽通关",
+    cScore: "总分", cAcc: "正确率", cCorrect: "答对/答题", cStreak: "最高连击",
+    cTime: "总用时", cSkip: "跳过", newRecord: "★ 新纪录！★",
+    noDiffCat: "该难度下此板块暂无题目，换个难度试试。",
+    emptyWrong: "错题本是空的，先去答几题吧。", emptyPool: "该难度下题库为空。",
+    confirmQuit: "确定退出本局？当前进度将作废。",
+    confirmClearWrong: "确定清空错题本（", confirmClearWrongEnd: " 条）？",
+    confirmReset: "确定清空全部战绩统计？排行榜将保留。",
+    ansLabel: "答：", noMatch: "没有匹配的题目",
+    boardEmpty: "虚位以待，去创个纪录吧。", qUnit: "题", scoreUnit: "分",
+    statTotal: "累计答题", statCorrect: "累计答对", statAcc: "总正确率", statWrong: "错题未清",
+    statPractice: "练习"
+  },
+  ko: {
+    title: "핵동천고 · 한국 고대사 퀴즈", brand: "핵동천고",
+    sub: "한국 고대사 퀴즈 · 고조선 삼한 고구려 백제 신라 가야 발해 부여",
+    chooseMode: "모드 선택", diff: "난이도", browse: "문제 은행", board: "순위표",
+    stats: "내 기록", settings: "설정",
+    totalLine: "문제 은행 총 <b id=\"qTotal\">{N}</b>문제 · 데이터는 이 브라우저에 저장",
+    chooseCat: "분야 선택", back: "← 돌아가기", quit: "✕ 나가기",
+    prog: "진행", score: "점수", streak: "연속", lives: "생명",
+    half: "½ 반반", skip: "↷ 건슈", time: "＋10초",
+    halfTip: "오답 두 개 제거", skipTip: "이 문제는 점수 없이 건슈", timeTip: "이 문제에 10초 추가",
+    kbd: "키보드: 1-4 답 선택 · Enter 다음 문제",
+    next: "다음 문제 →", seeResult: "결과 보기 →", again: "다시 하기", home: "홈으로",
+    browseTitle: "문제 은행", searchPh: "키워드로 문제 검색……", boardTitle: "순위표",
+    statsTitle: "내 기록", settingsTitle: "설정", sound: "효과음", timerOn: "제한시간",
+    secs: "문제당 초", clearWrong: "오답노트 비우기", resetStats: "기록 초기화",
+    mQuick: "빠른 퀴즈", mSurvival: "무한 생존", mCategory: "분야 연습", mWrong: "오답 복습",
+    mdQuick: "10문제 · 클래식 도전", mdSurvival: "생명 3개 · 끝까지 도전",
+    mdCategory: "분야별 · 하나씩 정복", mdWrong: "온고지신",
+    diffAll: "전체",
+    verdictOk: "✔ 정답!", verdictOkSuffix: "점", streakSuffix: "연속!",
+    verdictBad: "✘ 오답, 정답은 「", verdictBadEnd: "」",
+    timeUp: "⏰ 시간 초과! 정답은 「",
+    resDone: "도전 완료", resDead: "생명 소진", resClear: "무한 클리어",
+    cScore: "총점", cAcc: "정답률", cCorrect: "정답/응답", cStreak: "최고 연속",
+    cTime: "총 시간", cSkip: "건슈", newRecord: "★ 신기록! ★",
+    noDiffCat: "이 난이도에는 이 분야의 문제가 없습니다. 다른 난이도를 선택해 보세요.",
+    emptyWrong: "오답노트가 비어 있습니다. 먼저 문제를 풀어 보세요.",
+    emptyPool: "이 난이도의 문제가 없습니다.",
+    confirmQuit: "이번 판을 나가시겠습니까? 현재 진행은 취소됩니다.",
+    confirmClearWrong: "오답노트(", confirmClearWrongEnd: "개)를 비우시겠습니까?",
+    confirmReset: "모든 전적 통계를 지우시겠습니까? 순위표는 유지됩니다.",
+    ansLabel: "정답: ", noMatch: "일치하는 문제가 없습니다",
+    boardEmpty: "비어 있습니다. 기록을 세워 보세요.", qUnit: "문제", scoreUnit: "점",
+    statTotal: "누적 응답", statCorrect: "누적 정답", statAcc: "총 정답률", statWrong: "미해결 오답",
+    statPractice: "연습"
+  }
+};
+function T(k) { return (UI[settings.lang] && UI[settings.lang][k]) || UI.zh[k] || k; }
+function isKo() { return settings.lang === "ko"; }
+function catDisp(name) { return isKo() ? (CAT_KO[name] || name) : name; }
+function diffDisp(d) { return (isKo() ? DIFF_NAME_KO : DIFF_NAME)[d]; }
+function modeDisp(m) {
+  var key = { quick: "mQuick", survival: "mSurvival", category: "mCategory", wrong: "mWrong" }[m];
+  return T(key);
+}
+function qz(q) {  // 当前语言下的题目内容
+  return (isKo() && q.ko) ? q.ko : { q: q.q, opts: q.opts, exp: q.exp };
+}
+
+var CATEGORIES = [];   // [{name, list}]
+var INDEX = {};        // raw string -> question object
+
+function parseBank() {
+  [window.QB_A, window.QB_B, window.QB_C].forEach(function (bank) {
+    if (!bank) return;
+    Object.keys(bank).forEach(function (cat) {
+      var list = bank[cat].map(function (raw) {
+        var p = raw.split("|");
+        var o = {
+          raw: raw, cat: cat, diff: +p[0], q: p[1],
+          opts: [p[2], p[3], p[4], p[5]],
+          ans: 0, // 正确项固定在 opts[0]，渲染前再打乱
+          exp: p[6] || ""
+        };
+        INDEX[raw] = o;
+        return o;
+      });
+      CATEGORIES.push({ name: cat, list: list });
+    });
+  });
+  // 挂载韩文对照（与中文版同序）
+  [window.QB_KO_A, window.QB_KO_B, window.QB_KO_C].forEach(function (bank) {
+    if (!bank) return;
+    CATEGORIES.forEach(function (c) {
+      var ko = bank[c.name];
+      if (!ko || ko.length !== c.list.length) return;
+      ko.forEach(function (raw, i) {
+        var p = raw.split("|");
+        c.list[i].ko = { q: p[0], opts: [p[1], p[2], p[3], p[4]], exp: p[5] || "" };
+      });
+    });
+  });
+}
+function allQuestions() {
+  var arr = [];
+  CATEGORIES.forEach(function (c) { arr = arr.concat(c.list); });
+  return arr;
+}
+
+// ---------- 存储 ----------
+function load(key, def) {
+  try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? def : v; }
+  catch (e) { return def; }
+}
+function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+var settings = load("hh_settings", { sound: true, timer: true, secs: 20, lang: "zh" });
+if (settings.lang !== "ko") settings.lang = "zh";
+var stats = load("hh_stats", { total: 0, correct: 0, cats: {} });
+var wrongBook = load("hh_wrong", []);  // raw strings
+var board = load("hh_board", {});      // {mode:[{score,acc,date,n}]}
+
+// ---------- 工具 ----------
+function $(id) { return document.getElementById(id); }
+function isActive(name) { return $("scr-" + name).classList.contains("active"); }
+function shuffle(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function fmtDate() {
+  var d = new Date();
+  function z(n) { return (n < 10 ? "0" : "") + n; }
+  return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
+}
+
+// ---------- 音效 ----------
+var AC = null;
+function beep(freq, dur, type, delay, vol) {
+  if (!settings.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    var t = AC.currentTime + (delay || 0);
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol || 0.12, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(AC.destination);
+    o.start(t); o.stop(t + dur);
+  } catch (e) { /* 忽略音频错误 */ }
+}
+var sndOk = function () { beep(660, .12); beep(880, .18, "sine", .1); };
+var sndBad = function () { beep(180, .3, "sawtooth", 0, .08); };
+var sndClick = function () { beep(500, .05, "triangle", 0, .06); };
+var sndEnd = function () { beep(523, .15); beep(659, .15, "sine", .15); beep(784, .3, "sine", .3); };
+
+// ---------- 页面导航 ----------
+var SCREENS = ["home", "cat", "quiz", "result", "browse", "board", "stats", "settings"];
+function nav(name) {
+  SCREENS.forEach(function (s) { $("scr-" + s).classList.toggle("active", s === name); });
+  window.scrollTo(0, 0);
+}
+
+// ---------- 全局答题状态 ----------
+var G = null;
+function newGame(mode, pool, total) {
+  return {
+    mode: mode, pool: shuffle(pool.slice()), qs: [],
+    i: 0, score: 0, streak: 0, bestStreak: 0,
+    correct: 0, answered: 0, skipped: 0,
+    lives: mode === "survival" ? 3 : 0, total: total,
+    start: Date.now(),
+    half: false, skip: false, plus: false,
+    locked: false, cur: null, timerId: null, remain: 0
+  };
+}
+
+// ---------- 出题 ----------
+function pickDiff() {
+  var d = currentDiff, pool = [];
+  if (d > 0) allQuestions().forEach(function (q) { if (q.diff === d) pool.push(q); });
+  else pool = allQuestions();
+  return pool;
+}
+var currentDiff = 0;
+
+function nextQuestion() {
+  var g = G;
+  if (!g) return;
+  if (g.mode === "survival") {
+    if (g.lives <= 0) { finishGame(); return; }
+  } else if (g.i >= g.total) { finishGame(); return; }
+  if (g.pool.length === 0) g.pool = shuffle(g.poolRef.slice());
+  var q = g.pool.shift();
+  g.cur = q; g.locked = false; g.i++;
+
+  $("explainBox").className = "explain";
+  $("btnNext").textContent = (g.mode !== "survival" && g.i >= g.total) ? T("seeResult") : T("next");
+
+  // 选项打乱（正确项位置随机）
+  var order = shuffle([0, 1, 2, 3]);
+  g.order = order;
+  var ansPos = order.indexOf(0);
+  var box = $("optBox");
+  box.innerHTML = "";
+  order.forEach(function (idx, pos) {
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.dataset.pos = pos;
+    b.setAttribute("data-key", "甲乙丙丁".charAt(pos));
+    b.addEventListener("click", function () { answer(pos, ansPos, b); });
+    box.appendChild(b);
+  });
+  g.ansPos = ansPos;
+  renderQuestionText();
+
+  $("hudMode").textContent = modeDisp(g.mode);
+  $("hudProg").textContent = g.mode === "survival" ? g.i : g.i + "/" + g.total;
+  $("hudScore").textContent = g.score;
+  $("hudStreak").textContent = g.streak;
+  $("hudLives").textContent = g.mode === "survival" ? T("lives") + " " + livesStr(g.lives) : "";
+  $("llHalf").disabled = g.half; $("llSkip").disabled = g.skip; $("llTime").disabled = g.plus;
+
+  startTimer();
+}
+// 按当前语言刷新题目文本（切语言时也调用，不重置答题状态）
+function renderQuestionText() {
+  var g = G; if (!g || !g.cur) return;
+  var q = g.cur, v = qz(q);
+  $("qCat").textContent = catDisp(q.cat);
+  $("qDiff").textContent = diffDisp(q.diff) + " · " + (q.diff === 1 ? "☆" : q.diff === 2 ? "☆☆" : "☆☆☆");
+  $("qText").textContent = v.q;
+  var kids = $("optBox").children;
+  for (var pos = 0; pos < kids.length; pos++) {
+    kids[pos].textContent = v.opts[g.order[pos]];
+  }
+  $("expText").textContent = v.exp;
+}
+
+function startTimer() {
+  var g = G;
+  clearInterval(g.timerId);
+  if (!settings.timer) { $("timerWrap").style.display = "none"; return; }
+  $("timerWrap").style.display = "block";
+  g.maxSec = settings.secs;
+  g.remain = g.maxSec;
+  $("timerBar").style.width = "100%";
+  $("timerBar").className = "timer-bar";
+  $("timerNum").textContent = g.remain;
+  var last = Date.now();
+  g.timerId = setInterval(function () {
+    var now = Date.now();
+    g.remain -= (now - last) / 1000; last = now;
+    if (g.remain <= 0) { g.remain = 0; clearInterval(g.timerId); timeUp(); }
+    $("timerBar").style.width = (g.remain / g.maxSec * 100) + "%";
+    $("timerBar").className = "timer-bar" + (g.remain < Math.min(5, g.maxSec * .25) ? " danger" : "");
+    $("timerNum").textContent = Math.ceil(g.remain);
+  }, 100);
+}
+function addTime() {
+  var g = G;
+  g.plus = true; $("llTime").disabled = true;
+  g.maxSec += 10;
+  sndClick();
+}
+function livesStr(n) {
+  var s = "";
+  for (var k = 0; k < n; k++) s += "❤";
+  return s || "—";
+}
+
+function lockOptions() {
+  var g = G;
+  g.locked = true;
+  clearInterval(g.timerId);
+  var opts = $("optBox").children;
+  for (var i = 0; i < opts.length; i++) opts[i].classList.add("locked");
+}
+
+function answer(pos, ansPos, btn) {
+  var g = G, q = g.cur;
+  if (!g || g.locked) return;
+  lockOptions();
+  var opts = $("optBox").children;
+  opts[ansPos].classList.add("correct");
+  var ok = pos === ansPos;
+
+  if (ok) {
+    var base = DIFF_BASE[q.diff];
+    var bonus = settings.timer ? Math.round(Math.max(0, g.remain) * 5) : 0;
+    var streakB = Math.min(g.streak, 10) * 10;
+    var gain = base + bonus + streakB;
+    g.score += gain; g.streak++; g.correct++;
+    g.bestStreak = Math.max(g.bestStreak, g.streak);
+    $("hudScore").textContent = g.score; $("hudStreak").textContent = g.streak;
+    $("verdict").textContent = T("verdictOk") + "  +" + gain + " " + T("verdictOkSuffix") +
+      (g.streak >= 3 ? " · " + g.streak + " " + T("streakSuffix") : "");
+    $("verdict").className = "ok";
+    sndOk();
+    removeWrong(q.raw);
+  } else {
+    if (btn) btn.classList.add("wrong");
+    $("verdict").textContent = T("verdictBad") + qz(q).opts[0] + T("verdictBadEnd");
+    $("verdict").className = "bad";
+    g.streak = 0; $("hudStreak").textContent = 0;
+    sndBad();
+    addWrong(q.raw);
+    if (g.mode === "survival") {
+      g.lives--;
+      $("hudLives").textContent = T("lives") + " " + livesStr(Math.max(0, g.lives));
+    }
+  }
+  g.answered++;
+  recordStats(q, ok);
+  $("expText").textContent = qz(q).exp;
+  $("explainBox").classList.add("show");
+}
+
+function timeUp() {
+  var g = G, q = g.cur;
+  if (!g || g.locked) return;
+  lockOptions();
+  var opts = $("optBox").children;
+  opts[g.ansPos].classList.add("correct");
+  $("verdict").textContent = T("timeUp") + qz(q).opts[0] + T("verdictBadEnd");
+  $("verdict").className = "bad";
+  g.streak = 0; $("hudStreak").textContent = 0;
+  sndBad(); addWrong(q.raw);
+  g.answered++;
+  recordStats(q, false);
+  if (g.mode === "survival") {
+    g.lives--;
+    $("hudLives").textContent = T("lives") + " " + livesStr(Math.max(0, g.lives));
+  }
+  $("expText").textContent = qz(q).exp;
+  $("explainBox").classList.add("show");
+}
+
+function skipQuestion() {
+  var g = G;
+  if (!g || g.locked) return;
+  g.skip = true; $("llSkip").disabled = true;
+  g.skipped++; g.i--;
+  g.pool.push(g.cur);
+  clearInterval(g.timerId);
+  sndClick();
+  nextQuestion();
+}
+
+function halfOut() {
+  var g = G;
+  if (!g || g.locked) return;
+  g.half = true; $("llHalf").disabled = true;
+  var opts = Array.prototype.slice.call($("optBox").children);
+  var wrongs = opts.filter(function (b, idx) { return idx !== g.ansPos; });
+  shuffle(wrongs).slice(0, 2).forEach(function (b) { b.classList.add("dimmed"); });
+  sndClick();
+}
+
+// ---------- 统计 / 错题 ----------
+function recordStats(q, ok) {
+  stats.total++;
+  if (ok) stats.correct++;
+  if (!stats.cats[q.cat]) stats.cats[q.cat] = { a: 0, c: 0 };
+  stats.cats[q.cat].a++;
+  if (ok) stats.cats[q.cat].c++;
+  save("hh_stats", stats);
+}
+function addWrong(raw) { if (wrongBook.indexOf(raw) === -1) { wrongBook.push(raw); save("hh_wrong", wrongBook); refreshWrongCount(); } }
+function removeWrong(raw) {
+  var i = wrongBook.indexOf(raw);
+  if (i > -1) { wrongBook.splice(i, 1); save("hh_wrong", wrongBook); refreshWrongCount(); }
+}
+function refreshWrongCount() { $("wrongCount").textContent = wrongBook.length ? "（" + wrongBook.length + "）" : ""; }
+
+// ---------- 结算 ----------
+function finishGame() {
+  var g = G;
+  clearInterval(g.timerId);
+  sndEnd();
+  var acc = g.answered ? Math.round(g.correct / g.answered * 100) : 0;
+  var grade;
+  if (g.mode === "survival") grade = g.score >= 1500 ? "S" : g.score >= 1000 ? "A" : g.score >= 500 ? "B" : g.score >= 200 ? "C" : "D";
+  else grade = acc >= 95 ? "S" : acc >= 80 ? "A" : acc >= 60 ? "B" : acc >= 40 ? "C" : "D";
+  $("grade").textContent = grade;
+  $("resTitle").textContent = g.mode === "survival" ? (g.lives <= 0 ? T("resDead") : T("resClear")) : T("resDone");
+  var secs = Math.round((Date.now() - g.start) / 1000);
+  $("resGrid").innerHTML =
+    cell(g.score, T("cScore")) + cell(acc + "%", T("cAcc")) + cell(g.correct + " / " + g.answered, T("cCorrect")) +
+    cell(g.bestStreak, T("cStreak")) + cell(secs + "s", T("cTime")) + cell(g.skipped, T("cSkip"));
+  var key = g.mode, list = board[key] || (board[key] = []);
+  var rec = { score: g.score, acc: acc, date: fmtDate(), n: g.answered };
+  var best = list[0] ? list[0].score : -1;
+  list.push(rec);
+  list.sort(function (a, b) { return b.score - a.score; });
+  board[key] = list.slice(0, 10);
+  save("hh_board", board);
+  $("recordFlag").textContent = (g.score > best && g.score > 0) ? T("newRecord") : "";
+  nav("result");
+  G = null;
+}
+function cell(v, label) { return "<div class='cell'><b>" + v + "</b><span>" + label + "</span></div>"; }
+
+// ---------- 开局 ----------
+var G_lastMode = { mode: "quick", cat: null };
+function startGame(mode, catName) {
+  var pool, total;
+  G_lastMode = { mode: mode, cat: catName || null };
+  if (mode === "quick") { pool = pickDiff(); total = Math.min(10, pool.length); }
+  else if (mode === "survival") { pool = pickDiff(); total = 0; }
+  else if (mode === "category") {
+    var c = CATEGORIES.filter(function (x) { return x.name === catName; })[0];
+    var list = c.list.slice();
+    if (currentDiff > 0) list = list.filter(function (q) { return q.diff === currentDiff; });
+    if (!list.length) { alert(T("noDiffCat")); return; }
+    pool = list; total = Math.min(15, list.length);
+  } else {
+    if (!wrongBook.length) { alert(T("emptyWrong")); return; }
+    pool = wrongBook.map(function (raw) { return INDEX[raw]; });
+    total = Math.min(15, pool.length);
+  }
+  if (!pool.length) { alert(T("emptyPool")); return; }
+  G = newGame(mode, pool, total);
+  G.poolRef = pool.slice();
+  nav("quiz");
+  nextQuestion();
+}
+
+// ---------- 渲染各页面 ----------
+function renderCatGrid() {
+  var grid = $("catGrid");
+  grid.innerHTML = "";
+  CATEGORIES.forEach(function (c) {
+    var b = document.createElement("button");
+    b.className = "cat-cell";
+    b.innerHTML = "<span class='c-name'>" + catDisp(c.name) + "</span><span class='c-info'>" + c.list.length + " " + T("qUnit") + "</span>";
+    b.addEventListener("click", function () { sndClick(); startGame("category", c.name); });
+    grid.appendChild(b);
+  });
+}
+
+function renderBrowse(filter) {
+  var box = $("browseList");
+  box.innerHTML = "";
+  var kw = (filter || "").trim().toLowerCase();
+  CATEGORIES.forEach(function (c) {
+    var list = c.list.filter(function (q) {
+      if (!kw) return true;
+      var v = qz(q);
+      return (q.q + q.opts.join("") + q.exp + v.q + v.opts.join("") + v.exp).toLowerCase().indexOf(kw) > -1;
+    });
+    if (!list.length) return;
+    var div = document.createElement("div");
+    div.className = "brow-cat open";
+    var head = document.createElement("div");
+    head.className = "b-head";
+    head.innerHTML = "<span>" + catDisp(c.name) + "（" + list.length + "）</span><span class='arrow'>▶</span>";
+    head.addEventListener("click", function () { div.classList.toggle("open"); });
+    var body = document.createElement("div");
+    body.className = "b-body";
+    list.forEach(function (q) {
+      var v = qz(q);
+      var d = document.createElement("div");
+      d.className = "brow-q";
+      d.innerHTML = "<span class='bt'>" + diffDisp(q.diff) + " · " + v.q + "</span><br>" + T("ansLabel") +
+        "<span class='ba'>" + v.opts[0] + "</span>" +
+        (v.exp ? "<span class='be'>" + v.exp + "</span>" : "");
+      body.appendChild(d);
+    });
+    div.appendChild(head); div.appendChild(body);
+    box.appendChild(div);
+  });
+  if (!box.children.length) box.innerHTML = "<p class='empty-tip'>" + T("noMatch") + "</p>";
+}
+
+var boardMode = "quick";
+function renderBoard() {
+  var box = $("boardList");
+  var tabs = document.createElement("div");
+  tabs.className = "board-modes";
+  var html = "";
+  ["quick", "survival", "category", "wrong"].forEach(function (m) {
+    html += "<button data-m='" + m + "'" + (m === boardMode ? " class='on'" : "") + ">" + modeDisp(m) + "</button>";
+  });
+  tabs.innerHTML = html;
+  tabs.addEventListener("click", function (e) {
+    var m = e.target.getAttribute("data-m");
+    if (!m) return;
+    boardMode = m; renderBoard();
+  });
+  box.innerHTML = "";
+  box.appendChild(tabs);
+  var list = board[boardMode] || [];
+  if (!list.length) {
+    var p = document.createElement("p");
+    p.className = "empty-tip";
+    p.textContent = T("boardEmpty");
+    box.appendChild(p);
+    return;
+  }
+  list.forEach(function (r, i) {
+    var row = document.createElement("div");
+    row.className = "board-row";
+    row.innerHTML = "<span class='rank'>" + (i + 1) + "</span><span class='bm'>" + r.date + " · " + r.n + " " +
+      T("qUnit") + " · " + T("cAcc") + " " + r.acc + "%</span><span class='bs'>" + r.score + " " + T("scoreUnit") + "</span>";
+    box.appendChild(row);
+  });
+}
+
+function renderStats() {
+  var s = stats, sum = $("statSum");
+  var acc = s.total ? Math.round(s.correct / s.total * 100) : 0;
+  sum.innerHTML = cell(s.total, T("statTotal")) + cell(s.correct, T("statCorrect")) +
+    cell(acc + "%", T("statAcc")) + cell(wrongBook.length, T("statWrong"));
+  var box = $("statCats");
+  box.innerHTML = "";
+  CATEGORIES.forEach(function (c) {
+    var cs = s.cats[c.name] || { a: 0, c: 0 };
+    var a = cs.a ? Math.round(cs.c / cs.a * 100) : 0;
+    var div = document.createElement("div");
+    div.className = "stat-cat";
+    div.innerHTML =
+      "<div class='sc-name'><b>" + catDisp(c.name) + "</b><span>" + T("statPractice") + " " + cs.a + " " + T("qUnit") +
+      " · " + T("cAcc") + " " + (cs.a ? a : 0) + "%</span></div>" +
+      "<div class='sc-bar'><i style='width:" + Math.min(100, cs.a / c.list.length * 100) + "%'></i></div>" +
+      "<div class='sc-bar acc'><i style='width:" + a + "%'></i></div>";
+    box.appendChild(div);
+  });
+}
+
+// ---------- 设置 ----------
+function renderSettings() {
+  $("setSound").className = "toggle" + (settings.sound ? " on" : "");
+  $("setTimer").className = "toggle" + (settings.timer ? " on" : "");
+  $("setSecs").value = String(settings.secs);
+}
+
+// ---------- 界面语言 ----------
+function applyLang() {
+  document.title = T("title");
+  document.querySelector(".masthead h1").textContent = T("brand");
+  document.querySelector(".masthead .sub").textContent = T("sub");
+  document.querySelector(".mode-panel .panel-title").textContent = T("chooseMode");
+  document.querySelector(".filter-label").textContent = T("diff");
+  document.querySelectorAll(".mode-card").forEach(function (b) {
+    var m = b.dataset.mode;
+    b.children[0].textContent = modeDisp(m);
+    b.children[1].textContent = T("md" + m.charAt(0).toUpperCase() + m.slice(1));
+  });
+  var diffs = $("diffPicker").children;
+  diffs[0].textContent = T("diffAll");
+  for (var i = 1; i < diffs.length; i++) diffs[i].textContent = diffDisp(i);
+  document.querySelectorAll(".home-links .lnk").forEach(function (b) {
+    b.textContent = T(b.dataset.nav);
+  });
+  document.querySelector(".total-line").innerHTML = T("totalLine").replace("{N}", allQuestions().length);
+  $("qTotal").textContent = allQuestions().length;
+  document.querySelectorAll(".btn.back").forEach(function (b) { b.textContent = T("back"); });
+  document.querySelector("#scr-cat .panel-title").textContent = T("chooseCat");
+  $("btnQuit").textContent = T("quit");
+  $("lblProg").textContent = T("prog");
+  $("lblScore").textContent = T("score");
+  $("lblStreak").textContent = T("streak");
+  $("llHalf").textContent = T("half"); $("llHalf").title = T("halfTip");
+  $("llSkip").textContent = T("skip"); $("llSkip").title = T("skipTip");
+  $("llTime").textContent = T("time"); $("llTime").title = T("timeTip");
+  document.querySelector(".kbd-tip").textContent = T("kbd");
+  $("btnAgain").textContent = T("again");
+  document.querySelector(".res-btns [data-nav='home']").textContent = T("home");
+  document.querySelector("#scr-browse .panel-title").textContent = T("browseTitle");
+  $("searchInput").placeholder = T("searchPh");
+  document.querySelector("#scr-board .panel-title").textContent = T("boardTitle");
+  document.querySelector("#scr-stats .panel-title").textContent = T("statsTitle");
+  $("btnResetStats").textContent = T("resetStats");
+  document.querySelector("#scr-settings .panel-title").textContent = T("settingsTitle");
+  var labels = document.querySelectorAll("#scr-settings .set-row label");
+  labels[0].textContent = T("sound");
+  labels[1].textContent = T("timerOn");
+  labels[2].textContent = T("secs");
+  $("btnClearAll").textContent = T("clearWrong");
+  $("btnLang").textContent = isKo() ? "中文" : "한국어";
+  if (G) {
+    $("hudMode").textContent = modeDisp(G.mode);
+    $("hudLives").textContent = G.mode === "survival" ? T("lives") + " " + livesStr(G.lives) : "";
+    renderQuestionText();
+    $("btnNext").textContent = (G.mode !== "survival" && G.i >= G.total) ? T("seeResult") : T("next");
+  }
+  refreshWrongCount();
+}
+
+// ---------- 事件绑定 ----------
+document.querySelectorAll(".mode-card").forEach(function (b) {
+  b.addEventListener("click", function () {
+    sndClick();
+    var m = b.dataset.mode;
+    if (m === "category") { renderCatGrid(); nav("cat"); }
+    else if (m === "wrong") startGame("wrong");
+    else startGame(m);
+  });
+});
+document.querySelectorAll("[data-nav]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    sndClick();
+    var t = b.dataset.nav;
+    if (t === "browse") renderBrowse($("searchInput").value);
+    if (t === "board") renderBoard();
+    if (t === "stats") renderStats();
+    if (t === "settings") renderSettings();
+    nav(t);
+  });
+});
+$("diffPicker").addEventListener("click", function (e) {
+  var d = e.target.getAttribute("data-diff");
+  if (!d) return;
+  currentDiff = +d;
+  Array.prototype.forEach.call($("diffPicker").children, function (c) { c.classList.toggle("on", c === e.target); });
+  sndClick();
+});
+$("btnQuit").addEventListener("click", function () {
+  if (G && confirm(T("confirmQuit"))) { clearInterval(G.timerId); G = null; nav("home"); }
+});
+$("btnNext").addEventListener("click", function () { if (G) nextQuestion(); });
+$("llHalf").addEventListener("click", halfOut);
+$("llSkip").addEventListener("click", skipQuestion);
+$("llTime").addEventListener("click", addTime);
+$("btnAgain").addEventListener("click", function () { startGame(G_lastMode.mode, G_lastMode.cat); });
+$("btnLang").addEventListener("click", function () {
+  settings.lang = isKo() ? "zh" : "ko";
+  save("hh_settings", settings);
+  applyLang();
+  if (isActive("browse")) renderBrowse($("searchInput").value);
+  if (isActive("board")) renderBoard();
+  if (isActive("stats")) renderStats();
+  if (isActive("cat")) renderCatGrid();
+  sndClick();
+});
+
+$("searchInput").addEventListener("input", function () { renderBrowse(this.value); });
+$("setSound").addEventListener("click", function () { settings.sound = !settings.sound; save("hh_settings", settings); renderSettings(); sndClick(); });
+$("setTimer").addEventListener("click", function () { settings.timer = !settings.timer; save("hh_settings", settings); renderSettings(); });
+$("setSecs").addEventListener("change", function () { settings.secs = +this.value; save("hh_settings", settings); });
+$("btnClearAll").addEventListener("click", function () {
+  if (confirm(T("confirmClearWrong") + wrongBook.length + T("confirmClearWrongEnd"))) {
+    wrongBook = []; save("hh_wrong", wrongBook); refreshWrongCount();
+  }
+});
+$("btnResetStats").addEventListener("click", function () {
+  if (confirm(T("confirmReset"))) {
+    stats = { total: 0, correct: 0, cats: {} };
+    save("hh_stats", stats); renderStats();
+  }
+});
+
+// 键盘
+document.addEventListener("keydown", function (e) {
+  if (!isActive("quiz") || !G) return;
+  if (e.key >= "1" && e.key <= "4" && !G.locked) {
+    var pos = +e.key - 1;
+    var opts = $("optBox").children;
+    if (opts[pos]) opts[pos].click();
+  } else if (e.key === "Enter" && G.locked) {
+    $("btnNext").click();
+  }
+});
+
+// ---------- 启动 ----------
+parseBank();
+applyLang();
+nav("home");
+})();
+</script>
+</body>
+</html>
