@@ -1117,6 +1117,9 @@ for (const f of htmlFiles) {
 const pre = spawnSync(process.execPath, [path.join(ROOT, 'tools', 'prerender-lists.mjs')], { stdio: 'inherit' });
 if (pre.status !== 0) process.exitCode = 1;
 
+const navActive = spawnSync(process.execPath, [path.join(ROOT, 'tools', 'patch-nav-active.mjs')], { stdio: 'inherit' });
+if (navActive.status !== 0) process.exitCode = 1;
+
 console.log(`✓ 生成 ${generated} 个详情页`);
 console.log(`✓ 生成 sitemap.xml（${staticPages.length + sitemapUrls.length} 条 URL）`);
 console.log(`✓ 资源版本号 css=${V.css} data=${V.data} index=${V.dataIndex} main=${V.main}（更新 ${stamped} 个页面）`);
