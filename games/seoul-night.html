@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>12·3 12·3国会之夜 | 12·3 서울의 밤</title>
+<title>12·3 国会之夜</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap">
 <style>
 :root{
@@ -129,7 +129,7 @@ footer{margin-top:26px;text-align:center;font-size:11px;color:#4d5668;line-heigh
 <canvas id="snow"></canvas>
 <div class="wrap">
   <header>
-    <div class="brand" id="brand">12·3 <em>12·3国会之夜</em></div>
+    <div class="brand" id="brand"><em>国会之夜</em></div>
     <div class="hbtns">
       <button class="hbtn" id="btnTimeline" onclick="openTimeline()">真实时间线</button>
       <button class="hbtn" id="btnPeople" onclick="openPeople()">登场人物</button>
@@ -157,11 +157,11 @@ footer{margin-top:26px;text-align:center;font-size:11px;color:#4d5668;line-heigh
 <script>
 /* ================= 多语言 UI ================= */
 const UI = {
-  zh:{brand:'12·3 <em>12·3国会之夜</em>',timeline:'真实时间线',people:'登场人物',gallery:'结局图鉴',langBtn:'한국어',
+  zh:{brand:'<em>国会之夜</em>',timeline:'真实时间线',people:'登场人物',gallery:'结局图鉴',langBtn:'한국어',
     hud:['时间','直播观众','手机电量','体力','军警警戒','议员动员'],risk:['低','中','高','极高'],
     start:'开 始 游 戏',cont:'继续上次进度',skip:'点击文字可跳过打字效果 ▸',
     homeDate:'2024年12月3日 · 首尔 · 零下2°C',
-    homeTitle:'12·3 <em>12·3国会之夜</em>',
+    homeTitle:'12·3 <em>国会之夜</em>',
     homeSub:'22时25分，总统尹锡悦突然发表电视讲话，宣布实施「紧急戒严」。军队出动，国会将被封锁。45年来，这个国家第一次回到戒严的寒夜。',
     homeRole:'你是 <b>李在明</b>，最大在野党共同民主党党首。<br>此刻你正在家中。国会在汝矣岛，距离你约15公里。<br>宪法第77条：国会过半数议员要求解除戒严时，总统必须解除。<br><b>你的每一个选择，都决定着韩国的命运。</b>',
     homeNotice:'本游戏基于2024年12月3—4日韩国紧急戒严事件的公开报道改编，可扮演李在明或尹锡悦两种视角。人物与时间线参考真实事件，情节分支、随机事件与对话为戏剧化演绎，不代表当事人真实言行；非史实结局均标注「虚构推演」。含中/韩双语，可随时切换。进度自动保存。',
@@ -176,7 +176,7 @@ const UI = {
     hintTime:'耗时',hintStam:'体力',hintRisk:'警戒',hintLive:'直播',hintBat:'电量',hintMobil:'动员',
     lock:'未满足：',chance:'成功率',
     recap:'今夜足迹',peak:'直播峰值',finalTime:'抵达时刻',evCount:'遭遇突发事件',
-    foot:'12·3 12·3国会之夜 · 文字冒险 · 剧情改编自真实历史事件 · 仅供历史教育与反思',
+    foot:'12·3 国会之夜 · 文字冒险 · 剧情改编自真实历史事件 · 仅供历史教育与反思',
     batDead:'手机电量耗尽，直播中断了。',
     evTag:'⚡ 突发事件',rollOk:'判定成功',rollFail:'判定失败',rollNeed:'需求',rollGot:'掷出',
     items:'随身：',fireext:'灭火器',megaphone:'扩音器',powerbank:'充电宝',badge:'议员证',
@@ -195,11 +195,11 @@ const UI = {
     recapBlock:'最终封锁',voteLabelY:'到场议员',
     galLee:'李在明篇 · 守护国会',galYoon:'尹锡悦篇 · 戒严六小时'
   },
-  ko:{brand:'12·3 <em>서울의 밤</em>',timeline:'실제 타임라인',people:'등장인물',gallery:'엔딩 도감',langBtn:'中文',
+  ko:{brand:'<em>국회의 밤</em>',timeline:'실제 타임라인',people:'등장인물',gallery:'엔딩 도감',langBtn:'中文',
     hud:['시각','라이브 시청자','배터리','체력','군경 경계','의원 동원'],risk:['낮음','중간','높음','최고'],
     start:'게 임 시 작',cont:'이어서 하기',skip:'본문을 클릭하면 타이핑을 건너뜁니다 ▸',
     homeDate:'2024년 12월 3일 · 서울 · 영하 2°C',
-    homeTitle:'12·3 <em>서울의 밤</em>',
+    homeTitle:'12·3 <em>국회의 밤</em>',
     homeSub:'22시 25분, 윤석열 대통령이 기습 TV 담화로 「비상계엄」을 선포했습니다. 군대가 출동하고 국회가 봉쇄됩니다. 45년 만에, 이 나라는 다시 계엄의 추운 밤으로 돌아왔습니다.',
     homeRole:'당신은 <b>이재명</b>, 제1야당 더불어민주당 대표입니다.<br>지금 당신은 자택에 있습니다. 국회는 여의도에, 약 15km 떨어져 있습니다.<br>헌법 제77조: 국회 재적의원 과반수가 계엄 해제를 요구하면 대통령은 반드시 해제해야 합니다.<br><b>당신의 모든 선택이 대한민국의 운명을 결정합니다.</b>',
     homeNotice:'본 게임은 2024년 12월 3~4일 비상계엄 사태에 대한 공개 보도를 바탕으로 각색했으며, 이재명 또는 윤석열 두 시점으로 플레이할 수 있습니다. 인물과 타임라인은 실제 사건을 참고했고, 분기·돌발 이벤트·대화는 극적 재구성일 뿐 당사자의 실제 언행을 대변하지 않습니다. 비역사 엔딩은 모두 「가상 시뮬레이션」으로 표기됩니다. 중국어/한국어 지원, 진행 자동 저장.',
@@ -214,7 +214,7 @@ const UI = {
     hintTime:'소요',hintStam:'체력',hintRisk:'경계',hintLive:'라이브',hintBat:'배터리',hintMobil:'동원',
     lock:'조건 미충족: ',chance:'성공률',
     recap:'오늘 밤의 발자취',peak:'라이브 최고 시청자',finalTime:'도달 시각',evCount:'돌발 이벤트 조우',
-    foot:'12·3 서울의 밤 · 텍스트 어드벤처 · 실제 역사 사건을 바탕으로 각색 · 역사 교육과 성찰을 위한 작품',
+    foot:'12·3 국회의 밤 · 텍스트 어드벤처 · 실제 역사 사건을 바탕으로 각색 · 역사 교육과 성찰을 위한 작품',
     batDead:'배터리가 방전되어 라이브가 끊겼습니다.',
     evTag:'⚡ 돌발 상황',rollOk:'판정 성공',rollFail:'판정 실패',rollNeed:'필요',rollGot:'굴림',
     items:'소지품: ',fireext:'소화기',megaphone:'확성기',powerbank:'보조배터리',badge:'국회의원증',
@@ -863,6 +863,7 @@ function applyHud(){
 
 function renderChrome(){
   const u=UI[lang];
+  document.title=lang==='ko'?'12·3 국회의 밤':'12·3 国会之夜';
   document.getElementById('brand').innerHTML=u.brand;
   document.getElementById('btnTimeline').textContent=u.timeline;
   document.getElementById('btnPeople').textContent=u.people;
