@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>韩国古代史闯关 · 韩国古代史竞答</title>
+<title>海东千古 · 韩国古代史竞答</title>
 <style>
-/* 韩国古代史闯关 · 韩国古代史竞答 — 水墨纸卷风 */
+/* 海东千古 · 韩国古代史竞答 — 水墨纸卷风 */
 :root {
   --paper: #f7f1e3;
   --paper2: #efe6d0;
@@ -36,6 +36,20 @@ body {
   padding: 6px 14px; border-radius: 20px; cursor: pointer;
   background: var(--cinnabar); color: #fdf9ef; border: none;
   box-shadow: 0 2px 8px rgba(176,58,46,.25);
+}
+.storage-warn {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  z-index: 30; max-width: 680px; width: calc(100% - 32px);
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 16px; border-radius: 10px;
+  background: #fff4da; border: 1px solid #e3b341; color: #7a4b00;
+  font-size: 13px; line-height: 1.6; box-shadow: 0 6px 24px rgba(0,0,0,.12);
+}
+.storage-warn[hidden] { display: none; }
+.storage-warn span { flex: 1; }
+.storage-warn button {
+  border: none; background: transparent; color: inherit;
+  font-size: 20px; line-height: 1; cursor: pointer; padding: 0 2px;
 }
 .hud-item i { font-style: normal; }
 .screen { display: none; animation: fadeIn .3s ease; }
@@ -270,12 +284,16 @@ body {
 </head>
 <body>
 <button class="lang-switch" id="btnLang">한국어</button>
+<div id="storageWarn" class="storage-warn" role="status" hidden>
+  <span id="storageWarnText"></span>
+  <button id="storageWarnClose" type="button" aria-label="close">×</button>
+</div>
 <div id="app">
   <!-- 首页 -->
   <section id="scr-home" class="screen active">
     <header class="masthead">
       <div class="seal">海東</div>
-      <h1>韩国古代史闯关</h1>
+      <h1>海东千古</h1>
       <p class="sub">韩国古代史知识竞答 · 古朝鲜 三韩 高句丽 百济 新罗 伽倻 渤海 夫余</p>
     </header>
     <div class="panel mode-panel">
@@ -295,7 +313,7 @@ body {
         </button>
         <button class="mode-card" data-mode="wrong">
           <span class="mode-name">错题重练</span>
-          <span class="mode-desc">温故知新 <b id="wrongCount"></b></span>
+          <span class="mode-desc"><span id="mdWrongLabel">温故知新</span> <b id="wrongCount"></b></span>
         </button>
       </div>
       <div class="filter-bar">
@@ -1094,7 +1112,7 @@ window.QB_KO_C = {
 };
 </script>
 <script>
-/* 韩国古代史闯关 · 核心逻辑（中韩双语） */
+/* 海东千古 · 核心逻辑（中韩双语） */
 (function () {
 "use strict";
 
@@ -1111,7 +1129,7 @@ var CAT_KO = {
 
 var UI = {
   zh: {
-    title: "韩国古代史闯关 · 韩国古代史竞答", brand: "韩国古代史闯关",
+    title: "海东千古 · 韩国古代史竞答", brand: "海东千古",
     sub: "韩国古代史知识竞答 · 古朝鲜 三韩 高句丽 百济 新罗 伽倻 渤海 夫余",
     chooseMode: "选择模式", diff: "难度", browse: "题库浏览", board: "排行榜",
     stats: "我的战绩", settings: "设置",
@@ -1143,18 +1161,19 @@ var UI = {
     ansLabel: "答：", noMatch: "没有匹配的题目",
     boardEmpty: "虚位以待，去创个纪录吧。", qUnit: "题", scoreUnit: "分",
     statTotal: "累计答题", statCorrect: "累计答对", statAcc: "总正确率", statWrong: "错题未清",
-    statPractice: "练习"
+    statPractice: "练习",
+    storageWarn: "当前浏览器禁止本地存储，已切换为临时模式：游戏正常，但排行榜、错题本和设置不会保存。"
   },
   ko: {
-    title: "핵동천고 · 한국 고대사 퀴즈", brand: "핵동천고",
+    title: "해동천고 · 한국 고대사 퀴즈", brand: "해동천고",
     sub: "한국 고대사 퀴즈 · 고조선 삼한 고구려 백제 신라 가야 발해 부여",
     chooseMode: "모드 선택", diff: "난이도", browse: "문제 은행", board: "순위표",
     stats: "내 기록", settings: "설정",
     totalLine: "문제 은행 총 <b id=\"qTotal\">{N}</b>문제 · 데이터는 이 브라우저에 저장",
     chooseCat: "분야 선택", back: "← 돌아가기", quit: "✕ 나가기",
     prog: "진행", score: "점수", streak: "연속", lives: "생명",
-    half: "½ 반반", skip: "↷ 건슈", time: "＋10초",
-    halfTip: "오답 두 개 제거", skipTip: "이 문제는 점수 없이 건슈", timeTip: "이 문제에 10초 추가",
+    half: "½ 반반", skip: "↷ 패스", time: "＋10초",
+    halfTip: "오답 두 개 제거", skipTip: "이 문제는 점수 없이 패스", timeTip: "이 문제에 10초 추가",
     kbd: "키보드: 1-4 답 선택 · Enter 다음 문제",
     next: "다음 문제 →", seeResult: "결과 보기 →", again: "다시 하기", home: "홈으로",
     browseTitle: "문제 은행", searchPh: "키워드로 문제 검색……", boardTitle: "순위표",
@@ -1169,7 +1188,7 @@ var UI = {
     timeUp: "⏰ 시간 초과! 정답은 「",
     resDone: "도전 완료", resDead: "생명 소진", resClear: "무한 클리어",
     cScore: "총점", cAcc: "정답률", cCorrect: "정답/응답", cStreak: "최고 연속",
-    cTime: "총 시간", cSkip: "건슈", newRecord: "★ 신기록! ★",
+    cTime: "총 시간", cSkip: "패스", newRecord: "★ 신기록! ★",
     noDiffCat: "이 난이도에는 이 분야의 문제가 없습니다. 다른 난이도를 선택해 보세요.",
     emptyWrong: "오답노트가 비어 있습니다. 먼저 문제를 풀어 보세요.",
     emptyPool: "이 난이도의 문제가 없습니다.",
@@ -1179,7 +1198,8 @@ var UI = {
     ansLabel: "정답: ", noMatch: "일치하는 문제가 없습니다",
     boardEmpty: "비어 있습니다. 기록을 세워 보세요.", qUnit: "문제", scoreUnit: "점",
     statTotal: "누적 응답", statCorrect: "누적 정답", statAcc: "총 정답률", statWrong: "미해결 오답",
-    statPractice: "연습"
+    statPractice: "연습",
+    storageWarn: "현재 브라우저가 로컬 저장소를 차단해 임시 모드로 전환했습니다. 게임은 정상적으로 플레이할 수 있지만 순위표, 오답 노트와 설정은 저장되지 않습니다."
   }
 };
 function T(k) { return (UI[settings.lang] && UI[settings.lang][k]) || UI.zh[k] || k; }
@@ -1234,12 +1254,37 @@ function allQuestions() {
   return arr;
 }
 
-// ---------- 存储 ----------
+// ---------- 存储：localStorage 不可用时自动降级为内存模式 ----------
+var STORE = (function () {
+  var mem = {}, ok = false, ls = null;
+  try {
+    ls = (typeof window !== "undefined" && window.localStorage) || localStorage;
+    if (ls) {
+      var probe = "__hh_probe__";
+      ls.setItem(probe, "1"); ls.removeItem(probe); ok = true;
+    }
+  } catch (e) { ok = false; }
+  return {
+    available: function () { return ok; },
+    get: function (key) {
+      if (ok) {
+        try { return ls.getItem(key); } catch (e) { ok = false; }
+      }
+      return Object.prototype.hasOwnProperty.call(mem, key) ? mem[key] : null;
+    },
+    set: function (key, val) {
+      if (ok) {
+        try { ls.setItem(key, val); return; } catch (e) { ok = false; }
+      }
+      mem[key] = String(val);
+    }
+  };
+})();
 function load(key, def) {
-  try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? def : v; }
+  try { var v = JSON.parse(STORE.get(key)); return v == null ? def : v; }
   catch (e) { return def; }
 }
-function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+function save(key, val) { STORE.set(key, JSON.stringify(val)); }
 var settings = load("hh_settings", { sound: true, timer: true, secs: 20, lang: "zh" });
 if (settings.lang !== "ko") settings.lang = "zh";
 var stats = load("hh_stats", { total: 0, correct: 0, cats: {} });
@@ -1499,7 +1544,10 @@ function removeWrong(raw) {
   var i = wrongBook.indexOf(raw);
   if (i > -1) { wrongBook.splice(i, 1); save("hh_wrong", wrongBook); refreshWrongCount(); }
 }
-function refreshWrongCount() { $("wrongCount").textContent = wrongBook.length ? "（" + wrongBook.length + "）" : ""; }
+function refreshWrongCount() {
+  var el = $("wrongCount");
+  if (el) el.textContent = wrongBook.length ? "（" + wrongBook.length + "）" : "";
+}
 
 // ---------- 结算 ----------
 function finishGame() {
@@ -1673,7 +1721,12 @@ function applyLang() {
   document.querySelectorAll(".mode-card").forEach(function (b) {
     var m = b.dataset.mode;
     b.children[0].textContent = modeDisp(m);
-    b.children[1].textContent = T("md" + m.charAt(0).toUpperCase() + m.slice(1));
+    if (m === "wrong") {
+      var wl = $("mdWrongLabel");
+      if (wl) wl.textContent = T("mdWrong");
+    } else {
+      b.children[1].textContent = T("md" + m.charAt(0).toUpperCase() + m.slice(1));
+    }
   });
   var diffs = $("diffPicker").children;
   diffs[0].textContent = T("diffAll");
@@ -1707,6 +1760,8 @@ function applyLang() {
   labels[2].textContent = T("secs");
   $("btnClearAll").textContent = T("clearWrong");
   $("btnLang").textContent = isKo() ? "中文" : "한국어";
+  $("storageWarnText").textContent = T("storageWarn");
+  $("storageWarnClose").textContent = "×";
   if (G) {
     $("hudMode").textContent = modeDisp(G.mode);
     $("hudLives").textContent = G.mode === "survival" ? T("lives") + " " + livesStr(G.lives) : "";
@@ -1762,6 +1817,7 @@ $("btnLang").addEventListener("click", function () {
   if (isActive("cat")) renderCatGrid();
   sndClick();
 });
+$("storageWarnClose").addEventListener("click", function () { $("storageWarn").hidden = true; });
 
 $("searchInput").addEventListener("input", function () { renderBrowse(this.value); });
 $("setSound").addEventListener("click", function () { settings.sound = !settings.sound; save("hh_settings", settings); renderSettings(); sndClick(); });
@@ -1794,6 +1850,7 @@ document.addEventListener("keydown", function (e) {
 // ---------- 启动 ----------
 parseBank();
 applyLang();
+if (!STORE.available()) $("storageWarn").hidden = false;
 nav("home");
 })();
 </script>
