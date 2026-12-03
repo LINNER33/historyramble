@@ -48,9 +48,16 @@ const esc = (s = '') =>
 
 const stripTags = (s = '') => String(s).replace(/<[^>]*>/g, '');
 
+// 摘要截到完整句子，避免搜索结果与分享卡片出现「半句 + 省略号」
 const clip = (s = '', n = 110) => {
   const t = stripTags(s).replace(/\s+/g, ' ').trim();
-  return t.length > n ? t.slice(0, n) + '…' : t;
+  if (t.length <= n) return t;
+  const head = t.slice(0, n);
+  const sentence = head.match(/^([\s\S]*[。！？；!?;])[^。！？；!?;]*$/);
+  if (sentence && sentence[1].length >= n * 0.5) return sentence[1];
+  const clause = head.match(/^([\s\S]*[，,、])[^，,、]*$/);
+  if (clause && clause[1].length >= n * 0.5) return clause[1].replace(/[，,、]\s*$/, '');
+  return head.replace(/[\s，,、；;:：]+$/, '');
 };
 
 const write = (rel, content) => {
@@ -596,7 +603,7 @@ ${scored
 
 for (const b of data.books) {
   const url = `${SITE}/${BOOK_DIR}/${b.id}.html`;
-  const desc = String(b.desc || '').slice(0, 120);
+  const desc = clip(b.desc || '', 120);
   const cover = b.cover
     ? `<img src="${b.cover}" alt="${esc(b.title)}">`
     : `<span class="cover-text"><span class="cover-title">${esc(b.title)}</span><span class="cover-author">${esc(b.author)}</span></span>`;
