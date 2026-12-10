@@ -5,40 +5,8 @@
     <link>https://historyramble.org/</link>
     <description>历史学的读书笔记与专题研究：文章、专题、史料、人物与书单。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://historyramble.org/feed.xml" rel="self" type="application/rss+xml"/>
-    <item>
-      <title>水陆联运：唐军征辽的千里补给线</title>
-      <link>https://historyramble.org/research/tang-river-sea-logistics.html</link>
-      <guid isPermaLink="true">https://historyramble.org/research/tang-river-sea-logistics.html</guid>
-      <category>专题</category>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
-      <description>从河北道陆运、渤海海运与辽东短运三线入手，考察转运仓如何把千里补给切成可管理的短段，并以运力、脚直与损耗推算前线实际得粮。文章指出换载次数与封冻期限才是远征的真正瓶颈，兼辨《通鉴》粮运数字的夸饰成分，并说明海运虽省费，末段短运仍最难，最后回到两次征辽进退的后勤解释。</description>
-    </item>
-    <item>
-      <title>五德终始：秦始皇如何解释改朝换代</title>
-      <link>https://historyramble.org/snippets/shiji-five-virtues.html</link>
-      <guid isPermaLink="true">https://historyramble.org/snippets/shiji-five-virtues.html</guid>
-      <category>史料</category>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
-      <description>始皇推终始五德之传，以为周得火德，秦代周德，从所不胜。方今水德之始，改年始，朝贺皆自十月朔。</description>
-    </item>
-    <item>
-      <title>山城补给：高句丽要塞的粮与水</title>
-      <link>https://historyramble.org/research/goguryeo-mountain-fort-supply.html</link>
-      <guid isPermaLink="true">https://historyramble.org/research/goguryeo-mountain-fort-supply.html</guid>
-      <category>专题</category>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-      <description>围绕安市城围城三个月未下的问题，考察高句丽山城的水源、蓄水池与窖穴储藏，按日食二升估算守城粮耗，说明容量、人口、柴薪与援军如何共同决定支撑时限。文章并辨正史俘口数字与考古窖穴的证明边界，指出山城防御的时限可按水源与窖藏估算，而非取决于城墙厚度，由此可以重估围城战的节奏。</description>
-    </item>
-    <item>
-      <title>王侯将相宁有种乎：一句口号的力量</title>
-      <link>https://historyramble.org/snippets/chenshe-vow.html</link>
-      <guid isPermaLink="true">https://historyramble.org/snippets/chenshe-vow.html</guid>
-      <category>史料</category>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-      <description>且壮士不死即已，死即举大名耳，王侯将相宁有种乎！</description>
-    </item>
     <item>
       <title>今文与古文：尚书真伪之争的来龙去脉</title>
       <link>https://historyramble.org/articles/shangshu-new-old-text.html</link>
@@ -136,12 +104,100 @@
       <description>建中元年杨炎行两税法，按资产定等、夏秋两征，取代以丁身为本的租庸调。此后评价长期分裂：陆贽批评资产估算不实、钱重物轻使实纳倍增；宋人视之为变乱旧制；马端临则承认时势使然。现代研究围绕税制简化、量出制入与地方附加展开。本文梳理这场持续千年的评价分歧及其史料依据。</description>
     </item>
     <item>
+      <title>水陆联运：唐军征辽的千里补给线</title>
+      <link>https://historyramble.org/research/tang-river-sea-logistics.html</link>
+      <guid isPermaLink="true">https://historyramble.org/research/tang-river-sea-logistics.html</guid>
+      <category>专题</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从河北道陆运、渤海海运与辽东短运三线入手，考察转运仓如何把千里补给切成可管理的短段，并以运力、脚直与损耗推算前线实际得粮。文章指出换载次数与封冻期限才是远征的真正瓶颈，兼辨《通鉴》粮运数字的夸饰成分，并说明海运虽省费，末段短运仍最难，最后回到两次征辽进退的后勤解释。</description>
+    </item>
+    <item>
+      <title>山城补给：高句丽要塞的粮与水</title>
+      <link>https://historyramble.org/research/goguryeo-mountain-fort-supply.html</link>
+      <guid isPermaLink="true">https://historyramble.org/research/goguryeo-mountain-fort-supply.html</guid>
+      <category>专题</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>围绕安市城围城三个月未下的问题，考察高句丽山城的水源、蓄水池与窖穴储藏，按日食二升估算守城粮耗，说明容量、人口、柴薪与援军如何共同决定支撑时限。文章并辨正史俘口数字与考古窖穴的证明边界，指出山城防御的时限可按水源与窖藏估算，而非取决于城墙厚度，由此可以重估围城战的节奏。</description>
+    </item>
+    <item>
       <title>齐射与弩阵：唐军的远程火力组织</title>
       <link>https://historyramble.org/research/tang-archery-volley.html</link>
       <guid isPermaLink="true">https://historyramble.org/research/tang-archery-volley.html</guid>
       <category>专题</category>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>从府兵自备弓一矢三十的装备规定与队五十人的编制出发，分析唐军弓弩的分番迭射、鼓节指挥与箭矢补给，估算一次攻城的弹药消耗与补箭压力。文章区分兵书理想射程与实战杀伤距离，并讨论弓弩分工与战前囤箭，指出远程火力的关键在补箭能力与轮射纪律，这一结论也能解释唐军攻城的持久力。</description>
+    </item>
+    <item>
+      <title>夜袭：弱势一方的战术选择</title>
+      <link>https://historyramble.org/research/goguryeo-night-raids.html</link>
+      <guid isPermaLink="true">https://historyramble.org/research/goguryeo-night-raids.html</guid>
+      <category>专题</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>以安市围城期间守军乘夜出击的零星记载为线索，讨论夜袭所需的地形熟悉、退路安排与火光管制，分析烧攻具、劫粮车、制造夜惊三类目标的效果，并梳理唐军以壕栅、更鼓、互援信号构成的夜防制度，说明夜袭是弱势一方争取时间而非决胜负的战术，夜间主动权始终握在熟悉地形的一方手里。</description>
+    </item>
+    <item>
+      <title>马甲与具装：唐军的重骑兵装备</title>
+      <link>https://historyramble.org/research/tang-horse-armor.html</link>
+      <guid isPermaLink="true">https://historyramble.org/research/tang-horse-armor.html</guid>
+      <category>专题</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从唐墓壁画中甲骑具装少见、高句丽壁画却屡见的反差入手，考察《唐六典》甲制十三种中的马甲形制、具装战马的负重与饲料需求，结合辽东山地与攻城环境评估其战术价值，并讨论壁画年代争议、仪仗与实战之别以及重骑兵衰落说，说明具装是特定条件下的突击工具，这一判断同样适用于高句丽一方。</description>
+    </item>
+    <item>
+      <title>攻城与反地道：辽东城下的工程战</title>
+      <link>https://historyramble.org/research/siege-countermine.html</link>
+      <guid isPermaLink="true">https://historyramble.org/research/siege-countermine.html</guid>
+      <category>专题</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>以贞观十九年安市城土山崩塌、得而复失为切口，梳理冲车、云梯、抛车、土山与地道的配合，讨论穴地施工的木撑、通风与反地道的横沟、瓮听、烟熏，并分析土质季节与工匠材料对工程的影响，指出攻城胜负常取决于工程组织与关键节点的守备，而非单兵勇力，工程细节因此比胜负本身更值得记录。</description>
+    </item>
+    <item>
+      <title>城墙修缮：战时的工程量与人力</title>
+      <link>https://historyramble.org/research/goguryeo-wall-repair.html</link>
+      <guid isPermaLink="true">https://historyramble.org/research/goguryeo-wall-repair.html</guid>
+      <category>专题</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从战时补墙这一常被忽略的环节入手，考察高句丽石城的楔形石干砌、泥浆勾缝与女墙马面，分析采石、烧灰、拆屋取料与分段包干的施工组织，估算征发男丁对农时与存粮的挤压，并讨论城墙修补痕迹的断代困难，指出修城本身就是一场消耗战，这一环节的成败往往在开战前就已注定，工程与民生难以两全。</description>
+    </item>
+    <item>
+      <title>鼓角旗幡：战场上的信号系统</title>
+      <link>https://historyramble.org/research/tang-war-drum-signals.html</link>
+      <guid isPermaLink="true">https://historyramble.org/research/tang-war-drum-signals.html</guid>
+      <category>专题</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>考察唐军鼓、角、金、旗、幡的分工与队旅军三级旗制，说明行军宿营中的旗位规则、战斗中的鼓节进退，以及夜惊、旗倒、鼓失节造成的指挥失控。文章兼及烽燧、城守信号与传令层级，指出信号可靠性决定大军从受令到动作的时间，而非主帅个人的临阵判断，这是理解唐军协同能力的一个切口。</description>
+    </item>
+    <item>
+      <title>战俘的交换与赎还</title>
+      <link>https://historyramble.org/research/war-prisoner-exchange-tang.html</link>
+      <guid isPermaLink="true">https://historyramble.org/research/war-prisoner-exchange-tang.html</guid>
+      <category>专题</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从卑沙城获男女八千口的记载出发，梳理唐丽之间献俘、赎还、编军、迁徙与流放五种处置方式，分析战俘作为劳动力、政治筹码与安全风险的三重账，并以泉男生墓志等材料讨论正史俘口数字的夸功成分、上层降人的待遇与人口迁徙的后果，指出战俘政策随战局与外交而变，这也是唐丽战争史中容易被忽略的一面。</description>
+    </item>
+    <item>
+      <title>军医与分诊：远征军中的救治体系</title>
+      <link>https://historyramble.org/research/tang-medical-triage.html</link>
+      <guid isPermaLink="true">https://historyramble.org/research/tang-medical-triage.html</guid>
+      <category>专题</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>从远征减员以疾病、冻伤为主这一事实出发，考察唐军医工的设置、药材的征发与采买、轻伤归队与重伤后送的分诊流程，分析水源、营地卫生与辽东早寒对伤病率的影响，并指出正史与医书各自留下的材料盲区，说明医疗是远征持续力的隐性上限，这一层常被战功叙事掩盖，却真实存在，它值得单独讨论。</description>
+    </item>
+    <item>
+      <title>五德终始：秦始皇如何解释改朝换代</title>
+      <link>https://historyramble.org/snippets/shiji-five-virtues.html</link>
+      <guid isPermaLink="true">https://historyramble.org/snippets/shiji-five-virtues.html</guid>
+      <category>史料</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>始皇推终始五德之传，以为周得火德，秦代周德，从所不胜。方今水德之始，改年始，朝贺皆自十月朔。</description>
+    </item>
+    <item>
+      <title>王侯将相宁有种乎：一句口号的力量</title>
+      <link>https://historyramble.org/snippets/chenshe-vow.html</link>
+      <guid isPermaLink="true">https://historyramble.org/snippets/chenshe-vow.html</guid>
+      <category>史料</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>且壮士不死即已，死即举大名耳，王侯将相宁有种乎！</description>
     </item>
     <item>
       <title>一诺千金：季布的信用何以值钱</title>
@@ -152,100 +208,44 @@
       <description>曹丘至，即揖季布曰：楚人谚曰「得黄金百斤，不如得季布一诺」。</description>
     </item>
     <item>
-      <title>夜袭：弱势一方的战术选择</title>
-      <link>https://historyramble.org/research/goguryeo-night-raids.html</link>
-      <guid isPermaLink="true">https://historyramble.org/research/goguryeo-night-raids.html</guid>
-      <category>专题</category>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
-      <description>以安市围城期间守军乘夜出击的零星记载为线索，讨论夜袭所需的地形熟悉、退路安排与火光管制，分析烧攻具、劫粮车、制造夜惊三类目标的效果，并梳理唐军以壕栅、更鼓、互援信号构成的夜防制度，说明夜袭是弱势一方争取时间而非决胜负的战术，夜间主动权始终握在熟悉地形的一方手里。</description>
-    </item>
-    <item>
       <title>仁义不施：过秦论的结论句</title>
       <link>https://historyramble.org/snippets/guoqin-renyi.html</link>
       <guid isPermaLink="true">https://historyramble.org/snippets/guoqin-renyi.html</guid>
       <category>史料</category>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>一夫作难而七庙堕，身死人手，为天下笑者，何也？仁义不施而攻守之势异也。</description>
-    </item>
-    <item>
-      <title>马甲与具装：唐军的重骑兵装备</title>
-      <link>https://historyramble.org/research/tang-horse-armor.html</link>
-      <guid isPermaLink="true">https://historyramble.org/research/tang-horse-armor.html</guid>
-      <category>专题</category>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
-      <description>从唐墓壁画中甲骑具装少见、高句丽壁画却屡见的反差入手，考察《唐六典》甲制十三种中的马甲形制、具装战马的负重与饲料需求，结合辽东山地与攻城环境评估其战术价值，并讨论壁画年代争议、仪仗与实战之别以及重骑兵衰落说，说明具装是特定条件下的突击工具，这一判断同样适用于高句丽一方。</description>
     </item>
     <item>
       <title>贵粟：晁错的农业财政主张</title>
       <link>https://historyramble.org/snippets/chaocuo-grain.html</link>
       <guid isPermaLink="true">https://historyramble.org/snippets/chaocuo-grain.html</guid>
       <category>史料</category>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>欲民务农，在于贵粟；贵粟之道，在于使民以粟为赏罚。</description>
-    </item>
-    <item>
-      <title>攻城与反地道：辽东城下的工程战</title>
-      <link>https://historyramble.org/research/siege-countermine.html</link>
-      <guid isPermaLink="true">https://historyramble.org/research/siege-countermine.html</guid>
-      <category>专题</category>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
-      <description>以贞观十九年安市城土山崩塌、得而复失为切口，梳理冲车、云梯、抛车、土山与地道的配合，讨论穴地施工的木撑、通风与反地道的横沟、瓮听、烟熏，并分析土质季节与工匠材料对工程的影响，指出攻城胜负常取决于工程组织与关键节点的守备，而非单兵勇力，工程细节因此比胜负本身更值得记录。</description>
     </item>
     <item>
       <title>积贮者天下之大命</title>
       <link>https://historyramble.org/snippets/hanshu-store-grain.html</link>
       <guid isPermaLink="true">https://historyramble.org/snippets/hanshu-store-grain.html</guid>
       <category>史料</category>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>夫积贮者，天下之大命也。苟粟多而财有余，何为而不成？</description>
-    </item>
-    <item>
-      <title>城墙修缮：战时的工程量与人力</title>
-      <link>https://historyramble.org/research/goguryeo-wall-repair.html</link>
-      <guid isPermaLink="true">https://historyramble.org/research/goguryeo-wall-repair.html</guid>
-      <category>专题</category>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <description>从战时补墙这一常被忽略的环节入手，考察高句丽石城的楔形石干砌、泥浆勾缝与女墙马面，分析采石、烧灰、拆屋取料与分段包干的施工组织，估算征发男丁对农时与存粮的挤压，并讨论城墙修补痕迹的断代困难，指出修城本身就是一场消耗战，这一环节的成败往往在开战前就已注定，工程与民生难以两全。</description>
     </item>
     <item>
       <title>天不变道亦不变：董仲舒的政治神学</title>
       <link>https://historyramble.org/snippets/dong-zhongshu-heaven.html</link>
       <guid isPermaLink="true">https://historyramble.org/snippets/dong-zhongshu-heaven.html</guid>
       <category>史料</category>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>道之大原出于天，天不变，道亦不变。</description>
-    </item>
-    <item>
-      <title>鼓角旗幡：战场上的信号系统</title>
-      <link>https://historyramble.org/research/tang-war-drum-signals.html</link>
-      <guid isPermaLink="true">https://historyramble.org/research/tang-war-drum-signals.html</guid>
-      <category>专题</category>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <description>考察唐军鼓、角、金、旗、幡的分工与队旅军三级旗制，说明行军宿营中的旗位规则、战斗中的鼓节进退，以及夜惊、旗倒、鼓失节造成的指挥失控。文章兼及烽燧、城守信号与传令层级，指出信号可靠性决定大军从受令到动作的时间，而非主帅个人的临阵判断，这是理解唐军协同能力的一个切口。</description>
     </item>
     <item>
       <title>臣本布衣：出师表的自我陈述</title>
       <link>https://historyramble.org/snippets/zhuge-humble-beginning.html</link>
       <guid isPermaLink="true">https://historyramble.org/snippets/zhuge-humble-beginning.html</guid>
       <category>史料</category>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>臣本布衣，躬耕于南阳，苟全性命于乱世，不求闻达于诸侯。</description>
-    </item>
-    <item>
-      <title>战俘的交换与赎还</title>
-      <link>https://historyramble.org/research/war-prisoner-exchange-tang.html</link>
-      <guid isPermaLink="true">https://historyramble.org/research/war-prisoner-exchange-tang.html</guid>
-      <category>专题</category>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>从卑沙城获男女八千口的记载出发，梳理唐丽之间献俘、赎还、编军、迁徙与流放五种处置方式，分析战俘作为劳动力、政治筹码与安全风险的三重账，并以泉男生墓志等材料讨论正史俘口数字的夸功成分、上层降人的待遇与人口迁徙的后果，指出战俘政策随战局与外交而变，这也是唐丽战争史中容易被忽略的一面。</description>
-    </item>
-    <item>
-      <title>鞠躬尽瘁：一句出处可疑的名言</title>
-      <link>https://historyramble.org/snippets/zhuge-exhausted.html</link>
-      <guid isPermaLink="true">https://historyramble.org/snippets/zhuge-exhausted.html</guid>
-      <category>史料</category>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>臣鞠躬尽力，死而后已，至于成败利钝，非臣之明所能逆睹也。</description>
     </item>
   </channel>
 </rss>
