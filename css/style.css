@@ -33,12 +33,12 @@ header {
     font-size: 13px; font-weight: normal; color: #b59775;
     margin-left: 10px; letter-spacing: 1px;
 }
-nav { display: flex; gap: 6px; flex-wrap: wrap; }
-nav a {
+:where(.header-inner) nav { display: flex; gap: 6px; flex-wrap: wrap; }
+:where(.header-inner) nav a {
     color: #d4c5a9; padding: 6px 12px; border-radius: 4px;
     font-size: 14px; transition: background 0.2s, color 0.2s;
 }
-nav a:hover, nav a.active { background: #8b4513; color: #f5f0e8; }
+:where(.header-inner) nav a:hover, :where(.header-inner) nav a.active { background: #8b4513; color: #f5f0e8; }
 
 /* 页头右上角搜索按钮 */
 .header-search {
@@ -57,16 +57,16 @@ nav a:hover, nav a.active { background: #8b4513; color: #f5f0e8; }
 
 /* 中等宽度：收紧凑一些，保证品牌名 + 11 项导航 + 搜索按钮在同一行 */
 @media (min-width: 701px) and (max-width: 1180px) {
-    nav { gap: 6px; }
-    nav a { padding: 6px 10px; }
+    :where(.header-inner) nav { gap: 6px; }
+    :where(.header-inner) nav a { padding: 6px 10px; }
     .site-title small { display: none; }
 }
 
 /* 平板窄幅：再收一档，避免导航折成两行 */
 @media (min-width: 701px) and (max-width: 900px) {
     .site-title { font-size: 22px; letter-spacing: 2px; }
-    nav { gap: 3px; }
-    nav a { padding: 6px 7px; font-size: 13px; }
+    :where(.header-inner) nav { gap: 3px; }
+    :where(.header-inner) nav a { padding: 6px 7px; font-size: 13px; }
     .header-search { width: 32px; height: 32px; }
     .header-search svg { width: 15px; height: 15px; }
 }
@@ -164,7 +164,7 @@ footer {
     .header-search { position: absolute; top: 0; right: 8px; margin: 0; }
     .hero h2 { font-size: 24px; }
     .hero h1 { font-size: 24px; }
-    nav { justify-content: center; gap: 4px; }
+    :where(.header-inner) nav { justify-content: center; gap: 4px; }
     .book-card { flex-direction: column; align-items: center; text-align: center; }
     .book-cover { width: 100px; height: 150px; }
     .article-page h1 { font-size: 22px; }
@@ -174,7 +174,7 @@ footer {
 .empty-state { text-align: center; padding: 40px 0; color: #6f6253; font-style: italic; }
 
 /* ===== Active nav highlight ===== */
-nav a.active { background: #8b4513; color: #f5f0e8; }
+:where(.header-inner) nav a.active { background: #8b4513; color: #f5f0e8; }
 
 /* ===== Homepage combined grid ===== */
 .home-row {
@@ -622,7 +622,7 @@ body.game-body > header { flex: 0 0 auto; }
     .nav-toggle:checked ~ .nav-toggle-label span::before { top: 0; transform: rotate(45deg); }
     .nav-toggle:checked ~ .nav-toggle-label span::after { top: 0; transform: rotate(-45deg); }
 
-    nav {
+    :where(.header-inner) nav {
         display: none;
         width: 100%;
         flex-direction: column;
@@ -634,7 +634,7 @@ body.game-body > header { flex: 0 0 auto; }
     .nav-toggle:checked ~ nav {
         display: flex;
     }
-    nav a {
+    :where(.header-inner) nav a {
         padding: 11px 12px;
         border-top: 1px solid rgba(212, 197, 169, 0.18);
     }
@@ -643,19 +643,13 @@ body.game-body > header { flex: 0 0 auto; }
     }
     .nav-dropdown .dropbtn {
         display: block;
+        padding: 11px 12px;
     }
-    .nav-dropdown .dropdown-content {
-        position: static;
-        display: block;
-        min-width: 0;
-        padding: 0 0 4px;
-        box-shadow: none;
-        background: rgba(0, 0, 0, 0.18);
-        border: 0;
-        border-radius: 0;
-    }
-    .nav-dropdown:hover .dropdown-content {
-        display: block;
+    /* 手机端不展开子项：「工具」「闲暇」直接进入各自的入口页，菜单保持 11 项 */
+    .nav-dropdown .dropdown-content,
+    .nav-dropdown:hover .dropdown-content,
+    .nav-dropdown:focus-within .dropdown-content {
+        display: none;
     }
 }
 /* ===== 标签索引页 ===== */
@@ -1037,6 +1031,7 @@ summary:focus-visible {
     color: #d8cbb2;
 }
 .hero-note a {
+    white-space: nowrap;
     color: #eadfc8;
     text-decoration: none;
     border-bottom: 1px solid rgba(234, 223, 200, 0.35);
