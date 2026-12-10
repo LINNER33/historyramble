@@ -4311,11 +4311,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://historyramble.org/books/chinese-urban-history.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://historyramble.org/series-tang-goguryeo.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

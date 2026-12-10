@@ -488,5 +488,225 @@
     "doubanId": "30386618",
     "doubanTitle": "长安与河北之间",
     "rating": 9.1
+  },
+  "tang-jiceng-wenguan": {
+    "doubanId": "36728495",
+    "doubanTitle": "唐代基层文官",
+    "rating": 9.6
+  },
+  "yinxu-excavation": {
+    "doubanId": "26976694",
+    "doubanTitle": "殷墟发掘",
+    "rating": 8.7
+  },
+  "zongzhou-liyue": {
+    "doubanId": "35841005",
+    "doubanTitle": "宗周社会与礼乐文明",
+    "rating": 8.8
+  },
+  "warring-states-history": {
+    "doubanId": "26848828",
+    "doubanTitle": "战国史",
+    "rating": 9.2
+  },
+  "wei-jin-nanbeichao-history": {
+    "doubanId": "35085843",
+    "doubanTitle": "魏晋南北朝史",
+    "rating": 9.1
+  },
+  "from-pingcheng-to-luoyang": {
+    "doubanId": "38439141",
+    "doubanTitle": "从平城到洛阳",
+    "rating": 8.7
+  },
+  "capital-system-history": {
+    "doubanId": "26837233",
+    "doubanTitle": "中国古代都城制度史研究",
+    "rating": 8.5
+  },
+  "yuan-xingsheng-study": {
+    "doubanId": "6027336",
+    "doubanTitle": "元代行省制度",
+    "rating": 8.9
+  },
+  "ming-neige-system": {
+    "doubanId": "26307172",
+    "doubanTitle": "明代内阁制度史",
+    "rating": 8.1
+  },
+  "zheng-he-study": {
+    "doubanId": "1135071",
+    "doubanTitle": "郑和下西洋考 交广印度两道考",
+    "rating": 8.4
+  },
+  "qing-grand-council": {
+    "doubanId": "27625558",
+    "doubanTitle": "君主与大臣",
+    "rating": 8.7
+  },
+  "may-fourth-origins": {
+    "doubanId": "1038052",
+    "doubanTitle": "五四新文化的源流",
+    "rating": 7.4
+  },
+  "ottoman-empire-1299": {
+    "doubanId": "30221537",
+    "doubanTitle": "奥斯曼帝国六百年",
+    "rating": 8.6
+  },
+  "history-social-theory": {
+    "doubanId": "34842935",
+    "doubanTitle": "历史学与社会理论",
+    "rating": 9.2
+  },
+  "vermeers-hat": {
+    "doubanId": "4909243",
+    "doubanTitle": "维梅尔的帽子",
+    "rating": 7.9
+  },
+  "museum-theory-practice": {
+    "doubanId": "20516504",
+    "doubanTitle": "博物馆的理论与实践",
+    "rating": 9.3
+  },
+  "han-academic-history": {
+    "doubanId": "1685306",
+    "doubanTitle": "汉代学术史略",
+    "rating": 8.8
+  },
+  "jinmingguan-collected-1": {
+    "doubanId": "35127758",
+    "doubanTitle": "金明馆丛稿初编",
+    "rating": 9.6
+  },
+  "shanju-cunkao": {
+    "doubanId": "5392458",
+    "doubanTitle": "山居存稿",
+    "rating": 9.5
+  },
+  "tuoba-explorations": {
+    "doubanId": "30302919",
+    "doubanTitle": "拓跋史探",
+    "rating": 9.3
+  },
+  "peak-and-trough": {
+    "doubanId": "26992823",
+    "doubanTitle": "波峰与波谷",
+    "rating": 9.1
+  },
+  "wang-anshi-reform-qi": {
+    "doubanId": "1662702",
+    "doubanTitle": "王安石变法",
+    "rating": 8
+  },
+  "sui-tang-five-dynasties-history": {
+    "doubanId": "1446869",
+    "doubanTitle": "隋唐五代史（上下）",
+    "rating": 9
+  },
+  "weijin-essays-zhou": {
+    "doubanId": "35063695",
+    "doubanTitle": "魏晋南北朝史论集",
+    "rating": 9.4
+  },
+  "iron-metallurgy-china": {
+    "doubanId": "1007437",
+    "doubanTitle": "中国古代冶铁技术发展史",
+    "rating": 7.6
+  },
+  "eastern-zhou-qin-civilization": {
+    "doubanId": "2353877",
+    "doubanTitle": "东周与秦代文明",
+    "rating": 8.4
+  },
+  "philology-outline": {
+    "doubanId": "25660994",
+    "doubanTitle": "文字学概要（修订本）",
+    "rating": 9.7
+  },
+  "zhang-zhenglang-collected": {
+    "doubanId": "1161124",
+    "doubanTitle": "张政烺文史论集",
+    "rating": 9.6
+  },
+  "oracle-shang-history-essays": {
+    "doubanId": "1434074",
+    "doubanTitle": "甲骨学商史论丛初集:外一种",
+    "rating": 9.4
+  },
+  "oracle-character-interpretations": {
+    "doubanId": "6004596",
+    "doubanTitle": "甲骨文字释林",
+    "rating": 9.5
+  },
+  "taiping-heaven-history": {
+    "doubanId": "1053741",
+    "doubanTitle": "太平天国史（全四册）",
+    "rating": 7.3
+  },
+  "late-qing-scholars-academia": {
+    "doubanId": "35148939",
+    "doubanTitle": "晚清民国的学人与学术",
+    "rating": 7.9
+  },
+  "late-ming-early-qing-thought": {
+    "doubanId": "34824233",
+    "doubanTitle": "晚明清初思想十论（增订版）",
+    "rating": 9.3
+  },
+  "thought-history-lectures": {
+    "doubanId": "33435992",
+    "doubanTitle": "思想史研究课堂讲录（增订版）",
+    "rating": 9.4
+  },
+  "dai-zhen-and-zhang-xuecheng": {
+    "doubanId": "10606557",
+    "doubanTitle": "论戴震与章学诚",
+    "rating": 9
+  },
+  "north-china-peasant-economy": {
+    "doubanId": "36077792",
+    "doubanTitle": "华北的小农经济与社会变迁",
+    "rating": 9.4
+  },
+  "worlds-of-trade": {
+    "doubanId": "35899826",
+    "doubanTitle": "贸易打造的世界（第4版）",
+    "rating": 8.2
+  },
+  "china-transformed": {
+    "doubanId": "1427013",
+    "doubanTitle": "转变的中国",
+    "rating": 7.9
+  },
+  "jiangnan-early-industrialization": {
+    "doubanId": "4852399",
+    "doubanTitle": "江南的早期工业化",
+    "rating": 8.3
+  },
+  "global-history-introduction": {
+    "doubanId": "30225763",
+    "doubanTitle": "全球史导论",
+    "rating": 8.6
+  },
+  "transformation-of-the-world": {
+    "doubanId": "26639302",
+    "doubanTitle": "世界的演变",
+    "rating": 9
+  },
+  "foundations-modern-international": {
+    "doubanId": "27108626",
+    "doubanTitle": "现代国际思想的根基",
+    "rating": 6.1
+  },
+  "social-history-of-knowledge": {
+    "doubanId": "36957850",
+    "doubanTitle": "知识社会史（上卷）",
+    "rating": 8
+  },
+  "great-cat-massacre": {
+    "doubanId": "30262589",
+    "doubanTitle": "屠猫狂欢",
+    "rating": 8.5
   }
 }
