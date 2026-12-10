@@ -1201,18 +1201,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://historyramble.org/snippets/nongzheng-quanshu-preface.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://historyramble.org/snippets/xuxiake-preface.html</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://historyramble.org/snippets/songshi-office-monograph.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -1304,12 +1292,6 @@
   </url>
   <url>
     <loc>https://historyramble.org/snippets/menglianglu-xu.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://historyramble.org/snippets/nongzheng-quanshu-fanli.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1514,12 +1496,6 @@
   </url>
   <url>
     <loc>https://historyramble.org/snippets/jiu-tangshu-liuji-liaodong.html</loc>
-    <lastmod>2026-11-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://historyramble.org/snippets/xintangshu-liuji-pyeongyang.html</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -1849,12 +1825,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://historyramble.org/snippets/cefuyuangui-weiting-transport.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://historyramble.org/snippets/jiutangshu-baekje-buyeo.html</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -1911,12 +1881,6 @@
   <url>
     <loc>https://historyramble.org/snippets/suishu-dongyi.html</loc>
     <lastmod>2026-08-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://historyramble.org/snippets/song-dibao.html</loc>
-    <lastmod>2026-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
