@@ -270,7 +270,10 @@ const collections = [
                 ${timeHtml(s.date)}
                 ${tagsHtml(s.tags)}
             </div>
+            ${s.contextBefore ? `<div class="snippet-context ctx-before"><span class="ctx-label">前文</span>${s.contextBefore}</div>` : ''}
             <blockquote class="snippet-quote">${s.excerpt}</blockquote>
+            ${s.contextAfter ? `<div class="snippet-context ctx-after"><span class="ctx-label">后文</span>${s.contextAfter}</div>` : ''}
+            ${s.contextSource ? `<p class="ctx-note">${esc(s.contextSource)}</p>` : ''}
             <div class="snippet-commentary">${s.commentary}</div>`,
   },
   {
