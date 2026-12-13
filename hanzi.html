@@ -194,9 +194,9 @@
   });
 
   if ('requestIdleCallback' in window) {
-    requestIdleCallback(function () { ensure().catch(function () {}); }, { timeout: 2500 });
+    requestIdleCallback(function () { ensure().catch(function () {}); }, { timeout: 900 });
   } else {
-    setTimeout(function () { ensure().catch(function () {}); }, 1800);
+    setTimeout(function () { ensure().catch(function () {}); }, 900);
   }
 
   /* 词典尚未就绪就点了按钮时给个明确提示，避免看起来像没反应 */
