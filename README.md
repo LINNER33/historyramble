@@ -5,6 +5,7 @@
 - 线上地址：<https://historyramble.org>
 - 托管：GitHub Pages（仓库 `LINNER33/historyramble`，`main` 分支根目录）
 - 纯静态，无构建依赖，不需要 Node 也能正常浏览
+- 由多个智能体轮流维护：**动手前先读 [AGENTS.md](AGENTS.md)**，发布用 `node tools/publish.mjs "说明"`
 
 ## 目录结构
 
