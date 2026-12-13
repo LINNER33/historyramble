@@ -143,8 +143,72 @@
     </div>
 </footer>
 
-<script src="js/hanzi-data.js?v=1307950a"></script>
-<script src="js/hanzi-tool.js?v=0a4aaec8"></script>
+<script>
+/* 转换词典约 1.1 MB，原先同步加载会拖慢首屏。
+   改为：首次交互（点击/输入/聚焦/粘贴）或浏览器空闲时再载入，载入完成后
+   hanzi-tool.js 末尾的 setMode()→run() 会自动把框里已有的文字转一遍，
+   所以“先输入、后加载”也不会漏转。 */
+(function () {
+  var DATA = 'js/hanzi-data.js?v=1307950a';
+  var TOOL = 'js/hanzi-tool.js?v=0a4aaec8';
+  var loading = null;
+
+  function inject(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = false;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error(src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function tip(msg) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove('show'); }, 1800);
+  }
+
+  function ensure() {
+    if (window.__hanziReady) return Promise.resolve();
+    if (loading) return loading;
+    loading = inject(DATA)
+      .then(function () { return inject(TOOL); })
+      .then(function () { window.__hanziReady = true; })
+      .catch(function (err) {
+        loading = null;
+        tip('词典加载失败，请刷新页面重试');
+        throw err;
+      });
+    return loading;
+  }
+
+  window.__hanziEnsure = ensure;
+
+  ['pointerdown', 'keydown', 'focusin', 'input', 'paste'].forEach(function (ev) {
+    document.addEventListener(ev, function () { ensure().catch(function () {}); }, true);
+  });
+
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(function () { ensure().catch(function () {}); }, { timeout: 2500 });
+  } else {
+    setTimeout(function () { ensure().catch(function () {}); }, 1800);
+  }
+
+  /* 词典尚未就绪就点了按钮时给个明确提示，避免看起来像没反应 */
+  document.addEventListener('click', function (e) {
+    if (window.__hanziReady) return;
+    var el = e.target;
+    while (el && el !== document.body && el.tagName !== 'BUTTON' && el.tagName !== 'LABEL') el = el.parentNode;
+    if (!el || el === document.body) return;
+    tip('正在载入转换词典，请稍候再点一次…');
+  }, true);
+})();
+</script>
 
 </body>
 </html>
