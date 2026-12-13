@@ -2,7 +2,6 @@
 <html lang="zh">
 <head>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>12·3 国会之夜</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap">
@@ -62,6 +61,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .choice .hint{display:block;font-size:12px;color:var(--dim);margin-top:3px}
 .choice .hint b{color:var(--gold);font-weight:500}
 .choice .hint i{color:var(--red);font-style:normal}
+.choice .hint i.good{color:var(--green)}
+.choice .hint i.bad{color:var(--red)}
+.skip .keyhint{color:#6f7b91}
 .choice .hint u{color:var(--green);text-decoration:none}
 .choice.locked{opacity:.45!important;cursor:not-allowed;filter:grayscale(.6)}
 .choice.locked:hover{transform:none;border-color:var(--line);background:var(--panel2)}
@@ -85,7 +87,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .bigbtn.cont{background:linear-gradient(135deg,#2e6bd6,#1d4390);box-shadow:0 6px 24px rgba(79,143,247,.3);letter-spacing:1px}
 .ghostbtn{margin-top:12px;background:none;border:1px solid var(--line);color:var(--dim);font-size:13px;padding:9px 26px;border-radius:10px;cursor:pointer;font-family:inherit}
 .ghostbtn:hover{color:var(--txt);border-color:var(--blue)}
-.notice{margin-top:22px;font-size:11.5px;color:#5b6579;line-height:1.8;max-width:600px}
+.notice{margin-top:22px;font-size:11.5px;color:#7c879c;line-height:1.8;max-width:600px}
 .ending .grade{font-family:var(--serif);font-size:50px;font-weight:900;line-height:1}
 .ending h2{margin-top:10px}
 .gS{color:var(--gold)}.gA{color:var(--green)}.gB{color:var(--blue)}.gC{color:#c98a4b}.gD{color:var(--red)}
@@ -116,7 +118,12 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .pcard .pn{font-weight:700;font-size:14.5px}
 .pcard .pr{font-size:12px;color:var(--gold);margin-top:2px}
 .pcard .pd{font-size:12px;color:var(--dim);margin-top:4px;line-height:1.6}
-footer{margin-top:26px;text-align:center;font-size:11px;color:#4d5668;line-height:1.8}
+footer{margin-top:26px;text-align:center;font-size:11px;color:#69758a;line-height:1.8}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .choice{opacity:1}
+}
 @media(max-width:680px){
   #hud{grid-template-columns:repeat(3,1fr)}
   .scene{padding:20px 16px}
@@ -134,6 +141,7 @@ footer{margin-top:26px;text-align:center;font-size:11px;color:#4d5668;line-heigh
       <button class="hbtn" id="btnTimeline" onclick="openTimeline()">真实时间线</button>
       <button class="hbtn" id="btnPeople" onclick="openPeople()">登场人物</button>
       <button class="hbtn" id="btnGallery" onclick="openGallery()">结局图鉴</button>
+      <button class="hbtn" id="btnHome" onclick="backToTitle()">回到标题</button>
       <button class="hbtn lang" id="btnLang" onclick="toggleLang()">한국어</button>
     </div>
   </header>
@@ -159,7 +167,9 @@ footer{margin-top:26px;text-align:center;font-size:11px;color:#4d5668;line-heigh
 const UI = {
   zh:{brand:'<em>国会之夜</em>',timeline:'真实时间线',people:'登场人物',gallery:'结局图鉴',langBtn:'한국어',
     hud:['时间','直播观众','手机电量','体力','军警警戒','议员动员'],risk:['低','中','高','极高'],
-    start:'开 始 游 戏',cont:'继续上次进度',skip:'点击文字可跳过打字效果 ▸',
+    start:'开 始 游 戏',cont:'继续上次进度',skip:'点击文字可跳过打字效果 ▸',keyHint:'数字键 1–9 选择 · Esc 关闭窗口',
+    sideShort:{lee:'李在明篇',yoon:'尹锡悦篇'},
+    howto:'提示：选项会消耗时间并改变属性；标有「成功率」的选项需要判定。进度自动保存，可随时从右上角回到标题继续。',
     homeDate:'2024年12月3日 · 首尔 · 零下2°C',
     homeTitle:'12·3 <em>国会之夜</em>',
     homeSub:'22时25分，总统尹锡悦突然发表电视讲话，宣布实施「紧急戒严」。军队出动，国会将被封锁。45年来，这个国家第一次回到戒严的寒夜。',
@@ -197,7 +207,9 @@ const UI = {
   },
   ko:{brand:'<em>국회의 밤</em>',timeline:'실제 타임라인',people:'등장인물',gallery:'엔딩 도감',langBtn:'中文',
     hud:['시각','라이브 시청자','배터리','체력','군경 경계','의원 동원'],risk:['낮음','중간','높음','최고'],
-    start:'게 임 시 작',cont:'이어서 하기',skip:'본문을 클릭하면 타이핑을 건너뜁니다 ▸',
+    start:'게 임 시 작',cont:'이어서 하기',skip:'본문을 클릭하면 타이핑을 건너뜁니다 ▸',keyHint:'숫자키 1–9 선택 · Esc 창 닫기',
+    sideShort:{lee:'이재명 편',yoon:'윤석열 편'},
+    howto:'안내: 선택마다 시간이 흐르고 속성이 변합니다. 「성공률」 표시가 있는 선택지는 판정이 필요합니다. 진행은 자동 저장되며 오른쪽 위에서 언제든 타이틀로 돌아갈 수 있습니다.',
     homeDate:'2024년 12월 3일 · 서울 · 영하 2°C',
     homeTitle:'12·3 <em>국회의 밤</em>',
     homeSub:'22시 25분, 윤석열 대통령이 기습 TV 담화로 「비상계엄」을 선포했습니다. 군대가 출동하고 국회가 봉쇄됩니다. 45년 만에, 이 나라는 다시 계엄의 추운 밤으로 돌아왔습니다.',
@@ -219,7 +231,7 @@ const UI = {
     evTag:'⚡ 돌발 상황',rollOk:'판정 성공',rollFail:'판정 실패',rollNeed:'필요',rollGot:'굴림',
     items:'소지품: ',fireext:'소화기',megaphone:'확성기',powerbank:'보조배터리',badge:'국회의원증',
     diffLabel:'난이도 선택',
-    diffs:{easy:{n:'쉬움',d:'이벤트 적음·소모 낮음<br>스토리 체험용'},normal:{n:'표준',d:'돌발 이벤트 빈발<br>자원 빠듯, 허용 오차 적음'},hard:{n:'사실 하드코어',d:'이벤트 밀집·소요 ×1.25<br>한 수 잘못 두면 판 전체가 무너진다'}},
+    diffs:{easy:{n:'쉬움',d:'이벤트 적음·소모 낮음<br>스토리 체험용'},normal:{n:'표준',d:'돌발 이벤트 빈발<br>자원 빠듯, 허용 오차 적음'},hard:{n:'하드코어',d:'이벤트 밀집·소요 ×1.25<br>한 수 잘못 두면 판 전체가 무너진다'}},
     mobilWarn:'동원 부족으로 일부 의원이 국회에 도착하지 못했다.',
     extraSpeech:'새벽 계단에서 당신은 국회 밖 군경을 향해 외쳤다. "위헌 계엄령은 이미 무효다. 명령 수행을 계속하면 그것이 불법이다." 카메라는 병사들의 내리깐 눈을 기록했다.',
     extraSoldiers:'그날 밤 당신의 설득을 들었던 젊은 병사는 훗날 법정에서 증언했다. "실탄은 지급되지 않았습니다. 총구가 들려진 그 1센티미터는, 국민이 준 것입니다."',
@@ -282,10 +294,11 @@ let selSide='lee';
 /* ================= 游戏状态 ================= */
 let lang='zh';
 let S=null;
-function newState(){
-  if(selSide==='yoon')return{side:'yoon',scene:'y_home',t:0,stam:70,live:20,bat:50,peak:0,risk:10,mobil:0,diff:selDiff,evCount:0,evCool:0,returnTo:null,roll:null,flags:{},path:[]};
-  return{side:'lee',scene:'home',t:0,stam:100,live:0,bat:100,peak:0,risk:5,mobil:0,diff:selDiff,evCount:0,evCool:0,returnTo:null,roll:null,flags:{},path:[]};
+function makeState(side,diff){
+  if(side==='yoon')return{side:'yoon',scene:'y_home',t:0,stam:70,live:20,bat:50,peak:0,risk:10,mobil:0,diff:diff||'normal',evCount:0,evCool:0,returnTo:null,roll:null,flags:{},path:[]};
+  return{side:'lee',scene:'home',t:0,stam:100,live:0,bat:100,peak:0,risk:5,mobil:0,diff:diff||'normal',evCount:0,evCool:0,returnTo:null,roll:null,flags:{},path:[]};
 }
+function newState(){return makeState(selSide,selDiff);}
 const BASE=22*60+27, BASEY=21*60+50;
 function clockStr(t,side){const base=(side||(S&&S.side))==='yoon'?BASEY:BASE;const m=(base+t)%1440;const h=Math.floor(m/60),mm=m%60;const day=(base+t)>=1440?'12.4 ':'';return day+String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');}
 const ENDN=20;
@@ -482,7 +495,7 @@ const EV=[
   {zh:{l:'让司机突然掉头狂奔',h:'甩掉盘查，但体力与风险并存'},ko:{l:'기사에게 급유턴 질주 지시',h:'검문을 떨치지만 체력·위험 동반'},cost:8,fx:{stam:-15,risk:10},next:null}
  ]},
 {id:'moto',phase:'travel',when:s=>true,
- zh:{t:'市民的摩托车',x:'一个戴头盔的年轻人骑着摩托停在你旁边，掀起面罩：「代表nim！我看了直播！上车，我抄小路送您去国会！」他的车后座很小，而小路没有路灯。'},
+ zh:{t:'市民的摩托车',x:'一个戴头盔的年轻人骑着摩托停在你旁边，掀起面罩：「代表！我看了直播！上车，我抄小路送您去国会！」他的车后座很小，而小路没有路灯。'},
  ko:{t:'시민의 오토바이',x:'헬멧 쓴 청년이 오토바이를 옆에 세우고 안면 가리개를 올린다. "대표님! 라이브 봤어요! 타세요, 샛길로 국회까지 모실게요!" 뒷자리는 좁고 샛길엔 가로등이 없다.'},
  ch:[
   {zh:{l:'跳上后座！',h:'判定：警戒越低越安全；失败会摔伤'},ko:{l:'뒷자리에 올라탄다!',h:'판정: 경계 낮을수록 안전, 실패 시 부상'},cost:0,fx:{},check:{zh:'夜路疾驰',ko:'야간 질주',fn:s=>85-s.risk/3},failFx:{stam:-22,risk:10},failSet:{injured:true},next:null},
@@ -553,7 +566,7 @@ const EV=[
   {zh:{l:'要求议长暂停等待恢复供电',h:'危险：军队不会等你'},ko:{l:'의장에게 전원 복구까지 일시 정지 요청',h:'위험: 군대는 기다려주지 않는다'},cost:14,fx:{risk:10},next:null}
  ]},
 {id:'shield',phase:'inside',when:s=>s.flags.crowd,
- zh:{t:'市民人墙',x:'几十个先到的市民手挽手在你周围组成人墙。「代表nim，我们送您进去！」一个中年男人说：「我参加过光州民主化运动。今晚，轮到我们守护你们了。」'},
+ zh:{t:'市民人墙',x:'几十个先到的市民手挽手在你周围组成人墙。「代表，我们送您进去！」一个中年男人说：「我参加过光州民主化运动。今晚，轮到我们守护你们了。」'},
  ko:{t:'시민 인간 방패',x:'먼저 도착한 시민 수십 명이 팔짱을 끼고 당신 주위에 인간 벽을 만든다. "대표님, 저희가 모셔드릴게요!" 중년 남성이 말한다. "저는 광주 민주화운동에 참여했습니다. 오늘 밤은 저희가 여러분을 지킬 차례입니다."'},
  ch:[
   {zh:{l:'接受护送，人墙开路',h:'警戒-20，动员+5'},ko:{l:'호위 수용, 인간 벽이 길을 연다',h:'경계 -20, 동원 +5'},cost:2,fx:{risk:-20,mobil:5},next:null},
@@ -709,17 +722,18 @@ y_withdraw:{min:196,tag:{zh:'终章 · 槌声',ko:'최종장 · 의사봉 소리
  zh:{t:'槌落之后 · 01:0x',x:'决议通过了。宪法第77条像一道铁闸落下：国会要求解除，总统<b>必须</b>解除。\n幕僚们垂手站着，等你说最后一句话。金龙显的额头上全是汗。电话在响——是美方，是执政党，是内阁。\n窗外的首尔，探照灯还亮着。你可以体面地结束这一切，也可以把国家拖进更深的夜。'},
  ko:{t:'의사봉 이후 · 01:0x',x:'결의안이 가결됐다. 헌법 제77조가 철문처럼 내려온다: 국회가 해제를 요구하면 대통령은 <b>반드시</b> 해제해야 한다.\n참모들이 손을 모으고 마지막 한마디를 기다린다. 김용현의 이마는 땀투성이. 전화가 울린다 — 미국, 여당, 내각.\n창밖 서울엔 서치라이트가 아직 켜져 있다. 체면 있게 끝낼 수도, 나라를 더 깊은 밤으로 끌고 갈 수도 있다.'},
  ch:[
-  {zh:{l:'接受决议。凌晨召开国务会议，解除戒严（史实路线）',h:'六小时的戒严落幕——代价在12天后到来'},ko:{l:'결의 수용. 새벽 국무회의로 계엄 해제 (실제 경로)',h:'여섯 시간의 계엄이 막을 내린다 — 대가는 12일 뒤에'},cost:205,fx:{risk:-10},next:'end_y_historic'},
+  {zh:{l:'接受决议。凌晨召开国务会议，解除戒严（史实路线）',h:'六小时的戒严落幕——代价在12天后到来'},ko:{l:'결의 수용. 새벽 국무회의로 계엄 해제 (실제 경로)',h:'여섯 시간의 계엄이 막을 내린다 — 대가는 12일 뒤에'},cost:0,fx:{risk:-10},next:s=>{s.t=Math.max(s.t,397);return 'end_y_historic';}},
   {zh:{l:'拒不表态，让军队留在国会',h:'压力+25，军心-10——赌天亮前局势翻转'},ko:{l:'입장 표명 거부, 군대를 국회에 잔류',h:'압력 +25, 군심 -10 — 새벽 전 반전을 노린다'},cost:30,fx:{risk:25,stam:-10},next:s=>s.stam<=15||s.risk>=85?'end_y_collapse':'end_y_defy'},
   {zh:{l:'让郑镇硕与在野党交易：解除换特赦承诺',h:'政治生命也许能保住——也许'},ko:{l:'정진석에게 야당과 거래 지시: 해제 대 사면 약속',h:'정치 생명은 지킬 수도 — 어쩌면'},cost:15,fx:{risk:5},next:'end_y_bargain'}
  ]}
 };
 function calcVotesY(s){
-  let opp=172-Math.round(s.mobil*0.9);
+  let opp=172-Math.round(s.mobil*0.5);
   if(s.flags.arrested)opp-=15;
-  if(s.t>170)opp-=8;
-  opp=Math.max(60,opp);
-  const ppp=s.flags.hanCalm?4:(s.flags.pppSplit?8:18);
+  if(s.t>215)opp-=8;
+  if(s.t>245)opp-=10;
+  opp=Math.max(55,opp);
+  const ppp=s.flags.hanCalm?3:s.flags.pppSplit?8:18;
   return {opp,ppp,total:opp+ppp};
 }
 
@@ -806,7 +820,26 @@ end_y_defy:{g:'D',
 
 /* ================= 存档 ================= */
 function saveGame(){try{localStorage.setItem('seoul123_save',JSON.stringify({S,lang}));}catch(e){}}
-function loadSave(){try{const d=JSON.parse(localStorage.getItem('seoul123_save')||'null');if(d&&d.S&&!d.S.side)d.S.side='lee';return d&&d.S&&(SC[d.S.scene]||YSC[d.S.scene]||EV.some(e=>'ev_'+e.id===d.S.scene))&&typeof d.S.bat==='number'&&typeof d.S.mobil==='number'&&typeof d.S.diff==='string'&&!d.S.scene.startsWith('end_')?d:null;}catch(e){return null;}}
+function loadSave(){
+  try{
+    const d=JSON.parse(localStorage.getItem('seoul123_save')||'null');
+    if(!d||!d.S)return null;
+    const sceneId=d.S.scene;
+    const ev=EV.find(e=>'ev_'+e.id===sceneId);
+    const validScene=SC[sceneId]||YSC[sceneId]||ev;
+    if(!validScene||typeof d.S.bat!=='number'||typeof d.S.mobil!=='number'||sceneId.startsWith('end_'))return null;
+    const side=YSC[sceneId]||(ev&&ev.side==='yoon')?'yoon':'lee';
+    const diff=['easy','normal','hard'].includes(d.S.diff)?d.S.diff:'normal';
+    const s=Object.assign(makeState(side,diff),d.S);
+    s.side=side;s.diff=diff;
+    s.flags=Object.assign({},s.flags&&typeof s.flags==='object'?s.flags:{});
+    s.path=Array.isArray(s.path)?s.path:[];
+    s.roll=s.roll||null;s.returnTo=s.returnTo||null;
+    d.S=s;
+    if(d.lang!=='zh'&&d.lang!=='ko')d.lang='zh';
+    return d;
+  }catch(e){return null;}
+}
 function clearSave(){try{localStorage.removeItem('seoul123_save');}catch(e){}}
 
 /* ================= 引擎 ================= */
@@ -868,6 +901,7 @@ function renderChrome(){
   document.getElementById('btnTimeline').textContent=u.timeline;
   document.getElementById('btnPeople').textContent=u.people;
   document.getElementById('btnGallery').textContent=u.gallery;
+  document.getElementById('btnHome').textContent=u.toHome;
   document.getElementById('btnLang').textContent=u.langBtn;
   document.getElementById('foot').textContent=u.foot;
   document.body.classList.toggle('ko',lang==='ko');
@@ -875,6 +909,7 @@ function renderChrome(){
 }
 
 function showTitle(){
+  clearInterval(typeTimer);typing=false;
   S=null;document.getElementById('hud').style.display='none';document.getElementById('items').style.display='none';
   const u=UI[lang],sv=loadSave();
   const sides=['lee','yoon'].map(sd=>`<button class="diff ${selSide===sd?'sel':''}" onclick="selSide='${sd}';showTitle()"><div class="dn">${u.sides[sd].n}</div><div class="dd">${u.sides[sd].d}</div></button>`).join('');
@@ -889,18 +924,22 @@ function showTitle(){
     <div style="font-size:12px;color:var(--dim);margin-top:16px;letter-spacing:2px">${u.diffLabel}</div>
     <div class="diffs">${diffs}</div>
     <button class="bigbtn" onclick="startGame()">${u.start}</button>
-    ${sv?`<button class="bigbtn cont" onclick="continueGame()">${u.cont} · ${clockStr(sv.S.t,sv.S.side)}</button>`:''}
+    ${sv?`<button class="bigbtn cont" onclick="continueGame()">${u.cont} · ${u.sideShort[sv.S.side||'lee']} · ${clockStr(sv.S.t,sv.S.side)}</button>`:''}
     <button class="ghostbtn" onclick="openGallery()">${u.gallery} · ${unlockedCount()}/${ENDN}</button>
-    <div class="notice">${u.homeNotice}</div>
+    <div class="notice">${u.howto}<br>${u.homeNotice}</div>
   </div>`;
 }
 
 function startGame(){S=newState();goto(S.scene,true);}
 function continueGame(){
   const sv=loadSave();if(!sv){startGame();return;}
-  S=sv.S;lang=sv.lang||lang;renderChrome();
+  S=sv.S;lang=sv.lang||lang;selSide=S.side||'lee';selDiff=S.diff||'normal';
+  try{localStorage.setItem('seoul123_lang',lang);}catch(e){}
+  renderChrome();
   S.path.pop();goto(S.scene,true);
 }
+function againGame(){if(S){selSide=S.side||'lee';selDiff=S.diff||'normal';}startGame();}
+function backToTitle(){closeModal();if(S&&!S.scene.startsWith('end_'))saveGame();showTitle();}
 
 /* 事件触发判定 */
 function shouldEvent(target){
@@ -959,11 +998,16 @@ function renderScene(id,sc,isEvent){
     const cost=adjCost(ch.cost||0);
     if(cost)hints.push(`<b>${u.hintTime} ${cost}${u.min}</b>`);
     if(ch.fx){
-      if(ch.fx.stam)hints.push(`<i>${HL.stam} ${ch.fx.stam>0?'+':''}${adjStam(ch.fx.stam)}</i>`);
-      if(ch.fx.risk>0)hints.push(`<i>${HL.risk} +${ch.fx.risk}</i>`);
-      if(ch.fx.live)hints.push(`<b>${HL.live} ${ch.fx.live>0?'+':''}${ch.fx.live}${Y?'':u.viewers}</b>`);
-      if(ch.fx.bat)hints.push(`<b>${HL.bat} ${ch.fx.bat>0?'+':''}${ch.fx.bat}</b>`);
-      if(ch.fx.mobil)hints.push(`<b>${HL.mobil} ${ch.fx.mobil>0?'+':''}${ch.fx.mobil}</b>`);
+      const stat=(label,val,unit,invert)=>{
+        if(!val)return;
+        const good=invert?val<0:val>0;
+        hints.push(`<i class="${good?'good':'bad'}">${label} ${val>0?'+':''}${val}${unit||''}</i>`);
+      };
+      if(ch.fx.stam)stat(HL.stam,adjStam(ch.fx.stam));
+      if(ch.fx.risk)stat(HL.risk,ch.fx.risk,'',true);
+      if(ch.fx.live&&(Y||S.flags.live||Math.abs(ch.fx.live)>=30||(ch.set&&ch.set.live)))stat(HL.live,ch.fx.live,Y?'%':u.viewers);
+      if(ch.fx.bat)stat(HL.bat,ch.fx.bat,Y?'%':'');
+      if(ch.fx.mobil)stat(HL.mobil,ch.fx.mobil);
     }
     if(ch.check)hints.push(`<u>${u.chance} ~${Math.round(clamp(ch.check.fn(S),5,95))}%</u>`);
     if(locked)hints.push(`<span class="lockmsg">🔒 ${u.lock}${T(ch.reqHint)}</span>`);
@@ -978,11 +1022,11 @@ function renderScene(id,sc,isEvent){
     <h2>${c.t}</h2>
     ${banners}
     <div class="story" id="story" onclick="skipType()"></div>
-    <div class="skip" onclick="skipType()">${u.skip}</div>
+    <div class="skip" onclick="skipType()">${u.skip}<span class="keyhint"> · ${u.keyHint}</span></div>
     <div class="choices" id="choices" style="visibility:hidden">${chHtml}</div>
   </div>`;
   typeText(c.x);
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
 }
 
 function adjCost(c){return Math.round(c*DIFF[S.diff].cost);}
@@ -1076,8 +1120,8 @@ function pick(id,i){
 
 /* ================= 结局 ================= */
 function unlockedCount(){return getUnlocked().length;}
-function getUnlocked(){try{return JSON.parse(localStorage.getItem('seoul123_end')||'[]');}catch(e){return[];}}
-function unlock(id){const a=getUnlocked();if(!a.includes(id)){a.push(id);localStorage.setItem('seoul123_end',JSON.stringify(a));}}
+function getUnlocked(){try{const a=JSON.parse(localStorage.getItem('seoul123_end')||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string'):[];}catch(e){return[];}}
+function unlock(id){const a=getUnlocked();if(!a.includes(id)){a.push(id);try{localStorage.setItem('seoul123_end',JSON.stringify(a));}catch(e){}}}
 
 function showEnding(id){
   unlock(id);clearSave();
@@ -1100,7 +1144,7 @@ function showEnding(id){
   const recap=`<div class="recap"><span class="rk">${u.recap}：</span>${chips}</div>
   <div class="recap">${Y?`<span class="rk">${u.recapBlock}：</span><span class="chip">${S.mobil}</span>`:`<span class="rk">${u.peak}：</span><span class="chip">${S.peak.toFixed(1)}${u.viewers}</span>`}<span class="rk">${u.finalTime}：</span><span class="chip">${clockStr(S.t)}</span><span class="rk">${u.evCount}：</span><span class="chip">${S.evCount}</span></div>`;
   stage.innerHTML=`<div class="scene ending">
-    <span class="tag">${lang==='zh'?'结局达成':'엔딩 도달'} · ${unlockedCount()}/${ENDN} · ${u.diffs[S.diff].n}</span>
+    <span class="tag">${lang==='zh'?'结局达成':'엔딩 도달'} · ${u.sideShort[S.side||'lee']} · ${unlockedCount()}/${ENDN} · ${u.diffs[S.diff].n}</span>
     <div class="grade g${e.g}">${e.g}</div>
     <h2>${c.n}</h2>
     <div class="story">${fmt(c.x)}</div>
@@ -1109,12 +1153,12 @@ function showEnding(id){
     <div class="fact"><b>${u.factTitle}</b>${c.f}</div>
     ${recap}
     <div class="endbtns">
-      <button class="choice" onclick="startGame()"><span>${u.again}</span></button>
+      <button class="choice" onclick="againGame()"><span>${u.again}</span></button>
       <button class="choice" onclick="openGallery()"><span>${u.toGallery}</span></button>
       <button class="choice" onclick="showTitle()"><span>${u.toHome}</span></button>
     </div>
   </div>`;
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
 }
 
 /* ================= 弹窗 ================= */
@@ -1137,16 +1181,20 @@ function openGallery(){
     return `<div class="gcard ${ok?'':'lock'}"><div class="g g${e.g}">${ok?e.g:'?'}</div><div class="n">${ok?c.n:u.lockedName}</div><div class="d">${ok?c.n.split('·')[0]:u.lockedDesc}</div></div>`;
   };
   const ids=Object.keys(END);
-  const lee=ids.filter(id=>!id.startsWith('end_y_')).map(card).join('');
-  const yoon=ids.filter(id=>id.startsWith('end_y_')).map(card).join('');
+  const leeIds=ids.filter(id=>!id.startsWith('end_y_'));
+  const yoonIds=ids.filter(id=>id.startsWith('end_y_'));
+  const lee=leeIds.map(card).join('');
+  const yoon=yoonIds.map(card).join('');
+  const leeUn=leeIds.filter(id=>un.includes(id)).length, yoonUn=yoonIds.filter(id=>un.includes(id)).length;
   const sec=t=>`<div style="grid-column:1/-1;font-size:13px;color:var(--gold);letter-spacing:2px;margin-top:6px">${t}</div>`;
-  document.getElementById('modalBox').innerHTML=`<h3>${u.galTitle} · ${u.unlocked} ${un.length}/${ENDN}<span class="x" onclick="closeModal()">×</span></h3><div class="gal">${sec(u.galLee)}${lee}${sec(u.galYoon)}${yoon}</div>`;
+  document.getElementById('modalBox').innerHTML=`<h3>${u.galTitle} · ${u.unlocked} ${un.length}/${ENDN}<span class="x" onclick="closeModal()">×</span></h3><div class="gal">${sec(u.galLee+' · '+leeUn+'/'+leeIds.length)}${lee}${sec(u.galYoon+' · '+yoonUn+'/'+yoonIds.length)}${yoon}</div>`;
   document.getElementById('modal').style.display='block';
 }
 function closeModal(){document.getElementById('modal').style.display='none';}
 
 function toggleLang(){
   lang=lang==='zh'?'ko':'zh';
+  try{localStorage.setItem('seoul123_lang',lang);}catch(e){}
   renderChrome();
   if(!S){showTitle();return;}
   if(S.scene.startsWith('end_')){showEnding(S.scene);return;}
@@ -1154,12 +1202,25 @@ function toggleLang(){
   const id=S.scene;S.path.pop();goto(id,true);
 }
 
+/* ================= 键盘操作 ================= */
+if(typeof document.addEventListener==='function')document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();return;}
+  const modal=document.getElementById('modal');
+  if(modal&&modal.style.display==='block')return;
+  if(!S||S.scene.startsWith('end_'))return;
+  if(!/^[1-9]$/.test(e.key))return;
+  if(typing){finishType();return;}
+  const btn=document.querySelectorAll('#choices .choice')[Number(e.key)-1];
+  if(btn&&!btn.disabled)btn.click();
+});
+
 /* ================= 雪花 ================= */
 const cv=document.getElementById('snow'),cx=cv.getContext('2d');
 let flakes=[];
 function resize(){cv.width=innerWidth;cv.height=innerHeight;}
 resize();addEventListener('resize',resize);
 for(let i=0;i<70;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.6,s:Math.random()*.5+.25,w:Math.random()*1.2-.6,o:Math.random()*.4+.15});
+const reduceMotion=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function loop(){
   cx.clearRect(0,0,cv.width,cv.height);
   cx.fillStyle='#cdd7e8';
@@ -1170,10 +1231,11 @@ for(let i=0;i<70;i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*inn
     if(f.y>cv.height){f.y=-4;f.x=Math.random()*cv.width;}
   }
   cx.globalAlpha=1;
-  requestAnimationFrame(loop);
+  if(!reduceMotion)requestAnimationFrame(loop);
 })();
 
 /* ================= 启动 ================= */
+try{const savedLang=localStorage.getItem('seoul123_lang');if(savedLang==='ko'||savedLang==='zh')lang=savedLang;}catch(e){}
 renderChrome();
 showTitle();
 </script>
