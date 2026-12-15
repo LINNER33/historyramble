@@ -89,6 +89,7 @@ const navHtml = (prefix, active) => {
     ['chronology.html', '中日韩年表'],
     ['duliang.html', '度量衡换算'],
     ['romaji.html', '罗马音转换'],
+    ['shiliao.html', '史料对照器'],
   ];
   const isTool = TOOLS.some(([href]) => href === active);
   const toolItems = TOOLS.map(
@@ -965,6 +966,7 @@ const staticPages = [
   ['nianhao.html', '0.5'],
   ['duliang.html', '0.5'],
   ['romaji.html', '0.5'],
+  ['shiliao.html', '0.5'],
   ['tools.html', '0.5'],
   ['hanzi.html', '0.5'],
   ['games.html', '0.3'],

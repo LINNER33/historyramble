@@ -15,6 +15,7 @@ const TOOLS = [
   'chronology.html',
   'duliang.html',
   'romaji.html',
+  'shiliao.html',
 ];
 
 const GAMES = [
