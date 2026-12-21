@@ -190,6 +190,7 @@ function page({ title, desc, url, body, prefix = '../', active = '', type = 'art
 <meta name="theme-color" content="#2c2416">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ''}<link rel="stylesheet" href="${prefix}css/style.css">
 <link rel="icon" type="image/svg+xml" href="${prefix}favicon.svg">
+<script defer src="${prefix}js/nav-dropdown.js"></script>
 </head>
 <body>
 
@@ -1082,6 +1083,7 @@ const V = {
   hanziTool: hashOf('js/hanzi-tool.js'),
   chronoData: hashOf('js/chrono-data.js'),
   measures: hashOf('js/measures.js'),
+  navDropdown: hashOf('js/nav-dropdown.js'),
 };
 
 const stamp = (html) =>
@@ -1094,24 +1096,33 @@ const stamp = (html) =>
     .replace(/((?:\.\.\/)*)js\/hanzi-data\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/hanzi-data.js?v=${V.hanziData}`)
     .replace(/((?:\.\.\/)*)js\/hanzi-tool\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/hanzi-tool.js?v=${V.hanziTool}`)
     .replace(/((?:\.\.\/)*)js\/chrono-data\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/chrono-data.js?v=${V.chronoData}`)
-    .replace(/((?:\.\.\/)*)js\/measures\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/measures.js?v=${V.measures}`);
+    .replace(/((?:\.\.\/)*)js\/measures\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/measures.js?v=${V.measures}`)
+    .replace(/((?:\.\.\/)*)js\/nav-dropdown\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/nav-dropdown.js?v=${V.navDropdown}`);
 
 const htmlFiles = fs
   .readdirSync(ROOT)
   .filter((f) => f.endsWith('.html'))
   .map((f) => path.join(ROOT, f));
 
-for (const d of ['articles', 'snippets', 'biographies', 'research']) {
+for (const d of ['articles', 'snippets', 'biographies', 'research', 'books']) {
   const dir = path.join(ROOT, d);
   if (fs.existsSync(dir)) {
     htmlFiles.push(...fs.readdirSync(dir).filter((f) => f.endsWith('.html')).map((f) => path.join(dir, f)));
   }
 }
 
+/* 给含主导航、但还没有下拉脚本的页面自动补上 defer 脚本（静态壳页与生成页统一保障） */
+const injectNavScript = (html, prefix) => {
+  if (!/aria-label="主导航"/.test(html) || /js\/nav-dropdown\.js/.test(html)) return html;
+  return html.replace('</head>', `<script defer src="${prefix}js/nav-dropdown.js"></script>\n</head>`);
+};
+
 let stamped = 0;
 for (const f of htmlFiles) {
   const before = fs.readFileSync(f, 'utf8');
-  const after = stamp(before);
+  const depth = path.relative(ROOT, path.dirname(f)).split(path.sep).filter(Boolean).length;
+  const prefix = depth ? '../'.repeat(depth) : '';
+  const after = injectNavScript(stamp(before), prefix);
   if (after !== before) {
     fs.writeFileSync(f, after, 'utf8');
     stamped++;

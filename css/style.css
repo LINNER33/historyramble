@@ -338,6 +338,9 @@ footer {
 /* 键盘操作与触屏：聚焦时也展开 */
 .nav-dropdown:focus-within .dropdown-content { display: block; }
 
+/* 无 hover 的触屏设备：首次点击按钮时由 js/nav-dropdown.js 打标展开，不跳页 */
+.nav-dropdown[data-open="1"] > .dropdown-content { display: block; }
+
 /* ===== 焦点可见性 ===== */
 a:focus-visible,
 button:focus-visible {
@@ -668,7 +671,8 @@ body.game-body > header { flex: 0 0 auto; }
     /* 手机端不展开子项：「工具」「闲暇」直接进入各自的入口页，菜单保持 11 项 */
     .nav-dropdown .dropdown-content,
     .nav-dropdown:hover .dropdown-content,
-    .nav-dropdown:focus-within .dropdown-content {
+    .nav-dropdown:focus-within .dropdown-content,
+    .nav-dropdown[data-open="1"] > .dropdown-content {
         display: none;
     }
 }
