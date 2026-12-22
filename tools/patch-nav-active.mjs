@@ -31,6 +31,12 @@ const GAMES = [
   'korean-history.html',
   'haedong-cheongoek.html',
   'seoul-night.html',
+  'yeon-gaesomun.html',
+  'ansi-fortress.html',
+  'gwandung-merge.html',
+  'goguryeo-diplomacy.html',
+  'cheonri-wall.html',
+  'salsu-battle.html',
 ];
 
 const SINGLE_PAGES = new Set([

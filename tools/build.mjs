@@ -125,6 +125,12 @@ ${toolItems}
     ['korean-history.html', '韩国通史闯关'],
     ['haedong-cheongoek.html', '韩国古代史闯关'],
     ['seoul-night.html', '12·3国会之夜'],
+    ['yeon-gaesomun.html', '莫离支渊盖苏文'],
+    ['ansi-fortress.html', '守安市城'],
+    ['gwandung-merge.html', '官等合成'],
+    ['goguryeo-diplomacy.html', '高句丽外交战'],
+    ['cheonri-wall.html', '筑千里长城'],
+    ['salsu-battle.html', '萨水大捷'],
   ];
   const isGame = GAMES.some(([href]) => href === active);
   const gameItems = GAMES.map(
@@ -983,6 +989,12 @@ const staticPages = [
   ['tang-goguryeo.html', '0.3'],
   ['korean-history.html', '0.3'],
   ['mahjong.html', '0.3'],
+  ['yeon-gaesomun.html', '0.3'],
+  ['ansi-fortress.html', '0.3'],
+  ['gwandung-merge.html', '0.3'],
+  ['goguryeo-diplomacy.html', '0.3'],
+  ['cheonri-wall.html', '0.3'],
+  ['salsu-battle.html', '0.3'],
   ['about.html', '0.5'],
   ['subscribe.html', '0.4'],
 ];
