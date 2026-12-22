@@ -319,6 +319,10 @@ footer {
     background: #3a2a1a; min-width: 120px;
     border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     padding: 4px 0;
+    /* 闲暇下拉已有 18 项，矮窗口下限制高度并允许滚动，避免底部项被截断 */
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 .dropdown-content a {
     display: block; padding: 8px 16px; color: #d4c5a9;
