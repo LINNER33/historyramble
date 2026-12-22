@@ -90,6 +90,7 @@ const navHtml = (prefix, active) => {
     ['duliang.html', '度量衡换算'],
     ['romaji.html', '罗马音转换'],
     ['shiliao.html', '史料对照器'],
+    ['ganzhiri.html', '干支日换算'],
   ];
   const isTool = TOOLS.some(([href]) => href === active);
   const toolItems = TOOLS.map(
@@ -974,6 +975,7 @@ const staticPages = [
   ['duliang.html', '0.5'],
   ['romaji.html', '0.5'],
   ['shiliao.html', '0.5'],
+  ['ganzhiri.html', '0.5'],
   ['tools.html', '0.5'],
   ['hanzi.html', '0.5'],
   ['games.html', '0.3'],
@@ -1095,6 +1097,8 @@ const V = {
   hanziTool: hashOf('js/hanzi-tool.js'),
   chronoData: hashOf('js/chrono-data.js'),
   measures: hashOf('js/measures.js'),
+  ganzhiriData: hashOf('js/ganzhiri-data.js'),
+  ganzhiri: hashOf('js/ganzhiri.js'),
   navDropdown: hashOf('js/nav-dropdown.js'),
 };
 
@@ -1109,6 +1113,8 @@ const stamp = (html) =>
     .replace(/((?:\.\.\/)*)js\/hanzi-tool\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/hanzi-tool.js?v=${V.hanziTool}`)
     .replace(/((?:\.\.\/)*)js\/chrono-data\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/chrono-data.js?v=${V.chronoData}`)
     .replace(/((?:\.\.\/)*)js\/measures\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/measures.js?v=${V.measures}`)
+    .replace(/((?:\.\.\/)*)js\/ganzhiri-data\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/ganzhiri-data.js?v=${V.ganzhiriData}`)
+    .replace(/((?:\.\.\/)*)js\/ganzhiri\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/ganzhiri.js?v=${V.ganzhiri}`)
     .replace(/((?:\.\.\/)*)js\/nav-dropdown\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/nav-dropdown.js?v=${V.navDropdown}`);
 
 const htmlFiles = fs
