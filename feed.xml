@@ -5,8 +5,56 @@
     <link>https://historyramble.org/</link>
     <description>历史学的读书笔记与专题研究：文章、专题、史料、人物与书单。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://historyramble.org/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>高昌置州之争：贞观十四年的两种边疆方案</title>
+      <link>https://historyramble.org/research/gaochang-prefecture-debate.html</link>
+      <guid isPermaLink="true">https://historyramble.org/research/gaochang-prefecture-debate.html</guid>
+      <category>专题</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>贞观十四年唐灭高昌，魏徵主张立麹氏之子而存其国，太宗却改置西州、留兵镇守，两年后褚遂良再上疏请复其国。两种方案争的不是要不要控制西域，而是由谁付账：羁縻把成本留给当地首领，州县则由朝廷与陇右百姓承担。这场争论为唐代边疆治理划出了两条路。</description>
+    </item>
+    <item>
+      <title>无功而得地：733年的出兵与浿江以南的归属</title>
+      <link>https://historyramble.org/research/silla-paegang-grant-735.html</link>
+      <guid isPermaLink="true">https://historyramble.org/research/silla-paegang-grant-735.html</guid>
+      <category>专题</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>733年新罗奉唐命攻渤海南境，遇雪无功，士卒死者过半；两年之后，唐却把浿江以南之地赐给新罗。文章比勘《旧唐书》《资治通鉴》与《三国史记》的系年，并取张九龄所草敕书，说明新罗如何把一次失败的远征，经由官号、表章与置戍之请，换成一条得到唐廷承认的疆界。</description>
+    </item>
+    <item>
+      <title>争长：唐代朝会上的三次座次之争</title>
+      <link>https://historyramble.org/research/tang-court-seating-disputes.html</link>
+      <guid isPermaLink="true">https://historyramble.org/research/tang-court-seating-disputes.html</guid>
+      <category>专题</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>730年突厥与突骑施争于丹凤楼，753年日本与新罗争于含元殿，897年渤海请居新罗之上。三次争长，理由不外旧日的臣属与今日的强弱，唐的处置却各不相同：分幕、对调、仍旧。座次由唐来排，又不断被诸蕃争辩，朝贡秩序正是在这种争辩里维持下来的。</description>
+    </item>
+    <item>
+      <title>日出处天子致书日没处天子：一封让炀帝不悦的国书</title>
+      <link>https://historyramble.org/snippets/suishu-sunrise-letter.html</link>
+      <guid isPermaLink="true">https://historyramble.org/snippets/suishu-sunrise-letter.html</guid>
+      <category>史料</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>大业三年，其王多利思比孤遣使朝贡。使者曰：「闻海西菩萨天子重兴佛法，故遣朝拜，兼沙门数十人来学佛法。」其国书曰「日出处天子致书日没处天子无恙」云云。帝览之不悦，谓鸿胪卿曰：「蛮夷书有无礼者，勿复以闻。」</description>
+    </item>
+    <item>
+      <title>进三国史记表：高丽人为何要写本国史</title>
+      <link>https://historyramble.org/snippets/jin-sanguo-shiji-biao.html</link>
+      <guid isPermaLink="true">https://historyramble.org/snippets/jin-sanguo-shiji-biao.html</guid>
+      <category>史料</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>以谓今之学士大夫，其于五经、诸子之书，秦汉历代之史，或有淹通而详说之者；至于吾邦之事，却茫然不知其始末，甚可叹也。</description>
+    </item>
+    <item>
+      <title>不许出蕃：玄奘西行与唐初边禁</title>
+      <link>https://historyramble.org/snippets/xuanzang-forbidden-departure.html</link>
+      <guid isPermaLink="true">https://historyramble.org/snippets/xuanzang-forbidden-departure.html</guid>
+      <category>史料</category>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>时国政尚新，疆埸未远，禁约百姓不许出蕃。时李大亮为凉州都督，既奉严敕，防禁特切。有人报亮云：「有僧从长安来，欲向西国，不知何意。」亮惧，追法师问来由。法师报云：「欲西求法。」亮闻之，逼还京。</description>
+    </item>
     <item>
       <title>今文与古文：尚书真伪之争的来龙去脉</title>
       <link>https://historyramble.org/articles/shangshu-new-old-text.html</link>
@@ -160,30 +208,6 @@
       <description>从战时补墙这一常被忽略的环节入手，考察高句丽石城的楔形石干砌、泥浆勾缝与女墙马面，分析采石、烧灰、拆屋取料与分段包干的施工组织，估算征发男丁对农时与存粮的挤压，并讨论城墙修补痕迹的断代困难，指出修城本身就是一场消耗战，这一环节的成败往往在开战前就已注定，工程与民生难以两全。</description>
     </item>
     <item>
-      <title>鼓角旗幡：战场上的信号系统</title>
-      <link>https://historyramble.org/research/tang-war-drum-signals.html</link>
-      <guid isPermaLink="true">https://historyramble.org/research/tang-war-drum-signals.html</guid>
-      <category>专题</category>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>考察唐军鼓、角、金、旗、幡的分工与队旅军三级旗制，说明行军宿营中的旗位规则、战斗中的鼓节进退，以及夜惊、旗倒、鼓失节造成的指挥失控。文章兼及烽燧、城守信号与传令层级，指出信号可靠性决定大军从受令到动作的时间，而非主帅个人的临阵判断，这是理解唐军协同能力的一个切口。</description>
-    </item>
-    <item>
-      <title>战俘的交换与赎还</title>
-      <link>https://historyramble.org/research/war-prisoner-exchange-tang.html</link>
-      <guid isPermaLink="true">https://historyramble.org/research/war-prisoner-exchange-tang.html</guid>
-      <category>专题</category>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>从卑沙城获男女八千口的记载出发，梳理唐丽之间献俘、赎还、编军、迁徙与流放五种处置方式，分析战俘作为劳动力、政治筹码与安全风险的三重账，并以泉男生墓志等材料讨论正史俘口数字的夸功成分、上层降人的待遇与人口迁徙的后果，指出战俘政策随战局与外交而变，这也是唐丽战争史中容易被忽略的一面。</description>
-    </item>
-    <item>
-      <title>军医与分诊：远征军中的救治体系</title>
-      <link>https://historyramble.org/research/tang-medical-triage.html</link>
-      <guid isPermaLink="true">https://historyramble.org/research/tang-medical-triage.html</guid>
-      <category>专题</category>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>从远征减员以疾病、冻伤为主这一事实出发，考察唐军医工的设置、药材的征发与采买、轻伤归队与重伤后送的分诊流程，分析水源、营地卫生与辽东早寒对伤病率的影响，并指出正史与医书各自留下的材料盲区，说明医疗是远征持续力的隐性上限，这一层常被战功叙事掩盖，却真实存在，它值得单独讨论。</description>
-    </item>
-    <item>
       <title>五德终始：秦始皇如何解释改朝换代</title>
       <link>https://historyramble.org/snippets/shiji-five-virtues.html</link>
       <guid isPermaLink="true">https://historyramble.org/snippets/shiji-five-virtues.html</guid>
@@ -222,30 +246,6 @@
       <category>史料</category>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>欲民务农，在于贵粟；贵粟之道，在于使民以粟为赏罚。</description>
-    </item>
-    <item>
-      <title>积贮者天下之大命</title>
-      <link>https://historyramble.org/snippets/hanshu-store-grain.html</link>
-      <guid isPermaLink="true">https://historyramble.org/snippets/hanshu-store-grain.html</guid>
-      <category>史料</category>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>夫积贮者，天下之大命也。苟粟多而财有余，何为而不成？</description>
-    </item>
-    <item>
-      <title>天不变道亦不变：董仲舒的政治神学</title>
-      <link>https://historyramble.org/snippets/dong-zhongshu-heaven.html</link>
-      <guid isPermaLink="true">https://historyramble.org/snippets/dong-zhongshu-heaven.html</guid>
-      <category>史料</category>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>道之大原出于天，天不变，道亦不变。</description>
-    </item>
-    <item>
-      <title>臣本布衣：出师表的自我陈述</title>
-      <link>https://historyramble.org/snippets/zhuge-humble-beginning.html</link>
-      <guid isPermaLink="true">https://historyramble.org/snippets/zhuge-humble-beginning.html</guid>
-      <category>史料</category>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>臣本布衣，躬耕于南阳，苟全性命于乱世，不求闻达于诸侯。</description>
     </item>
   </channel>
 </rss>
