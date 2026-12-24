@@ -78,6 +78,12 @@ const isHangulSyl = c => { const o = c.codePointAt(0); return o >= 0xAC00 && o <
 const isJamo = c => { const o = c.codePointAt(0); return (o >= 0x1100 && o <= 0x11FF) || (o >= 0x3130 && o <= 0x318F); };
 
 // ---------- 中文拼音 ----------
+// 史籍里常见、词表未收或读音不合的词
+Object.assign(CN_WORDS, {
+  '阏氏':'yān zhī', '大宛':'dà yuān', '金日磾':'jīn mì dī', '金日䃅':'jīn mì dī', '会稽':'kuài jī', '皋陶':'gāo yáo',
+  '樊於期':'fán wū jī', '且末':'jū mò', '仆射':'pú yè', '僕射':'pú yè', '仆固':'pú gù', '洗马':'xiǎn mǎ', '洗馬':'xiǎn mǎ',
+  '曾国藩':'zēng guó fān', '曾國藩':'zēng guó fān', '朝鲜':'cháo xiǎn', '朝鮮':'cháo xiǎn', '可敦':'kè dūn', '会稽郡':'kuài jī jùn',
+});
 const CN_MAX_WORD = 8;
 function cnToPinyinSeq(hanSeq) {
   // hanSeq: 连续汉字串 → [{py, len}] 词级切分（正最长匹配）
@@ -176,7 +182,7 @@ function kanaToHepburn(s) {
     if (one === 'っ' || one === 'ッ') {
       const n2 = DIGRAPH[s.substr(i+1, 2)] || HEPBURN[s[i+1]] || '';
       let cons = n2 ? n2[0] : '';
-      if (n2 === 'ch') cons = 't';
+      if (n2.slice(0, 2) === 'ch') cons = 't';
       if (cons && cons !== 'a' && cons !== 'i' && cons !== 'u' && cons !== 'e' && cons !== 'o' && cons !== ' ') out += cons;
       i++; continue;
     }
@@ -206,6 +212,7 @@ function kanaToHepburn(s) {
       // 已合并过长音，再遇う避免双写：跳过
       i++; continue;
     }
+    if ((one === 'お' || one === 'オ') && out.endsWith('o') && s[i-1] !== 'を') { out = out.slice(0, -1) + 'ō'; prevV = 'o'; i++; continue; }
     const v = HEPBURN[one];
     if (v !== undefined) { out += v; if (v) prevV = v.slice(-1); i++; continue; }
     i++; // 未知字符跳过（含 '・' 已映射空格）
@@ -217,8 +224,12 @@ function kanaToHepburn(s) {
 function jdKunToKana(kun) {
   return kun.replace(/-/g, '').replace(/\./g, '');
 }
-function jpKanjiReading(c) {
-  // 单字：JP_SINGLE > JP_KANJI(on 优先)
+// 单独成词时的常用读法
+const JP_ONE = { '本':'ほん','字':'じ','書':'しょ','人':'ひと','国':'くに','王':'おう','城':'しろ','軍':'ぐん','年':'ねん','月':'つき','日':'ひ','史':'し','唐':'とう','隋':'ずい','漢':'かん','明':'みん','清':'しん','元':'げん','宋':'そう' };
+function jpKanjiReading(c, inRun) {
+  if (!inRun && JP_ONE[c]) return JP_ONE[c];
+  // 单字：JP_SINGLE > JP_KANJI(on 优先)；夹在汉字串里的字取音读
+  if (inRun && JP_KANJI[c] && JP_KANJI[c].on && JP_KANJI[c].on.length) return JP_KANJI[c].on[0];
   if (JP_SINGLE[c] && JP_SINGLE[c].length) return JP_SINGLE[c][0];
   const kd = JP_KANJI[c];
   if (kd) {
@@ -228,44 +239,88 @@ function jpKanjiReading(c) {
   return null;
 }
 
-// 日文段处理：kanji 段做正最长匹配（词表优先）
+// 词表未收的史学常用词；只在已判为日文时使用，不参与语种判别
+const JP_EXTRA = {
+  '大化':'たいか','白雉':'はくち','朱鳥':'しゅちょう','大宝':'たいほう','和銅':'わどう','養老':'ようろう','天平':'てんぴょう','延暦':'えんりゃく',
+  '聖徳太子':'しょうとくたいし','日本書紀':'にほんしょき','続日本紀':'しょくにほんぎ','高句麗':'こうくり','百済':'くだら','渤海':'ぼっかい',
+  '白村江':'はくすきのえ','遣隋使':'けんずいし','遣唐使':'けんとうし','倭国':'わこく','東洋史':'とうようし','律令制':'りつりょうせい','内藤湖南':'ないとうこなん',
+};
+const jpWord = w => JP_EXTRA[w] || JP_WORDS[w];
+
+// 送假名动词词尾的活用（書く → 書いた、読む → 読んだ）；与助词同形的假名不算
+const JP_GODAN = { 'く':'かきけこい','ぐ':'がぎげごい','す':'さしせそ','つ':'たちてっ','ぬ':'なねん','ぶ':'ばびべぼん','む':'まみめん','る':'らりれろっ','う':'わいえっ' };
+// 单个汉字后跟平假名：按训读带送假名来读，返回 { kana, len } 或 null
+function jpOkurigana(c, rest) {
+  const kd = JP_KANJI[c];
+  if (!kd || !kd.kun || !rest) return null;
+  let best = null, stem = null;
+  for (const k0 of kd.kun) {
+    const k = k0.replace(/-/g, ''), d = k.indexOf('.');
+    if (d < 0) continue;
+    const st = k.slice(0, d), ok = k.slice(d + 1);
+    if (rest.startsWith(ok)) { if (!best || ok.length > best.len) best = { kana: st + ok, len: ok.length, ok }; }
+    else if (!stem && !'はがをにへともでやの'.includes(rest[0])) {
+      if (ok[0] === rest[0] && ok.length > 1) stem = { kana: st, len: 0 };
+      else if (ok.length === 1 && JP_GODAN[ok] && JP_GODAN[ok].includes(rest[0])) stem = { kana: st, len: 0 };
+    }
+  }
+  return best || stem;
+}
+// 动词词尾的「う」不并入长音：思う omou
+function jpRomaji(kana, raw) {
+  if (/[\u4E00-\u9FFF]う$/.test(raw) && /う$/.test(kana)) return kanaToHepburn(kana.slice(0, -1)) + 'u';
+  return kanaToHepburn(kana);
+}
+const JP_GREET = { 'こんにちは':'konnichiwa', 'こんばんは':'kombanwa' };
+
+// 日文段处理：汉字与假名混排做正最长匹配（词表优先），其次按训读带送假名，再次逐字
 function jpProcessText(text) {
   const out = [], unknown = new Set();
-  // 切段：kana / kanji / other
-  let cur = '', curT = null;
-  const segs = [];
-  const flush = () => { if (cur) segs.push({ t: curT, s: cur }); cur = ''; curT = null; };
-  for (const ch of text) {
-    const isK = isKana(ch) || ch === 'ー' || ch === '・';
-    const isH = HAN(ch);
-    const t = isK ? 'kana' : (isH ? 'kanji' : null);
-    if (t === null) { flush(); segs.push({ t: 'other', s: ch }); continue; }
-    if (t !== curT) { flush(); curT = t; }
-    cur += ch;
-  }
-  flush();
-  for (const seg of segs) {
-    if (seg.t === 'kana') {
-      out.push({ type: 'kana', romaji: kanaToHepburn(seg.s), raw: seg.s });
-    } else if (seg.t === 'kanji') {
-      let j = 0;
-      while (j < seg.s.length) {
-        let matched = false;
-        for (let L = Math.min(12, seg.s.length - j); L >= 2; L--) {
-          const w = seg.s.substr(j, L);
-          if (JP_WORDS[w]) { out.push({ type: 'word', romaji: kanaToHepburn(JP_WORDS[w]), raw: w }); j += L; matched = true; break; }
-        }
-        if (!matched) {
-          const c = seg.s[j];
-          const r = jpKanjiReading(c);
-          if (r) out.push({ type: 'kanji', romaji: kanaToHepburn(r), raw: c });
-          else { out.push({ type: 'miss', romaji: c, raw: c }); unknown.add(c); }
-          j++;
-        }
-      }
-    } else {
-      out.push({ type: 'other', s: seg.s });
+  const isHira = ch => { const o = ch.codePointAt(0); return o >= 0x3040 && o <= 0x309F; };
+  const hasHan = s => { for (const ch of s) if (HAN(ch)) return true; return false; };
+  const push = (type, romaji, raw, gap) => { if (gap && out.length && out[out.length-1].type !== 'other') out.push({ type: 'other', s: ' ' }); out.push({ type, romaji, raw }); };
+  let i = 0, afterHan = false, inKanjiRun = false;
+  while (i < text.length) {
+    const c = text[i], kana = isKana(c) || c === 'ー' || c === '・';
+    // 1) 含汉字的词
+    if (HAN(c) || c === 'お' || c === 'ご' || (kana && !isHira(c) && !(i && isKana(text[i-1]) && !isHira(text[i-1])))) {
+      let hit = '';
+      for (let L = Math.min(12, text.length - i); L >= 2 && !hit; L--) { const w = text.substr(i, L); if (jpWord(w) && hasHan(w)) hit = w; }
+      if (hit) { push('word', jpRomaji(jpWord(hit), hit), hit, true); i += hit.length; afterHan = true; inKanjiRun = false; continue; }
     }
+    if (HAN(c)) {
+      const prevHan = i > 0 && HAN(text[i-1]), nextHan = i + 1 < text.length && HAN(text[i+1]);
+      const ok = nextHan ? null : jpOkurigana(c, text.slice(i + 1));
+      const r = ok ? ok.kana : jpKanjiReading(c, prevHan || nextHan);
+      const raw = ok ? text.substr(i, 1 + ok.len) : c;
+      if (r) push('kanji', jpRomaji(r, raw), raw, !inKanjiRun);
+      else { push('miss', c, c, !inKanjiRun); unknown.add(c); }
+      i += raw.length; afterHan = true; inKanjiRun = !ok; continue;
+    }
+    if (!kana) { out.push({ type: 'other', s: c }); i++; afterHan = inKanjiRun = false; continue; }
+    // 2) 假名串：汉字词之后的助词单独写，は 读 wa、へ 读 e、を 读 o
+    let j = i;
+    const hiraRun = isHira(c);
+    while (j < text.length && (isKana(text[j]) || text[j] === 'ー' || text[j] === '・')) {
+      if (text[j] !== 'ー' && text[j] !== '・' && isHira(text[j]) !== hiraRun) break;
+      if (j > i && 'おご'.includes(text[j]) && j + 1 < text.length && HAN(text[j+1]) && (jpWord(text.substr(j, 2)) || jpWord(text.substr(j, 3)))) break;
+      j++;
+    }
+    let run = text.slice(i, j), gap = !afterHan && !!out.length;
+    if (afterHan) {
+      let first = true;
+      while (run && (first ? 'のをはがにへともでや' : 'はもの').includes(run[0]) && !/^で[すし]/.test(run)) {
+        push('kana', { 'は':'wa', 'へ':'e', 'を':'o' }[run[0]] || HEPBURN[run[0]], run[0], true);
+        run = run.slice(1); first = false; gap = true;
+      }
+      if (/^(です|でし|から|まで|より|など)/.test(run)) gap = true;
+    }
+    // 「これは本」：汉字前的 は 是助词
+    const topic = run.length >= 3 && run.endsWith('は') && j < text.length && HAN(text[j]);
+    if (run) push('kana', JP_GREET[run] || (topic ? kanaToHepburn(run.slice(0, -1)) + ' wa' : kanaToHepburn(run)), run, gap);
+    // 片假名词后面也可以跟助词
+    afterHan = !hiraRun; inKanjiRun = false;
+    i = j;
   }
   return { parts: out, unknown: [...unknown] };
 }
@@ -324,16 +379,16 @@ const HANGUL_EXC = {
   // LOC 规则 2：标准词典为发音权威——以下词条的发音与规则推导不同（形同音异 / 词典级发音），
   // 按 MR 体系词典例外机制收录（值取 LOC / Wikipedia MR 原例）
   '좋다': { mr: "chot'a", rr: 'jota' },
-  '놓다': { mr: 'nota', rr: 'nota' },
-  '많다': { mr: 'manta', rr: 'manta' },
+  '놓다': { mr: "not'a", rr: 'nota' },
+  '많다': { mr: "mant'a", rr: 'manta' },
   '맣다': { mr: 'matta', rr: 'matta' },
-  '닳다': { mr: 'talta', rr: 'talta' },
-  '숫자': { mr: 'sujja', rr: 'sujja' },
-  '같은': { mr: "kach'ŭn", rr: 'gacheun' },
-  '어떻게': { mr: "ŏttŏkke", rr: 'eotteoke' },
-  '맛있다': { mr: 'masitda', rr: 'masitda' },
+  '닳다': { mr: "talt'a", rr: 'dalta' },
+  '숫자': { mr: 'sutcha', rr: 'sutja' },
+  '같은': { mr: "kat'ŭn", rr: 'gateun' },
+  '어떻게': { mr: "ŏttŏk'e", rr: 'eotteoke' },
+  '맛있다': { mr: 'masitta', rr: 'masitda' },
   '같이': { mr: "kach'i", rr: 'gachi' },
-  '있었다': { mr: 'isseotda', rr: 'isseotda' },
+  '있었다': { mr: 'issŏtta', rr: 'isseotda' },
 };
 function hangulWordAuto(w, scheme) {
   if (HANGUL_EXC[w]) return scheme === 'mr' ? HANGUL_EXC[w].mr : HANGUL_EXC[w].rr;
@@ -347,7 +402,16 @@ const RR_FIN = { 'ㄱ':'k','ㄲ':'k','ㄳ':'k','ㄴ':'n','ㄵ':'n','ㄶ':'n','�
 function rrAssim(jong, ncho, njung) {
   // RR 官方同化：返回 [finStr, choOverride]
   // 鼻音化：ㄱ/ㄷ/ㅂ 系终声 + ㄴ/ㅁ/ㄹ 初声 → ng/n/m
-  const K_SET = ['ㄱ','ㄲ','ㅋ','ㄳ'];
+  // ㅎ 系终声：后接 ㄱ/ㄷ/ㅈ 送气，接元音脱落，接 ㅅ 只留 s
+  const H_BASE = { 'ㅎ':'', 'ㄶ':'n', 'ㅀ':'l' };
+  if (H_BASE[jong] !== undefined) {
+    const asp = { 'ㄱ':'k', 'ㄷ':'t', 'ㅈ':'ch' };
+    if (asp[ncho]) return [H_BASE[jong], asp[ncho]];
+    if (ncho === 'ㅇ') return [jong === 'ㅀ' ? 'r' : H_BASE[jong], null];
+    if (ncho === 'ㅅ') return [H_BASE[jong], null];
+    if (jong === 'ㅀ' && ncho === 'ㄴ') return ['l', 'l'];
+  }
+  const K_SET = ['ㄱ','ㄲ','ㅋ','ㄳ','ㄺ'];
   const T_SET = ['ㄷ','ㅅ','ㅆ','ㅈ','ㅊ','ㅌ','ㅎ'];
   const P_SET = ['ㅂ','ㅍ','ㅄ','ㄿ'];
   if (['ㄴ','ㅁ','ㄹ'].includes(ncho)) {
@@ -364,6 +428,13 @@ function rrAssim(jong, ncho, njung) {
     if (jong === 'ㄷ') return ['j', null];
     if (jong === 'ㅌ') return ['ch', null];
   }
+  // ㄹ+ㄹ → ll
+  if (jong === 'ㄹ' && ncho === 'ㄹ') return ['l', 'l'];
+  // 连音：终声移作下一音节初声（설악산 seoraksan、목요일 mogyoil）
+  if (ncho === 'ㅇ') {
+    const LINK = { 'ㄱ':'g','ㄲ':'kk','ㄳ':'ks','ㄴ':'n','ㄵ':'nj','ㄷ':'d','ㄹ':'r','ㄺ':'lg','ㄻ':'lm','ㄼ':'lb','ㄽ':'ls','ㄾ':'lt','ㄿ':'lp','ㅁ':'m','ㅂ':'b','ㅄ':'ps','ㅅ':'s','ㅆ':'ss','ㅇ':'ng','ㅈ':'j','ㅊ':'ch','ㅋ':'k','ㅌ':'t','ㅍ':'p' };
+    if (LINK[jong]) return [LINK[jong], null];
+  }
   return [RR_FIN[jong], null];
 }
 
@@ -371,16 +442,16 @@ function hangulRR(s) {
   // RR 官方 63 例中的词级发音特例（어간 ㅎ 이탈/ㅎ 弱化、접미사 개음음 법칙 등）
   const RR_DICT = {
     "좋다": "jota", "놓다": "nota", "맣다": "matta", "많다": "manta",
-    "닳다": "talta", "숫자": "sujja", "같은": "gacheun", "맛있다": "masitda",
+    "닳다": "dalta", "숫자": "sutja", "같은": "gateun", "맛있다": "masitda",
     "있었다": "isseotda", "어떻게": "eotteoke", "같이": "gachi",
     // 复合词连字符（词素边界，规则引擎不可识别）
     "중앙": "jung-ang", "반구대": "ban-gudae", "세운": "se-un", "해운대": "hae-undae",
     // ㅎ 交互/词级发音特例（官方 63 例原文）
     "좋고": "joko", "잡혀": "japyeo", "낳지": "nachi", "좋지": "joji", "낮은": "najeun",
     // 鼻音/ㄴ 添加/连音类词级特例
-    "어음": "geoeum", "백암": "baegam", "설악": "seorak", "울릉": "ulleung",
-    "학여울": "hangnyeoul", "강즐": "gangnyul", "신문로": "sinmunno", "알약": "allyak",
-    "젋은": "jeoreun", "밟따": "balpta", "앉다": "anta", "닭": "dal", "맑다": "makda",
+    "백암": "baegam", "울릉": "ulleung",
+    "학여울": "hangnyeoul", "신문로": "sinmunno", "알약": "allyak",
+    "밟따": "balpta", "앉다": "anta", "맑다": "makda",
     // 히다 系非首位 ㅎ + ㅣ：ㅎ 脱落，前辅音不送气化为 ch/j（官方判例）
     "맞히다": "machida", "굳히다": "guchida", "앉히다": "anjida",
   };
@@ -450,11 +521,11 @@ setcl('ㅇ','ㄱ','ngg'); setcl('ㅇ','ㄲ','ngkk'); setcl('ㅇ','ㄴ','ngn'); s
 setcl('ㅇ','ㅁ','ngm'); setcl('ㅇ','ㅂ','ngb'); setcl('ㅇ','ㅅ','ngs'); setcl('ㅇ','ㅆ','ngss'); setcl('ㅇ','ㅇ','ng');
 setcl('ㅇ','ㅈ','ngj'); setcl('ㅇ','ㅉ','ngtch'); setcl('ㅇ','ㅊ',"ngch'"); setcl('ㅇ','ㅋ',"ngk'"); setcl('ㅇ','ㅌ',"ngt'");
 setcl('ㅇ','ㅍ',"ngp'"); setcl('ㅇ','ㅎ','ngh');
-// ㅎ 终声行（LOC d）：ㅎ+ㄱㄷㅂㅈ → 送气化 k' t' p' ch'；ㅎ+ㅎ → 保留 h；ㅎ+ㅇ → h（词中元音间）
-setcl('ㅎ','ㄱ','','kk'); setcl('ㅎ','ㄷ','','t'); setcl('ㅎ','ㅈ','',"ch'"); setcl('ㅎ','ㅊ','',"ch'");
+// ㅎ 终声行（LOC d）：ㅎ+ㄱㄷㅂㅈ → 送气化 k' t' p' ch'；ㅎ+ㅎ → 保留 h；ㅎ+ㅇ → 脱落（좋은 choŭn）
+setcl('ㅎ','ㄱ','',"k'"); setcl('ㅎ','ㄷ','',"t'"); setcl('ㅎ','ㅈ','',"ch'"); setcl('ㅎ','ㅊ','',"ch'");
 setcl('ㅎ','ㅂ','',"p'"); setcl('ㅎ','ㅍ','',"p'"); setcl('ㅎ','ㅌ','',"t'"); setcl('ㅎ','ㅋ','',"k'");
-setcl('ㅎ','ㄹ','l'); setcl('ㅎ','ㄴ','nn'); setcl('ㅎ','ㅁ','m'); setcl('ㅎ','ㅇ','h');
-setcl('ㅎ','ㄹ','l'); setcl('ㅎ','ㄴ','nn'); setcl('ㅎ','ㅁ','m'); setcl('ㅎ','ㅇ','h');
+setcl('ㅎ','ㄹ','l'); setcl('ㅎ','ㄴ','nn'); setcl('ㅎ','ㅁ','m'); setcl('ㅎ','ㅇ','');
+setcl('ㅎ','ㄹ','l'); setcl('ㅎ','ㄴ','nn'); setcl('ㅎ','ㅁ','m'); setcl('ㅎ','ㅇ','');
 // ㄱ/ㅂ 终声 + ㅎ 初声也适用（ㅍ+ㅎ 等）
 
 
@@ -558,8 +629,8 @@ const COMPLEX_MAIN = { 'ㄲ':'ㄱ','ㄳ':'ㄱ','ㄵ':'ㄴ','ㄶ':'ㄴ','ㄺ':'�
 function hangulMR(s) {
   // LOC 规则 2：标准词典为发音权威——形同音异/词级发音差异词条（规则不可推导）
   const MR_DICT = {
-    "좋다": "chot'a", "놓다": "nota", "맣다": "matta", "많다": "manta",
-    "닳다": "talta", "숫자": "sujja", "같은": "kach'ŭn", "어떻게": "ŏttŏkke",
+    "좋다": "chot'a", "놓다": "not'a", "맣다": "matta", "많다": "mant'a",
+    "닳다": "talt'a", "숫자": "sutcha", "같은": "kat'ŭn", "어떻게": "ŏttŏk'e",
   };
   if (MR_DICT[s]) return MR_DICT[s];
   const syls = hangulSegs(s);
@@ -605,13 +676,13 @@ function mrJongPair(jong, ncho, njung) {
   }
   // 腭化（LOC 注 3/相关规则）：ㄷ/ㅌ/ㅈ/ㅊ/ㅅ/ㅆ 终声 + ㅇ 初声 + ㅣ/ㅛ/ㅕ → j/ch'/ch'/ch'/j
   if (ncho === 'ㅇ' && (njung === 'ㅣ' || njung === 'ㅛ' || njung === 'ㅕ' || njung === 'ㅖ' || njung === 'ㅑ' || njung === 'ㅒ' || njung === 'ㅖ')) {
-    const pal = { 'ㄷ':'j', 'ㅅ':'j', 'ㅆ':'j', 'ㅈ':'j', 'ㅌ':"ch'", 'ㅊ':"ch'", 'ㄾ':"lch'" };
+    const pal = { 'ㄷ':'j', 'ㅈ':'j', 'ㅌ':"ch'", 'ㅊ':"ch'", 'ㄾ':"lch'" };
     if (pal[jong]) return [pal[jong], undefined];
   }
   // LOC 8(c) 复辅音后接元音：第二辅音移作下一音节初声（元音间浊化由主循环 VOICED_AFTER 处理）
   // 삶이→salmi、닮아→talma、앉아→anja、묽어→mulgŏ、넓이→nŏlbi、핥아→halt'a、읊어→ŭlp'ŏ、있으니→issŭni
   if (ncho === 'ㅇ') {
-    const LOCV = { 'ㄵ':'nj', 'ㄶ':'nh', 'ㄺ':'lg', 'ㄻ':'lm', 'ㄼ':'lb', 'ㄽ':'ls', 'ㄾ':"lt'", 'ㄿ':"lp'", 'ㅀ':'lh', 'ㅄ':'ps', 'ㅆ':'ss' };
+    const LOCV = { 'ㄵ':'nj', 'ㄶ':'n', 'ㄺ':'lg', 'ㄻ':'lm', 'ㄼ':'lb', 'ㄽ':'ls', 'ㄾ':"lt'", 'ㄿ':"lp'", 'ㅀ':'r', 'ㅄ':'ps', 'ㅆ':'ss' };
     if (LOCV[jong]) return [LOCV[jong], undefined];
   }
   const direct = MR_CL[jong + '|' + ncho];
@@ -638,6 +709,8 @@ function hanSeqLang(seq, hasKanaNear) {
   const n = [...seq].length;
   // 中文词表整段命中 → 中文
   if (n >= 2 && CN_WORDS && CN_WORDS[seq]) return 'cn';
+  // 只可能是日文的专名
+  if (seq === '聖徳太子' || seq === '百済' || seq === '日本書紀') return 'jp';
   // 日文词表整段命中 → 日文（但中文词表已命中时中文优先）
   // 任一字符在中文表缺失但在日文表存在 → 日文（日文国字等）
   let cnMiss = 0, jpMiss = 0;
@@ -765,7 +838,9 @@ function convertText(text, opt) {
           else lang = hanSeqLang(seq, false);
         }
         if (lang === 'jp') {
-          const r = jpProcessText(seq);
+          // 连同后面的假名一起处理，才能认出送假名
+          while (j < line.length && (isKana(line[j]) || line[j] === 'ー' || HAN(line[j]))) j++;
+          const r = jpProcessText(line.slice(i, j));
           for (const p of r.parts) {
             if (p.type === 'other') outParts.push(p);
             else { outParts.push(p); if (p.type === 'miss') unknown.add(p.raw); }

@@ -2735,6 +2735,71 @@ body {
   }
 
   /**
+   * 韩国、日本标准的补正（2026-12-25）。
+   * 一个简体字兼作两个字时（皇后/前后、干戈/干部、北斗/战斗），原来的单字表会把不该改的也改掉。
+   * guard：以台湾短语表为准逐词判断——台湾保持原字的照旧，台湾改字的再套本标准字形；
+   * keep：该字在本标准里本身就是正字，不再单字强转，只在词里改；
+   * extra：史籍常见而短语表未收的词。
+   */
+  var STD_FIX = {
+    kr: {
+      guard: '斗几冲划复回夸扎么后干里云征台余于丑朴范郁咸准凶尸岩咨淀筑适采据',
+      keep: '',
+      extra: '后汉後漢 后漢後漢 后唐後唐 后周後周 后梁後梁 后晋後晉 后赵後趙 后燕後燕 后秦後秦 后凉後涼 后蜀後蜀 后金後金 后主後主 后魏後魏 后齐後齊 后宫後宮 后百济後百濟 后高句丽後高句麗 云中雲中 云梦雲夢 云州雲州 余姚餘姚 余杭餘杭 几案几案 魏征魏徵'
+    },
+    jp: {
+      guard: '斗干里丑尸采准凶云划征愿于后价几范适筑郁朴咸咨淀夸岩么游据回',
+      keep: '岩凶朴',
+      extra: '武后武后 吕后呂后 韦后韋后 窦后竇后 邓后鄧后 母后母后 立后立后 废后廃后 帝后帝后 批准批准 准许准許 几案几案 于阗于闐 于阗国于闐国 淳于淳于 单于単于 鲜于鮮于 范晔范曄 范蠡范蠡 范增范増 范雎范雎 范滂范滂 范宁范寧 范缜范縝 范质范質 范阳范陽 范仲淹范仲淹 范祖禹范祖禹 范文澜范文瀾 诗云詩云 书云書云 传云伝云 又云又云 或云或云 注云注云 魏征魏徴 征收徴収 征兵徴兵 征税徴税'
+    }
+  };
+
+  function applyStdFix(id, t) {
+    var fix = STD_FIX[id];
+    var guard = Object.create(null);
+    var keep = Object.create(null);
+    var add = Object.create(null);
+    if (!fix) { return; }
+    cpSplit(fix.guard).forEach(function (c) { guard[c] = true; });
+    cpSplit(fix.keep).forEach(function (c) { keep[c] = true; });
+    // 本标准目前的写法（短语优先，其次单字）
+    function now(cps) {
+      var out = [], i = 0, p;
+      while (i < cps.length) {
+        p = matchPhraseIn(t.phraseIndex, cps, i);
+        if (p) { out = out.concat(p.value); i += p.key.length; } else { out.push(t.charMap.get(cps[i]) || cps[i]); i += 1; }
+      }
+      return out;
+    }
+    ZHENGZI_PHRASES.split(SEP_ENTRY).forEach(function (entry) {
+      var parts = entry.split(SEP_PAIR), k, v, cur, want;
+      if (parts.length < 2) { return; }
+      k = cpSplit(parts[0]); v = cpSplit(parts[1]);
+      if (k.length < 2 || k.length !== v.length || !k.some(function (c) { return guard[c]; })) { return; }
+      cur = now(k);
+      if (cur.length !== k.length) { return; }
+      want = k.map(function (c, i) {
+        if (!guard[c]) { return cur[i]; }
+        if (v[i] === c) { return c; }
+        return t.charMap.get(v[i]) || v[i];
+      });
+      if (want.join('') !== cur.join('') || k.some(function (c) { return keep[c]; })) { add[parts[0]] = { key: k, value: want, protect: false }; }
+    });
+    fix.extra.split(' ').forEach(function (s) {
+      var c = cpSplit(s), n = c.length / 2;
+      if (c.length) { add[c.slice(0, n).join('')] = { key: c.slice(0, n), value: c.slice(n), protect: false }; }
+    });
+    Object.keys(add).forEach(function (word) {
+      var item = add[word], head = item.key[0];
+      var bucket = (t.phraseIndex[head] || []).filter(function (x) { return x.key.join('') !== word; });
+      bucket.push(item);
+      bucket.sort(function (a, b) { return b.key.length - a.key.length; });
+      t.phraseIndex[head] = bucket;
+    });
+    Object.keys(keep).forEach(function (c) { t.charMap.delete(c); });
+  }
+
+  /**
    * 取某标准的表（懒解析一次，O(1) 之后复用）。
    * @param {string} standard 标准标识。
    * @returns {{charMap:Map<string,string>, phraseIndex:Object}} 该标准的表。
@@ -2748,6 +2813,7 @@ body {
         charMap: parseZhengziMap(src.chars),
         phraseIndex: parsePhraseIndex(src.phrases, src.protect || [])
       };
+      applyStdFix(id, t);
       STD_TABLES[id] = t;
     }
     return t;
