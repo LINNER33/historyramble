@@ -29,7 +29,7 @@ function articleCard(a, dir) {
                     <span><time datetime="${a.date}">${a.date}</time></span>${
                       a.category ? `<span>${a.category}</span>` : ''
                     }
-                    <span>${tagHtml(a.tags)}</span>
+                    <span>${tagHtml((a.tags || []).filter((t) => t !== a.category))}</span>
                 </div>
                 <p>${a.summary}</p>
             </div>`;

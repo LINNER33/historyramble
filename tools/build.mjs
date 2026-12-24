@@ -261,7 +261,7 @@ const collections = [
             <div class="article-meta">
                 ${timeHtml(a.date)}
                 <span>${a.category}</span>
-                ${tagsHtml(a.tags)}
+                ${tagsHtml((a.tags || []).filter((t) => t !== a.category))}
             </div>
             <div class="article-body">${a.content}</div>`,
   },

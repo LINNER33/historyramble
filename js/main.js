@@ -19,7 +19,7 @@ function renderArticles(container, count) {
                 <div class="article-meta">
                     <span>${a.date}</span>
                     <span>${a.category}</span>
-                    <span>${a.tags.map(t => `<span class="tag">${t}</span>`).join('')}</span>
+                    <span>${a.tags.filter(t => t !== a.category).map(t => `<span class="tag">${t}</span>`).join('')}</span>
                 </div>
                 <p>${a.summary}</p>
             </div>
@@ -87,7 +87,7 @@ function renderHomeArticles(container, count) {
                 <div class="article-meta">
                     <span>${a.date}</span>
                     <span>${a.category}</span>
-                    <span>${a.tags.map(t => `<span class="tag">${t}</span>`).join('')}</span>
+                    <span>${a.tags.filter(t => t !== a.category).map(t => `<span class="tag">${t}</span>`).join('')}</span>
                 </div>
                 <p>${a.summary}</p>
             </div>
