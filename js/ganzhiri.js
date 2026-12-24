@@ -534,5 +534,6 @@
     goA();
   }
   root.GANZHIRI = API;
-  init();
+  // 纪年换算、年号速查也引用本文件，只取数据，不启动页面
+  if (document.getElementById('dateInput')) init();
 })(this);

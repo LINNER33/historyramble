@@ -1099,6 +1099,7 @@ const V = {
   measures: hashOf('js/measures.js'),
   ganzhiriData: hashOf('js/ganzhiri-data.js'),
   ganzhiri: hashOf('js/ganzhiri.js'),
+  eraLookup: hashOf('js/era-lookup.js'),
   navDropdown: hashOf('js/nav-dropdown.js'),
 };
 
@@ -1115,6 +1116,7 @@ const stamp = (html) =>
     .replace(/((?:\.\.\/)*)js\/measures\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/measures.js?v=${V.measures}`)
     .replace(/((?:\.\.\/)*)js\/ganzhiri-data\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/ganzhiri-data.js?v=${V.ganzhiriData}`)
     .replace(/((?:\.\.\/)*)js\/ganzhiri\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/ganzhiri.js?v=${V.ganzhiri}`)
+    .replace(/((?:\.\.\/)*)js\/era-lookup\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/era-lookup.js?v=${V.eraLookup}`)
     .replace(/((?:\.\.\/)*)js\/nav-dropdown\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/nav-dropdown.js?v=${V.navDropdown}`);
 
 const htmlFiles = fs
