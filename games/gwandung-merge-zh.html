@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>官等合成</title>
+<meta name="claude:search" content="推动高句丽官等牌，把相同的合在一起，从先人一路升到大对卢的中文拼合游戏。4×4棋盘，玩法近似2048，有三档难度、撤销、计分和续玩。红色壁画风底色上的瓦顶殿阁里，摆着十四种戴冠人物牌；下方的史料笔记对比《翰苑》《新唐书》《隋书》的官等次序。">
+<style>
+:root{color-scheme:light;--red:#8c2b23;--deep:#6d1d17;--plaster:#f4ead6;--ink:#241712;--gold:#efc25a;--teal:#1d6672}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--red);color:var(--plaster);font:500 16px/1.6 KSans,KHan,"PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip;word-break:normal;overflow-wrap:break-word}
+h1,h2,h3,.nm,.no,.nums b,.over h2{font-family:KTitle,KHan,"Songti SC","Noto Serif SC",SimSun,serif;font-weight:800}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+button{font:700 15px/1.2 KSans,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--plaster);border:0;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,.board:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{position:relative;max-width:1000px;margin:0 auto;padding:24px 16px 14px}
+header h1{position:relative;font-size:38px;line-height:1.1}
+header p{position:relative;margin-top:6px;max-width:36em}
+.sky{position:absolute;top:0;left:50%;width:1200px;height:300px;margin-left:-600px;overflow:hidden}
+main{position:relative;max-width:1000px;margin:0 auto;padding:0 16px 36px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.game{width:100%;max-width:560px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-end;margin-bottom:8px}
+.nums{display:flex;gap:20px;white-space:nowrap}.nums p{flex:none}.nums span{display:block;font-size:13px;line-height:1.3}.nums b{font-size:23px;line-height:1.2;font-variant-numeric:tabular-nums}
+.modes{display:flex;background:var(--deep);border-radius:8px}
+.modes button{background:none;color:var(--plaster)}.modes button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.roof svg{display:block;width:100%;height:auto}
+.roof{position:relative;margin:0 0 -1px}
+.room{position:relative;margin:0 4%;padding:10px 14px;background:#5e1712}
+.stone{height:14px;margin:0 1%;background:#b9ad97;border-bottom:5px solid #8f836d;border-radius:2px}
+.board{position:relative;width:100%;padding-top:100%;background:#d8c6a2;border-radius:6px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;overflow:hidden}
+.cell,.t{position:absolute;width:23%;height:23%}
+.cell{background:#c6b087;border-radius:9%}
+.t{border-radius:7px;overflow:hidden;transition:left .11s ease-out,top .11s ease-out;box-shadow:0 2px 0 rgba(36,23,18,.35)}
+.t svg{display:block;width:100%;height:100%;pointer-events:none}
+.pop{animation:pop .2s ease-out;z-index:2}.born{animation:born .18s ease-out}.lift{animation:lift .45s ease-out}
+@keyframes pop{40%{transform:scale(1.13)}}@keyframes born{0%{transform:scale(.3);opacity:0}}@keyframes lift{0%{transform:rotateY(90deg)}}
+.over{position:absolute;top:10px;left:14px;right:14px;bottom:10px;border-radius:6px;background:rgba(36,14,10,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:14px;overflow:auto;z-index:5}
+.over[hidden]{display:none}
+.over .face{width:30%;max-width:128px;flex:none;border-radius:8px;overflow:hidden}.over .face svg{display:block;width:100%}
+.over h2{font-size:25px;line-height:1.2}.over p{font-size:15px;line-height:1.5;max-width:26em}
+.over div.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.over .main{background:var(--gold)}
+.say{min-height:52px;padding:10px 0 4px;font-size:15px;line-height:1.45}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.keys button,.modes button,.over button{white-space:nowrap;flex:none}
+.keys span{color:#8c2b23}
+.pad{display:flex;gap:6px;margin-left:auto}.pad button{width:46px;padding:0}.pad svg{width:22px;height:22px;display:block;margin:0 auto;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+aside h2{font-size:22px;margin-bottom:8px}
+#ladder{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:4px 10px}
+#ladder button{display:flex;align-items:center;gap:8px;width:100%;padding:0 8px 0 0;background:none;color:var(--plaster);text-align:left;border-radius:6px;overflow:hidden}
+#ladder i{flex:none;display:block;width:44px;height:44px;overflow:hidden;border-radius:6px}
+#ladder svg{display:block;width:60px;height:60px;margin:-3px 0 0 -8px}
+#ladder .far i{opacity:.4}#ladder .far{font-weight:500}#ladder .now button{background:var(--gold);color:var(--ink)}#ladder .gone button{text-decoration:line-through;text-decoration-thickness:1px}
+.card{margin-top:14px;padding:14px 16px;background:var(--deep);border-radius:8px;min-height:150px}
+.card h3{font-size:20px;line-height:1.3}.card h3 span{font-family:KHan,"Songti SC","Noto Serif SC",SimSun,serif;font-weight:500;font-size:18px;margin-left:6px}
+.card p{font-size:15px;margin-top:4px}
+.notes{background:var(--plaster);color:var(--ink);padding:36px 16px 44px}
+.wrap{max-width:1000px;margin:0 auto}
+.notes h2{font-size:32px;line-height:1.15}.notes h3{font-size:20px;line-height:1.3;margin-bottom:8px}
+.lead{margin:10px 0 20px;max-width:42em;font-size:17px}
+.lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lists h3{margin:0}.lists p{font-size:13px;line-height:1.4;min-height:37px;margin-bottom:8px}
+.lists ol{list-style:none}.lists li{font:500 15px/1.25 KHan,"Songti SC","Noto Serif SC",SimSun,"Noto Serif TC",serif;padding:7px 6px;margin-bottom:3px;border-radius:4px;background:#fffaf0;word-break:break-all}
+.small{font-size:14px;margin:10px 0 28px;max-width:52em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.cols ul{padding-left:1.1em}.cols li{margin-bottom:8px}
+@media(max-width:400px){header h1{font-size:33px}.nums{gap:14px}.modes button{padding:0 11px}.keys button{padding:0 11px}.pad{margin-left:0}.pad button{padding:0}.room{padding:8px 9px;margin:0 3%}.over{top:8px;left:9px;right:9px;bottom:8px;gap:7px;padding:10px}.over h2{font-size:21px}.over p{font-size:14px;line-height:1.4}.over .face{width:23%}.lists{gap:7px}.lists li{font-size:14px;padding:7px 4px}#ladder button{gap:6px;font-size:14px;padding-right:2px}}
+@media(min-width:680px){main{grid-template-columns:minmax(0,1fr) 236px;gap:24px;align-items:start}#ladder{display:block}#ladder button{margin-bottom:2px;min-height:38px}#ladder i{height:38px}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:680px) and (max-width:899px){.pad{margin-left:0;flex-basis:100%}}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 330px;gap:44px}#ladder button{min-height:40px}.cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}header h1{font-size:46px}}
+@media(prefers-reduced-motion:reduce){.t{transition:none}.pop,.born,.lift{animation:none}}
+</style>
+<style>
+</style>
+</head>
+<body>
+<header>
+  <svg class="sky" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true" id="sky"></svg>
+  <h1>官等合成</h1>
+  <p>把相同的官等推到一起，就会升成高一级的官等。从先人开始，一直升到大对卢。</p>
+</header>
+<main>
+  <section class="game" aria-label="游戏">
+    <div class="bar">
+      <div class="nums"><p><span>分数</span><b id="score">0</b></p><p><span>最高分</span><b id="best">0</b></p><p><span>步数</span><b id="count">0</b></p></div>
+      <div class="modes" role="group" aria-label="难度" id="modes"></div>
+    </div>
+    <div class="hall">
+      <div class="roof" id="roof"></div>
+      <div class="room">
+        <div class="board" id="board" tabindex="0" role="application" aria-label="官等棋盘。用方向键或手指推动。"></div>
+        <div class="over" id="over" role="dialog" aria-modal="true" aria-labelledby="oh" hidden></div>
+      </div>
+      <div class="stone"></div>
+    </div>
+    <p class="say" id="say" aria-live="polite">可以用方向键、手指滑动或按住鼠标拖动。</p>
+    <div class="keys">
+      <button id="undo">撤销 <span id="left">5</span></button>
+      <button id="fresh">新开一局</button>
+      <button id="sound" aria-pressed="false">打开声音</button>
+      <div class="pad" role="group" aria-label="推动方向">
+        <button data-d="left" aria-label="向左推"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button>
+        <button data-d="up" aria-label="向上推"><svg viewBox="0 0 24 24"><path d="M4 15L12 7L20 15"/></svg></button>
+        <button data-d="down" aria-label="向下推"><svg viewBox="0 0 24 24"><path d="M4 9L12 17L20 9"/></svg></button>
+        <button data-d="right" aria-label="向右推"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <h2>官等阶梯</h2>
+    <ol id="ladder"></ol>
+    <div class="card" id="card" aria-live="polite"></div>
+  </aside>
+</main>
+<section class="notes">
+  <div class="wrap">
+    <h2>史料笔记</h2>
+    <p class="lead">本游戏的次序依据《翰苑·蕃夷部》高丽条注文所引的《高丽记》。《翰苑》成书于660年，在读过的几份名单里，它列出的名称最多。</p>
+    <div class="lists" id="lists"></div>
+    <p class="small">底色相同的名称，是看作同一官等而配成对的。白格表示没有配对。《新唐书》的太大使者与《翰苑》的大夫使者这类用字不同的配对，是按次序对上的。</p>
+    <div class="cols">
+      <div><h3>各书不同之处</h3>
+        <ul>
+          <li>《高丽记》写作「九等」，列出的名称却有十四个。游戏把十四个名称各算作一级。</li>
+          <li>《新唐书》没有太大兄、拔位使者、小兄、不节，另有小使者和古邹大加。</li>
+          <li>《隋书》把太大兄放在最前，对卢放在第四。《册府元龟》属于同一系统，但把大对卢放在最前，称共十三等。</li>
+          <li>莫离支不见于《高丽记》的这份名单，所以没有做成牌。</li>
+        </ul></div>
+      <div><h3>游戏虚构的部分</h3>
+        <ul>
+          <li>两人合成一人、升一级的规则，以及分数和难度。</li>
+          <li>升级令。最高官等上升后，最低的官等随之消失，这是为了缩短一局的时间而加的规则。</li>
+          <li>人物的相貌、服饰和手中之物。《新唐书》说大臣戴青罗冠，其次戴绛罗冠、插两根鸟羽，颜色由此而来；哪一级配哪种颜色则是虚构的。</li>
+          <li>两个大对卢相遇只留一人的规则。灵感来自一条记载：交替之际若互不服从，便起兵相攻，胜者任职。</li>
+        </ul></div>
+      <div><h3>读过的与没读到的</h3>
+        <ul>
+          <li>《翰苑》《新唐书》卷二二〇、《三国史记》卷四〇读的是维基文库录入本。《隋书》和《册府元龟》则依据《三国史记》所引的文句。</li>
+          <li>《翰苑》录入本里有一些像是抄写致误的字。大兄写作「大兄加」，太大兄的品级只写作「比二品」。</li>
+          <li>太宰府天满宫藏抄本的影印件，以及韩国国史编纂委员会的校勘译注，都没有读到。要引用文字，须再核对这些版本。</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+<noscript><p>这个游戏需要开启JavaScript才能运行。</p></noscript>
+<script>
+{
+// 규칙만 담은 부분: 화면과 무관하게 시험할 수 있다. 타일은 1(선인)~14(대대로), 0은 빈칸.
+const TOP = 14, N = 4;
+const MODES = {
+  easy: { name: '简单', gap: 5, undo: 10 },
+  normal: { name: '普通', gap: 6, undo: 5 },
+  hard: { name: '困难', gap: 7, undo: 2 },
+};
+const baseOf = (mode, max) => Math.max(1, max - MODES[mode].gap);
+const maxOf = g => Math.max(...g);
+// 방향마다 줄 네 개. 각 줄은 미는 쪽 칸부터 적는다.
+const LINES = { left: [], right: [], up: [], down: [] };
+for (let i = 0; i < N; i++) {
+  const row = [0, 1, 2, 3].map(k => i * N + k), col = [0, 1, 2, 3].map(k => k * N + i);
+  LINES.left.push(row); LINES.right.push([...row].reverse());
+  LINES.up.push(col); LINES.down.push([...col].reverse());
+}
+// 민 결과: 새 판, 움직임 목록(from,to,합쳐짐), 새로 생긴 관등들
+function slide(g, dir) {
+  const out = Array(N * N).fill(0), moves = [], made = [];
+  for (const line of LINES[dir]) {
+    let slot = 0, open = false;
+    for (const at of line) {
+      const t = g[at];
+      if (!t) continue;
+      if (open && out[line[slot - 1]] === t) {
+        const to = line[slot - 1], next = Math.min(TOP, t + 1);
+        out[to] = next; open = false;
+        moves.push({ from: at, to, merge: true });
+        made.push({ at: to, t: next, clash: t === TOP });
+      } else {
+        out[line[slot]] = t;
+        moves.push({ from: at, to: line[slot], merge: false });
+        slot++; open = true;
+      }
+    }
+  }
+  return { grid: out, moves, made, moved: moves.some(m => m.from !== m.to) };
+}
+const canMove = g => ['left', 'up', 'right', 'down'].some(d => slide(g, d).moved);
+function spawn(g, base, rnd) {
+  const free = g.flatMap((t, i) => t ? [] : [i]);
+  if (!free.length) return -1;
+  const at = free[Math.floor(rnd() * free.length)];
+  g[at] = Math.min(TOP, base + (rnd() < 0.1 ? 1 : 0));
+  return at;
+}
+// 한 수: 밀기 → 최고 관등이 오르면 승급령 → 새 타일 하나
+function step(g, dir, mode, peak, rnd) {
+  const s = slide(g, dir);
+  if (!s.moved) return null;
+  const newPeak = Math.max(peak, maxOf(s.grid));
+  const b0 = baseOf(mode, peak), b1 = baseOf(mode, newPeak), lifted = [];
+  if (b1 > b0) s.grid.forEach((t, i) => { if (t && t < b1) { s.grid[i] = b1; lifted.push(i); } });
+  const born = spawn(s.grid, b1, rnd);
+  return { ...s, peak: newPeak, base: b1, lifted, born, gain: s.made.reduce((a, m) => a + 2 ** m.t, 0), over: !canMove(s.grid) };
+}
+function deal(rnd) { const g = Array(N * N).fill(0); spawn(g, 1, rnd); spawn(g, 1, rnd); return g; }
+
+// 관등 자료: 아래(선인)에서 위(대대로) 순. 번호 t는 1~14, 사료의 순위는 15 - t.
+const RANKS = [null,
+  { n: '先人', h: '先人', also: '失元、庶人', p: '正九品', bg: '#d8c9a8', d: '《翰苑》名单里最末一级官等。神文王曾授予原为高句丽先人的人新罗官等吉次（《三国史记》卷四〇）。' },
+  { n: '不节', h: '不节', also: '', p: '从八品', bg: '#c4a56c', d: '《翰苑》里有，但不见于《新唐书》和《隋书》的名单。' },
+  { n: '过节', h: '过节', also: '', p: '正八品', bg: '#a88a3c', d: '《新唐书》里也有这个名称。职掌失传。' },
+  { n: '诸兄', h: '诸兄', also: '翳属、伊绍、河绍还', p: '从七品', bg: '#b9c29a', d: '神文王曾授予原为高句丽诸兄的人新罗官等舍知（《三国史记》卷四〇）。' },
+  { n: '小兄', h: '小兄', also: '失支', p: '正七品', bg: '#7f9a62', d: '据载，国子博士、太学士、舍人、通事、典客都由小兄以上担任。' },
+  { n: '上位使者', h: '上位使者', also: '契达奢使者、乙耆', p: '正六品', bg: '#8fc0bb', d: '《新唐书》里排在大兄的下一级。' },
+  { n: '拔位使者', h: '拔位使者', also: '儒奢', p: '从五品', bg: '#3f8f90', d: '《翰苑》里介于大兄和上位使者之间。《新唐书》没有这一级。' },
+  { n: '大兄', h: '大兄', also: '缬支', p: '正五品', bg: '#e39a6e', d: '统领千人的武官末若，据载由大兄以上担任。《新唐书》写作末客。' },
+  { n: '大使者', h: '大使者', also: '大奢', p: '正四品', bg: '#c9553c', d: '《翰苑》里排第六，《新唐书》里排第五。' },
+  { n: '皂衣头大兄', h: '皂衣头大兄', also: '中里皂衣头大兄', p: '从三品', bg: '#3a3437', d: '从这一级往上的五个官等，掌管机密、政事、征发兵马和授予官爵。武官大模达也由这一级以上担任。' },
+  { n: '大夫使者', h: '大夫使者', also: '谒奢', p: '正三品', bg: '#7fb0dc', d: '接待宾客的拔古邹加由大夫使者担任。《新唐书》作太大使者。' },
+  { n: '郁折', h: '郁折', also: '主簿', p: '从二品', bg: '#24589c', d: '用汉语说就是主簿。《新唐书》说它掌管图册簿籍。' },
+  { n: '太大兄', h: '太大兄', also: '莫何何罗支', p: '2品', bg: '#6f3f86', d: '《翰苑》里排第二，但《新唐书》的十二等里没有这个名称。' },
+  { n: '大对卢', h: '大对卢', also: '吐捽', p: '1品', bg: '#eab93f', d: '总管全国政事的最高官等。任期三年，称职的不受年限约束。' },
+];
+// 사료별 순서(위 → 아래). [한자, 같은 관등으로 본 번호]. 0은 짝을 정하지 않은 이름.
+const LISTS = [
+  { who: '翰苑', sub: '引《高丽记》，十四个名称', rows: [['吐捽(大对卢)', 14], ['太大兄', 13], ['郁折', 12], ['大夫使者', 11], ['皂衣头大兄', 10], ['大使者', 9], ['大兄', 8], ['拔位使者', 7], ['上位使者', 6], ['小兄', 5], ['诸兄', 4], ['过节', 3], ['不节', 2], ['先人', 1]] },
+  { who: '新唐书', sub: '卷二二〇，十二等', rows: [['大对卢(吐捽)', 14], ['郁折', 12], ['太大使者', 11], ['帛衣头大兄', 10], ['大使者', 9], ['大兄', 8], ['上位使者', 6], ['诸兄', 4], ['小使者', 0], ['过节', 3], ['先人', 1], ['古邹大加', 0]] },
+  { who: '隋书', sub: '《三国史记》所引，十二等', rows: [['太大兄', 13], ['大兄', 8], ['小兄', 5], ['对卢', 0], ['意侯奢', 0], ['乌拙', 0], ['太大使者', 11], ['大使者', 9], ['小使者', 0], ['褥奢', 0], ['翳属', 0], ['仙人', 1]] },
+];
+// 받침에 따라 조사를 고른다
+const tail = w => (w.charCodeAt(w.length - 1) - 0xac00) % 28;
+const jo = (w, a, b) => w + (tail(w) ? a : b);
+
+// 관등마다 다른 인물 타일. 100 x 100 좌표, 아래 28은 이름 자리.
+const LOOK = [null,
+  { robe: '#b7a27a', trim: '#7b6a48', hat: 'knot' },
+  { robe: '#8d7443', trim: '#4e3d20', hat: 'band', hc: '#4e3d20' },
+  { robe: '#6d5a2a', trim: '#e6d6a6', hat: 'jeol', hc: '#3d2c18' },
+  { robe: '#6f7f4c', trim: '#e9e6c8', hat: 'jeol', hc: '#4a3a26', f: 1, fc: '#f5efd9' },
+  { robe: '#3f5a2e', trim: '#dfe3b8', hat: 'jeol', hc: '#2f2a20', f: 2, fc: '#f5efd9', beard: 1 },
+  { robe: '#3d7f7c', trim: '#f2ead6', hat: 'chaek', hc: '#2b2422', beard: 1, item: 'scroll' },
+  { robe: '#1f5a5f', trim: '#f3d9a0', hat: 'chaek', hc: '#1f1a1c', f: 1, fc: '#f5efd9', beard: 2, item: 'scroll' },
+  { robe: '#8f3a24', trim: '#f7e6cf', hat: 'gwan', hc: '#b2281f', f: 2, fc: '#fbf5e6', beard: 2 },
+  { robe: '#7c1f18', trim: '#f0c98a', hat: 'gwan', hc: '#8d1712', f: 2, fc: '#f3d9a0', beard: 3, item: 'seal' },
+  { robe: '#17131a', trim: '#b9473a', hat: 'gwan', hc: '#2c6f7e', f: 2, fc: '#fbf5e6', beard: 3 },
+  { robe: '#2c5d92', trim: '#f4ecd8', hat: 'gwan', hc: '#17588a', f: 2, fc: '#ffffff', beard: 1, item: 'seal' },
+  { robe: '#123257', trim: '#e5c46b', hat: 'gwan', hc: '#5fb0c9', f: 2, fc: '#f3d9a0', beard: 2, item: 'book' },
+  { robe: '#432052', trim: '#efcf73', hat: 'gwan', hc: '#2d8fa8', f: 2, fc: '#efcf73', beard: 3, gold: 1 },
+  { robe: '#a5231c', trim: '#fff1c4', hat: 'gwan', hc: '#1c7391', f: 4, fc: '#fff7dc', beard: 4, gold: 1, rays: 1 },
+];
+const lum = c => { const v = parseInt(c.slice(1), 16); return (v >> 16) * .3 + (v >> 8 & 255) * .59 + (v & 255) * .11; };
+function feather(x, y, a, s, c) {
+  return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0C-6-8-6-20 1-29C6-20 6-8 0 0Z" fill="${c}"/><path d="M0 0C6-8 6-20 1-29L0 0Z" fill="#000" opacity=".14"/><path d="M0 2L.6-24" stroke="#000" stroke-opacity=".35" stroke-width="1"/></g>`;
+}
+function bust(t) {
+  const L = LOOK[t], skin = '#eec39c', dark = '#231815';
+  let o = '';
+  if (L.rays) for (let i = 0; i < 9; i++) o += `<path d="M50 40L${50 + 90 * Math.cos((i * 22.5 - 184) * Math.PI / 180)} ${40 + 90 * Math.sin((i * 22.5 - 184) * Math.PI / 180)}L${50 + 90 * Math.cos((i * 22.5 - 174) * Math.PI / 180)} ${40 + 90 * Math.sin((i * 22.5 - 174) * Math.PI / 180)}Z" fill="#fff3bf" opacity=".6"/>`;
+  // 깃은 관 뒤에서 솟는다
+  if (L.f === 1) o += feather(61, 24, 28, .8, L.fc);
+  if (L.f >= 2) o += feather(37, 24, -32, .86, L.fc) + feather(63, 24, 32, .86, L.fc);
+  if (L.f === 4) o += feather(33, 27, -62, .8, '#f0b429') + feather(67, 27, 62, .8, '#f0b429');
+  // 몸: 깃과 선을 두른 저고리
+  o += `<path d="M12 74C13 60 26 55 40 53L60 53C74 55 87 60 88 74Z" fill="${L.robe}"/><path d="M60 53C74 55 87 60 88 74L66 74Z" fill="#000" opacity=".16"/>`;
+  o += `<path d="M40 52L50 67L60 52L66 54L52 74L46 74L34 54Z" fill="${L.trim}"/><path d="M43 50L50 62L57 50Z" fill="${skin}"/>`;
+  // 얼굴
+  o += `<ellipse cx="32.8" cy="38" rx="3" ry="4.4" fill="#dca67d"/><ellipse cx="67.2" cy="38" rx="3" ry="4.4" fill="#c98f68"/>`;
+  o += `<path d="M34 28C34 22 66 22 66 28C67 42 64 55 50 56C36 55 33 42 34 28Z" fill="${skin}"/><path d="M57 24C66 24 66 26 66 28C67 42 64 55 50 56C59 50 61 38 57 24Z" fill="#c98f68" opacity=".5"/>`;
+  // 눈썹과 눈, 코, 입
+  o += `<path d="M38 33.5Q42 31 46 33.5M54 33.5Q58 31 62 33.5" stroke="${dark}" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M39.5 38.6Q42.5 36.4 45.5 38.6M54.5 38.6Q57.5 36.4 60.5 38.6" stroke="${dark}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`;
+  o += `<path d="M50 38L48.4 44H51.4" stroke="#a5694a" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M46.6 49.4Q50 51.4 53.4 49.4" stroke="#9c3b2c" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="38.4" cy="44" r="2.6" fill="#e58a6b" opacity=".45"/><circle cx="61.6" cy="44" r="2.6" fill="#d9704f" opacity=".45"/>`;
+  const b = L.beard || 0, bc = b === 4 ? '#f4efe6' : dark;
+  if (b) o += `<path d="M50 46.6C46 45.6 42 46.4 39.6 49.6C43.6 48.8 46.6 48.6 50 48.4C53.4 48.6 56.4 48.8 60.4 49.6C58 46.4 54 45.6 50 46.6Z" fill="${bc}"/>`;
+  if (b === 2) o += `<path d="M46 53.4Q50 55 54 53.4L50 62Z" fill="${bc}"/>`;
+  if (b >= 3) o += `<path d="M35.6 45C38 52 43 53 50 53C57 53 62 52 64.4 45C64 55 60 ${b === 4 ? 68 : 62} 50 ${b === 4 ? 72 : 65}C40 ${b === 4 ? 68 : 62} 36 55 35.6 45Z" fill="${bc}"/>`;
+  // 쓰개
+  const hair = `<path d="M33.6 33C32 21 41 17.5 50 17.5C59 17.5 68 21 66.4 33C63 27 58 25.6 50 25.6C42 25.6 37 27 33.6 33Z" fill="${dark}"/>`;
+  if (L.hat === 'knot') o += hair + `<ellipse cx="50" cy="13.5" rx="6.4" ry="6" fill="${dark}"/><path d="M45 18.4H55" stroke="#a5231c" stroke-width="2.6"/>`;
+  if (L.hat === 'band') o += hair + `<ellipse cx="50" cy="13.5" rx="6.4" ry="6" fill="${dark}"/><path d="M33.4 29C40 23.6 60 23.6 66.6 29L66.4 24C60 18.8 40 18.8 33.6 24Z" fill="${L.hc}"/><path d="M66 25L76 21L73 27L78 31L66 29Z" fill="${L.hc}"/>`;
+  if (L.hat === 'jeol') o += hair + `<path d="M35 27C40 22 45 13 50 5C55 13 60 22 65 27C57 23.6 43 23.6 35 27Z" fill="${L.hc}"/><path d="M50 5C55 13 60 22 65 27C61 25.2 56 24.4 52 24.4Z" fill="#000" opacity=".28"/><path d="M35.4 28L43 55M64.6 28L57 55" stroke="${L.hc}" stroke-width="1.3" fill="none"/>`;
+  if (L.hat === 'chaek') o += `<path d="M33 30C32 18 36 13 42 12L46 7H58L60 13C65 15 68 20 67 30C58 24.6 42 24.6 33 30Z" fill="${L.hc}"/><path d="M33 30C42 24.6 58 24.6 67 30V25.6C58 20 42 20 33 25.6Z" fill="#a5231c"/><path d="M58 7L60 13C65 15 68 20 67 24C63 20 60 16 58 7Z" fill="#fff" opacity=".14"/>`;
+  if (L.hat === 'gwan') o += `<path d="M33 30C31 20 34 9 44 7C48 4 54 4 57 7C66 9 69 20 67 30C58 24.6 42 24.6 33 30Z" fill="${L.hc}"/><path d="M57 7C66 9 69 20 67 30C64 28 60 26.8 57 26.2C60 20 60 13 57 7Z" fill="#000" opacity=".2"/><path d="M41 24.8C39.6 17 41 11 44 7M50 24.2V5" stroke="#fff" stroke-opacity=".3" stroke-width="1.3" fill="none"/><path d="M33 30C42 24.6 58 24.6 67 30V26C58 20.6 42 20.6 33 26Z" fill="${L.gold ? '#efcf73' : L.trim}"/><path d="M34 30L42.6 56M66 30L57.4 56" stroke="${L.hc}" stroke-width="1.5" fill="none"/>`;
+  if (L.gold) o += `<circle cx="50" cy="23.6" r="3.6" fill="#b2281f" stroke="#fff1c4" stroke-width="1.2"/><circle cx="32.8" cy="44.6" r="2.3" fill="#efcf73"/><circle cx="67.2" cy="44.6" r="2.3" fill="#efcf73"/>`;
+  // 손에 든 것
+  if (L.item === 'scroll') o += `<g transform="rotate(-24 78 62)"><rect x="74" y="50" width="9" height="24" rx="2" fill="#f6ecd2"/><rect x="72.6" y="48.6" width="11.8" height="3.4" rx="1.7" fill="#8b5a2b"/><path d="M76.4 56H80.6M76.4 60H80.6M76.4 64H80.6" stroke="#6b5637" stroke-width="1.2"/></g>`;
+  if (L.item === 'seal') o += `<path d="M70 74V65H84V74Z" fill="#e9c662"/><path d="M73 65C73 58 81 58 81 65Z" fill="#c79a2f"/><path d="M80 65H84V74H80Z" fill="#000" opacity=".16"/>`;
+  if (L.item === 'book') o += `<path d="M66 60L86 56V74H66Z" fill="#f6ecd2"/><path d="M66 60L70 59.2V74H66Z" fill="#a5231c"/><path d="M73 63.6L83 61.8M73 67.4L83 65.6M73 71.2L83 69.4" stroke="#5a4630" stroke-width="1.4"/>`;
+  return o;
+}
+const TILE = RANKS.map((r, t) => {
+  if (!t) return '';
+  const ink = lum(r.bg) > 125 ? '#241712' : '#fff6e2', five = r.n.length > 4;
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${r.n}"><rect width="100" height="100" fill="${r.bg}"/><path d="M0 0H100V74H0Z" fill="#fff" opacity=".1"/>${bust(t)}<rect y="73" width="100" height="27" fill="${r.bg}"/><path d="M0 73.5H100" stroke="${ink}" stroke-opacity=".35"/><text x="50" y="94" text-anchor="middle" font-size="${five ? 19 : 21}" fill="${ink}" class="nm" font-family="KTitle,serif" font-weight="800">${r.n}</text><text x="7" y="19" font-size="15" fill="${ink}" class="no" font-family="KTitle,serif" font-weight="800">${15 - t}</text></svg>`;
+});
+// 전각 지붕
+function roof() {
+  const W = 560, tiles = 17;
+  let o = `<svg viewBox="0 0 ${W} 104" aria-hidden="true">`;
+  o += `<path d="M112 30H448C470 54 508 70 560 74L552 86H8L0 74C52 70 90 54 112 30Z" fill="#2e3a40"/><path d="M280 30H448C470 54 508 70 560 74L552 86H280Z" fill="#1f292e"/>`;
+  for (let i = 0; i < tiles; i++) {
+    const a = 124 + i * (312 / (tiles - 1)), b = 14 + i * (532 / (tiles - 1)), m = (a + b) / 2 + (a - b) * .16;
+    o += `<path d="M${a} 34Q${m} 58 ${b} 80" stroke="#5c6d74" stroke-width="5" fill="none"/><path d="M${a - 1} 34Q${m - 1} 58 ${b - 1.2} 80" stroke="#8b9da3" stroke-width="1.3" fill="none"/><circle cx="${b}" cy="82" r="8" fill="#7c4a37"/><circle cx="${b}" cy="82" r="5.4" fill="#a8674b"/><path d="M${b - 4} 82H${b + 4}M${b} 78V86" stroke="#7c4a37" stroke-width="1.3"/>`;
+  }
+  o += `<path d="M104 24H456V36H104Z" fill="#46565d"/><path d="M104 24H456V28H104Z" fill="#8b9da3"/>`;
+  const tail = `<path d="M96 37C94 20 100 6 118 2C115 9 117 13 124 14C118 18 117 25 122 37Z" fill="#5c6d74"/><path d="M101 34C101 22 105 12 113 7M107 35C107 26 109 20 115 15" stroke="#a9b8bc" stroke-width="1.8" fill="none"/>`;
+  o += tail + `<g transform="translate(${W} 0) scale(-1 1)">${tail}</g>`;
+  o += `<path d="M22 90H538V104H22Z" fill="#5e1712"/>`;
+  for (let i = 0; i < 12; i++) o += `<path d="M${32 + i * 43.6} 90h16l-4 7h-8Z" fill="#e3b04b"/>`;
+  return o + '</svg>';
+}
+// 벽화풍 구름
+const cloud = (x, y, s, f) => `<g transform="translate(${x} ${y}) scale(${f ? -s : s} ${s})" fill="#7a221b"><path d="M0 30C-16 30-18 8-2 8C-2-8 24-10 28 4C38-4 56 2 52 16C80 14 110 18 150 34C104 28 70 30 40 32C26 34 12 32 0 30Z"/><path d="M4 22C-4 20-2 13 5 15M26 14C22 4 36 4 36 12C36 18 30 19 28 15" fill="none" stroke="#8c2b23" stroke-width="3" stroke-linecap="round"/></g>`;
+
+const $ = id => document.getElementById(id);
+const KEY = 'gwandeung-1';
+const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S, best = { easy: 0, normal: 0, hard: 0 }, sound = false, canSave = true, pick = 0;
+let cells = [], timer = 0, pending = null;
+
+// ── 저장 ──
+const pack = () => ({ v: 1, game: S, best, sound });
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(pack())); canSave = true; } catch { canSave = false; }
+}
+function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
+const int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
+function sane(g) {
+  const grid = a => Array.isArray(a) && a.length === 16 && a.every(t => int(t, 0, TOP));
+  return g && MODES[g.mode] && grid(g.grid) && g.grid.some(Boolean) && int(g.peak, 1, TOP) && int(g.score, 0, 1e15) && int(g.count, 0, 1e9) && int(g.undo, 0, 99)
+    && Array.isArray(g.past) && g.past.every(p => grid(p.grid) && int(p.peak, 1, TOP) && int(p.score, 0, 1e15));
+}
+
+// ── 그리기 ──
+const pos = i => [1.6 + (i % 4) * 24.6, 1.6 + (i >> 2) * 24.6];
+function put(el, i) { const [x, y] = pos(i); el.style.left = x + '%'; el.style.top = y + '%'; }
+function tile(t, i, cls) {
+  const el = document.createElement('div');
+  el.className = 't' + (cls ? ' ' + cls : ''); el.innerHTML = TILE[t]; put(el, i); $('board').append(el);
+  return el;
+}
+function paint(fx = {}) {
+  cells.forEach(e => e && e.remove());
+  cells = S.grid.map((t, i) => t ? tile(t, i, (fx.made || []).includes(i) ? 'pop' : fx.born === i ? 'born' : (fx.lifted || []).includes(i) ? 'lift' : '') : null);
+}
+function panel() {
+  best[S.mode] = Math.max(best[S.mode], S.score);
+  $('score').textContent = S.score.toLocaleString('zh-CN'); $('best').textContent = best[S.mode].toLocaleString('zh-CN'); $('count').textContent = S.count.toLocaleString('zh-CN');
+  $('left').textContent = S.undo; $('undo').disabled = !S.undo || !S.past.length;
+  for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.m === S.mode);
+  const top = maxOf(S.grid), base = baseOf(S.mode, S.peak);
+  [...$('ladder').children].forEach(li => {
+    const t = +li.dataset.t;
+    li.className = t === top ? 'now' : t > S.peak ? 'far' : t < base ? 'gone' : '';
+    li.firstChild.setAttribute('aria-label', `第${15 - t}级 ${RANKS[t].n}${t === top ? ', 目前最高的官等' : t < base ? ', 不再出现' : ''}`);
+  });
+  card(pick || top);
+}
+let shown = 0;
+function card(t) {
+  if (t === shown) return; shown = t;
+  const r = RANKS[t];
+  $('card').innerHTML = `<h3>${r.n}<span lang="zh-Hant">${r.h}</span></h3><p>第${15 - t}级。相当于唐朝的 ${r.p}。</p>${r.also ? `<p>别名: ${r.also}</p>` : ''}<p>${r.d}</p>`;
+}
+const say = t => { $('say').textContent = t; };
+
+// ── 소리: 줄을 뜯는 듯한 짧은 음 ──
+let ac;
+const SCALE = [147, 165, 196, 220, 247, 294, 330, 392, 440, 494, 587, 659, 784, 880];
+function pluck(t, wait = 0) {
+  if (!sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    const at = ac.currentTime + wait, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(SCALE[t - 1] * 1.02, at); o.frequency.exponentialRampToValueAtTime(SCALE[t - 1], at + .05);
+    g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(.16, at + .008); g.gain.exponentialRampToValueAtTime(.0001, at + .5);
+    o.connect(g).connect(ac.destination); o.start(at); o.stop(at + .55);
+  } catch { sound = false; }
+}
+
+// ── 진행 ──
+function flush() { if (!pending) return; clearTimeout(timer); const f = pending; pending = null; f(); }
+function go(dir) {
+  flush();
+  if (!$('over').hidden) return false;
+  const was = S, r = step(S.grid, dir, S.mode, S.peak, Math.random);
+  if (!r) return false;
+  const past = [...was.past, { grid: was.grid, peak: was.peak, score: was.score, won: was.won }].slice(-10);
+  const reached = r.made.some(m => m.t === TOP) && !was.won;
+  S = { ...was, grid: r.grid, peak: r.peak, score: was.score + r.gain, count: was.count + 1, past, won: was.won || reached };
+  // 먼저 옛 타일을 밀고, 닿으면 새 판을 그린다
+  for (const m of r.moves) if (cells[m.from]) { put(cells[m.from], m.to); if (m.merge) cells[m.from].style.zIndex = 1; }
+  const fx = { made: r.made.map(m => m.at), born: r.born, lifted: r.lifted };
+  pending = () => {
+    pending = null; paint(fx);
+    r.made.slice(0, 3).forEach((m, i) => pluck(m.t, i * .07));
+    if (reached) win(); else if (r.over) lose();
+  };
+  if (still) flush(); else timer = setTimeout(flush, 115);
+  pick = 0; talk(was, r); panel(); save();
+  return true;
+}
+function talk(was, r) {
+  const top = RANKS[r.peak].n;
+  if (r.made.some(m => m.clash)) return say('两个大对卢相争，胜出的一人保住了位子。');
+  if (r.peak > was.peak) {
+    const b0 = baseOf(was.mode, was.peak), b1 = r.base;
+    return say(`升到${top}了！` + (b1 > b0 ? ` 升级令！ ${jo(RANKS[b0].n, '', '')} 从此消失，今后从 ${RANKS[b1].n}开始出现。` : ''));
+  }
+  if (!canSave && was.count === 0) say('此窗口无法保存，关闭后要从头开始。');
+}
+function begin(mode) {
+  flush(); clearTimeout(timer); hide();
+  S = { mode, grid: deal(Math.random), peak: 1, score: 0, count: 0, undo: MODES[mode].undo, past: [], won: false };
+  S.peak = maxOf(S.grid); pick = 0;
+  paint(); panel(); save(); say(`${MODES[mode].name} 难度的新一局开始了。把相同的官等推到一起吧。`);
+}
+function undo() {
+  flush();
+  if (!S.undo || !S.past.length) return;
+  const past = [...S.past], p = past.pop();
+  S = { ...S, ...p, past, undo: S.undo - 1, count: S.count - 1 };
+  hide(); pick = 0; paint(); panel(); save(); say('撤销了一步。');
+}
+
+// ── 판 위의 알림창 ──
+let esc = null;
+function show(t, title, text, buttons, onEsc) {
+  const o = $('over');
+  o.innerHTML = `${t ? `<div class="face">${TILE[t]}</div>` : ''}<h2 id="oh">${title}</h2><p>${text}</p><div class="row"></div>`;
+  buttons.forEach(([label, fn], i) => { const b = document.createElement('button'); b.textContent = label; if (!i) b.className = 'main'; b.onclick = fn; o.lastChild.append(b); });
+  o.hidden = false; esc = onEsc || null; o.querySelector('button').focus({ preventScroll: true });
+}
+function hide() { if ($('over').hidden) return; $('over').hidden = true; esc = null; $('board').focus({ preventScroll: true }); }
+function win() {
+  [10, 12, 14].forEach((t, i) => pluck(t, .12 + i * .13));
+  show(TOP, '升到大对卢了', `${S.count.toLocaleString('zh-CN')}步，${S.score.toLocaleString('zh-CN')}分。大对卢任期三年，但称职的话，据说不受年限约束。`,
+    [['继续', () => { hide(); if (!canMove(S.grid)) lose(); }], ['新开一局', () => begin(S.mode)]], () => { hide(); if (!canMove(S.grid)) lose(); });
+}
+function lose() {
+  const t = maxOf(S.grid), b = [['新开一局', () => begin(S.mode)]];
+  if (S.undo && S.past.length) b.unshift([`撤销一步 (${S.undo})`, undo]);
+  show(t, '没有可推的地方了', `升到了${RANKS[t].n}，得分 ${S.score.toLocaleString('zh-CN')}分。` + (t < TOP ? ` 下一级是 ${RANKS[t + 1].n}。`.replace(/([가-힣])였어요/, (m, c) => c + (tail(c) ? '이었어요' : '였어요')) : ''), b);
+}
+function ask(mode) {
+  flush();
+  if (S.count < 3 || (!$('over').hidden && !esc)) return begin(mode);
+  const back = () => { hide(); if (!canMove(S.grid)) lose(); };
+  show(0, mode === S.mode ? '要新开一局吗？' : mode === 'normal' ? '普通：换成这个难度吗？' : MODES[mode].name + '：换成这个难度吗？', '现在这局会消失，最高分会保留。', [['开始新局', () => begin(mode)], ['接着玩', back]], back);
+}
+
+// ── 입력 ──
+const CODES = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', KeyA: 'left', KeyD: 'right', KeyW: 'up', KeyS: 'down' };
+function onKey(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Escape' && esc) { esc(); return; }
+  if (!$('over').hidden) {
+    if (e.key === 'Tab') { // 알림창 안에서만 돈다
+      const b = [...$('over').querySelectorAll('button')], i = b.indexOf(document.activeElement);
+      e.preventDefault(); b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus();
+    }
+    return;
+  }
+  const d = CODES[e.code] || CODES[e.key];
+  const r = $('board').getBoundingClientRect(), seen = r.bottom > 80 && r.top < innerHeight - 80;
+  if (d && (seen || document.activeElement === $('board'))) { e.preventDefault(); go(d); }
+  else if (e.code === 'KeyU' || e.code === 'KeyZ') undo();
+}
+let grab = null;
+function down(e) { if (e.button) return; grab = { id: e.pointerId, x: e.clientX, y: e.clientY }; try { $('board').setPointerCapture(e.pointerId); } catch { /* 없어도 된다 */ } }
+function move(e) {
+  if (!grab || e.pointerId !== grab.id) return;
+  const dx = e.clientX - grab.x, dy = e.clientY - grab.y, a = Math.abs(dx), b = Math.abs(dy);
+  if (Math.max(a, b) < 26 || Math.max(a, b) < Math.min(a, b) * 1.3) return;
+  grab = null; go(a > b ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down'));
+}
+const drop = e => { if (grab && e.pointerId === grab.id) { move(e); grab = null; } };
+
+// ── 시작 ──
+function boot(kept) {
+  $('sky').innerHTML = cloud(-40, 60, 1.1) + cloud(640, 6, .9) + cloud(1130, 26, 1.2, 1) + cloud(900, 78, .8) + cloud(30, 215, 1, 1) + cloud(1090, 215, 1);
+  $('roof').innerHTML = roof();
+  $('modes').innerHTML = Object.entries(MODES).map(([k, m]) => `<button data-m="${k}" aria-pressed="false">${m.name}</button>`).join('');
+  $('ladder').innerHTML = RANKS.slice(1).map((r, i) => `<li data-t="${i + 1}"><button><i style="background:${r.bg}"><svg viewBox="10 0 80 80" aria-hidden="true">${bust(i + 1)}</svg></i>${r.n}</button></li>`).reverse().join('');
+  $('lists').innerHTML = LISTS.map(l => `<div><h3>${l.who}</h3><p>${l.sub}</p><ol lang="zh-Hant">${l.rows.map(([h, t]) => `<li${t ? ` style="background:${RANKS[t].bg};color:${lum(RANKS[t].bg) > 125 ? '#241712' : '#fff6e2'}"` : ''}>${h}</li>`).join('')}</ol></div>`).join('');
+  $('board').innerHTML = S0.map((_, i) => { const [x, y] = pos(i); return `<div class="cell" style="left:${x}%;top:${y}%"></div>`; }).join('');
+  $('modes').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.m !== S.mode) ask(b.dataset.m); };
+  $('ladder').onclick = e => { const li = e.target.closest('li'); if (li) { pick = +li.dataset.t; card(pick); } };
+  document.querySelector('.pad').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.d); };
+  $('undo').onclick = undo; $('fresh').onclick = () => ask(S.mode);
+  const lamp = () => { $('sound').textContent = sound ? '关闭声音' : '打开声音'; $('sound').setAttribute('aria-pressed', sound); };
+  $('sound').onclick = () => { sound = !sound; lamp(); pluck(6); save(); };
+  addEventListener('keydown', onKey);
+  const bd = $('board');
+  bd.addEventListener('pointerdown', down); bd.addEventListener('pointermove', move); bd.addEventListener('pointerup', drop); bd.addEventListener('pointercancel', () => { grab = null; });
+  const d = kept && kept.game ? kept : load();
+  if (d && d.best) for (const k in best) if (int(d.best[k], 0, 1e15)) best[k] = d.best[k];
+  if (d) sound = d.sound === true;
+  lamp();
+  if (d && sane(d.game)) { S = d.game; paint(); panel(); save(); if (S.count) say('接着玩上次那一局。'); if (!canMove(S.grid)) lose(); }
+  else begin('normal');
+  if (!S.count) say('可以用方向键、手指滑动或按住鼠标拖动。');
+  bd.focus({ preventScroll: true });
+}
+const S0 = Array(16).fill(0);
+
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => pack());
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+}
+</script>
+</body>
+</html>

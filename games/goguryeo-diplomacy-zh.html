@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>高句丽外交战</title>
+<meta name="claude:search" content="631年至649年，执掌高句丽外交，向唐、新罗、百济、薛延陀、倭派遣使节的策略游戏。名分和唐军余力同时越线，战争就会到来。共有九种结局，史料所载与虚构之事在史料笔记中分别标明。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--sea:#17506b;--bg:#eef4f3;--card:#fff;--ink:#11303c;--sub:#4b6670;--line:#c3d3d4;--red:#c23222;--on:#fff;--good:#1c6a52;--bad:#b02a1c;--goodb:#dcefe6;--badb:#fbe4df;--track:#d3dfdf;--gold:#c98a12;--lead:#fff3d0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sea:#0d3143;--bg:#0f2a35;--card:#173945;--ink:#eaf3f2;--sub:#a9c1c5;--line:#325663;--red:#d4452f;--good:#8fdcba;--bad:#ffab9c;--goodb:#1b4a43;--badb:#55302d;--track:#2c4f5b;--gold:#e9b53f;--lead:#3b4431;color-scheme:dark}}
+:root[data-theme=dark]{--sea:#0d3143;--bg:#0f2a35;--card:#173945;--ink:#eaf3f2;--sub:#a9c1c5;--line:#325663;--red:#d4452f;--good:#8fdcba;--bad:#ffab9c;--goodb:#1b4a43;--badb:#55302d;--track:#2c4f5b;--gold:#e9b53f;--lead:#3b4431;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 DipSans,DipHan,"PingFang SC","Microsoft YaHei",sans-serif;word-break:normal;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+h1,h2,.yr b,.tabs b,.fin h2,.sc b{font-family:DipTitle,DipSans,sans-serif;font-weight:400}
+h2{font-size:22px;line-height:1.3;margin:0 0 10px}h3{font-size:17px;line-height:1.45;margin:0 0 6px;font-weight:700}p{margin:0 0 10px}b,strong{font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:6px 14px}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}#ask:focus{outline:none}
+.sr,#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[lang=lzh]{font-family:DipHan,"Songti SC","Noto Serif SC",SimSun,serif}
+.good{color:var(--good)}.bad{color:var(--bad)}.cite{color:var(--sub);font-size:14px}
+.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;font-size:18px;min-height:52px;width:100%}
+.go:hover:not(:disabled){filter:brightness(1.08)}.go:disabled{background:var(--track);border-color:var(--track);color:var(--sub)}.go.sub{background:transparent;color:var(--ink);border-color:var(--line)}
+/* 놀이판 */
+#app{display:block}
+#hud{grid-area:hud;background:var(--sea);color:#fff;display:flex;flex-wrap:wrap;gap:6px 10px;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));align-items:center}
+.yr{white-space:nowrap;line-height:1.25}.yr b{font-size:24px;display:block}.yr span{font-size:14px;color:#d3e6ea}
+.mn{display:flex;gap:6px;margin-left:auto}.mn button{background:transparent;color:#fff;border-color:#6c9fb1;font-size:14px;padding:4px 9px;white-space:nowrap}
+.sts{order:3;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
+.st{display:flex;white-space:nowrap;align-items:baseline;gap:5px;font-variant-numeric:tabular-nums}.st span{font-size:14px;color:#d3e6ea}.st b{font-size:18px}.st i{font-style:normal;font-size:14px;font-weight:700}.st i.good{color:#a4ecc9}.st i.bad{color:#ffc0b3}
+#met{grid-area:met;padding:8px 14px 8px;background:var(--card);border-bottom:1px solid var(--line)}
+.mts{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}.mh{display:flex;align-items:baseline;gap:6px}.mh span{font-size:14px;color:var(--sub);display:none}.mh strong{margin-left:auto;font-variant-numeric:tabular-nums}
+.mb{position:relative;height:10px;border-radius:5px;background:var(--track);overflow:hidden}.mb i{position:absolute;inset:0 auto 0 0;background:var(--gold);border-radius:5px;transition:width .4s}.mb .rg{background:repeating-linear-gradient(115deg,var(--gold) 0 6px,transparent 6px 10px);border-radius:0}.mb u{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--ink)}
+.over .mb i{background:var(--red)}.over .mh strong{color:var(--bad)}
+.ml{position:relative;height:20px;font-size:13px;line-height:20px;color:var(--sub)}.ml span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#met p{margin:2px 0 0;font-size:15px;line-height:1.45}
+#map{grid-area:map;background:#2c7f9c;line-height:0}#map svg{width:100%;height:min(69.7vw,48vh);display:block}
+#map text{font-family:DipTitle,DipSans,sans-serif}#map .mk{cursor:default}#app[data-ph=plan] #map .mk{cursor:pointer}#map .mk:focus-visible{outline:none}#map .mk:focus-visible circle:nth-of-type(3){stroke:#f0c24d;stroke-width:6}
+#app[data-ph=end] #map,#app[data-ph=end] #met{display:none}
+#scroll{grid-area:scroll}#panel{padding:14px}
+#bar{grid-area:bar;position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px max(10px,env(safe-area-inset-bottom));z-index:2}#bar .cite{margin:6px 0 0}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.slots>*{min-height:48px;border-radius:8px;display:grid;align-content:center;position:relative;padding:3px 24px 3px 9px;text-align:left;line-height:1.3;font-size:14px}.slots button{border:2px solid var(--red)}.slots span{font-size:13px;color:var(--sub)}.slots i{position:absolute;right:7px;top:3px;font-style:normal;font-size:18px}.slots .em{border:2px dashed var(--line);color:var(--sub);padding:3px 9px}
+.gr{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:0 0 14px}.tabs button{padding:5px 2px;display:grid;line-height:1.3;text-align:center}.tabs b{font-size:17px}.tabs span{font-size:13px;color:var(--sub);white-space:nowrap}.tabs [aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}.tabs [aria-pressed=true] span{color:#d3e6ea}
+section{margin:0 0 20px}.lead{background:var(--lead);border-radius:8px;padding:10px 14px}.lead p{margin:0}
+.lh{display:flex;gap:12px;align-items:center;margin-bottom:8px}.lh svg{width:64px;height:64px;flex:none}.lh h2{margin:0}.lh h2 span{font-size:17px;color:var(--sub)}.lh p{margin:0;color:var(--sub)}.rel{margin-left:auto;width:112px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline}.rel b{font-size:22px}.rel .mb{width:100%}
+.bd{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 6px;font-weight:700;font-size:15px}.tip{font-size:15px;color:var(--sub)}.spy{background:var(--lead);border-radius:8px;padding:8px 12px;font-size:15px}
+.acts,.opts{display:grid;gap:8px;margin-bottom:12px}.act,.opts button{display:grid;gap:4px;text-align:left;width:100%;padding:10px 12px;line-height:1.5}.act:hover:not(:disabled),.opts button:hover:not(:disabled){border-color:var(--red)}.act.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.act:disabled:not(.on),.opts button:disabled{background:transparent;border-style:dashed;color:var(--sub)}
+.an{display:flex;gap:8px;align-items:baseline}.an b{font-size:17px}.an em{font-style:normal;font-weight:700;color:var(--bad);font-size:14px}.co{margin-left:auto;font-size:14px;color:var(--sub);white-space:nowrap}.ad,.nt{font-size:15px}.nt{color:var(--sub)}.act small,.opts small{font-size:14px;font-weight:700}
+.fx{display:flex;flex-wrap:wrap;gap:4px 6px;margin:2px 0}.fx span{font-size:14px;font-weight:700;padding:1px 8px;border-radius:5px;background:var(--goodb);white-space:nowrap}.fx .bad{background:var(--badb)}:disabled .fx{opacity:.75}
+.tag{display:inline-block;font:700 13px/1.5 DipSans,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 7px;border-radius:4px;margin-right:7px;vertical-align:2px;border:1px solid currentColor}.t-r{background:var(--sea);border-color:var(--sea);color:#fff}.t-m{color:var(--ink)}.t-w{color:var(--sub);border-style:dashed}
+.ev{padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--line)}.ev:last-child{border:0;margin:0}.ev p{margin-bottom:6px}
+details{margin:6px 0 0}summary{cursor:pointer;color:var(--sub);font-size:15px;min-height:44px;display:flex;align-items:center;width:fit-content;text-decoration:underline;text-underline-offset:4px}blockquote{margin:0 0 6px;padding:0;font-size:17px;line-height:1.7}dl{margin:0}dt{font-weight:700;margin-top:10px}dd{margin:2px 0 0}
+.res{list-style:none;margin:0;padding:0;display:grid;gap:8px}.res li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.res .fx{flex:1 1 auto;align-items:center}.res em{font-style:normal;font-weight:700}.res span:not(.fx,.fx *){flex-basis:100%;order:1}
+.ask{background:var(--card);border:2px solid var(--red);border-radius:12px;padding:14px;scroll-margin-top:12px}.asker{display:flex;gap:12px;align-items:center;margin-bottom:8px}.asker svg{width:64px;height:64px;flex:none}.asker h2{margin:0;font-size:20px}.ask .opts{margin:0}
+.done .ch{font-weight:700;font-size:18px}.hist{font-size:15px}
+.wb{display:flex;flex-wrap:wrap;gap:2px 10px;margin-bottom:10px}.wb b{margin-left:auto;font-variant-numeric:tabular-nums}.wb .mb{width:100%;height:14px;border-radius:7px}.foe .mb i{background:var(--gold)}.us .mb i{background:var(--red)}.war h3{margin-top:16px}.rep{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:12px}.rep p{margin:2px 0}
+.fin h2{font-size:34px}.fin .ey{color:var(--sub);margin:0}.sc{display:flex;align-items:baseline;gap:10px}.sc b{font-size:34px;line-height:1.2}.sc span{color:var(--sub);font-size:15px}figure{margin:14px 0 0}figcaption{font-size:15px;color:var(--sub)}figure svg{width:100%;max-width:560px;display:block}figure text{font-size:14px;fill:var(--ink)}.ax{stroke:var(--line);stroke-width:2}.lp,.lc{fill:none;stroke-width:3;stroke-linejoin:round}.lp{stroke:var(--gold)}.lc{stroke:var(--red)}.wr{stroke:var(--sub);stroke-dasharray:3 4}figure .tc,figure .tp{font-weight:700}
+.ends{list-style:none;margin:0;padding:0}.ends li{padding:8px 0;border-bottom:1px solid var(--line);display:grid;color:var(--sub)}.ends li:last-child{border:0}.ends .got b{color:var(--ink)}.ends .got b:after{content:"已见";font-size:13px;margin-left:8px;padding:0 7px;border-radius:4px;background:var(--red);color:#fff}.ends span{font-size:15px}
+/* 첫 화면 */
+#title{max-width:1080px;margin:0 auto}.ps{position:relative;line-height:0;background:#2a7893}.ps svg{width:100%;height:clamp(220px,42vh,420px);display:block}.ps h1{position:absolute;left:20px;top:max(18px,env(safe-area-inset-top));margin:0;color:#fff;font-size:clamp(40px,9vw,76px);line-height:1.12;width:min-content;white-space:nowrap}
+.tb{padding:18px 20px 40px;max-width:640px;margin:0 auto}.in{font-size:17px}.tb>.go{margin-bottom:14px}fieldset{border:0;margin:0 0 18px;padding:0}legend{font-weight:700;padding:0;margin-bottom:6px}.rd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rd label{position:relative;display:block;cursor:pointer}.rd input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.rd label>span{display:grid;align-content:center;min-height:48px;border:2px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--card);height:100%}.rd:not(.col) label>span{text-align:center}.rd small{font-size:14px;color:var(--sub);line-height:1.45}.rd input:checked+span{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.rd input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}.rd.col{grid-template-columns:1fr}
+.lk{display:flex;flex-wrap:wrap;gap:8px}.lk button{flex:1;white-space:nowrap}
+/* 펼친 종이 */
+#modal{position:fixed;inset:0;background:rgb(6 28 38/.62);display:grid;place-items:center;z-index:9}.sheet{background:var(--bg);width:min(720px,100%);height:min(820px,100dvh);display:flex;flex-direction:column}.sheet header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}.sheet h2{margin:0}.sb{overflow:auto;padding:16px 18px 32px;overscroll-behavior:contain}.how{padding-left:22px}.how li,.mk1 li{margin-bottom:8px}.mk1{padding-left:20px}.lg{font-size:14px;line-height:2}.nt4{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:16px}.nt4 [aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}.ops{line-height:2}
+@media(min-width:600px){.rd.col{grid-template-columns:repeat(3,1fr)}.mh span{display:inline}.nt4{grid-template-columns:repeat(4,1fr)}.sheet{border-radius:14px;height:min(820px,92dvh)}#hud{flex-wrap:nowrap;gap:18px}.yr{display:flex;align-items:baseline;gap:8px}.yr b{font-size:26px}.sts{order:0;width:auto;flex-wrap:nowrap;justify-content:flex-start;gap:18px}}
+@media(min-width:600px) and (max-width:759px){.yr span{display:none}.sts{gap:12px}}
+@media(min-width:900px){html,body{height:100%}#app{display:grid;height:100dvh;grid-template:"hud hud" auto "map scroll" minmax(0,1fr) "met bar" auto/minmax(0,1fr) minmax(380px,430px)}#map{min-height:0;position:relative}#map svg{position:absolute;inset:0;width:100%;height:100%}#scroll{overflow:auto;min-height:0;border-left:1px solid var(--line)}#panel{padding:18px}#bar{border-left:1px solid var(--line);padding:12px 18px}#met{border:0;border-top:1px solid var(--line);padding:12px 18px;align-self:stretch}#app[data-ph=end]{grid-template:"hud" auto "scroll" minmax(0,1fr) "bar" auto/minmax(0,1fr)}#app[data-ph=end] #scroll,#app[data-ph=end] #bar{border-left:0}#app[data-ph=end] #panel{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:0 48px;padding:32px 24px}#app[data-ph=end] #panel .fin{grid-row:span 2}#app[data-ph=end] .go{display:block;max-width:420px;margin:0 auto}
+#title:not([hidden]){max-width:none;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,500px)}.ps svg{height:100dvh}.ps h1{left:40px;top:36px;font-size:84px}.tb{overflow:auto;max-width:none;width:100%;margin:0;padding:36px 36px 32px}.rd.col{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="title" hidden></main>
+<main id="app" hidden><div id="hud"></div><div id="met"></div><div id="map"></div><div id="scroll"><div id="panel"></div></div><div id="bar"></div></main>
+<div id="modal" hidden></div><div id="live" aria-live="polite"></div>
+<noscript><p>这个游戏需要开启JavaScript才能运行。</p></noscript>
+<script>
+(()=>{'use strict';
+// 해안선: Natural Earth 1:50m(공공 영역)을 정각원추도법으로 옮긴 것
+const COAST="M589 1020L587 1017L588 1015L590 1014L592 1012L595 1010L599 1010L602 1011L605 1012L607 1014L610 1017L611 1020L589 1020ZM544 1020L544 1016L545 1014L552 1007L553 1005L551 1001L549 999L546 999L544 998L543 996L542 999L543 1004L543 1007L542 1009L539 1008L537 1004L535 1002L534 999L531 999L529 997L528 994L528 990L527 987L526 984L525 981L524 970L523 968L521 965L521 958L522 956L524 957L525 959L528 960L530 963L534 964L536 963L537 961L535 954L535 950L535 947L535 944L537 939L537 935L537 930L538 927L537 925L536 923L536 920L539 905L540 902L541 900L542 896L544 895L547 893L550 893L553 893L559 894L567 899L571 900L574 901L577 901L579 900L582 895L585 896L586 900L584 904L583 907L583 915L583 918L585 924L589 926L589 929L590 931L593 932L592 934L591 941L586 952L584 959L579 960L574 962L572 964L569 966L569 969L570 972L569 975L567 978L566 981L564 983L565 985L569 992L572 998L571 1001L571 1004L572 1007L575 1014L576 1017L578 1018L580 1019L544 1020ZM871 -98L876 -92L877 -89L876 -87L877 -85L878 -83L882 -76L886 -71L887 -69L888 -67L890 -63L891 -56L892 -54L892 -51L891 -49L891 -46L893 -39L894 -36L896 -34L897 -31L898 -28L901 -26L903 -23L903 -20L905 -19L913 -1L916 4L923 13L926 19L928 21L929 24L931 27L933 30L935 33L939 35L941 36L943 42L940 38L938 36L935 35L932 33L929 30L926 29L923 29L916 32L914 33L912 35L911 38L911 43L911 61L910 66L911 71L912 75L916 79L918 81L920 82L922 84L924 86L926 91L929 95L932 95L935 96L937 100L939 104L939 109L939 112L937 109L936 106L935 103L933 101L928 102L925 102L923 101L920 100L918 103L918 106L917 108L917 111L917 118L917 121L916 123L913 121L911 117L908 111L907 104L908 95L907 92L906 90L905 87L903 82L903 78L904 75L904 72L904 69L902 63L899 58L895 54L894 52L894 46L894 43L894 37L894 33L893 30L889 13L888 11L886 6L885 3L885 -1L885 -4L885 -7L884 -13L880 -18L878 -20L875 -22L873 -23L873 -26L870 -29L868 -38L868 -43L868 -46L868 -52L866 -59L865 -61L864 -66L865 -70L867 -72L871 -70L874 -72L874 -75L873 -78L875 -79L874 -82L873 -85L868 -90L865 -93L868 -94L870 -97ZM959 160L962 160L964 159L972 161L977 161L979 159L982 153L985 147L986 150L985 154L984 160L985 163L986 165L988 167L990 169L992 173L995 173L997 171L998 169L1001 168L999 170L998 172L997 175L994 176L992 178L990 180L989 182L987 183L985 184L982 186L976 186L974 187L970 191L967 195L965 200L964 205L963 208L963 211L964 214L963 217L960 217L956 215L947 214L938 210L933 209L925 212L919 219L914 216L912 214L909 215L906 218L906 221L909 225L911 226L914 226L919 228L924 231L922 234L919 234L916 233L915 235L913 238L913 241L910 244L908 246L906 245L904 242L904 239L905 236L905 233L903 230L899 227L897 225L896 223L896 218L897 215L900 213L902 211L903 208L905 206L905 203L903 200L902 197L905 196L909 197L913 197L916 197L918 196L920 193L920 190L919 187L918 184L918 181L920 176L920 173L919 167L919 164L919 161L918 155L916 150L914 147L912 145L912 142L912 139L914 137L915 135L918 136L921 138L927 142L934 148L938 151L943 154L947 156L952 158L955 159L958 160ZM929 242L933 240L933 244L934 248L936 255L937 257L938 260L940 262L943 263L947 267L950 272L951 274L953 277L954 279L955 283L956 287L956 293L956 296L955 298L953 300L952 302L952 305L952 310L952 313L952 316L950 317L945 319L944 324L944 327L944 330L946 333L947 336L949 341L951 350L951 353L950 356L948 358L948 361L947 368L947 371L947 375L948 377L949 379L953 384L955 385L957 386L952 389L949 393L949 397L950 400L949 402L946 405L944 407L942 410L940 411L939 409L938 403L939 400L941 396L941 393L939 392L936 393L935 396L933 400L934 402L936 403L935 406L932 404L930 403L928 404L926 405L924 407L924 410L925 414L925 417L924 420L922 423L919 422L919 417L918 415L920 413L918 412L916 411L913 413L912 416L911 418L909 420L908 423L907 427L903 427L900 427L898 428L894 428L889 430L884 432L888 428L886 427L884 428L881 427L880 430L879 427L878 425L877 423L878 421L875 422L874 424L873 429L872 432L874 434L880 436L881 438L880 441L875 443L870 446L869 448L867 457L865 463L860 466L855 465L853 463L852 461L849 459L847 457L846 455L845 450L844 447L847 445L848 443L849 441L849 438L844 438L841 439L835 437L831 437L829 438L826 439L824 440L821 443L819 445L817 447L813 447L811 448L809 450L806 451L804 453L802 454L795 456L792 457L790 456L787 455L785 456L783 459L783 464L783 469L774 465L768 466L765 468L763 469L761 468L759 467L756 469L755 462L756 459L759 457L762 457L765 455L767 453L769 451L771 449L774 447L776 445L777 442L779 440L781 438L784 434L787 430L789 427L793 424L798 422L800 421L803 424L805 422L808 421L813 421L815 420L820 419L822 417L824 416L833 413L839 410L841 412L842 415L849 414L853 413L855 411L857 408L858 406L856 404L855 401L856 397L857 394L859 392L860 390L863 384L866 379L866 373L864 367L865 362L868 361L872 358L874 356L875 359L872 363L870 365L868 367L870 370L871 372L872 375L874 376L877 376L879 375L881 371L889 366L892 363L894 362L896 360L900 355L901 352L902 350L903 347L903 344L904 342L910 336L912 333L913 328L913 325L913 322L914 320L915 317L916 314L916 311L917 305L917 302L918 298L917 291L916 288L914 286L911 286L909 285L911 284L912 282L912 279L912 276L911 272L909 269L909 265L911 263L913 262L914 260L914 257L913 251L914 249L916 250L919 249L922 257L924 258L925 256L926 254L930 255L931 252L931 249L930 246L928 247L922 250L922 247L922 242L923 240L926 240ZM828 451L831 452L834 451L835 455L836 457L837 460L835 464L832 468L830 470L829 472L829 475L829 478L827 477L823 473L821 472L817 472L809 478L809 481L807 485L806 487L805 492L803 495L799 495L799 491L796 491L794 492L793 489L793 486L793 483L791 482L790 479L787 479L783 482L787 478L789 477L792 473L794 471L795 469L796 465L797 462L799 460L802 462L804 464L807 462L811 461L813 460L814 458L812 454L815 454L817 452L819 450L822 449L825 450ZM763 478L766 478L770 476L772 475L774 476L775 478L773 482L772 485L776 485L780 485L779 487L780 489L782 490L781 492L783 493L778 502L777 506L777 510L776 512L776 515L776 518L775 521L776 524L776 527L774 534L770 534L767 536L769 539L765 543L761 546L762 543L762 539L762 536L760 533L761 531L761 528L758 528L757 530L756 532L756 535L757 538L759 540L758 542L752 541L749 540L748 537L750 536L751 532L749 530L747 528L748 526L747 523L747 520L749 518L751 516L752 513L753 509L755 505L751 504L753 502L752 500L749 497L748 493L745 492L743 493L743 496L744 500L746 499L748 501L748 504L745 504L741 502L739 504L737 507L737 504L733 501L732 498L735 498L736 500L738 501L738 497L735 495L732 493L730 492L730 489L732 488L735 489L734 486L736 484L739 483L741 481L744 481L745 479L747 477L747 474L751 471L755 471L757 472L759 474L760 476ZM550 784L548 787L547 791L547 794L547 797L547 800L546 803L544 802L542 800L542 797L540 793L539 791L537 789L534 788L533 786L532 784L530 782L528 775L527 772L526 770L528 766L528 760L528 757L539 735L543 730L544 728L546 726L547 722L549 720L557 716L559 714L562 713L564 714L566 716L569 717L571 721L569 723L568 725L568 730L566 739L564 743L563 751L562 756L561 762L559 769L558 772L557 775L553 780ZM293 847L295 850L295 853L295 856L293 858L290 858L285 865L284 867L283 869L281 873L280 878L277 881L273 881L271 883L268 885L267 887L262 887L260 888L258 891L255 891L250 889L245 888L241 886L238 884L233 880L233 875L232 871L234 861L235 859L238 857L241 855L246 852L249 851L251 849L249 848L250 846L253 845L255 846L258 846L260 844L268 845L273 845L275 843L279 844L280 846L281 844L285 846L286 844L287 842L290 844L291 846ZM1109 -320L1109 -317L1107 -314L1107 -305L1108 -300L1109 -295L1111 -293L1112 -291L1115 -290L1118 -290L1118 -294L1120 -296L1127 -297L1129 -296L1130 -293L1130 -290L1129 -286L1129 -282L1130 -279L1132 -276L1133 -274L1135 -271L1136 -269L1139 -268L1142 -269L1145 -266L1147 -264L1150 -259L1149 -255L1149 -252L1146 -251L1141 -254L1141 -257L1142 -260L1143 -264L1141 -261L1138 -260L1137 -257L1139 -254L1137 -251L1135 -248L1136 -239L1136 -234L1137 -229L1139 -226L1142 -223L1143 -221L1147 -219L1150 -217L1152 -214L1151 -211L1149 -206L1143 -203L1140 -203L1137 -202L1135 -200L1133 -195L1132 -190L1130 -186L1129 -184L1130 -181L1131 -175L1133 -172L1135 -170L1136 -167L1139 -163L1141 -160L1136 -161L1133 -160L1128 -154L1126 -151L1125 -146L1122 -148L1119 -147L1120 -145L1123 -144L1124 -139L1126 -133L1127 -131L1128 -123L1127 -115L1125 -108L1123 -105L1122 -103L1120 -94L1117 -87L1116 -85L1115 -87L1114 -89L1112 -91L1109 -92L1108 -94L1107 -96L1102 -107L1095 -117L1094 -120L1090 -122L1088 -125L1086 -128L1085 -131L1075 -148L1072 -153L1063 -166L1058 -174L1054 -182L1052 -186L1049 -198L1047 -205L1044 -223L1048 -234L1049 -239L1049 -243L1049 -248L1048 -250L1047 -252L1044 -254L1045 -257L1049 -257L1052 -259L1052 -266L1057 -267L1060 -270L1061 -275L1063 -279L1066 -285L1067 -288L1067 -291L1068 -294L1069 -298L1068 -308L1072 -317L1072 -320L1109 -320ZM995 -320L991 -312L989 -303L989 -296L988 -294L989 -291L989 -288L989 -285L992 -285L995 -288L1001 -288L1004 -286L1005 -284L1006 -282L1004 -281L1002 -280L1001 -278L996 -279L995 -275L992 -273L986 -275L982 -273L982 -269L979 -268L978 -263L974 -262L971 -263L968 -261L963 -256L958 -254L953 -258L957 -262L961 -263L964 -265L967 -268L965 -269L962 -268L954 -272L951 -272L947 -271L946 -269L945 -267L942 -267L939 -269L935 -269L927 -270L924 -268L922 -267L920 -263L922 -262L923 -260L920 -258L917 -259L918 -255L920 -256L921 -253L919 -252L916 -251L911 -254L906 -251L905 -248L902 -247L895 -247L892 -246L887 -248L886 -246L886 -240L883 -238L879 -241L877 -242L874 -242L860 -237L855 -237L851 -236L847 -233L842 -232L835 -226L832 -223L829 -218L826 -210L825 -207L822 -203L818 -198L816 -195L815 -192L814 -182L808 -175L807 -171L804 -168L803 -165L799 -161L797 -156L793 -152L789 -141L788 -137L783 -126L780 -121L777 -118L775 -115L772 -112L768 -108L767 -105L765 -101L759 -94L756 -92L753 -87L752 -84L754 -81L757 -81L764 -79L769 -81L775 -82L777 -83L779 -81L779 -76L780 -68L780 -64L781 -61L783 -62L785 -63L788 -63L788 -69L785 -71L789 -76L793 -77L791 -73L789 -71L792 -69L794 -68L798 -68L795 -66L794 -61L791 -58L792 -56L798 -58L801 -60L805 -64L806 -69L808 -71L810 -67L808 -63L807 -60L806 -58L808 -59L810 -61L812 -66L812 -69L811 -74L810 -76L808 -80L816 -80L819 -80L825 -83L828 -82L833 -79L835 -78L837 -73L844 -69L850 -67L854 -64L857 -64L858 -61L857 -58L856 -56L850 -56L855 -52L858 -51L859 -46L860 -44L858 -40L863 -37L866 -35L865 -31L865 -28L864 -26L863 -22L860 -18L860 -13L859 -7L860 -2L859 5L860 11L863 22L865 23L863 28L864 30L865 32L866 36L866 43L866 46L866 49L867 52L866 58L867 65L866 68L865 71L862 75L861 78L859 81L857 84L855 91L853 99L848 109L847 111L846 117L846 123L844 125L844 131L839 140L838 144L835 149L831 156L826 163L825 166L823 169L821 173L818 178L818 181L817 183L815 185L813 187L808 198L808 202L805 207L803 211L800 214L796 219L787 227L785 230L779 234L773 236L770 239L768 238L766 236L764 237L760 235L758 236L756 235L753 236L752 227L751 225L750 227L747 231L745 232L744 230L746 227L744 226L742 228L741 230L737 235L736 240L734 242L733 244L732 246L729 246L724 246L726 249L725 255L723 256L720 256L717 259L715 262L713 263L712 265L711 268L710 270L708 273L707 276L707 279L709 281L710 283L709 288L710 293L703 299L701 301L699 306L696 308L694 310L692 311L690 314L688 316L686 318L684 319L681 320L678 321L676 324L671 327L670 329L671 333L671 338L669 337L668 340L671 343L675 344L677 345L681 349L684 351L687 352L688 354L690 355L696 366L701 373L706 378L713 388L715 393L716 397L717 401L717 404L717 409L717 412L717 416L718 419L720 420L721 422L720 429L720 434L718 438L716 442L714 444L712 445L708 446L704 445L702 446L700 448L701 450L700 452L697 451L695 452L693 451L692 449L688 451L685 451L684 453L686 456L684 458L682 457L681 455L679 458L681 460L679 462L678 465L675 463L676 460L676 457L671 462L669 466L667 465L663 468L661 470L661 467L657 463L655 461L658 461L661 460L659 459L661 458L659 457L657 454L656 452L655 449L656 447L658 441L660 439L659 437L660 434L662 432L663 429L660 428L661 426L659 424L658 422L657 418L657 415L656 411L654 409L650 409L649 407L650 405L652 402L655 401L657 400L659 401L661 402L662 404L665 402L663 401L661 398L660 395L661 393L658 390L657 386L655 384L655 381L651 378L647 380L646 382L644 379L638 376L636 378L635 381L632 383L630 384L629 381L625 380L623 379L626 376L622 375L620 374L618 375L616 374L620 371L619 368L621 365L623 363L628 360L630 359L633 359L631 358L627 358L625 356L624 354L629 343L628 340L627 337L623 336L617 333L615 332L614 335L612 333L611 331L608 330L606 329L607 326L605 328L602 331L595 331L593 330L591 333L587 333L585 334L580 336L577 338L567 344L565 347L563 350L561 352L559 353L557 355L555 354L553 356L554 358L551 359L547 360L545 361L543 360L542 357L544 356L554 352L553 349L555 345L557 344L550 345L547 345L546 343L545 340L548 338L550 337L549 335L550 333L556 330L557 327L559 325L563 319L564 315L563 313L562 310L556 307L556 303L554 306L551 307L543 305L541 307L539 309L538 311L536 312L535 314L529 323L527 324L517 329L512 332L508 336L506 338L505 341L504 345L501 349L498 351L495 351L492 351L489 352L486 353L483 350L481 349L477 350L476 352L472 359L471 363L473 370L475 373L480 376L491 379L493 378L496 378L499 380L501 384L501 387L502 389L500 390L499 394L499 398L500 400L502 402L506 403L509 404L516 403L518 400L524 394L527 391L526 389L536 385L542 388L546 391L549 391L552 393L554 394L558 394L561 395L562 393L564 392L565 394L569 395L572 395L575 395L574 397L574 401L571 404L573 406L572 408L569 410L567 409L566 407L563 407L555 410L550 413L545 415L543 417L539 416L537 417L539 419L540 421L537 421L535 424L535 428L532 430L529 431L528 428L525 428L523 429L525 432L527 433L526 435L522 436L521 440L519 441L517 443L515 444L513 447L511 450L509 451L508 456L505 459L504 463L507 465L509 466L512 470L517 472L521 473L526 476L527 478L528 480L531 488L532 492L533 494L535 498L538 504L541 510L542 515L541 517L544 522L550 524L553 527L553 531L555 533L559 535L561 536L563 539L564 544L561 544L552 540L548 541L544 540L540 536L537 535L534 534L526 538L524 537L526 539L530 538L533 536L538 537L539 539L540 541L543 543L546 544L549 546L552 550L559 554L562 558L563 560L564 564L562 566L557 566L554 568L552 570L545 574L544 576L543 578L541 580L537 579L533 579L528 582L531 583L534 581L537 585L543 585L549 581L553 581L555 583L561 589L564 589L567 591L570 591L566 594L561 599L559 601L557 602L561 601L564 599L566 598L568 601L567 611L564 609L562 608L558 608L557 610L558 612L561 614L562 616L558 616L561 618L561 621L558 622L557 624L559 627L560 631L558 632L555 635L551 632L549 634L547 637L546 640L544 641L541 641L543 643L539 648L539 651L537 652L538 655L536 659L534 661L532 664L530 665L527 671L526 674L526 677L523 679L521 678L520 676L519 673L517 675L514 674L515 677L517 678L519 680L520 682L521 685L519 686L516 688L513 691L511 693L507 693L503 691L506 695L508 696L512 694L515 694L515 697L513 702L513 705L515 709L514 711L512 710L510 709L506 709L503 710L504 712L506 713L507 715L501 715L498 718L499 721L498 723L493 725L491 726L493 727L492 731L489 732L486 732L483 732L481 731L478 731L476 733L474 735L472 736L476 737L477 739L473 745L472 747L469 747L468 749L467 752L465 751L463 752L462 754L461 757L459 755L457 757L455 758L452 757L449 757L448 762L445 764L442 764L443 766L441 768L439 769L439 773L438 775L434 775L432 774L431 776L427 777L422 778L417 777L415 778L413 780L408 779L406 777L403 778L401 780L399 781L397 782L394 779L392 778L391 780L390 782L388 784L385 782L383 784L384 787L383 790L379 789L377 788L374 788L373 786L376 785L374 784L372 781L370 778L368 776L367 774L367 771L367 768L363 769L363 772L360 772L362 776L363 778L365 781L365 786L366 788L364 791L361 792L359 793L357 794L354 795L353 791L351 793L350 798L348 799L345 798L343 799L341 801L337 800L336 797L334 796L335 798L335 801L333 802L330 801L328 800L326 799L323 801L321 802L318 803L317 805L315 806L309 806L307 807L303 807L301 806L299 808L296 809L293 809L290 811L288 813L285 812L285 809L284 812L282 815L278 817L277 819L282 822L282 825L280 827L285 831L284 834L283 836L280 837L274 837L270 836L268 834L270 833L268 830L267 827L267 823L266 821L264 819L266 815L265 813L268 811L269 808L272 807L273 804L270 804L269 802L265 798L263 797L263 802L260 803L255 803L253 804L251 803L253 800L251 798L248 798L246 797L244 796L242 794L240 792L241 790L238 789L238 793L237 796L235 795L233 794L232 796L231 798L228 797L226 798L223 798L220 798L217 800L215 801L212 801L209 802L208 805L207 808L202 811L200 810L198 809L195 810L193 809L191 808L191 813L185 820L185 824L183 826L180 828L173 833L168 834L163 843L162 846L161 848L158 855L156 856L155 859L157 864L159 868L160 872L164 878L166 880L168 881L172 886L174 890L173 896L170 894L174 897L178 906L183 911L187 916L188 921L192 924L197 929L198 931L201 934L203 936L205 939L208 939L210 941L212 944L213 946L214 948L217 953L218 956L221 961L223 964L225 966L227 968L228 973L229 978L230 984L232 987L231 991L232 996L233 1000L233 1003L234 1006L235 1011L234 1014L234 1011L233 1019L31 1020L29 1018L26 1016L24 1014L16 1014L6 1011L2 1012L1 1010L2 1006L3 1000L5 996L5 993L6 991L7 989L-1 985L-4 985L-12 984L-16 984L-19 986L-20 989L-19 991L-19 995L-23 1002L-24 1004L-25 1014L-26 1019L-65 1020L-63 1017L-63 1012L-61 1010L-63 1009L-61 1006L-62 1003L-60 1001L-60 998L-60 994L-59 992L-59 988L-59 983L-60 979L-61 973L-64 965L-63 962L-64 958L-67 967L-68 965L-67 960L-67 957L-65 953L-67 947L-67 944L-67 938L-64 939L-66 935L-68 936L-69 932L-67 923L-68 919L-66 916L-65 904L-67 899L-66 896L-64 893L-63 887L-60 885L-63 885L-66 885L-69 884L-70 880L-71 878L-71 873L-71 868L-72 865L-75 860L-77 857L-76 860L-79 863L-78 868L-80 870L-82 874L-84 875L-89 878L-92 879L-96 878L-97 875L-97 871L-98 874L-97 880L-103 881L-106 882L-113 883L-115 886L-117 888L-121 891L-126 893L-128 891L-127 888L-125 886L-125 883L-129 888L-131 889L-133 888L-137 887L-137 883L-137 880L-136 878L-138 881L-140 882L-144 883L-143 881L-142 877L-141 874L-139 870L-138 867L-140 869L-141 871L-143 872L-146 874L-148 876L-152 878L-154 877L-154 874L-149 864L-146 861L-144 855L-142 853L-140 849L-136 845L-134 838L-133 834L-134 831L-133 820L-135 811L-135 808L-136 804L-134 805L-137 801L-136 793L-135 789L-137 791L-139 792L-139 796L-141 798L-143 796L-145 793L-147 788L-148 783L-143 787L-141 789L-139 788L-137 787L-135 785L-136 783L-138 781L-139 779L-139 776L-141 775L-142 773L-140 771L-142 769L-145 766L-146 764L-149 763L-151 767L-153 768L-155 761L-153 760L-152 758L-151 754L-153 755L-157 758L-159 756L-157 754L-156 751L-157 749L-158 746L-159 749L-160 753L-161 748L-165 740L-166 738L-167 735L-168 732L-169 726L-168 716L-167 712L-167 706L-167 699L-165 695L-168 691L-170 682L-171 680L-170 677L-172 679L-175 680L-178 682L-185 681L-187 677L-188 668L-186 661L-186 657L-185 655L-186 653L-187 656L-191 656L-194 654L-192 657L-189 659L-188 661L-189 665L-192 666L-192 670L-195 671L-196 673L-195 675L-196 678L-194 682L-195 684L-196 687L-199 688L-203 691L-206 694L-208 695L-210 694L-211 691L-210 689L-206 687L-210 687L-213 688L-213 685L-212 680L-209 677L-212 678L-213 681L-214 684L-215 686L-217 688L-221 690L-224 692L-224 689L-223 686L-222 678L-223 680L-224 684L-225 687L-227 689L-230 691L-233 690L-234 688L-235 685L-234 682L-234 679L-236 683L-238 682L-237 686L-237 691L-240 690L-241 687L-243 689L-245 690L-246 687L-242 679L-243 677L-247 682L-248 685L-249 687L-252 687L-255 683L-257 685L-260 683L-261 681L-259 679L-255 674L-254 671L-255 668L-257 666L-258 663L-258 666L-257 668L-255 671L-256 673L-258 674L-262 677L-266 679L-270 679L-282 678L-285 678L-290 681L-293 683L-295 686L-295 690L-296 696L-295 698L-297 699L-300 701L-303 703L-304 706L-312 707L-314 709L-316 710L-318 708L-319 711L-321 712L-331 711L-338 711L-340 710L-338 709L-337 706L-339 705L-346 706L-349 709L-343 710L-342 712L-348 713L-363 718L-364 720L-367 721L-369 723L-375 726L-385 731L-388 733L-401 734L-403 735L-410 739L-417 742L-420 742L-420 -320ZM1200 944L1197 944L1196 940L1200 937L1200 934L1203 934L1200 940ZM582 992L580 995L582 999L581 1001L579 1000L578 996L577 994L577 991L580 991ZM1213 -250L1215 -246L1213 -247L1211 -248L1206 -249L1204 -250L1202 -251L1200 -253L1195 -253L1197 -256L1201 -258L1202 -256L1204 -254L1208 -252L1210 -251ZM1110 -63L1109 -60L1106 -58L1105 -55L1102 -53L1100 -57L1099 -59L1102 -62L1105 -64L1106 -67L1105 -72L1106 -75L1108 -76L1109 -74L1110 -71L1110 -68ZM1051 90L1049 93L1049 86L1051 84L1052 79L1057 73L1061 71L1057 78L1056 83L1054 84L1053 86ZM1035 105L1032 108L1030 109L1026 114L1025 117L1023 118L1021 119L1021 123L1017 128L1016 132L1012 137L1012 134L1014 129L1015 124L1017 121L1019 117L1021 113L1023 111L1022 109L1023 107L1026 109L1030 107L1034 101L1035 99L1038 100L1039 102L1038 104ZM793 -99L795 -98L797 -99L796 -97L795 -94L795 -91L793 -88L791 -86L788 -91L784 -89L784 -92L785 -95L787 -100L792 -99ZM999 139L1002 140L1006 138L1004 140L1002 144L999 145L997 150L995 155L993 158L994 163L991 162L990 160L993 154L994 152L995 148L996 146L997 139ZM718 666L716 668L713 670L712 672L710 673L711 676L708 678L709 680L707 682L705 681L707 677L706 673L709 672L711 670L710 668L712 666L715 666L717 663L718 660L720 662L719 664ZM742 623L740 625L738 623L735 622L737 621L738 619L742 618L744 616L746 614L747 616L744 618L743 620L741 621ZM744 516L742 518L741 516L742 514L742 510L745 508L746 513ZM893 345L892 343L892 340L890 341L890 338L891 336L893 332L894 336L897 337L896 342ZM840 448L838 451L835 450L836 447L837 444L839 442L841 441L839 445ZM659 499L656 498L656 495L659 493L667 490L671 490L672 492L671 495L667 497L665 498ZM564 549L562 550L556 548L552 546L549 543L552 542L555 543L556 545L562 548ZM-242 1013L-246 1012L-245 1009L-245 1006L-241 1004L-239 1003L-239 1006L-239 1009ZM-228 987L-231 981L-230 978L-229 975L-227 974L-226 971L-224 969L-221 969L-221 966L-220 960L-219 958L-218 953L-215 951L-214 948L-211 942L-210 939L-207 936L-204 935L-204 938L-206 940L-205 943L-207 946L-210 947L-212 949L-211 953L-213 962L-215 964L-218 970L-222 973L-224 975L-223 978L-225 982L-226 985ZM-141 779L-139 782L-136 784L-137 786L-141 787L-142 783L-143 781ZM-193 693L-197 692L-199 691L-193 686L-192 683L-192 680L-194 678L-193 676L-194 674L-193 671L-190 673L-190 676L-189 678L-188 683L-188 686L-191 691ZM1323 -258L1326 -259L1327 -261L1330 -261L1334 -260L1332 -259L1330 -257L1328 -254L1325 -253L1323 -255L1321 -254L1321 -257Z";
+const RIV={"yoha":"M585 234L584 260L575 278L570 294L563 305L557 310","amnok":"M676 271L655 278L641 298L622 315L607 326","han":"M694 395L677 391L668 385L658 384","daedong":"M651 331L643 345L635 351L625 359","hwang":"M264 298L323 308L346 333L326 383L315 458L372 456L427 424L469 376"};
+const WALL="M616 216L602 241L588 265L580 286L571 302L567 318";
+const PT={"jangan":[285,466],"luoyang":[360,464],"yeongju":[528,288],"otuken":[208,113],"pyeongyang":[636,349],"yodong":[582,294],"ansi":[574,310],"buyeo":[616,216],"sabi":[665,419],"geumseong":[715,425],"asuka":[858,440],"nanpa":[850,436],"naeju":[535,386],"gochang":[-53,165],"tsushima":[720,462],"bisa":[556,352]};
+
+// 글과 사건. k: r=사료에 있음, m=사료를 바탕으로 지어냄, w=가상
+const LAND={tang:{n:'唐',h:'唐',who:'太宗',c:'#c8912b'},xue:{n:'薛延陀',h:'薛延陀',who:'真珠可汗',c:'#7d8f4e'},silla:{n:'新罗',h:'新罗',who:'善德女王',c:'#b7853a'},baek:{n:'百济',h:'百济',who:'武王',c:'#8a5a9e'},wa:{n:'倭',h:'倭',who:'朝廷',c:'#3f8f8a'},home:{n:'高句丽',h:'高句丽',who:'平壤',c:'#d13b2a'}};
+const EV={
+631:[{id:'wall0',k:'r',t:'开始修筑长城',x:'2月，国王发动民众修筑长城。从东北的扶余城到西南的大海，一千多里。',s:'《三国史记》卷二〇，荣留王十四年',q:'春二月 王动众筑长城 东北自扶余城 … 千有余里',m:'《旧唐书》高丽传在毁京观之后，接着写道 "建武惧伐其国 乃筑长城"。依《三国史记》，筑城在先。临海一端的方位依《旧唐书》 "西南至海"。',fx:()=>({def:3})}],
+632:[{id:'gao',k:'r',t:'唐使赴倭',x:'8月，唐朝的高表仁抵达对马，十月进入难波津。唐朝也把手伸向了海的那一边。',s:'《日本书纪》卷二三，舒明四年',q:'秋八月 大唐遣高表仁 送三田耜 共泊于对马',fx:()=>({wa:-4})}],
+633:[{id:'w633',k:'r',t:'百济攻新罗西边',x:'8月，百济侵犯新罗的西部边境。',s:'《三国史记》卷五，善德王二年',q:'八月 百济侵西边',fx:()=>({sillaStr:-4})}],
+635:[{id:'tuyu',k:'r',t:'唐攻吐谷浑',x:'唐军西征，击败吐谷浑，又重立其王族，使国祚延续。兵马都被牵制在西边。',s:'《旧唐书》卷一九八，吐谷浑传',fx:()=>({power:-6})}],
+636:[{id:'okmun',k:'r',t:'玉门谷的百济军',x:'5月，百济将军于召埋伏甲士五百，图谋独山城，被新罗将军阏川全部袭杀。',s:'《三国史记》卷五，善德王五年',q:'百济将军于召 欲袭独山城 率甲士五百人 来伏其处 阏川掩击尽杀之',fx:()=>({sillaStr:4})}],
+637:[{id:'flood',k:'r',t:'洛阳被水淹',x:'7月，谷水、洛水泛滥，涌入洛阳宫，淹死六千余人。群臣请求减省工役。',s:'《资治通鉴》卷一九五，贞观十一年七月',q:'大雨 谷洛溢入洛阳宫 坏官寺民居 溺死者六千余人',fx:()=>({power:-6})}],
+638:[{id:'xue638',k:'r',t:'薛延陀的二十万大军',x:'9月，太宗把真珠可汗的两个儿子都封为小可汗。表面尊崇，实则意在分化其势力。',s:'《资治通鉴》卷一九五，贞观十二年九月',q:'拜其二子皆为小可汗 各赐鼓纛 外示优崇 实分其势',m:'同年十月，高句丽攻新罗七重城，败给阏川（《三国史记》卷五、卷二〇）。',fx:()=>({xueStr:6})}],
+639:[{id:'jieshe',k:'r',t:'行宫夜间遇袭',x:'4月，突厥的结社率带四十余人，闯到九成宫的帐幕前。七月，唐立李思摩为可汗，让突厥返回河北。',s:'《资治通鉴》卷一九五，贞观十三年',q:'遂犯行宫 逾四重幕 弓矢乱发 卫士死者数十人',fx:()=>({power:-6})}],
+640:[{id:'gaochang',k:'r',t:'高昌覆灭',x:'高昌王麹文泰受召入朝，一直称病推托，听说唐军将至便病死了，八月其子投降。太宗把那片土地改为州县。',s:'《资治通鉴》卷一九五，贞观十三至十四年',q:'文泰竟称疾不至 … 以其地为西州',m:'在游戏里，从第二年起太宗心意已定，名分每年自动上升。上升幅度是虚构的数值。',fx:()=>({power:8})}],
+641:[{id:'nuozhen',k:'r',t:'薛延陀败于诺真水',x:'12月，李世勣把薛延陀军追到诺真水，将其击溃。逃回漠北的路上遇到大雪，人畜冻死。',s:'《资治通鉴》卷一九六，贞观十五年十二月',q:'其众至漠北 値大雪 人畜冻死者什八九',m:'游戏把一年的事集中在春天展示。',fx:()=>({xueStr:-15})}],
+642:[{id:'daeya',k:'r',t:'新罗丢失大耶城',x:'7月，百济义慈王夺取新罗西部四十余城。八月，允忠攻陷大耶城。',s:'《三国史记》卷五善德王十一年、卷二八义慈王二年',q:'百济王义慈大擧兵 攻取国西四十余城',fx:()=>({sillaStr:-18})},
+ {id:'coup',k:'r',t:'政变',x:'10月，渊盖苏文杀死大臣百余人和荣留王，立国王的侄子藏为王。他自任莫离支，独揽国政。',s:'《资治通鉴》卷一九六贞观十六年十一月、《日本书纪》卷二四皇极元年',q:'立王弟子藏为王 自为莫离支',m:'凝聚力低于62就会发生。这个标准是虚构的。',if:s=>s.unity<62,fx:s=>({cause:17,def:8,unity:Math.max(0,55-s.unity)}),run:s=>{s.coup=true;s.king='宝藏王'}},
+ {id:'nocoup',k:'w',t:'政变没有发生',x:'10月，东部大人渊盖苏文和大臣们在城南宴席上互相猜疑，喝干了酒便各自散去。荣留王保住了王位。',m:'在史料里，这一年十月渊盖苏文杀了国王和大臣。这里算作凝聚力在62以上，因而得以避免。',if:s=>s.unity>=62,fx:()=>({unity:-4})}],
+643:[{id:'prince',k:'r',t:'唐太子被废',x:'太子承干因谋反案被废，四月晋王治成为太子。长安人心不定。',s:'《资治通鉴》卷一九七，贞观十七年四月',q:'诏立晋王治为皇太子',fx:()=>({power:-5})},
+ {id:'cheb',k:'r',t:'唐册封新王',x:'闰六月，太宗明知弑君之事，却没有出兵，册封宝藏王为上柱国、辽东郡王、高句丽王。',s:'《三国史记》卷二一宝藏王二年、《册府元龟》卷991',q:'肇承藩业 诚款先著 … 可上柱国辽东郡王高句丽王',if:s=>s.coup&&s.cause<75,fx:()=>({cause:-9,unity:4})},
+ {id:'bj643',k:'r',t:'百济求和',x:'11月，百济与高句丽和好，想夺取党项城，切断新罗入唐的道路。',s:'《三国史记》卷二八，义慈王三年',m:'新罗本纪把图谋党项城一事记在642年八月，两篇本纪的年份不同。',fx:()=>({baek:12})}],
+645:[{id:'isshi',k:'r',t:'倭国政变',x:'6月，中大兄皇子在三韩进调的场合斩杀苏我入鹿。倭国朝廷把目光转向国内。',s:'《日本书纪》卷二四，皇极四年六月',q:'三韩进调之日 必将使卿读唱其表',fx:()=>({wa:-6})}],
+646:[{id:'xuefall',k:'r',t:'薛延陀覆灭',x:'真珠可汗死后，多弥可汗失了人心。六月唐军分道出兵，回纥杀死可汗，国家离散。',s:'《资治通鉴》卷一九八，贞观十九至二十年',q:'薛延陀国中惊扰 曰 唐兵至矣 诸部大乱',m:'薛延陀的国力和与我方的亲善不足，就会覆灭。标准是虚构的。',if:s=>s.xueUp&&s.str.xue+s.rel.xue*.35<62,fx:()=>({power:8}),run:s=>{s.xueUp=false;s.rel.xue=0}},
+ {id:'xuehold',k:'w',t:'薛延陀撑住了',x:'真珠可汗死后，各部动摇，但平壤派去的使者和财物稳住了多弥可汗的牙帐。',m:'在史料里，薛延陀在这一年覆灭。这里算作国力和亲善充足，因而撑住。',if:s=>s.xueUp&&s.str.xue+s.rel.xue*.35>=62,fx:()=>({xueStr:-4,power:-5})}],
+647:[{id:'bidam',k:'r',t:'毗昙之乱',x:'正月，新罗上大等毗昙称女王不能善理国政，起兵作乱，兵败身死。善德女王也在这时去世。',s:'《三国史记》卷五，善德王十六年、真德王元年',q:'毗昙廉宗等谓 女主不能善理 因谋叛擧兵 不克',fx:()=>({sillaStr:-10})}],
+648:[{id:'chun',k:'r',t:'金春秋赴长安',x:'金春秋面见太宗请求出兵，并表示愿改用唐朝的服制。太宗答应出兵。',s:'《三国史记》卷五真德王二年、《资治通鉴》卷一九九贞观二十二年',q:'太宗深然之 许以出师',if:s=>s.rel.silla<60,fx:()=>({cause:6})},
+ {id:'t30',k:'r',t:'30万大军之议',x:'6月，太宗提出明年出兵三十万，一举了结。他命剑南建造大船，百姓卖掉田地和子女。房玄龄在病榻上请求罢兵。',s:'《资治通鉴》卷一九九，贞观二十二年',q:'上以高丽困弊 议以明年发三十万众 一擧灭之',if:s=>s.cause>=35,fx:()=>({power:6})},
+ {id:'yogeo',k:'r',t:'百济夺取腰车城',x:'3月，百济将军义直夺取新罗西部腰车城等十余城，随后败给金庾信。',s:'《三国史记》卷二八，义慈王八年',fx:()=>({sillaStr:-5})}]};
+const HARASS={id:'harass',k:'r',t:'唐以偏师反复来袭',x:'有人献策：不出大军，轮番派小股部队，使对方无法耕作。战船和骑兵袭击边城后便撤回。',s:'《资治通鉴》卷一九八，贞观二十一年二至三月',q:'今若数遣偏师 更迭扰其疆场 使彼疲于奔命 释耒入堡',m:'在史料里，647年牛进达和李世勣、648年薛万彻曾来攻。在游戏里，从战争结束两年后起，名分超过30就会来。'};
+// 가상 사건
+const CH=[
+{id:'c1',k:'w',t:'丰年',x:'大同江边的庄稼长得很好，仓库满了。',fx:()=>({gold:2,unity:3})},
+{id:'c2',k:'w',t:'旱灾',x:'整个夏天没有下雨。各城都开仓放粮。',fx:()=>({gold:-2,unity:-3})},
+{id:'c3',k:'w',t:'靺鞨的貂皮',x:'东边的靺鞨部落满载貂皮而来。',fx:()=>({gold:3})},
+{id:'c4',k:'w',t:'辽西的盗马贼',x:'契丹人赶走了辽河边的马匹。守城士兵追了上去，没能追上。',fx:()=>({def:-4})},
+{id:'c5',k:'w',t:'难波津的回礼',x:'倭国的船随归来的使者，送来了回礼。',if:s=>s.rel.wa>=45,fx:()=>({gold:2,wa:3})},
+{id:'c6',k:'w',t:'沉没的船',x:'驶往南方的船在风浪中沉没，船上的财物也没了。',fx:()=>({gold:-2})},
+{id:'c7',k:'w',t:'筑城能手',x:'辽东的老工匠献上了改砌城墙转角的办法。',fx:()=>({def:5})},
+{id:'c8',k:'w',t:'新罗边境的集市',x:'两国百姓私下交换盐和布。边境稍稍缓和了。',if:s=>s.rel.silla>=25,fx:()=>({silla:7,gold:1})},
+{id:'c9',k:'w',t:'贵族的口角',x:'5部贵族在朝会上互相指责。',fx:()=>({unity:-5})},
+{id:'c10',k:'w',t:'草原的马群',x:'薛延陀的可汗送来了一百匹马。',if:s=>s.xueUp&&s.rel.xue>=45,fx:()=>({gold:1,def:3,xue:3})},
+{id:'c11',k:'w',t:'长安的流言',x:'高句丽正在聚兵的说法，在长安街市上流传。',fx:()=>({cause:5})},
+{id:'c12',k:'w',t:'关东歉收',x:'河北和山东歉收，唐朝让军队休整。',fx:()=>({power:-5})},
+{id:'c13',k:'w',t:'东盟祭的射箭',x:'10月的祭典上，全国的人聚在一起射箭歌唱。',fx:()=>({unity:5})}];
+// 고를 일
+const yr=(...a)=>s=>a.includes(s.y);
+const ASK=[
+{id:'a631',y:631,k:'r',to:'tang',t:'唐使要拆毁京观',x:'广州都督府司马长孙师来了。他要收埋隋朝时战死士兵的骸骨，并拆毁为纪念胜利而立的京观。',s:'《旧唐书》卷一九九上高丽传、《三国史记》卷20',q:'收瘗隋时战亡骸骨 毁高丽所立京观',o:[
+ {n:'任其拆毁',k:'r',fx:()=>({cause:-8,unity:-4})},{n:'只交出骸骨，保留京观',k:'w',fx:()=>({cause:8,unity:5})}]},
+{id:'a640',y:640,k:'r',to:'tang',t:'高昌之后轮到谁',x:'高昌覆灭的消息让朝廷议论纷纷。不应召的国家是什么下场，大家都看到了。该派谁去长安？',s:'《三国史记》卷二〇荣留王二十三年、《旧唐书》卷三、《资治通鉴》卷195',q:'遣世子桓权入唐朝贡',m:'《三国史记》把世子桓权入唐记在二月，《旧唐书》本纪和《册府元龟》则记在十二月。游戏把它放在高昌覆灭之后。',o:[
+ {n:'派世子桓权去',k:'r',no:s=>s.heir?'世子已经去过了':'',fx:()=>({cause:-28,unity:-6,gold:-2}),run:s=>{s.heir=true}},{n:'送贵族子弟入国学',k:'r',fx:()=>({cause:-12,unity:-2,gold:-1})},{n:'谁也不派',k:'w',fx:()=>({cause:10,unity:5})}]},
+{id:'a641',y:641,k:'r',to:'tang',t:'陈大德想看山川',x:'作为世子入朝的答礼，职方郎中陈大德来了。他每到一城便赠送绫绮，说 "我喜爱山水，想看看好地方"。职方是掌管地图和城池的官署。',xalt:'职方郎中陈大德作为使者来了。他每到一城便赠送绫绮，说 "我喜爱山水，想看看好地方"。职方是掌管地图和城池的官署。',s:'《资治通鉴》卷一九六贞观十五年、《新唐书》卷220',q:'吾雅好山水 此有胜处 吾欲观之',m:'听了陈大德回去后的报告，太宗说 "高丽本四郡地耳"。',o:[
+ {n:'开放道路，隆重接待',k:'r',fx:()=>({cause:-6,def:-7})},{n:'优厚款待，但让他留在客馆',k:'w',no:s=>s.gold<2?'需要财物2':'',fx:()=>({gold:-2,cause:2})},{n:'当作奸细遣返',k:'w',fx:()=>({cause:13,unity:6})}]},
+{id:'a642',y:642,k:'r',to:'silla',t:'金春秋来借兵',x:'在大耶城失去女儿的新罗人金春秋来到平壤，请求借兵攻打百济。',s:'《三国史记》卷五，善德王十一年',q:'竹岭本是我地分 汝若还竹岭西北之地 兵可出焉',m:'在史料里，说这话的是宝藏王。他把金春秋囚在别馆，等金庾信率军渡过汉江，才将其放回。',o:[
+ {n:'要求先归还竹岭西北之地',k:'r',fx:()=>({silla:-14,unity:6})},{n:'借兵',k:'w',no:s=>s.gold<2?'需要财物2':'',fx:()=>({silla:28,baek:-26,unity:-7,gold:-2})},{n:'好言送回',k:'w',fx:()=>({silla:6,unity:-1})}]},
+{id:'a644',y:644,k:'r',to:'tang',t:'相里玄奖带来玺书',x:'"新罗托国于唐，朝贡不缺。你们和百济应当收兵。若再攻打，明年就出兵攻打你们的国家。"',s:'《三国史记》卷五善德王十三年、《册府元龟》卷660·991',q:'非返地还城 此兵恐未能已',m:'在史料里，渊盖苏文答道，不归还隋朝时被新罗夺走的五百里地，就不能停手。二月相里玄奖回朝后，太宗说 "不可以不讨"。',o:[
+ {n:'"不归还土地就不停手"',k:'r',fx:()=>({cause:20,unity:9})},{n:'上表谢罪，拖延时间',k:'m',m:'626年朱子奢来时，荣留王就是这样做的。',fx:()=>({cause:-5,unity:-5})},{n:'答应四年内不攻新罗',k:'w',fx:()=>({cause:-14,unity:-10,silla:12}),run:s=>{s.truce=4;return'四年之内若攻打新罗城池，名分会大幅上升。'}}]},
+{id:'a648',y:648,k:'r',to:'silla',t:'海上遇到新罗船',x:'巡逻兵看见一艘从长安返回的新罗船。一个头戴高冠、身穿大衣的人坐在船上。',s:'《三国史记》卷五，真德王二年',q:'春秋还至海上 遇高句丽逻兵 春秋从者温君解 高冠大衣 坐于船上 逻兵见以为春秋 捉杀之',m:'在史料里，死的是换穿衣服的温君解，金春秋乘小船逃走了。',o:[
+ {n:'抓来斩首',k:'r',fx:()=>({silla:-14,cause:6,unity:4})},{n:'装作没看见，放行',k:'w',fx:()=>({silla:8,unity:-3})},{n:'护送航路，商谈和好',k:'w',no:s=>s.rel.silla<40?'与新罗的亲善须达到40':'',fx:()=>({silla:20,unity:-5})}]},
+// 가상으로 지은 고를 일. 나올 해를 무작위로 정한다
+{id:'b1',y:0,k:'w',to:'tang',t:'没有回去的隋朝人',x:'辽西的唐朝官员来信，列出在高句丽成家的隋朝士兵的名字，要求送还。',m:'641年陈大德遇见了与高句丽女子成婚定居的隋朝人，此事由此而来。',o:[{n:'愿意回去的就送回',k:'w',fx:()=>({cause:-9,def:-3})},{n:'答复说没有这样的人',k:'w',fx:()=>({cause:8,unity:3,def:2})}]},
+{id:'b2',y:0,k:'w',to:'wa',t:'倭国来信',x:'倭国的大寺请求派一位能讲解经典的僧人。',o:[{n:'派出名僧',k:'w',no:s=>s.gold<1?'需要财物1':'',fx:()=>({wa:15,gold:-1})},{n:'留待日后',k:'w',fx:()=>({wa:-6})}]},
+{id:'b3',y:0,k:'w',to:'silla',t:'被抓的新罗奸细',x:'在边境城池画地图的新罗人被抓住了。',o:[{n:'训诫后放回',k:'w',fx:()=>({silla:12,unity:-2})},{n:'斩首悬于城门',k:'w',fx:()=>({silla:-10,unity:5})}]},
+{id:'b4',y:0,k:'w',to:'baek',t:'百济使者的耳语',x:'百济使者压低了声音说，今年秋天要攻打新罗西边，请在北边擂鼓相应。',o:[{n:'擂鼓相应',k:'w',fx:()=>({baek:14,sillaStr:-8,silla:-8,cause:4})},{n:'当作没听见',k:'w',fx:()=>({baek:-8,silla:3})}]},
+{id:'b5',y:0,k:'w',to:'home',t:'要不要开仓',x:'西北各城早早降了霜。城主们盼着平壤的粮食。',o:[{n:'开仓',k:'w',no:s=>s.gold<2?'需要财物2':'',fx:()=>({gold:-2,unity:8})},{n:'让各城自行解决',k:'w',fx:()=>({unity:-6})}]},
+{id:'b6',y:0,k:'w',to:'xue',t:'可汗的提亲',x:'薛延陀的使者提出与王室联姻。唐朝知道了不会高兴。',m:'642年真珠可汗向唐求婚，643年唐朝毁约（《资治通鉴》卷一九六、一九七）。没有向高句丽求婚的记载。',if:s=>s.xueUp&&s.rel.xue>=30,o:[{n:'接受婚事',k:'w',no:s=>s.gold<2?'需要财物2':'',fx:()=>({xue:22,cause:7,gold:-2})},{n:'只收礼物，把话岔开',k:'w',fx:()=>({xue:-8,gold:1})}]}];
+const ULT=[{id:'ultimatum',k:'m',to:'tang',t:'太宗打算起兵',x:'名分已立，力量也足。营州的军队先动，江南在造运粮的船。明年春天就会渡过辽河。',s:'《资治通鉴》卷一九七，贞观十八年',q:'不可以不讨',m:'在史料里，644年二月议征伐，七月备船和军粮，645年春天来攻。在游戏里，名分和余力同时越线的那一年发生。',o:[
+ {n:'修缮城池，准备应战',k:'r',fx:()=>({def:8,unity:6}),run:s=>{s.decree=s.y;return'唐军明年春天到来。今年是最后的准备时间。'}},
+ {n:'献上白金，并请派五十人宿卫',k:'r',m:'644年九月渊盖苏文就是这样做的，但褚遂良劝阻，太宗没有接受，还扣押了使者。在游戏里，大约有三分之一的机会被接受。',no:s=>s.gold<2?'需要财物2':'',fx:()=>({gold:-2}),run:s=>{if(rnd(s)<.34){apply(s,{cause:-20});return'出乎意料，唐朝接纳了使者。名分减少20，军队停了下来。'}s.decree=s.y;apply(s,{unity:-4});return'唐朝说这是 "弑君者的贿赂"，扣押了使者。军队明年春天到来。'}},
+ {n:'国王亲自前往长安',k:'w',warn:'这一局将在此结束',run:s=>{finish(s,'chang');return''}}]}];
+const END={
+ansi:{k:'r',n:'辽东之役停止',x:'经历了战争，国家依然屹立。649年五月，太宗去世，下诏停止辽东之役。平壤的客馆亮起灯火，使者们又开始收拾行装。',s:'《资治通鉴》卷一九九，贞观二十三年五月',q:'罢辽东之役及诸土木之功',how:'撑过一次战争，迎来649年。'},
+nosword:{k:'w',n:'没能拔出的刀',x:'太宗始终没有找到攻打高句丽的理由。有了名分时力量不足，力量足了又没有名分。649年，皇帝去世的消息传到了没有经历战争的平壤。',how:'没有战争，迎来649年。'},
+five:{k:'w',n:'收复五百里',x:'隋朝时丢失的土地上，又立起了高句丽的旗帜。那正是渊盖苏文向相里玄奖索要的土地。',s:'《册府元龟》卷六六〇、《三国史记》卷5',q:'新罗乘衅 夺高句丽五百里之地',how:'收复南方全部五百里土地，迎来649年。'},
+league:{k:'w',n:'草原与大海的盟约',x:'草原的可汗、泗沘的国王、海那边的倭国朝廷，都与平壤携起了手。唐朝无论看向哪边，都觉得背后发凉。',how:'百济、倭亲善保持60，薛延陀亲善保持55，且薛延陀未覆灭，迎来649年。'},
+three:{k:'w',n:'南方的春天',x:'与新罗相对而坐，划定了边界。新罗不再派使者去长安，而是派往平壤。唐朝插手的空隙合上了。',how:'新罗亲善60以上，南方土地丢失不超过二百里，迎来649年。'},
+chang:{k:'w',n:'国王入长安',x:'国王亲自去了长安。军队没有来，国王也没有回来。像高昌那样，官吏来到这里，开始登记户口。',m:'国王亲自入朝不见于史料，取材于高昌被改为州县之事。',how:'征伐将至时，国王亲自前往长安。'},
+fall:{k:'w',n:'平壤陷落',x:'辽东的城池一座座陷落，最后平壤的城门也打开了。比史料早了二十年左右。',m:'在史料里，平壤于668年陷落。',how:'战争中防备降到0。',bad:1},
+split:{k:'w',n:'国家分裂',x:'5部贵族各自率兵回到自己的城池。能派出使者的朝廷不复存在。',how:'凝聚力降到0。',bad:1},
+south:{k:'w',n:'南方崩溃',x:'新罗军接连北上，占领了南方所有城池。平壤成了边境。',how:'南方土地丢失三百里。',bad:1}};
+const ENDORD=['ansi','nosword','five','league','three','chang','fall','split','south'];
+const ALLEV=()=>[...Object.values(EV).flat(),HARASS,...CH,...ASK,...ULT];
+const byId=id=>ALLEV().find(e=>e.id==id);
+// 사신과 전쟁 명령의 사료 근거
+const SRC={
+trib:['r','荣留王从619年起、宝藏王从643年正月起派遣使者。不过《三国史记》在629年九月之后，直到640年都没有遣使入唐的记载。','《三国史记》卷20·21'],
+sorry:['r','626年曾上表谢罪；战争之后，646年五月和647年十二月也派出了谢罪使。','《三国史记》卷二〇、《资治通鉴》卷198'],
+heir:['r','640年荣留王派世子桓权入唐。','《三国史记》卷二〇，荣留王二十三年'],
+spy:['m','645年八月，唐军抓获莫离支的间谍高竹离，太宗赐给草鞋放他回去。这并不是在长安安插间谍的记载。','《资治通鉴》卷一九八，贞观十九年'],
+peace:['m','626年高句丽请求与新罗使者当面会盟。制作时读过的史料里，没有631年以后请求和好的记载。','《旧唐书》卷一九九上，高丽传'],
+raid:['r','638年曾攻七重城；644年相里玄奖来时，已经攻破了新罗两城。','《三国史记》卷五、《册府元龟》卷660'],
+amity:['r','643年百济与高句丽和好。','《三国史记》卷二八，义慈王三年'],
+pact:['m','新罗643年向唐控诉 "两国连兵"。实际协同到什么程度，难以知晓。','《三国史记》卷五，善德王十二年'],
+gift:['w','645年以前高句丽向薛延陀派遣使者的记载，在制作时读过的史料里没有找到。',''],
+lure:['r','645年莫离支让靺鞨以厚利引诱真珠可汗，可汗畏惧而不敢动（啖以厚利 真珠慑服不敢动）。游戏里则有成功的可能。','《资治通鉴》卷一九八，贞观十九年'],
+ship:['r','630年大使宴子拔和小使若德抵达倭国，642年载有金银的使者也到了倭国。','《日本书纪》卷二三舒明二年、卷二四皇极元年'],
+watch:['w','高句丽请倭国牵制新罗的记载，在制作时读过的史料里没有找到。',''],
+wall:['r','631年开始修筑长城，642年正月由渊盖苏文监督工程。','《三国史记》卷二〇，荣留王十四年、二十五年'],
+feast:['m','642年渊盖苏文在城南备下酒食，召来大臣，那场宴席正是政变的舞台。在游戏的宴席上，谁也不会死。','《资治通鉴》卷一九六，贞观十六年'],
+trade:['w','把一年的收支简化成了数字。','']};
+const WSRC={hold:['r','安市城顶住了两个多月的进攻。'],road:['r','年老的对卢主张 "分遣奇兵，断其运道"，但高延寿没有听从。'],field:['r','高延寿和高惠真率十五万人出战，大败投降。'],xue:['r','真珠可汗没有被莫离支的引诱打动，但继位的多弥可汗攻入了河南。'],baek:['r','新罗出兵三万助唐时，百济夺取了新罗七城（《三国史记》卷五）。'],talk:['w','战争中派使者拖延时间，是虚构的。'],mend:['r','每当城墙崩塌，城内便立木栅堵住缺口（随立木栅以塞其缺）。']};
+const MADE=['名分、余力、亲善、凝聚力、防备这些数值及其升降幅度，还有引发征伐的界线，都是虚构的规则。','玩家的官职是《翰苑》所引《高丽记》里的拔古邹加，掌管接待宾客，相当于唐朝的鸿胪卿。换了国王也保住职位，是游戏的设定。','一年的事件集中在春天展示。实际月份写在事件文字里。','地图的海岸线取自今天的资料，长城的线条是从扶余城到西南大海的大致走向。长城的路线，学界意见不一。','人物的相貌和装束出于想象。'];
+
+// 규칙. 화면과 따로 돌아가므로 이 파일만으로 시험할 수 있다.
+const DIFF={
+ easy:{n:'简单',gold:8,def:38,grow:3.4,will:5,wc:60,wp:62,hit:.40},
+ normal:{n:'普通',gold:6,def:30,grow:4.1,will:7,wc:55,wp:60,hit:.50},
+ hard:{n:'困难',gold:5,def:25,grow:4.6,will:8,wc:50,wp:57,hit:.56}};
+const POLICY={
+ west:{n:'安抚西方',d:'朝贡使和谢罪使多减少三成名分。'},
+ south:{n:'收复南方',d:'攻打新罗城池的胜算提高12%。'},
+ north:{n:'结交北方与海外',d:'派往薛延陀和倭的使者多得6点亲善。'}};
+const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+const LANDMIN=-3,LANDMAX=5,FIRST=631,LAST=649;
+
+function newGame(diff='normal',policy='west',seed){
+ const D=DIFF[diff];
+ return{v:1,diff,policy,seed:(seed??Math.floor(Math.random()*2**31))>>>0,y:FIRST,ph:'news',
+  gold:D.gold,def:D.def,unity:62,land:0,cause:15,power:30,
+  rel:{silla:30,baek:38,xue:22,wa:38},str:{silla:55,xue:52},xueUp:true,
+  q:[],pact:0,watch:0,spy:0,truce:0,refused:0,heir:false,coup:false,decree:0,wars:0,lastWar:0,war:null,
+  king:'荣留王',news:[],log:[],seen:[],hist:[],end:null,ask:null};
+}
+function rnd(s){s.seed=(s.seed+0x6D2B79F5)>>>0;let t=s.seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
+const strict=s=>s.y>=641;
+
+// 수치를 바꾸고 실제로 바뀐 만큼을 돌려준다
+function apply(s,d){const r={};for(const k in d){const v=d[k];if(!v)continue;
+  if(['silla','baek','xue','wa'].includes(k)){if(k=='xue'&&!s.xueUp)continue;const o=s.rel[k];s.rel[k]=clamp(o+v);if(s.rel[k]-o)r[k]=s.rel[k]-o}
+  else if(k=='sillaStr'){const o=s.str.silla;s.str.silla=clamp(o+v,10,100);r[k]=s.str.silla-o}
+  else if(k=='xueStr'){const o=s.str.xue;s.str.xue=clamp(o+v);r[k]=s.str.xue-o}
+  else if(k=='gold'){const o=s.gold;s.gold=Math.max(0,o+v);r[k]=s.gold-o}
+  else if(k=='land'){const o=s.land;s.land=clamp(o+v,LANDMIN,LANDMAX);if(s.land-o)r[k]=s.land-o}
+  else{const o=s[k];s[k]=clamp(o+v);if(Math.round(s[k]-o))r[k]=Math.round(s[k]-o)}}
+ return r}
+const sum=(a,b)=>{const r={...a};for(const k in b)r[k]=(r[k]||0)+b[k];return r};
+
+const west=(s,v)=>-Math.round(v*(s.policy=='west'?1.3:1));
+const warm=(s,k,v)=>s.rel[k]>=50?Math.round(v*.55):v; // 가까울수록 더 가까워지기 어렵다
+const far=(s,k,v)=>warm(s,k,v)+(s.policy=='north'?6:0);
+function winRate(s){let p=.42+(55-s.str.silla)/110+(s.pact?.2:0)+(s.watch?.08:0)+(s.policy=='south'?.12:0)+(s.def-40)/400-(s.land>0?s.land*.07:0);return clamp(p,.1,.85)}
+
+// 사신과 일. fx: 바로 정해지는 효과, can: 막힌 까닭(없으면 가능)
+const ACT={
+ trib:{to:'tang',n:'朝贡使',cost:2,d:'进献方物，尽藩国之礼。',
+  fx:s=>({cause:west(s,strict(s)?7:11),unity:-2}),can:s=>s.decree?'唐朝不接受朝贡':''},
+ sorry:{to:'tang',n:'谢罪使',cost:1,d:'上表请罪。贵族们不喜欢这样。',
+  fx:s=>({cause:west(s,strict(s)?11:20),unity:-7}),can:s=>s.cause<30?'名分达到30才有罪可请':''},
+ heir:{to:'tang',n:'世子入朝',cost:3,once:1,d:'派世子去长安。一局只有一次。',
+  fx:s=>({cause:-28,unity:-6}),can:s=>s.heir?'已经去过了':s.decree?'唐朝不肯接见':''},
+ spy:{to:'tang',n:'打探长安',cost:1,d:'三年内准确掌握唐军余力，并提前得知来年之事。',
+  fx:s=>({}),note:'一旦败露，名分 +6（约一成）',can:s=>s.spy>1?'消息仍在传来':''},
+ peace:{to:'silla',n:'和亲使',cost:1,d:'请求边境安宁。',
+  fx:s=>({silla:warm(s,'silla',15),unity:-3}),can:()=>''},
+ raid:{to:'silla',n:'攻打南方城池',cost:3,d:'把新罗夺走的土地一百里一百里地收复。',
+  fx:s=>({}),can:s=>s.land>=LANDMAX?'五百里已全部收复':s.def<15?'防备达到15才能抽调军队':''},
+ amity:{to:'baek',n:'和亲使',cost:1,d:'夹着新罗的两国携手。',
+  fx:s=>({baek:warm(s,'baek',17)}),can:()=>''},
+ pact:{to:'baek',n:'夹攻之约',cost:1,d:'两年内由百济攻打新罗西边。',
+  fx:s=>({sillaStr:-7,cause:strict(s)?5:2}),note:'攻新罗城池胜算 +20%，新罗入侵减少',can:s=>s.rel.baek<50?'亲善须达到50':s.pact>1?'约定仍然有效':''},
+ gift:{to:'xue',n:'送礼使节',cost:2,d:'穿过草原，前往可汗的牙帐。',
+  fx:s=>({xue:far(s,'xue',18),cause:2}),can:s=>s.xueUp?'':'薛延陀已覆灭'},
+ lure:{to:'xue',n:'以厚利引诱',cost:3,d:'使其扰动唐朝北部边境。',
+  fx:s=>({power:-15,xueStr:-9,xue:-8,cause:4}),can:s=>!s.xueUp?'薛延陀已覆灭':s.rel.xue<50?'亲善须达到50':s.str.xue<20?'薛延陀没有这样的力量':''},
+ ship:{to:'wa',n:'遣倭使',cost:1,d:'渡过东海，抵达难波津。',
+  fx:s=>({wa:far(s,'wa',17)}),can:()=>''},
+ watch:{to:'wa',n:'请求牵制新罗',cost:1,d:'两年内使新罗不得不顾及海上。',
+  fx:s=>({sillaStr:-7,wa:-6}),note:'新罗入侵减少',can:s=>s.rel.wa<50?'亲善须达到50':s.watch>1?'仍在生效':''},
+ wall:{to:'home',n:'修筑长城与城池',cost:2,d:'从扶余城到西南大海，修缮辽东的城池。',
+  fx:s=>({def:s.def>=70?6:10,unity:-2}),can:s=>s.def>=100?'没有可再修的地方':'' ,multi:1},
+ feast:{to:'home',n:'召集贵族',cost:1,d:'5部贵族齐聚，统一意见。',
+  fx:s=>({unity:10}),can:s=>s.unity>=95?'已经同心同德':'',multi:1},
+ trade:{to:'home',n:'积攒财物',cost:0,d:'卖出马匹和貂皮，征收粮食。',
+  fx:s=>({gold:3,unity:-1}),can:()=>'',multi:1}};
+const SLOTS=3;
+const spent=s=>s.q.reduce((a,k)=>a+ACT[k].cost,0);
+function blocked(s,k){const a=ACT[k],c=a.can(s);if(c)return c;
+ if(s.q.length>=SLOTS)return'今年没有可派的人了';
+ if(!a.multi&&s.q.includes(k))return'今年已经定下了';
+ if(spent(s)+a.cost>s.gold)return'财物不足';
+ return''}
+function pick(s,k){if(s.ph!='plan'||blocked(s,k))return false;s.q.push(k);return true}
+function unpick(s,i){s.q.splice(i,1)}
+
+// 한 해를 보낸다
+function runYear(s){
+ if(s.ph!='plan')return;const res=[];const order=['pact','watch'];const q=[...s.q].sort((a,b)=>order.includes(b)-order.includes(a));let sentTang=false;
+ for(const k of q){const a=ACT[k];s.gold-=a.cost;let r={},t='';
+  if(k=='raid'){const p=winRate(s),w=rnd(s)<p;s.raided=s.y;const hot=s.truce?28:strict(s)?15:9;
+   if(w){r=apply(s,{land:1,unity:5+(s.policy=='south'?2:0),silla:-18,sillaStr:3,def:-3,cause:hot});t=s.truce?'夺下了城池，却等于违背了唐朝停战的要求。':'夺下新罗的城池，收复了一百里。'}
+   else{r=apply(s,{unity:-6,def:-5,silla:-14,cause:Math.round(hot*.7)});t='新罗军在城外迎战，我军败了。'}
+   if(s.truce)s.truce=0;res.push({k,t,r,w});continue}
+  r=apply(s,a.fx(s));
+  if(k=='trib'||k=='sorry'||k=='heir')sentTang=true;
+  if(k=='heir')s.heir=true;
+  if(k=='pact')s.pact=2;if(k=='watch')s.watch=2;
+  if(k=='spy'){s.spy=3;if(rnd(s)<.1){r=sum(r,apply(s,{cause:6}));t='得到了消息，但有一名密探被抓。'}}
+  res.push({k,t,r})}
+ s.q=[];
+ // 저절로 흘러가는 것
+ const D=DIFF[s.diff];
+ if(s.pact)apply(s,{sillaStr:-2});
+ let p=s.rel.silla>=55?0:.05+(s.str.silla-45)/120+(35-s.rel.silla)/300+(s.land>0?.07*s.land:s.land*.03)-(s.pact?.18:0)-(s.watch?.15:0)-(s.def-40)/500;
+ if(rnd(s)<p){const r=apply(s,{land:-1,unity:-5,sillaStr:2});res.push({k:'inv',t:'新罗军北上，夺走了我方的城池。',r})}
+ apply(s,{sillaStr:Math.round(2+(50-s.str.silla)*.1),silla:s.rel.silla>35?(s.y>=642?-9:-4):2,baek:-4,xue:-5,wa:-4,xueStr:s.y<641?2:-1});
+ apply(s,{unity:-2+(s.land>0?s.land*.4:s.land*1.2)-(s.rel.silla>=50&&s.land<2?4:0)});
+ apply(s,{def:-1-Math.max(0,s.land)*.5});
+ s.power=clamp(s.power+D.grow);
+ let c=0;if(strict(s)){c=D.will+(s.y-641)*.7+(sentTang?0:3)+(s.rel.silla<25?2:0)}else c=sentTang?0:1;
+ if(s.decree)c=0;s.cause=clamp(s.cause+c);
+ s.gold+=3+(s.land>=2?1:0)+(s.rel.wa>=50?1:0);
+ for(const k of['pact','watch','spy','truce'])if(s[k])s[k]--;
+ s.hist.push({y:s.y,cause:Math.round(s.cause),power:Math.round(s.power),land:s.land});
+ s.last=res;
+ if(checkLoss(s))return;
+ s.y++;s.ph='news';openYear(s);
+}
+function checkLoss(s){
+ if(s.unity<=0)return finish(s,'split');
+ if(s.land<=LANDMIN)return finish(s,'south');
+ return false}
+function finish(s,id){s.end=id;s.ph='end';s.ask=null;s.score=score(s);return true}
+function score(s){const f=(s.rel.silla>=60)+(s.rel.baek>=60)+(s.rel.wa>=60)+(s.xueUp&&s.rel.xue>=60);
+ let v=20+s.land*7+s.unity*.2+s.def*.15+f*5+(s.wars?0:10);if(['fall','split','south'].includes(s.end))v=(s.y-FIRST)*1.4;else if(s.end=='chang')v=Math.min(v,40);return Math.round(clamp(v))}
+
+// 정벌이 정해지는 조건: 명분과 여력이 모두 선을 넘을 때
+const red=s=>s.cause>=DIFF[s.diff].wc&&s.power>=DIFF[s.diff].wp;
+const YEARS=()=>typeof EV=='undefined'?{}:EV;
+
+function openYear(s){
+ s.news=[];s.ask=null;
+ if(s.y>=LAST){return lastYear(s)}
+ if(s.decree&&s.y>s.decree){startWar(s);return}
+ const E=YEARS()[s.y];
+ if(E)for(const e of E){if(e.if&&!e.if(s))continue;const r=e.fx?apply(s,e.fx(s)):{};if(e.run)e.run(s);add(s,e,r)}
+ // 가상 사건
+ const n=rnd(s);if(n<.5&&typeof CH!='undefined'){const L=CH.filter(c=>!s.seen.includes(c.id)&&(!c.if||c.if(s)));if(L.length){const c=L[Math.floor(rnd(s)*L.length)];s.seen.push(c.id);add(s,c,apply(s,c.fx(s)))}}
+ if(s.wars&&s.y>=s.lastWar+2&&!s.decree&&s.cause>=30){add(s,HARASS,apply(s,{def:s.diff=='easy'?-4:-7}))}
+ if(red(s)&&!s.decree&&s.y<LAST&&(!s.lastWar||s.y>=s.lastWar+3)){s.pendDecree=true}
+ let A=ASK.find(a=>a.y==s.y&&(!a.if||a.if(s)));
+ if(!A&&!s.pendDecree&&rnd(s)<.5){const L=ASK.filter(a=>!a.y&&!s.seen.includes(a.id)&&(!a.if||a.if(s)));if(L.length){A=L[Math.floor(rnd(s)*L.length)];s.seen.push(A.id)}}
+ if(A)s.ask=A.id;else if(s.pendDecree)s.ask='ultimatum';
+ checkLoss(s);
+}
+function add(s,e,r){s.news.push({id:e.id,r});if(!s.log.includes(e.id))s.log.push(e.id)}
+const askOf=s=>s.ask&&ASK.concat(ULT).find(a=>a.id==s.ask);
+function answer(s,i){const A=askOf(s);if(!A)return;const o=A.o[i];if(o.no&&o.no(s))return;
+ const r=o.fx?apply(s,o.fx(s)):{};let x='';if(o.run)x=o.run(s)||'';
+ if(!s.log.includes(A.id))s.log.push(A.id);
+ s.done={id:A.id,i,r,x};s.ask=null;
+ if(s.end||checkLoss(s))return;
+ if(A.id!='ultimatum'&&(s.pendDecree||red(s)&&!s.decree&&(!s.lastWar||s.y>=s.lastWar+3))&&s.y<LAST){s.pendDecree=false;if(red(s))s.ask='ultimatum'}
+ else s.pendDecree=false;
+}
+function toPlan(s){if(s.ph=='news'&&!s.ask){s.ph='plan';s.done=null;s.q=[]}}
+function lastYear(s){let id;
+ const f=s.rel.baek>=60&&s.rel.wa>=60&&s.xueUp&&s.rel.xue>=55;
+ if(s.land>=LANDMAX)id='five';else if(f)id='league';else if(s.rel.silla>=60&&s.land>=-1)id='three';else if(!s.wars)id='nosword';else id='ansi';
+ finish(s,id)}
+
+// 전쟁: 봄·여름·가을 세 고비, 고비마다 두 가지 명
+const SEASON=['春','夏','秋'];
+function startWar(s){s.ph='war';s.decree=0;s.wars++;s.lastWar=s.y;
+ const army=clamp(52+(s.power-60)*.7+(s.rel.silla<45?8:0),45,95);
+ s.war={i:0,army,supply:100,q:[],aid:s.rel.silla<45,rep:[],start:s.def,sil:s.xueUp}}
+const WACT={
+ hold:{n:'坚守城池',d:'这一关头受到的损害减少四成。',src:1,can:s=>''},
+ road:{n:'切断补给线',d:'唐军军粮减少17。',src:1,can:s=>''},
+ field:{n:'出城迎战',d:'五成胜算。赢了唐军大减，输了防备大损。',src:1,can:s=>''},
+ xue:{n:'策动薛延陀',cost:2,d:'让它攻打唐朝北方。亲善越高越容易成功。',src:1,can:s=>!s.xueUp?'薛延陀已覆灭':s.war.xue?'已经派人去了':s.rel.xue<30?'亲善须达到30':''},
+ baek:{n:'让百济攻打新罗',cost:1,d:'助唐的新罗军会撤回。',src:1,can:s=>!s.war.aid?'新罗军没有来':s.rel.baek<45?'亲善须达到45':''},
+ talk:{n:'派使者拖延时间',d:'军粮减少9，凝聚力下降3。',can:s=>''},
+ mend:{n:'重修崩塌的城墙',cost:1,d:'防备恢复7。',src:1,can:s=>''}};
+function warBlocked(s,k){const c=WACT[k].can(s);if(c)return c;if(s.war.q.length>=2)return'这一关头的命令已全部下达';if(s.war.q.includes(k))return'已经定下了';
+ const g=s.war.q.reduce((a,x)=>a+(WACT[x].cost||0),0);return g+(WACT[k].cost||0)>s.gold?'财物不足':''}
+function runSeason(s){const w=s.war,D=DIFF[s.diff];if(w.q.length<1)return;const rep=[];let mul=1;
+ for(const k of w.q){s.gold-=WACT[k].cost||0;
+  if(k=='hold'){mul*=.6;rep.push('紧闭城门，坚守不出。')}
+  if(k=='road'){w.supply-=17;rep.push('骑兵绕到后方，烧了运粮车。')}
+  if(k=='mend'){apply(s,{def:7});rep.push('在崩塌处立木栅堵住了。')}
+  if(k=='talk'){w.supply-=9;apply(s,{unity:-3});rep.push('使者往来之间，日子一天天过去。')}
+  if(k=='field'){if(rnd(s)<.5){w.army-=18;rep.push('出城迎战得胜。唐军后退，重新扎营。')}else{apply(s,{def:-11,unity:-4});rep.push('在山前大败。许多城池都胆怯了。')}}
+  if(k=='xue'){w.xue=1;if(rnd(s)<s.rel.xue/110){w.army-=16;w.supply-=6;rep.push('薛延陀攻入河南，唐朝只得分兵。');w.xueOk=1}else rep.push('可汗畏惧，没有行动。')}
+  if(k=='baek'){w.aid=false;w.army-=8;apply(s,{baek:-5,sillaStr:-6});rep.push('百济攻打新罗西部城池，新罗军撤回了。')}}
+ w.army=Math.max(20,w.army);
+ const hit=Math.round(w.army*D.hit*mul*(.85+rnd(s)*.3)*(w.supply<40?.75:1));
+ const o=s.def;s.def=clamp(s.def-hit);w.supply-=[16,20,34][w.i];w.army-=4;w.supply=Math.max(0,w.supply);
+ w.last={i:w.i,rep,hit:o-s.def};w.q=[];
+ if(s.def<=0){finish(s,'fall');return}
+ if(checkLoss(s))return;
+ w.i++;
+ if(w.supply<=0||w.i>2){const early=w.i<=2;s.ph='warend';w.won=early?'军粮耗尽，唐军提前撤退了。':'寒冷来临，军粮耗尽，唐军撤退了。';
+  s.power=clamp(s.power-34);s.cause=clamp(s.cause-22);apply(s,{unity:12});s.gold+=2}
+}
+function afterWar(s){if(s.ph!='warend')return;s.war=null;s.last=null;s.hist.push({y:s.y,cause:Math.round(s.cause),power:Math.round(s.power),land:s.land,war:1});s.gold+=3;s.y++;s.ph='news';openYear(s)}
+
+// 그림. 사람 얼굴, 새, 지도
+const FACE='<path d="M31 47Q31 28 50 28T69 47Q69 66 50 73Q31 66 31 47Z" fill="#eebf94"/><path d="M58 30Q69 34 69 47Q69 64 52 72Q62 60 61 46Q61 36 58 30Z" fill="#d99c70"/><path d="M38 44q4-3 8 0M54 44q4-3 8 0" stroke="#3a2118" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="42.500" cy="48.500" r="2" fill="#24140f"/><circle cx="58" cy="48.500" r="2" fill="#24140f"/><path d="M50 48l-2 8h4" stroke="#b9774f" stroke-width="1.600" fill="none"/>'.replace(/00"/g,'"');
+const MOUTH='<path d="M45 62q5 3 10 0" stroke="#a3402f" stroke-width="2" fill="none" stroke-linecap="round"/>';
+const BEARD='<path d="M40 60q10-6 20 0q-1 4 -4 4q-6-3-12 0q-3 0-4-4Z" fill="#2b1b16"/><path d="M46 70l4 13l4-13Z" fill="#2b1b16"/>';
+const robe=(a,b,c)=>`<path d="M8 104Q12 78 38 74L50 84L62 74Q88 78 92 104Z" fill="${a}"/><path d="M62 74Q88 78 92 104H66Q72 88 62 74Z" fill="${b}"/><path d="M38 74L52 92L62 74" stroke="${c}" stroke-width="5" fill="none"/>`;
+const NECK='<path d="M42 66h16v12l-8 7l-8-7Z" fill="#d99c70"/>';
+const HAT={
+ home:'<path d="M46 18Q40 2 24 -2Q30 10 38 22ZM54 18Q60 2 76 -2Q70 10 62 22Z" fill="#f6f1e4"/><path d="M42 18Q38 8 28 1M58 18Q62 8 72 1" stroke="#b9ad94" stroke-width="1.5" fill="none"/><path d="M29 37Q31 14 50 11Q69 14 71 37Q50 28 29 37Z" fill="#23201f"/><path d="M29 37Q50 28 71 37L71 41Q50 32 29 41Z" fill="#d13b2a"/>',
+ tang:'<path d="M28 38Q24 14 50 11Q76 14 72 38Q50 29 28 38Z" fill="#1b1a1d"/><path d="M36 14Q50 1 64 14Q50 10 36 14Z" fill="#2b2a2f"/><path d="M27 34L8 40L10 45L29 40ZM73 34L92 40L90 45L71 40Z" fill="#1b1a1d"/>',
+ silla:'<path d="M27 52Q22 24 50 21Q78 24 73 52Q72 36 50 32Q28 36 27 52Z" fill="#1d1614"/><path d="M27 34Q50 24 73 34L73 28Q50 18 27 28Z" fill="#e8b53a"/><path d="M34 27V8M28 14H40M50 23V2M43 8H57M43 15H57M66 27V8M60 14H72" stroke="#e8b53a" stroke-width="3.4" fill="none"/><circle cx="50" cy="25" r="2.500" fill="#2f8f6d"/><circle cx="38" cy="28" r="2" fill="#2f8f6d"/><circle cx="62" cy="28" r="2" fill="#2f8f6d"/><path d="M28 40v16M72 40v16" stroke="#e8b53a" stroke-width="2.500"/>',
+ baek:'<path d="M29 38Q28 16 50 13Q72 16 71 38Q50 29 29 38Z" fill="#241d33"/><path d="M50 27Q44 18 50 4Q56 18 50 27ZM50 24Q38 22 36 10Q46 12 50 24ZM50 24Q62 22 64 10Q54 12 50 24Z" fill="#f0cf63"/>',
+ xue:'<path d="M27 56L22 74L28 74L32 54ZM73 56L78 74L72 74L68 54Z" fill="#231713"/><path d="M29 32Q34 6 50 4Q66 6 71 32Z" fill="#8d4f2a"/><path d="M50 4Q66 6 71 32H58Q60 16 50 4Z" fill="#6d3a1d"/><path d="M23 40Q24 27 50 25Q76 27 77 40Q50 32 23 40Z" fill="#e8d9bd"/><path d="M27 38l3-6M36 35l2-6M46 33l1-6M56 33l1-6M65 35l1-6M73 38l0-6" stroke="#c4ad85" stroke-width="2"/>',
+ wa:'<path d="M27 56Q18 58 20 68Q30 70 31 58ZM73 56Q82 58 80 68Q70 70 69 58Z" fill="#1d1614"/><path d="M30 37Q32 18 50 16Q68 18 70 37Q50 29 30 37Z" fill="#6a4a9a"/><path d="M42 18Q50 6 58 18Z" fill="#8565b8"/><path d="M30 37Q50 29 70 37L70 41Q50 33 30 41Z" fill="#e8b53a"/>'};
+const ROBE={home:['#d13b2a','#a82a1e','#f6f1e4'],tang:['#e0a92f','#b9841c','#fff4d6'],silla:['#c96a3a','#a04e27','#f7e3b0'],baek:['#6b4a86','#523669','#e9ddf2'],xue:['#5f7a45','#475d32','#e8d9bd'],wa:['#2f8580','#216561','#dff0ec']};
+function bust(k,off){return`<g${off?' opacity=".45"':''}>${robe(...ROBE[k])}${NECK}${FACE}${k=='silla'?MOUTH+'<circle cx="39" cy="57" r="3.500" fill="#e28b75" opacity=".6"/><circle cx="61" cy="57" r="3.500" fill="#e28b75" opacity=".6"/>':k=='wa'?MOUTH:BEARD+MOUTH}${HAT[k]}</g>`}
+const medal=(k,off)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><clipPath id="m${k}"><circle cx="50" cy="50" r="48"/></clipPath><circle cx="50" cy="50" r="48" fill="${off?'#7d8b8f':'#cfe0e0'}"/><g clip-path="url(#m${k})"><g transform="translate(8 12) scale(.84)">${bust(k,off)}</g></g></svg>`;
+// 해 속의 세 발 까마귀
+const CROW='<circle r="60" fill="#e5a62b"/><circle r="60" fill="none" stroke="#fbe2a0" stroke-width="4"/><path d="M-6 -30Q-2 -42 10 -40L24 -36L11 -31Q12 -22 6 -14Q26 -30 46 -26Q38 -20 36 -12Q30 -14 28 -4Q22 -8 18 4Q14 14 2 16L4 26L16 44L10 44L1 30L0 48L-5 48L-4 30L-14 44L-20 44L-6 26L-7 14Q-24 12 -30 26Q-34 16 -44 16Q-34 6 -36 0Q-46 2 -52 -4Q-34 -8 -20 -6Q-10 -8 -6 -18Q-8 -24 -6 -30Z" fill="#1b1210"/><path d="M-4 -40Q-12 -52 -2 -56Q-4 -48 4 -41Z" fill="#c4301f"/>';
+const cloud=(x,y,s=1,c='#8fc0c6')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"><path d="M0 0q14-20 30-6q4-22 26-16q20 6 12 24q22-10 34 4q26-4 40 4"/><path d="M30-6q10 2 8 12M56-22q14 4 8 16"/></g>`;
+const POS={tang:[292,428,285,466],xue:[262,190,208,113],home:[672,262,636,349],baek:[566,462,665,419],silla:[806,352,715,425],wa:[862,528,850,436]};
+const HOME=[636,349];
+const via=k=>{const p=POS[k];const x=p[2],y=p[3];return k=='tang'?[HOME,[452,300],[x,y]]:k=='xue'?[HOME,[470,150],[x,y]]:k=='silla'?[HOME,[700,360],[x,y]]:k=='baek'?[HOME,[628,390],[x,y]]:k=='wa'?[HOME,[800,360],[x,y]]:[HOME,[600,200],[590,290]]};
+const qAt=(p,t)=>[0,1].map(i=>(1-t)**2*p[0][i]+2*(1-t)*t*p[1][i]+t*t*p[2][i]);
+const qPath=k=>{const p=via(k);return`M${p[0]}Q${p[1]} ${p[2]}`};
+const RIDER='<path d="M-20 6q4-10 16-9l14 0q8-10 14-12l2 5l5 3l-3 4l-6-1q-2 8-8 10l2 14h-4l-3-12h-14l-6 12h-4l3-14q-8 4-8 0Z" fill="#5b3420"/><path d="M-6 -4q0-14 7-16q8 2 7 16Z" fill="#d13b2a"/><circle cx="1" cy="-24" r="5" fill="#eebf94"/><path d="M-5 -26q6-8 12 0Z" fill="#23201f"/><path d="M-1 -30q-4-8-10-9q2 6 7 10M3 -30q4-8 10-9q-2 6-7 10" fill="#fff"/>';
+const BOAT='<path d="M-24 4Q0 14 24 4L18 14Q0 20-18 14Z" fill="#6d3f22"/><path d="M0 4V-30" stroke="#4b2a17" stroke-width="3"/><path d="M2 -28Q22 -18 18 0H2Z" fill="#f6f1e4"/><path d="M-2 -26Q-16 -16-14 0H-2Z" fill="#d13b2a"/>';
+const isSea=k=>k=='wa'||k=='baek';
+
+function mapSVG(s,sel,o={}){
+ const narrow=o.narrow,vb=narrow?'172 82 770 536':'40 40 920 600';
+ const war=s&&s.ph=='war';const lost=s&&!s.xueUp;
+ const mark=k=>{const p=POS[k],on=sel==k,off=k=='xue'&&lost;const r=narrow?48:k=='home'?44:40,fs=narrow?31:22,h=narrow?41:31;
+  const rel=s&&s.rel[k]!=null&&!(off)?s.rel[k]:null;const C=2*Math.PI*(r+5);
+  const nm=LAND[k].n,w=nm.length*fs*.95+18;
+  return`<g class="mk${on?' on':''}" data-to="${k}" role="button" tabindex="0" aria-label="${nm}${rel!=null?', 亲善 '+Math.round(rel):''}${off?', 已覆灭':''}" aria-pressed="${on}"><path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}" stroke="#fff6df" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="${p[2]}" cy="${p[3]}" r="7" fill="#d13b2a" stroke="#fff6df" stroke-width="3"/><circle cx="${p[0]}" cy="${p[1]+4}" r="${r+7}" fill="#0b2f3f" opacity=".45"/><circle cx="${p[0]}" cy="${p[1]}" r="${r+7}" fill="${on?'#d13b2a':'#0f3a4c'}"/>${rel!=null?`<circle cx="${p[0]}" cy="${p[1]}" r="${r+3}" fill="none" stroke="#f0c24d" stroke-width="6" stroke-dasharray="${(rel/100*2*Math.PI*(r+3)).toFixed(1)} 999" transform="rotate(-90 ${p[0]} ${p[1]})"/>`:''}<svg x="${p[0]-r}" y="${p[1]-r}" width="${2*r}" height="${2*r}" viewBox="0 0 100 100"><clipPath id="c${k}"><circle cx="50" cy="50" r="50"/></clipPath><circle cx="50" cy="50" r="50" fill="${off?'#7d8b8f':'#cfe0e0'}"/><g clip-path="url(#c${k})"><g transform="translate(8 13) scale(.84)">${bust(k,off)}</g></g></svg><rect x="${p[0]-w/2}" y="${p[1]+r-6}" width="${w}" height="${h}" rx="6" fill="${on?'#d13b2a':'#0f3a4c'}"/><text x="${p[0]}" y="${p[1]+r-6+h*.74}" text-anchor="middle" font-size="${fs}" fill="#fff">${nm}</text></g>`};
+ const terr=s?Math.max(0,s.land):0;
+ return`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" role="group" aria-label="东亚地图">
+<defs><linearGradient id="sea" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#2c7f9c"/><stop offset="1" stop-color="#17506b"/></linearGradient><linearGradient id="lnd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfb4"/><stop offset="1" stop-color="#e4c385"/></linearGradient><pattern id="wv" width="64" height="30" patternUnits="userSpaceOnUse"><path d="M0 20q16-14 32 0t32 0M-32 5q16-14 32 0t32 0t32 0t32 0" fill="none" stroke="#5aa6bd" stroke-width="2" opacity=".4"/></pattern></defs>
+<rect x="-420" y="-320" width="1840" height="1340" fill="url(#sea)"/><rect x="-420" y="-320" width="1840" height="1340" fill="url(#wv)"/>
+<path d="${COAST}" fill="#0d3b50" opacity=".5" transform="translate(4 7)"/><path d="${COAST}" fill="url(#lnd)" stroke="#a87a3c" stroke-width="2" stroke-linejoin="round"/>
+<g fill="none" stroke="#4c99ae" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">${Object.values(RIV).map(d=>`<path d="${d}"/>`).join('')}</g>
+<g stroke="#b98d4c" stroke-width="3" fill="#d9b676" stroke-linejoin="round">${[[404,142],[440,120],[356,250],[392,268],[560,150],[690,190],[724,214],[668,150],[180,260],[220,300],[180,560],[232,590],[330,560]].map(([x,y])=>`<path d="M${x-20} ${y+14}L${x-4} ${y-12}L${x+6} ${y+2}L${x+12} ${y-6}L${x+24} ${y+14}Z"/>`).join('')}</g>
+<path d="${WALL}" fill="none" stroke="#7a4a1d" stroke-width="9"/><path d="${WALL}" fill="none" stroke="#fff0c8" stroke-width="4" stroke-dasharray="7 5"/>
+${terr?`<g fill="#d13b2a" stroke="#fff6df" stroke-width="1.500">${Array.from({length:terr},(_,i)=>`<path d="M${668+i*12} ${386-(i%2)*7}v-20l13 5l-13 6"/>`).join('')}</g>`:''}
+${s&&s.land<0?`<g fill="#b7853a" stroke="#fff6df" stroke-width="1.500">${Array.from({length:-s.land},(_,i)=>`<path d="M${655+i*13} ${372-(i%2)*6}v-20l13 5l-13 6"/>`).join('')}</g>`:''}
+${war?`<g fill="none" stroke="#d13b2a" stroke-width="11" stroke-linecap="round" opacity=".92"><path d="M500 300Q545 276 574 296"/><path d="M536 392Q572 396 606 366"/></g><g fill="#d13b2a"><path d="M568 276l26 26l-34 8Z"/><path d="M596 350l26 6l-18 22Z"/></g>`:''}
+${s?`<g>${(o.route||[]).map(k=>`<path d="${qPath(k)}" fill="none" stroke="#d13b2a" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>`).join('')}</g>`:''}
+${['xue','tang','wa','silla','baek','home'].map(mark).join('')}
+<g id="riders"></g></svg>`}
+
+function posterSVG(){return`<svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7893"/><stop offset="1" stop-color="#6db1b8"/></linearGradient><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c983"/><stop offset="1" stop-color="#c98f46"/></linearGradient></defs><rect width="1000" height="620" fill="url(#ps)"/><g transform="translate(655 245) scale(1.75)">${CROW}</g>${cloud(250,235,1.2,'#d5ecec')}${cloud(790,330,1,'#d5ecec')}${cloud(60,150,1.2,'#d5ecec')}${cloud(850,120,1.1,'#d5ecec')}
+<path d="M0 420Q90 300 180 380Q260 280 360 390Q450 310 540 400Q640 330 740 410Q850 330 1000 420V620H0Z" fill="#3f8a86"/><path d="M0 470Q140 380 300 450Q460 390 620 460Q800 400 1000 470V620H0Z" fill="#2c6c6c"/><path d="M0 500Q260 440 520 500T1000 490V620H0Z" fill="url(#pg)"/>
+<g fill="#b1732f">${[60,150,420,560,900].map((x,i)=>`<path d="M${x} ${560+i%3*14}h70l-10 6h-50Z"/>`).join('')}</g>
+<g>${[[300,500,2.4],[492,524,2.9],[694,500,2.4]].map(([x,y,k])=>`<ellipse cx="${x}" cy="${y+16*k}" rx="${30*k}" ry="${4*k}" fill="#8a5423" opacity=".5"/><g transform="translate(${x} ${y}) scale(${k})">${RIDER}</g>`).join('')}</g></svg>`}
+
+// 화면. 상태 s 하나를 그리고, 누른 것을 규칙에 넘긴다
+const KEY='gogu-diplo-v1',META='gogu-diplo-meta-v1';
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+let s=null,ui={sel:'tang',diff:'normal',policy:'west',base:null},meta={ends:{},best:{}},busy=false,saveOk=true,modal=null,back=null,noteTab='run';
+const FX={cause:['名分',-1],power:['唐军余力',-1],unity:['凝聚力',1],def:['防备',1],gold:['财物',1],land:['南方土地',1],silla:['新罗亲善',1],baek:['百济亲善',1],xue:['薛延陀亲善',1],wa:['倭亲善',1],sillaStr:['新罗国力',-1],xueStr:['薛延陀国力',1]};
+const TAG={r:'史料',m:'参半',w:'虚构'},TAGT={r:'见于史料的事',m:'依据史料虚构的事',w:'虚构的事'};
+const tag=k=>`<span class="tag t-${k}" title="${TAGT[k]}">${TAG[k]}</span>`;
+const sg=v=>(v>0?'+':'−')+Math.abs(Math.round(v));
+const chips=r=>{const L=Object.keys(r||{}).filter(k=>FX[k]&&Math.round(r[k]));return L.length?`<span class="fx">${L.map(k=>`<span class="${r[k]*FX[k][1]>0?'good':'bad'}">${FX[k][0]} ${k=='land'?sg(r[k])+'百里':sg(r[k])}</span>`).join('')}</span>`:''};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const preview=fx=>fx?apply(clone(s),fx(s)):{};
+const reign=t=>t.king=='宝藏王'?`宝藏王 ${t.y-641}年`:`荣留王 ${t.y-617}年`;
+const who=(k,y)=>({tang:'太宗',xue:y>=646?'多弥可汗':'真珠可汗',silla:y>=647?'真德女王':'善德女王',baek:y>=641?'义慈王':'武王',wa:y>=646?'孝德朝廷':y>=642?'皇极朝廷':'舒明朝廷',home:s?s.king:'荣留王'})[k];
+const landT=v=>v?`${v>0?'+':'−'}${Math.abs(v)}百里`:'未变';
+
+function valid(o){try{return o&&o.v===1&&DIFF[o.diff]&&POLICY[o.policy]&&['news','plan','war','warend','end'].includes(o.ph)&&['y','gold','def','unity','land','cause','power','seed'].every(k=>Number.isFinite(o[k]))&&['silla','baek','xue','wa'].every(k=>Number.isFinite(o.rel[k]))&&Array.isArray(o.q)&&o.q.every(k=>ACT[k])&&Array.isArray(o.news)&&o.news.every(n=>byId(n.id))&&Array.isArray(o.log)&&Array.isArray(o.hist)&&Array.isArray(o.seen)&&(o.ask==null||!!askOf(o))&&(!o.done||!!byId(o.done.id))&&(!o.end||!!END[o.end])&&(o.ph!='end'||!!o.end)&&(o.ph!='war'||o.war&&Array.isArray(o.war.q)&&Number.isFinite(o.war.army)&&Number.isFinite(o.war.supply)&&o.war.i>=0&&o.war.i<3)&&(o.ph!='warend'||!!o.war)}catch{return false}}
+function save(){saveOk=store.set(KEY,{s,sel:ui.sel,base:ui.base});store.set(META,meta)}
+
+// 위쪽 줄과 두 눈금
+function hud(){const b=ui.base&&s.ph!='plan'?ui.base:null;
+ const st=(n,v,k,t)=>{const d=b?Math.round(s[k])-Math.round(b[k]):0;return`<div class="st"><span>${n}</span><b>${v}</b>${d?`<i class="${d>0?'good':'bad'}">${sg(d)}</i>`:''}${t||''}</div>`};
+ return`<div class="yr"><b>${s.y}年</b><span>${reign(s)}</span></div><div class="sts">${st('财物',s.gold,'gold')}${st('防备',Math.round(s.def),'def')}${st('凝聚力',Math.round(s.unity),'unity')}${st('南方土地',landT(s.land),'land')}</div><div class="mn"><button data-a="help">玩法</button><button data-a="notes">史料笔记</button><button data-a="menu">新局</button></div>`}
+function meters(){const D=DIFF[s.diff],c=Math.round(s.cause),p=Math.round(s.power),known=s.spy>0||s.ph=='end';
+ const lo=clamp(Math.floor((p-10)/20)*20+10,0,90),hi=Math.min(100,lo+20),a=p<10?0:lo,z=p<10?10:hi;
+ const bar=(n,hint,val,w,line,over,range)=>`<div class="mt${over?' over':''}"><div class="mh"><b>${n}</b><span>${hint}</span><strong>${val}</strong></div><div class="mb">${range?`<i class="rg" style="left:${range[0]}%;width:${range[1]-range[0]}%"></i>`:`<i style="width:${w}%"></i>`}<u style="left:${line}%"></u></div><div class="ml" aria-hidden="true"><span style="left:${line}%">线 ${line}</span></div></div>`;
+ let t;const cool=s.lastWar&&s.y<s.lastWar+3;
+ if(s.ph=='war')t='唐军渡过了辽河。';else if(s.decree)t='<b>明年春天唐军就到。</b> 今年要筑城并节省财物。';
+ else if(cool)t=`唐军刚刚撤退。 ${s.lastWar+3}年之前不会有大军到来。`;
+ else if(c>=D.wc&&(known?p>=D.wp:z>=D.wp))t=known?'<b>两条线都越过了。</b> 就这样过完年，征伐便会定下。':'<b>名分已立。</b> 如果余力也越了线，征伐便会定下。';
+ else if(c>=D.wc)t='名分已立，但唐朝力量还不足。';
+ else t='两个刻度同时越线，唐军就会打来。';
+ return`<div class="mts">${bar('名分','唐朝出兵的理由',c,c,D.wc,c>=D.wc)}${bar('唐军余力','出兵的力量',known?p:`${a}~${z}左右`,p,D.wp,known&&p>=D.wp,known?null:[a,z])}</div><p>${t}</p>`}
+
+const evt=(e,r,y)=>`<article class="ev"><h3>${tag(e.k)}${esc(e.t)}</h3><p>${esc(e.x)}</p>${chips(r)}${src(e)}</article>`;
+const src=e=>e.s||e.m||e.q?`<details><summary>史料笔记</summary>${e.q?`<blockquote lang="lzh">${esc(e.q)}</blockquote>`:''}${e.s?`<p class="cite">${esc(e.s)}</p>`:''}${e.m?`<p>${esc(e.m)}</p>`:''}</details>`:'';
+function results(){if(!s.last||!s.last.length)return'';return`<section><h2>去年所做的事</h2><ul class="res">${s.last.map(r=>{const a=ACT[r.k];return`<li><b>${a?`${LAND[a.to].n} ${a.n}`:'新罗入侵'}</b>${r.k=='raid'?`<em class="${r.w?'good':'bad'}">${r.w?'胜':'败'}</em>`:''}${r.t?`<span>${esc(r.t)}</span>`:''}${chips(r.r)}</li>`}).join('')}</ul></section>`}
+function doneBox(){const d=s.done;if(!d)return'';const A=byId(d.id),o=A.o[d.i],h=A.o.filter(x=>x.k=='r');
+ return`<section class="done"><h2>${esc(A.t)}</h2><p class="ch">${esc(o.n)}</p>${chips(d.r)}${d.x?`<p>${esc(d.x)}</p>`:''}<p class="hist">${tag(o.k)} ${o.k=='r'?'这是见于史料的选择。':A.k=='w'?'事件和选择都是虚构的。':h.length?`在史料里，走的是 "${esc(h.map(x=>x.n).join('", "').replace(/"/g,''))}" 这条路。`:''}</p>${o.m?`<p>${esc(o.m)}</p>`:''}${src(A)}</section>`}
+function askBox(){const A=askOf(s);if(!A)return'';const x=A.id=='a641'&&!s.heir&&A.xalt?A.xalt:A.x;
+ return`<section class="ask" id="ask" tabindex="-1"><div class="asker">${medal(A.to)}<h2>${tag(A.k)}${esc(A.t)}</h2></div><p>${esc(x)}</p><div class="opts">${A.o.map((o,i)=>{const no=o.no&&o.no(s);return`<button id="o${i}" data-a="ans" data-v="${i}"${no?' disabled':''}><b>${esc(o.n)}</b>${no?`<small>${esc(no)}</small>`:o.warn?`<small class="bad">${esc(o.warn)}</small>`:chips(preview(o.fx))}</button>`}).join('')}</div></section>`}
+function newsPanel(){const ev=s.news.map(n=>evt(byId(n.id),n.r)).join('');
+ const first=s.y==FIRST&&!s.done?`<section class="lead"><p>你是拔古邹加，在高句丽掌管宾客与使节的官员。请把国家守到649年。</p></section>`:'';
+ return first+(s.done?doneBox()+askBox():results()+(ev?`<section><h2>${s.y}年的消息</h2>${ev}</section>`:s.ask?'':`<section><h2>${s.y}年</h2><p>平静的一年。</p></section>`)+askBox())}
+
+function act(k){const a=ACT[k],b=blocked(s,k),n=s.q.filter(x=>x==k).length;let r=preview(a.fx);if(a.once)delete r.x;
+ const p=k=='raid'?`<span class="fx"><span class="${winRate(s)>=.5?'good':'bad'}">胜算 ${Math.round(winRate(s)*100)}%</span><span class="good">获胜则南方土地 +1百里</span><span class="bad">名分 +${s.truce?28:strict(s)?15:9}</span></span>`:chips(r);
+ return`<button class="act${n?' on':''}" id="a-${k}" data-a="pick" data-v="${k}"${b?' disabled':''}><span class="an"><b>${a.n}</b>${n?`<em>${n>1?'已定'+n+'次':'已定'}</em>`:''}<span class="co">财物 ${a.cost}</span></span><span class="ad">${a.d}</span>${p}${a.note?`<span class="nt">${a.note}</span>`:''}${b&&!n?`<small>${b}</small>`:''}</button>`}
+const TIP={tang:'没有朝贡的年份会积累名分。从641年起，即使不间断朝贡，名分也逐年上升。',silla:'亲善超过55就不会来犯。收复的土地越多，新罗反击越猛。',baek:'亲善达到50，就可以约定夹攻。',xue:'亲善达到50，就能扰动唐朝北方，削减余力。646年可能覆灭。',wa:'亲善达到50，每年多得1财物。还可以让它牵制新罗的后方。',home:'凝聚力降到0，国家就会分裂。防备是在战争中支撑的力量。'};
+function planPanel(){const k=ui.sel,L=LAND[k],rel=s.rel[k],dead=k=='xue'&&!s.xueUp;
+ const badge=[k=='baek'&&s.pact&&`夹攻之约还剩 ${s.pact}年`,k=='wa'&&s.watch&&`牵制新罗还剩 ${s.watch}年`,k=='tang'&&s.spy&&`打探还剩 ${s.spy}年`,k=='silla'&&s.truce&&`停战承诺还剩 ${s.truce}年`,k=='silla'&&`新罗国力 ${Math.round(s.str.silla)}`,k=='xue'&&!dead&&`薛延陀国力 ${Math.round(s.str.xue)}`].filter(Boolean);
+ const nx=k=='tang'&&s.spy>0&&s.y+1<LAST?(EV[s.y+1]||[]).filter(e=>!e.if||e.if(s)):null;
+ return`${s.y==FIRST?`<section class="lead"><p>每年决定三件事。选择国家，点按要派出的使节，再按下方的 <b>送走这一年</b>。</p></section>`:''}
+<section class="land"><div class="lh">${medal(k,dead)}<div><h2>${L.n} <span lang="lzh">${L.h}</span></h2><p>${dead?'已覆灭':who(k,s.y)}</p></div>${rel!=null&&!dead?`<div class="rel"><span>亲善</span><b>${Math.round(rel)}</b><div class="mb"><i style="width:${rel}%"></i></div></div>`:''}</div>
+${badge.length?`<p class="bd">${badge.map(b=>`<span>${b}</span>`).join('')}</p>`:''}<p class="tip">${TIP[k]}</p>
+${nx?`<p class="spy"><b>打探:</b> ${nx.length?`明年会传来 ${nx.map(e=>`"${esc(e.t)}"`).join(', ')} 的消息。`:'明年不会有大事。'}</p>`:''}
+<div class="acts">${Object.keys(ACT).filter(a=>ACT[a].to==k).map(act).join('')}</div>
+<details><summary>这些事见于史料吗</summary><dl>${Object.keys(ACT).filter(a=>ACT[a].to==k).map(a=>`<dt>${tag(SRC[a][0])}${ACT[a].n}</dt><dd>${esc(SRC[a][1])}${SRC[a][2]?` <span class="cite">${esc(SRC[a][2])}</span>`:''}</dd>`).join('')}</dl></details></section>`}
+const tabs=()=>`<div class="tabs" role="group" aria-label="选择国家">${['tang','silla','baek','xue','wa','home'].map(k=>`<button id="t-${k}" data-a="sel" data-v="${k}" aria-pressed="${ui.sel==k}"><b>${LAND[k].n}</b><span>${k=='home'?'国内':k=='xue'&&!s.xueUp?'已覆灭':s.rel[k]!=null?'亲善 '+Math.round(s.rel[k]):'名分 '+Math.round(s.cause)}</span></button>`).join('')}</div>`;
+
+function warPanel(){const w=s.war,bar=(n,v,c)=>`<div class="wb ${c}"><span>${n}</span><b>${Math.round(v)}</b><div class="mb"><i style="width:${v}%"></i></div></div>`;
+ if(s.ph=='warend')return`<section class="war"><h2>唐军撤退了</h2>${lastRep(w)}<p>${w.won}</p><p>凝聚力上升，唐军余力和名分大幅下降。</p><details><summary>史料笔记</summary><blockquote lang="lzh">辽左早寒 草枯水冻 士马难久留 且粮食将尽</blockquote><p class="cite">《资治通鉴》卷一九八，贞观十九年九月</p><p>645年九月，太宗因寒冷和军粮而班师。在游戏里，无论哪一年开战，撑过秋天唐军就会撤退。</p></details></section>`;
+ return`${w.i==0&&!w.last?results():''}<section class="war"><h2>${s.y}年${SEASON[w.i]}，唐军来了</h2>${w.i==0?`<p>撑过春、夏、秋，唐军就会撤退。军粮先耗尽也会撤退。${w.aid?' 新罗出兵助唐。':''}</p>`:''}${lastRep(w)}
+${bar('唐军',w.army,'foe')}${bar('唐军军粮',w.supply,'foe')}${bar('我方防备',s.def,'us')}
+<h3>这一关头下达两道命令</h3><div class="acts">${Object.keys(WACT).map(k=>{const a=WACT[k],on=w.q.includes(k),b=!on&&warBlocked(s,k);return`<button class="act${on?' on':''}" id="w-${k}" data-a="wpick" data-v="${k}" aria-pressed="${on}"${b?' disabled':''}><span class="an"><b>${a.n}</b>${on?'<em>已定</em>':''}<span class="co">财物 ${a.cost||0}</span></span><span class="ad">${a.d}</span>${b?`<small>${b}</small>`:''}</button>`}).join('')}</div>
+<details><summary>这些命令见于史料吗</summary><dl>${Object.keys(WACT).map(k=>`<dt>${tag(WSRC[k][0])}${WACT[k].n}</dt><dd>${esc(WSRC[k][1])}</dd>`).join('')}</dl><p class="cite">都是645年战争时的事。《资治通鉴》卷198</p></details></section>`}
+const lastRep=w=>w.last?`<div class="rep"><b>${SEASON[w.last.i]}季之战</b>${w.last.rep.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="bad">防备减少了${w.last.hit}。</p></div>`:'';
+
+function chart(){const H=s.hist;if(H.length<3)return'';const D=DIFF[s.diff],X=i=>34+i*(286/(H.length-1)),Y=v=>120-v*1.05;const ln=k=>H.map((h,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(h[k]).toFixed(1)}`).join('');const e=H[H.length-1];let a=Y(e.cause),b=Y(e.power);if(Math.abs(a-b)<16){const m=(a+b)/2,u=a<=b?-8:8;a=m+u;b=m-u}
+ return`<figure><figcaption>一局中的名分与余力</figcaption><svg viewBox="0 0 400 146" role="img" aria-label="历年的名分与唐军余力"><path d="M34 120H320" class="ax"/>${H.map((h,i)=>h.war?`<path d="M${X(i)} 12V120" class="wr"/><text x="${X(i)}" y="10" text-anchor="middle">战</text>`:'').join('')}<path d="${ln('power')}" class="lp" fill="none" stroke="#c98a12" stroke-width="3"/><path d="${ln('cause')}" class="lc" fill="none" stroke="#c23222" stroke-width="3"/><text x="326" y="${a+5}" class="tc">名分 ${e.cause}</text><text x="326" y="${b+5}" class="tp">余力 ${e.power}</text><text x="34" y="138">${H[0].y}年</text><text x="320" y="138" text-anchor="end">${e.y}年</text></svg></figure>`}
+function endPanel(){const e=END[s.end],n=Object.keys(meta.ends).length;
+ return`<section class="fin${e.bad?' lost':''}"><p class="ey">${s.y}年 · ${DIFF[s.diff].n}</p><h2>${esc(e.n)}</h2><p>${esc(e.x)}</p><p class="sc">得分 <b>${s.score}</b>${meta.best[s.diff]>=0?`<span>${DIFF[s.diff].n} 最高分 ${meta.best[s.diff]}</span>`:''}</p>${src(e)}${chart()}</section>${s.last&&e.bad?results():''}<section><h2>结局 ${n}/9</h2>${endList()}</section>`}
+const endList=()=>`<ul class="ends">${ENDORD.map(k=>`<li class="${meta.ends[k]?'got':''}"><b>${meta.ends[k]?'':'<span class="sr">尚未见过的结局: </span>'}${END[k].n}</b><span>${END[k].how}</span></li>`).join('')}</ul>`;
+
+function barHTML(){
+ if(s.ph=='news')return s.ask?`<button class="go" id="go" data-a="toask">有一件事需要答复</button>`:`<button class="go" id="go" data-a="plan">决定派使节去哪里</button>`;
+ if(s.ph=='plan'){const sp=spent(s);return`<div class="slots">${[0,1,2].map(i=>{const k=s.q[i];return k?`<button id="s${i}" data-a="un" data-v="${i}" aria-label="${LAND[ACT[k].to].n} ${ACT[k].n} 撤回"><span>${LAND[ACT[k].to].n}</span><b>${ACT[k].n}</b><i aria-hidden="true">×</i></button>`:`<div class="em">空位</div>`}).join('')}</div><div class="gr"><span>财物 ${s.gold} ，已用 ${sp} </span><button class="go" id="go" data-a="send">${s.q.length?'送走这一年':'什么也不做，送走这一年'}</button></div>`}
+ if(s.ph=='war')return`<button class="go" id="go" data-a="season"${s.war.q.length?'':' disabled'}>${s.war.q.length?`${SEASON[s.war.i]}季开战`:'至少选一道命令'}</button>`;
+ if(s.ph=='warend')return`<button class="go" id="go" data-a="after">进入下一年</button>`;
+ return`<button class="go" id="go" data-a="menu">再来一次</button>`}
+
+function title(){const saved=s&&!s.end;return`<div class="ps">${posterSVG()}<h1>高句丽外交战</h1></div><div class="tb"><p class="in">631年至649年，十八年间，向唐、新罗、百济、薛延陀、倭派遣使节，守护国家。唐朝出兵的 <b>名分</b>和用兵的 <b>余力</b>同时满了，战争就会到来。</p>
+${saved?`<button class="go" id="cont" data-a="cont">${s.y}年起继续</button>`:''}
+<fieldset><legend>难度</legend><div class="rd">${Object.keys(DIFF).map(k=>`<label><input type="radio" name="diff" value="${k}"${ui.diff==k?' checked':''}><span><b>${DIFF[k].n}</b></span></label>`).join('')}</div></fieldset>
+<fieldset><legend>国策</legend><div class="rd col">${Object.keys(POLICY).map(k=>`<label><input type="radio" name="policy" value="${k}"${ui.policy==k?' checked':''}><span><b>${POLICY[k].n}</b><small>${POLICY[k].d}</small></span></label>`).join('')}</div></fieldset>
+<button class="go${saved?' sub':''}" id="start" data-a="start">${saved?'重新开始':'开始'}</button>${saved?'<p class="cite">重新开始会清除正在进行的一局。</p>':''}
+<div class="lk"><button data-a="help">玩法</button><button data-a="notes">史料笔记</button><button data-a="ends">结局 ${Object.keys(meta.ends).length}/9</button></div></div>`}
+
+const HELP=`<ol class="how"><li>每年最多决定三件事，要花费财物。</li><li><b>名分</b>用朝贡使和谢罪使来减少。攻打新罗城池会上升。</li><li><b>唐军余力</b>逐年增长，引诱薛延陀可以削减。派人打探长安之前，只能看到大致数值。</li><li>两者同时越线，第二年春天就会爆发战争。撑过三个关头便是胜利。</li><li><b>凝聚力</b>降到0，或者战争中 <b>防备</b>降到0，或者南方土地丢失三百里，就输了。</li><li>649年到来时，结局取决于那时国家的状况。</li></ol><p>游戏会自动保存。关掉窗口再打开，也能接着玩。</p>`;
+function notes(){const T={run:'这一局的事',all:'所有的事',act:'使节与战争',rule:'虚构之处'};
+ const all=[...Object.entries(EV).flatMap(([y,L])=>L.map(e=>[+y,e])),...ASK.filter(a=>a.y).map(a=>[a.y,a])].sort((a,b)=>a[0]-b[0]);
+ const item=(e,y)=>`<article class="ev"><h3>${tag(e.k)}${y?y+'年 ':''}${esc(e.t)}</h3><p>${esc(e.x)}</p>${e.q?`<blockquote lang="lzh">${esc(e.q)}</blockquote>`:''}${e.s?`<p class="cite">${esc(e.s)}</p>`:''}${e.m?`<p>${esc(e.m)}</p>`:''}${e.o?`<p class="ops">${e.o.map(o=>`${tag(o.k)}${esc(o.n)}`).join('<br>')}</p>`:''}</article>`;
+ let b;if(noteTab=='run'){const L=s?s.log:[];const Y=id=>(all.find(a=>a[1].id==id)||[])[0];b=L.length?L.map(id=>byId(id)).filter(Boolean).map(e=>item(e,Y(e.id))).join(''):'<p>还没有发生过的事。</p>'}
+ else if(noteTab=='all')b=all.map(([y,e])=>item(e,y)).join('')+[...ULT,HARASS].map(e=>item(e)).join('')+`<h3>不定年份的虚构事件</h3>`+[...ASK.filter(a=>!a.y),...CH].map(e=>item(e)).join('');
+ else if(noteTab=='act')b=`<dl>${Object.keys(ACT).map(a=>`<dt>${tag(SRC[a][0])}${LAND[ACT[a].to].n} ${ACT[a].n}</dt><dd>${esc(SRC[a][1])}${SRC[a][2]?` <span class="cite">${esc(SRC[a][2])}</span>`:''}</dd>`).join('')}</dl><h3>战时的命令</h3><dl>${Object.keys(WACT).map(k=>`<dt>${tag(WSRC[k][0])}${WACT[k].n}</dt><dd>${esc(WSRC[k][1])}</dd>`).join('')}</dl><p class="cite">《资治通鉴》卷一九八，贞观十九年</p>`;
+ else b=`<ul class="mk1">${MADE.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+ return`<p class="lg">${['r','m','w'].map(k=>`${tag(k)}${TAGT[k]}`).join(' ')}</p><div class="nt4" role="group">${Object.keys(T).map(k=>`<button id="n-${k}" data-a="ntab" data-v="${k}" aria-pressed="${noteTab==k}">${T[k]}</button>`).join('')}</div>${b}`}
+function drawModal(){const m=$('modal');if(!modal){m.hidden=true;m.innerHTML='';$('app').inert=false;$('title').inert=false;return}
+ const[t,b]={help:['玩法',HELP],notes:['史料笔记',notes()],ends:['结局',endList()]}[modal];
+ m.hidden=false;$('app').inert=true;$('title').inert=true;m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${t}"><header><h2>${t}</h2><button id="mx" data-a="close">关闭</button></header><div class="sb">${b}</div></div>`}
+function open(m){back=document.activeElement&&document.activeElement.id;modal=m;drawModal();$('mx').focus()}
+function close(){modal=null;drawModal();const e=back&&$(back);if(e)e.focus()}
+
+let screen='title';
+const narrow=()=>innerWidth<900;
+const cache={};const put=(id,h)=>{if(cache[id]===h)return;cache[id]=h;$(id).innerHTML=h};
+function draw(top){const f=document.activeElement&&document.activeElement.id;
+ $('title').hidden=screen!='title';$('app').hidden=screen=='title';
+ if(screen=='title'){put('title',title())}
+ else{put('hud',hud());put('met',meters());
+  put('map',mapSVG(s,s.ph=='plan'?ui.sel:null,{narrow:narrow(),route:s.ph=='plan'?[...new Set(s.q.map(k=>ACT[k].to))].filter(k=>k!='home'&&!(k=='xue'&&!s.xueUp)):[]}));
+  const end=s.ph=='end';put('panel',(s.ph=='plan'?tabs():'')+(s.ph=='news'?newsPanel():s.ph=='plan'?planPanel():end?endPanel():warPanel()));put('bar',barHTML()+(saveOk?'':'<p class="cite">此窗口无法保存，关闭后这一局会消失。</p>'));
+  $('app').dataset.ph=s.ph;
+  if(top){$('scroll').scrollTop=0;if(narrow())scrollTo(0,s.ph=='plan'||s.ph=='news'&&!s.done?0:$('scroll').offsetTop||0)}}
+ if(f&&!modal){const e=$(f);if(e&&e!=document.activeElement)e.focus({preventScroll:true})}}
+function say(t){$('live').textContent=t}
+function closeGame(){if(s.end&&!s.saved){s.saved=1;meta.ends[s.end]=(meta.ends[s.end]||0)+1;meta.best[s.diff]=Math.max(meta.best[s.diff]??-1,s.score)}}
+function step(top){closeGame();save();draw(top)}
+const snap=()=>({gold:s.gold,def:s.def,unity:s.unity,land:s.land});
+
+// 사신이 길을 떠나는 짧은 장면
+function ride(done){const to=[...new Set(s.q.map(k=>ACT[k].to))].filter(k=>k!='home');const g=$('riders');
+ if(!to.length||!g||typeof requestAnimationFrame!='function'||matchMedia('(prefers-reduced-motion:reduce)').matches)return done();
+ busy=true;$('go').disabled=true;const t0=performance.now(),D=1300;let fin=false;const end=()=>{if(fin)return;fin=true;busy=false;done()};
+ g.innerHTML=to.map(k=>`<g>${isSea(k)?BOAT:RIDER}</g>`).join('');
+ const f=t=>{if(fin)return;const u=Math.min(1,(t-t0)/D),e=u<.5?2*u*u:1-(-2*u+2)**2/2;to.forEach((k,i)=>{const n=g.children[i];if(!n)return;const[x,y]=qAt(via(k),e),L=k=='tang'||k=='xue'?-1:1;n.setAttribute('transform',`translate(${x.toFixed(1)} ${(y-8+Math.sin(u*30)*2).toFixed(1)}) scale(${L*1.3} 1.3)`)});u<1?requestAnimationFrame(f):end()};
+ requestAnimationFrame(f);setTimeout(end,D+500)}
+
+const DO={
+ start(){const v=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value;ui.diff=v('diff')||ui.diff;ui.policy=v('policy')||ui.policy;s=newGame(ui.diff,ui.policy);openYear(s);ui.sel='tang';ui.base=null;screen='game';step(true);$('go').focus({preventScroll:true})},
+ cont(){screen='game';draw(true)},
+ menu(){screen='title';draw();scrollTo(0,0);const b=$('cont')||$('start');if(b)b.focus({preventScroll:true})},
+ help(){open('help')},notes(){open('notes')},ends(){open('ends')},close,
+ ntab(v){noteTab=v;drawModal();$('n-'+v).focus()},
+ sel(v){if(s.ph!='plan')return;ui.sel=v;save();draw();if(!narrow())$('scroll').scrollTop=0;say(LAND[v].n)},
+ toask(){const e=$('ask');if(e){e.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});e.focus({preventScroll:true})}},
+ ans(v){if(s.ph!='news'||!s.ask)return;ui.base=snap();answer(s,+v);step(true);$('go').focus({preventScroll:true})},
+ plan(){toPlan(s);ui.base=null;step(true)},
+ pick(v){if(pick(s,v)){save();draw();say(`${ACT[v].n} 已定。剩余名额 ${SLOTS-s.q.length}`)}},
+ un(v){if(s.ph!='plan')return;unpick(s,+v);save();draw()},
+ send(){if(s.ph!='plan')return;ui.base=snap();ride(()=>{runYear(s);step(true);say(`${s.y}年到了。`)})},
+ wpick(v){if(s.ph!='war')return;const q=s.war.q,i=q.indexOf(v);if(i>=0)q.splice(i,1);else if(!warBlocked(s,v))q.push(v);save();draw()},
+ season(){if(s.ph!='war'||!s.war.q.length)return;ui.base=snap();runSeason(s);step(true)},
+ after(){ui.base=snap();afterWar(s);step(true)}};
+document.addEventListener('click',e=>{const m=e.target.closest('.mk');if(m&&!busy&&!modal){if(s.ph=='plan')DO.sel(m.dataset.to);return}
+ if(e.target.id=='modal'){close();return}
+ const b=e.target.closest('[data-a]');if(!b||b.disabled||busy)return;DO[b.dataset.a](b.dataset.v)});
+document.addEventListener('change',e=>{if(e.target.name=='diff')ui.diff=e.target.value;if(e.target.name=='policy')ui.policy=e.target.value});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&modal){close();return}const m=e.target.closest&&e.target.closest('.mk');if(m&&(e.key=='Enter'||e.key==' ')){e.preventDefault();m.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+let was=null;addEventListener('resize',()=>{const n=narrow();if(n!==was&&s&&screen=='game'&&!busy){was=n;draw()}});
+
+function boot(d){const m=store.get(META);if(m&&m.ends&&m.best&&typeof m.ends=='object'){for(const k of ENDORD)if(m.ends[k]>0)meta.ends[k]=+m.ends[k];for(const k in DIFF)if(Number.isFinite(m.best[k]))meta.best[k]=m.best[k]}
+ const o=d&&valid(d.s)?d:store.get(KEY);if(o&&valid(o.s)){s=o.s;if(LAND[o.sel])ui.sel=o.sel;ui.base=o.base||null;ui.diff=s.diff;ui.policy=s.policy}
+ if(d&&valid(d.s)&&d.screen=='game')screen='game';was=narrow();draw()}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({s,sel:ui.sel,base:ui.base,screen}));
+if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
+
+})();
+</script>
+</body>
+</html>

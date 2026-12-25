@@ -289,6 +289,69 @@ body{
 }
 .startbtn:active{transform:translateY(3px);box-shadow:0 3px 0 #8a6820}
 .startpage .note{color:#a8c9b7;font-size:12px;margin-top:6px;line-height:1.8;text-align:center}
+/* ===== 手机竖屏 ===== */
+@media (max-width:760px){
+  body{height:100dvh;display:flex;flex-direction:column}
+  .topbar{height:auto;min-height:40px;flex:none;flex-wrap:wrap;gap:4px;padding:5px 6px;justify-content:center}
+  .topbar .brand,.topbar .spacer{display:none}
+  .tbtn{padding:6px 5px;font-size:11px}
+  .scorebar{flex:none;height:32px}
+  .scorebar .cell{font-size:11px;gap:4px;white-space:nowrap}
+  .scorebar .tot{font-size:12.5px}
+  .scorebar .mid{font-size:11px;padding:0 7px;white-space:nowrap}
+  .arena{
+    flex:1 1 auto;min-height:0;height:auto;overflow-y:auto;overflow-x:hidden;
+    grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:auto 1fr auto;padding:4px 4px 6px;gap:3px;
+  }
+  .oppo .name{font-size:11px;padding:2px 6px;gap:4px;white-space:nowrap}
+  .oppo .name .cnt{font-size:10px}
+  .zone-left .name,.zone-right .name{flex-direction:column;gap:1px;padding:3px 6px;border-radius:8px}
+  .tileback.mini{width:17px;height:24px}
+  .tileback.mini::after{inset:2px}
+  .handbacks{gap:1px}
+  .handbacks.vert .tileback.mini{width:24px;height:11px}
+  .handbacks.vert .tileback.mini::after{display:none}
+  .tile.tiny{width:19px;height:27px;border-radius:3px}
+  .tile.tiny .num{font-size:10px}
+  .tile.tiny .suit{font-size:6px}
+  .melds{gap:2px}
+  /* 牌河改为网格：上、左、中、右、下，互不重叠 */
+  .zone-center{
+    display:grid;grid-template-columns:82px minmax(0,1fr) 82px;grid-template-rows:auto 1fr auto;
+    gap:4px 2px;align-items:center;min-height:200px;
+  }
+  .river-top,.river-bottom,.river-left,.river-right,.center-box{
+    position:static;transform:none;width:auto;min-width:0;
+  }
+  .river,.river.vert{flex-direction:row;flex-wrap:wrap;gap:1px;max-height:none}
+  .river-top{grid-column:1/4;grid-row:1;justify-content:center}
+  .river-bottom{grid-column:1/4;grid-row:3;justify-content:center}
+  .river-left{grid-column:1;grid-row:2}
+  .river-right{grid-column:3;grid-row:2}
+  .center-box{grid-column:2;grid-row:2}
+  .center-box .wall{font-size:11px}
+  .center-box .wallstack{display:none !important}
+  .center-box .wallnum{font-size:28px}
+  .center-box .turn{font-size:11.5px;padding:3px 7px}
+  .center-box .meta{font-size:10px;margin-top:4px}
+  /* 手牌排成两行，每张都够手指点 */
+  .self .handrow{flex-wrap:wrap;justify-content:center;gap:4px 3px;padding:8px 2px 4px;max-width:352px}
+  .self .handrow .tile{width:44px;height:58px}
+  .self .handrow .gap{display:none}
+  .self .handrow .gap + .tile:not(.sel){box-shadow:0 2px 0 rgba(0,0,0,.28),inset 0 0 0 2px rgba(217,180,91,.95)}
+  .actbar{height:auto;min-height:38px;flex-wrap:wrap;gap:6px}
+  .abtn{min-width:52px;padding:7px 12px;font-size:14px}
+  .hutip{font-size:12.5px;padding:5px 9px}
+  .overlay{padding:10px}
+  .modal{padding:16px 14px;max-height:88dvh}
+  .modal table{display:block;overflow-x:auto}
+  .startpage{padding:16px}
+  .startpage h1{font-size:32px;letter-spacing:6px}
+}
+@media (max-width:359px){
+  .self .handrow .tile{width:38px;height:51px}
+  .river-top .tile.tiny,.river-bottom .tile.tiny{width:17px;height:24px}
+}
 </style>
 </head>
 <body>

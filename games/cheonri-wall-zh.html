@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>筑千里长城</title>
+<meta name="claude:search" content="旋转、搬运落下的石块，严丝合缝地拼接，用十段路程连起高句丽千里长城的中文益智游戏。有斜面相咬的石块、按底形凿石的「合缝凿」、会顺着地面流淌的土担，另有三档难度、星级和续玩。背景是随季节变化的原野，花岗岩城墙逐段升起；下方附有从扶余城到大海的示意图，以及对比《三国史记》《旧唐书》《新唐书》《三国遗事》的史料笔记。">
+<style>
+:root{color-scheme:light;--teal:#1d4f57;--deep:#143a41;--cream:#f6efdf;--stone:#e6decc;--ink:#1c2a2b;--flame:#e8502a;--earth:#8a5f38}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--teal);color:var(--cream);font:500 16px/1.6 JSans,JHan,"IBM Plex Sans KR","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip;word-break:normal;overflow-wrap:break-word}
+h1,h2,.over h2{font-family:JTitle,"Black Han Sans",JSans,sans-serif;font-weight:400;line-height:1.1}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+h3{font-size:17px;font-weight:700;line-height:1.35}
+button{font:700 15px/1.2 JSans,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--cream);border:0;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,canvas:focus-visible{outline:3px solid #fff;outline-offset:2px}
+canvas:focus-visible{outline-offset:-3px}
+button.main{background:var(--flame);color:#fff}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px max(16px,3vw)}
+h1{font-size:clamp(23px,6.4vw,34px);white-space:nowrap}
+.tools{display:flex;gap:6px}.tools button{background:var(--deep);color:var(--cream);padding:0 12px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 max(16px,3vw) 8px}
+.where b{font-size:17px}.where span{margin-left:8px;font-size:14px;white-space:nowrap}
+.hold{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+.hold i{display:flex;gap:3px}.hold i u{width:9px;height:18px;border-radius:2px;background:var(--flame);text-decoration:none}.hold i u.off{background:var(--deep)}
+.stage{position:relative;background:var(--deep);min-height:300px}
+canvas{display:block;width:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(14,34,39,.5);overflow:auto}
+.sheet{width:100%;max-width:440px;margin:auto;padding:20px;border-radius:12px;background:var(--cream);color:var(--ink);text-align:center}
+.sheet h2{font-size:30px}.sheet p{margin-top:10px}.sheet .src{margin-top:4px;font-size:14px;color:#6b4a2c}
+.sheet .tip{padding:8px 12px;border-radius:8px;background:var(--stone);font-size:15px}
+.sheet .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.sheet button{background:var(--ink);color:var(--cream);min-width:88px}.sheet button.main{background:var(--flame);color:#fff}
+.sheet button[aria-pressed=false]{background:var(--stone);color:var(--ink)}
+.stars{display:inline-flex;gap:3px;vertical-align:middle}.stars svg{width:18px;height:18px}.sheet .stars svg{width:38px;height:38px}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:760px;margin:0 auto;padding:8px 16px 0}
+.keys button{padding:0 6px;min-height:48px;white-space:nowrap}
+.keys [data-a=carve],.keys [data-a=keep]{grid-column:span 2;min-height:44px}
+.keys [aria-pressed=true]{background:#ffd98a;box-shadow:inset 0 0 0 3px var(--flame)}
+.keys svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+#chisel{display:inline-block;min-width:22px;padding:2px 6px;border-radius:6px;background:var(--ink);color:var(--cream)}
+.say{min-height:44px;padding:8px 16px;text-align:center;font-size:15px}
+.wrap{max-width:1160px;margin:0 auto;padding:34px max(16px,3vw)}
+.wrap>h2,.two h2{font-size:32px;margin-bottom:14px}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+@media(prefers-reduced-motion:no-preference){.lit .f{animation:up .5s ease-out both;animation-delay:calc(var(--i)*.28s + .5s)}}
+.road{background:var(--deep)}
+#map svg{display:block;width:100%;height:auto;border-radius:10px}
+#list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+#list button{width:100%;min-height:74px;padding:8px 10px;text-align:left;font-size:15px}
+#list button span{display:block;font-size:13px;font-weight:500;margin:2px 0 3px}
+#list button[aria-current=true]{box-shadow:0 0 0 3px var(--flame)}
+.how{background:var(--earth)}
+.two{display:grid;gap:26px}
+.how ul,.notes ul{padding-left:1.1em}.how li,.notes li{margin-top:8px}
+.how dl div{margin-top:10px}.how dt{font-weight:700}
+.notes{background:var(--stone);color:var(--ink)}
+.lead{font-size:17px;max-width:44em}
+.texts,.cols{display:grid;gap:22px;margin-top:22px}
+.texts p{margin-top:6px}.texts [lang]{font:500 19px/1.6 JHan,"Songti SC","Noto Serif SC",SimSun,serif;color:#7a2b16;word-break:normal}
+.cols{border-top:2px solid var(--ink);padding-top:20px}
+@media(min-width:620px){.keys{grid-template-columns:60px 60px repeat(4,minmax(0,1fr));padding-top:10px}.keys [data-a=carve],.keys [data-a=keep]{grid-column:auto;min-height:48px}#list{grid-template-columns:repeat(5,minmax(0,1fr))}.texts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:860px){.two{grid-template-columns:3fr 2fr;gap:48px}.cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}
+@media(max-width:380px){.where span{display:block;margin:0}.hold i u{width:7px}}
+</style>
+<style>
+</style>
+</head>
+<body>
+<header>
+  <h1>筑千里长城</h1>
+  <div class="tools"><button id="pause">歇息</button><button id="sound" aria-pressed="false">打开声音</button></div>
+</header>
+<section class="game" aria-label="游戏">
+  <div class="bar">
+    <p class="where"><b id="name">扶余城口</b><span id="year"></span></p>
+    <p class="hold"><span id="hpt">支撑</span><i id="hp" role="img"></i></p>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="cv" tabindex="0" role="application" aria-label="筑城的地方。用方向键移动石块，按空格键放下。"></canvas>
+    <div class="over" id="over" role="dialog" aria-modal="true" aria-labelledby="oh" hidden></div>
+  </div>
+  <div class="keys" id="keys">
+    <button data-a="left" aria-label="向左"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button>
+    <button data-a="right" aria-label="向右"><svg viewBox="0 0 24 24"><path d="M9 4L17 12L9 20"/></svg></button>
+    <button data-a="turn">旋转</button>
+    <button data-a="drop" class="main">放下</button>
+    <button data-a="carve" id="carve" aria-pressed="false">合缝凿 <span id="chisel">2</span></button>
+    <button data-a="keep">留在一旁</button>
+  </div>
+  <p class="say" id="say" aria-live="polite"></p>
+</section>
+<section class="road">
+  <div class="wrap">
+    <h2 id="roadh">从扶余城到大海</h2>
+    <div id="map"></div>
+    <ol id="list"></ol>
+  </div>
+</section>
+<section class="how">
+  <div class="wrap two">
+    <div>
+      <h2>筑法</h2>
+      <ul>
+        <li>把石块填到红线，这一段就完成了。连起十段，便是一千里。</li>
+        <li>斜面要与斜面相咬。被石块盖住的空处会变成 <b>缝隙</b>，每有一处缝隙，支撑就减一。</li>
+        <li>超出红线的部分会被凿掉。整块都落在线上方，就成了废石，支撑减一。</li>
+        <li><b>合缝凿</b>按下后，手上的石块会照着下方的形状凿得严丝合缝，下面原有的缝隙也一并填上。把一层填得没有缝隙，就多得一次。</li>
+        <li><b>留在一旁</b>可以把手上的石块先放到一边，以后再换回来用。</li>
+      </ul>
+    </div>
+    <div>
+      <h2>操作</h2>
+      <dl>
+        <div><dt>键盘</dt><dd>←→ 移动，↑ 旋转，↓ 快速下降，空格放下，Z 合缝凿，C 留在一旁，P 歇息</dd></div>
+        <div><dt>鼠标</dt><dd>石块随鼠标移动。左键放下，右键或滚轮旋转。</dd></div>
+        <div><dt>手指</dt><dd>横向拖动为移动，轻点为旋转，向下一划为放下。</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="notes">
+  <div class="wrap">
+    <h2>史料笔记</h2>
+    <p class="lead">长城经过哪里、用什么筑成，至今没有定论。找来读过的史料是下面四种，都只有一两行。</p>
+    <div class="texts">
+      <div><h3>《三国史记》卷二〇，荣留王十四年与二十五年</h3><p lang="zh-Hant">春二月 王动众筑长城 东北自扶余城 东南至海 千有余里 凡一十六年毕功</p><p lang="zh-Hant">王命西部大人盖苏文 监长城之役</p><p>所读录入本在「东南」处附有校勘，认为「东」应改作「西」。盖苏文之父所属的部，本纪作西部，列传作东部。</p></div>
+      <div><h3>《旧唐书》卷一九九上，高丽传</h3><p lang="zh-Hant">建武惧伐其国 乃筑长城 东北自扶余城 西南至海 千有余里</p><p>紧接在毁京观之后，说是惧怕唐来征伐而筑城。</p></div>
+      <div><h3>《新唐书》卷二二〇，高丽传</h3><p lang="zh-Hant">建武惧 乃筑长城千里 东北首扶余 西南属之海</p><p>《旧唐书》的同一内容，写得更简。</p></div>
+      <div><h3>《三国遗事》卷三，宝藏奉老普德移庵</h3><p lang="zh-Hant">盖金又奏筑长城东北西南 时男役女耕 亦至十六年乃毕</p><p>这里说是盖苏文奏请国王修筑，起因与《三国史记》不同。</p></div>
+    </div>
+    <div class="cols">
+      <div><h3>关于形态的不同看法</h3>
+        <ul>
+          <li>视为串联辽东山城的防线：陈大为（1989）、梁振晶（1994）。</li>
+          <li>视为辽河以东平原上的土墙：李健才（1987）、余昊奎（2000）。原野各段的土担由此而来。</li>
+          <li>对两说都提出批评，视为包括烽燧在内的西部边境防御设施：李成制（2014）。结尾的烽火由此而来。</li>
+          <li>这些论文只转录了书目和要点，没有直接读到原文。</li>
+        </ul></div>
+      <div><h3>游戏虚构的部分</h3>
+        <ul>
+          <li>十段的名称、地形、次序，以及示意图上的路线。史料里只有扶余城和大海这两端。</li>
+          <li>每段所标的年数。以631年为第一年，到646年结束。按足年计算则是647年，《韩国民族文化大百科》也写作647年。</li>
+          <li>斜面相咬的石块形状、绳索、支撑、星级和风。</li>
+          <li>城墙的外观。并没有记载说整条千里长城都是这样的石墙。</li>
+        </ul></div>
+      <div><h3>砌石的手艺</h3>
+        <ul>
+          <li>「合缝凿」（그랭이）不是凿平底下的岩石，而是把要砌的石头照着岩石的形状凿到吻合。取材自李钟浩发表于《科学与技术》2004年7月号的文章，读的是摘要。连已有的缝隙也能填上，则是游戏的规则。</li>
+          <li>以上四种史料读的是维基文库录入本。要引用，须再用影印本和校勘本核对文字。</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+<noscript><p>这个游戏需要开启JavaScript才能运行。</p></noscript>
+<script>
+{
+const SECTIONS = [
+  { n: '扶余城口', h: 4, pool: 0, year: 1, land: ['..........'] },
+  { n: '辽阔原野', h: 5, pool: 1, year: 3, soil: 1, land: ['L........J'] },
+  { n: '浅溪', h: 5, pool: 1, year: 5, land: ['###L..J###', 'L........J'] },
+  { n: '芦苇沼泽', h: 5, pool: 2, year: 7, soil: 1, land: ['#L.JL..J##'] },
+  { n: '两丘之间', h: 6, pool: 2, year: 8, land: ['###L..J###', '#L......J#', 'L........J'] },
+  { n: '巨岩之地', h: 6, pool: 2, year: 10, land: ['..J####L..', '...J##L...', '....JL....'] },
+  { n: '石山坡', h: 6, pool: 3, year: 11, land: ['######L...', '####L.....', '##L.......'] },
+  { n: '深谷', h: 6, pool: 3, year: 12, land: ['##L....J##', '##L....J##', '#L......J#'] },
+  { n: '迎风崖', h: 6, pool: 3, year: 15, wind: 1, land: ['J##L..J###', '.JL.....J#'] },
+  { n: '海边', h: 6, pool: 3, year: 16, soil: 1, land: ['L..JL..J#L', '.........'+'.'] },
+];
+// 구간을 시작할 때 보여 주는 쪽지. src가 있으면 사료, 없으면 지어낸 설정
+const CARDS = [
+  { t: '春二月，荣留王发动民众，开始修筑长城。从东北的扶余城到大海，一千多里。', src: '《三国史记》卷二〇，荣留王十四年' },
+  { t: '荣留王本纪此后直到638年都没有记事。这一段的故事是虚构的。', tip: '原野上会混着来 <b>土担</b>。土会顺着地面的形状流进去，不留缝隙。' },
+  { t: '据说男子去服劳役，女子耕田。看看后面的田野吧。', src: '《三国遗事》卷三，宝藏奉老普德移庵', tip: '倾斜的地面，要放斜面相合的石块。' },
+  { t: '这一年仍没有记事。芦苇沼泽也是虚构的地方。', tip: '坑洼不平的地方，用土担或 <b>合缝凿</b>来填会省事。' },
+  { t: '冬十月，高句丽攻新罗北边的七重城，在城外败给了阏川。', src: '《三国史记》卷二〇，荣留王二十一年' },
+  { t: '世子桓权入唐。据说太宗加以慰劳，赏赐优厚。', src: '《三国史记》卷二〇，荣留王二十三年', tip: '不凿平岩石，而是让石块去合岩石的形状。' },
+  { t: '唐使陈大德来访，每到一城便赠送绫绮，说想看山水，四处游历。', src: '《三国史记》卷二〇，荣留王二十四年' },
+  { t: '正月，国王命盖苏文监督长城工程。冬十月，盖苏文弑王。', src: '《三国史记》卷二〇，荣留王二十五年' },
+  { t: '唐太宗来攻。盖牟城、沙卑城、辽东城、白岩城相继陷落，安市城守住了。', src: '《旧唐书》卷一九九上，高丽传', tip: '这一段有风。石块每下降三层，就被吹向右边一格。' },
+  { t: '据说前后共十六年才完工。现在能看见大海了。', src: '《三国史记》卷二〇，荣留王十四年' },
+];
+const yearName = y => `第${y}年，公元${630 + y}年`;
+
+// 규칙만 담은 부분. 화면과 무관하게 시험할 수 있다. y는 바닥에서 위로 센다.
+// 칸의 모양: # 꽉 참, L 왼아래 반쪽, J 오른아래 반쪽, r 왼위 반쪽, 7 오른위 반쪽
+const W = 10, SKY = 4, MAXH = 6, ROWS = MAXH + SKY;
+const MATE = { L: '7', 7: 'L', J: 'r', r: 'J' };
+const isUp = c => c === 'r' || c === '7';
+const MODES = {
+  easy: { name: '简单', hp: 12, ms: 1050, help: .9 },
+  normal: { name: '普通', hp: 8, ms: 700, help: .75 },
+  hard: { name: '困难', hp: 5, ms: 430, help: .5 },
+};
+// 돌마다 놓을 수 있는 자세. 줄은 아래부터 적는다.
+const STONES = {
+  jan: { n: '碎石', o: [['#']] },
+  kki: { n: '嵌石', o: [['r'], ['7'], ['J'], ['L']] },
+  nemo: { n: '方石', o: [['##'], ['#', '#']] },
+  gin: { n: '长石', o: [['###'], ['#', '#', '#']] },
+  keun: { n: '大石', o: [['##', '##']] },
+  sam: { n: '三角石', o: [['JL'], ['7r']] },
+  bat: { n: '楔石', o: [['J#L'], ['7#r']] },
+  neolp: { n: '宽楔石', o: [['J##L'], ['7##r']] },
+  bit: { n: '斜石', o: [['J#r'], ['7#L']] },
+  han: { n: '单斜石', o: [['#L'], ['7#'], ['J#'], ['#r']] },
+  heuk: { n: '土担', o: [['###']], soil: true },
+};
+const cellsOf = (k, r) => STONES[k].o[r].flatMap((row, y) => [...row].map((c, x) => [x, y, c]));
+const sizeOf = (k, r) => [STONES[k].o[r][0].length, STONES[k].o[r].length];
+
+const at = (x, y) => y * W + x;
+function emptyBoard() { return { lo: Array(W * ROWS).fill(''), up: Array(W * ROWS).fill('') }; }
+const full = (b, i) => b.lo[i] === '#' || (b.lo[i] !== '' && b.up[i] !== '');
+const used = (b, i) => b.lo[i] !== '' || b.up[i] !== '';
+function fits(b, k, r, px, py) {
+  for (const [x, y, c] of cellsOf(k, r)) {
+    const X = px + x, Y = py + y;
+    if (X < 0 || X >= W || Y < 0 || Y >= ROWS) return false;
+    const i = at(X, Y);
+    if (isUp(c) ? b.up[i] || (b.lo[i] && MATE[b.lo[i]] !== c) : used(b, i)) return false;
+  }
+  return true;
+}
+const setCell = (b, x, y, c) => { b[isUp(c) ? 'up' : 'lo'][at(x, y)] = c; };
+// 덮여서 더는 메울 수 없는 칸들
+function gapsOf(b, h) {
+  const out = [];
+  for (let x = 0; x < W; x++) {
+    let lid = false;
+    for (let y = ROWS - 1; y >= 0; y--) {
+      const i = at(x, y);
+      if (y < h && !full(b, i) && (lid || b.up[i])) out.push(i);
+      if (used(b, i)) lid = true;
+    }
+  }
+  return out;
+}
+// 줄마다 맨 위에서 아직 메울 수 있는 가장 낮은 칸 (없으면 -1)
+function openAt(b, x, h) {
+  let y = h;
+  while (y > 0 && !used(b, at(x, y - 1))) y--;
+  if (y > 0 && b.lo[at(x, y - 1)] !== '#' && !b.up[at(x, y - 1)]) y--;
+  return y < h ? y : -1;
+}
+const done = (b, h) => { for (let x = 0; x < W; x++) if (openAt(b, x, h) >= 0) return false; return true; };
+const restY = (b, k, r, x, y) => { while (fits(b, k, r, x, y - 1)) y--; return y; };
+
+// 놓았을 때 실제로 차지할 칸. 그랭이면 아래 빈자리까지 채운다.
+function settle(b, h, k, r, x, y, carve) {
+  const cells = [];
+  if (STONES[k].soil) {
+    for (let i = 0; i < 3; i++) {
+      const Y = openAt(b, x + i, h);
+      if (Y < 0) continue;
+      const lo = b.lo[at(x + i, Y)];
+      cells.push([x + i, Y, lo ? MATE[lo] : '#']);
+    }
+    return { cells, cut: cells.length ? 0 : 1 };
+  }
+  const roof = {};
+  for (const [cx, cy, c] of cellsOf(k, r)) {
+    if (y + cy < h) cells.push([x + cx, y + cy, c]);
+    roof[x + cx] = Math.max(roof[x + cx] ?? 0, Math.min(h - 1, y + cy));
+  }
+  if (carve) {
+    const has = new Set(cells.map(c => at(c[0], c[1]) + (isUp(c[2]) ? 'u' : 'l')));
+    for (const X in roof) for (let Y = 0; Y <= roof[X]; Y++) {
+      const i = at(+X, Y), mine = cells.filter(c => c[0] === +X && c[1] === Y).map(c => c[2]);
+      if (full(b, i) || mine.includes('#')) continue;
+      const lo = b.lo[i] || mine.find(c => !isUp(c)), up = b.up[i] || mine.find(isUp);
+      if (lo && up) continue;
+      if (up) cells.push([+X, Y, MATE[up]]);
+      else if (lo) { if (Y < roof[X] || b.lo[i]) cells.push([+X, Y, MATE[lo]]); }
+      else if (!has.has(i + 'l')) cells.push([+X, Y, '#']);
+    }
+  }
+  return { cells, cut: cells.length ? 0 : 1 };
+}
+function lay(b, cells) { const n = { lo: [...b.lo], up: [...b.up] }; for (const [x, y, c] of cells) setCell(n, x, y, c); return n; }
+
+// ── 한 구간 ──
+function boardOf(sec, stones) {
+  const b = emptyBoard();
+  SECTIONS[sec].land.forEach((row, y) => [...row].forEach((c, x) => { if (c !== '.') setCell(b, x, y, c); }));
+  for (const s of stones) for (const [x, y, c] of s.c) setCell(b, x, y, c);
+  return b;
+}
+const POOLS = [
+  { nemo: 4, gin: 3, jan: 2, sam: 1, kki: 1 },
+  { nemo: 3, gin: 2, jan: 2, sam: 2, bat: 2, kki: 2 },
+  { nemo: 3, gin: 2, jan: 2, sam: 2, bat: 2, han: 3, kki: 2 },
+  { nemo: 2, gin: 2, jan: 2, keun: 2, sam: 2, bat: 2, han: 3, bit: 2, neolp: 1, kki: 2 },
+];
+function draw(S, rnd) {
+  const sec = SECTIONS[S.sec], pool = { ...POOLS[sec.pool] };
+  if (sec.soil) pool.heuk = 2;
+  const last = S.next[S.next.length - 1];
+  let names = Object.keys(pool);
+  let open = 0;
+  for (let x = 0; x < W; x++) { const y = openAt(S.b, x, S.h); if (y >= 0) open += S.h - y; }
+  const tight = open < 14;
+  if (rnd() < (tight ? Math.min(.95, MODES[S.mode].help + .15) : MODES[S.mode].help)) {
+    const g0 = gapsOf(S.b, S.h).length;
+    const good = names.filter(k => places(S.b, S.h, k).some(p => !p.cut && gapsOf(lay(S.b, p.cells), S.h).length <= g0));
+    if (good.length) names = good;
+  }
+  if (names.length > 1 && last) { const other = names.filter(k => k !== last); if (rnd() < .6) names = other; }
+  let sum = names.reduce((a, k) => a + pool[k], 0) * rnd();
+  for (const k of names) { sum -= pool[k]; if (sum <= 0) return k; }
+  return names[names.length - 1];
+}
+function places(b, h, k) {
+  const out = [];
+  STONES[k].o.forEach((_, r) => {
+    const [w, ht] = sizeOf(k, r);
+    for (let x = 0; x + w <= W; x++) { const y = restY(b, k, r, x, ROWS - ht); out.push({ r, x, y, ...settle(b, h, k, r, x, y, false) }); }
+  });
+  return out;
+}
+function enter(S, k) {
+  const [w, ht] = sizeOf(k, 0);
+  S.now = { k, r: 0, x: Math.floor((W - w) / 2), y: ROWS - ht };
+  S.carve = false; S.steps = 0;
+}
+function openSection(sec, mode, rnd) {
+  const S = { sec, mode, h: SECTIONS[sec].h, stones: [], b: boardOf(sec, []), next: [], now: null, keep: null, swapped: false, carve: false, chisel: 2, waste: 0, rows: [], steps: 0, laid: 0, end: '' };
+  while (S.next.length < 3) S.next.push(draw(S, rnd));
+  enter(S, S.next.shift());
+  return S;
+}
+const hpOf = S => MODES[S.mode].hp - S.waste - gapsOf(S.b, S.h).length;
+function shift(S, dx) { const n = S.now; if (S.end || !fits(S.b, n.k, n.r, n.x + dx, n.y)) return false; n.x += dx; return true; }
+function turn(S) {
+  const n = S.now, o = STONES[n.k].o;
+  if (S.end || o.length < 2) return false;
+  const r = (n.r + 1) % o.length;
+  const w0 = sizeOf(n.k, n.r)[0], w1 = sizeOf(n.k, r)[0], mid = Math.trunc((w0 - w1) / 2);
+  for (const dy of [0, 1, -1, -2]) for (const dx of [mid, mid - 1, mid + 1, mid - 2, mid + 2])
+    if (fits(S.b, n.k, r, n.x + dx, n.y + dy)) { n.r = r; n.x += dx; n.y += dy; return true; }
+  return false;
+}
+function keep(S, rnd) {
+  if (S.end || S.swapped) return false;
+  const old = S.keep, k = S.now.k;
+  S.keep = k;
+  if (old) enter(S, old); else { enter(S, S.next.shift()); S.next.push(draw(S, rnd)); }
+  S.swapped = true;
+  return true;
+}
+function carve(S) {
+  if (S.end || STONES[S.now.k].soil || (!S.carve && !S.chisel)) return false;
+  S.carve = !S.carve;
+  return true;
+}
+const ghost = S => {
+  const n = S.now, y = restY(S.b, n.k, n.r, n.x, n.y), s = settle(S.b, S.h, n.k, n.r, n.x, y, S.carve), b = lay(S.b, s.cells);
+  const old = new Set(gapsOf(S.b, S.h));
+  return { y, ...s, gaps: gapsOf(b, S.h).filter(i => !old.has(i)) };
+};
+// 바람: 세 단 내려올 때마다 오른쪽으로 한 칸
+const WIND = 3;
+// 한 단 내리기. 더 못 내려가면 false
+function sink(S) {
+  const n = S.now;
+  if (!fits(S.b, n.k, n.r, n.x, n.y - 1)) return false;
+  n.y--; S.steps++;
+  if (SECTIONS[S.sec].wind && S.steps % WIND === 0) shift(S, 1);
+  return true;
+}
+// 그 자리에 놓기. 무슨 일이 있었는지 돌려준다.
+function land(S, rnd) {
+  const n = S.now, before = gapsOf(S.b, S.h).length;
+  const y = restY(S.b, n.k, n.r, n.x, n.y), s = settle(S.b, S.h, n.k, n.r, n.x, y, S.carve);
+  if (S.carve) S.chisel--;
+  S.waste += s.cut; S.laid++;
+  const stone = { c: s.cells, k: n.k, t: S.laid };
+  if (s.cells.length) S.stones.push(stone);
+  S.b = lay(S.b, s.cells);
+  const gaps = gapsOf(S.b, S.h).length, rows = [];
+  for (let Y = 0; Y < S.h; Y++) if (!S.rows.includes(Y) && Array.from({ length: W }, (_, x) => full(S.b, at(x, Y))).every(Boolean)) { S.rows.push(Y); rows.push(Y); }
+  const gain = Math.min(3 - S.chisel, rows.length);
+  S.chisel += gain; S.swapped = false;
+  const ev = { stone, y, cut: s.cut, gaps: gaps - before, carved: S.carve, rows, gain, soil: !!STONES[n.k].soil };
+  S.carve = false;
+  if (hpOf(S) <= 0) S.end = 'lose'; else if (done(S.b, S.h)) S.end = 'win';
+  if (!S.end) { enter(S, S.next.shift()); S.next.push(draw(S, rnd)); }
+  ev.end = S.end;
+  return ev;
+}
+const lossOf = S => MODES[S.mode].hp - hpOf(S);
+const starsOf = S => { const l = lossOf(S); return l === 0 ? 3 : l <= 2 ? 2 : 1; };
+const paceOf = S => MODES[S.mode].ms * (1 - .02 * S.sec);
+
+// 그림만 담은 부분. 캔버스 문맥을 받아 그린다.
+const FACE = '"JSans","IBM Plex Sans KR","PingFang SC","Microsoft YaHei",sans-serif';
+const PAL = [
+  { sky: ['#5fb0ad', '#f4e3b8'], far: '#8fb7a6', near: '#5f8f7b', field: '#a9b45e', soil: '#6d5136', sun: [.78, .3, '#fff3cf'] },
+  { sky: ['#3f9fae', '#d5ecd6'], far: '#86bcae', near: '#4d8d72', field: '#8fae4b', soil: '#6d5136', sun: [.2, .2, '#fffbe6'] },
+  { sky: ['#4d9fb6', '#cfe9e4'], far: '#7fb3b4', near: '#4c8478', field: '#7fa354', soil: '#64503a', sun: [.7, .16, '#fffbe6'] },
+  { sky: ['#4c8f97', '#f3d9a0'], far: '#9db09a', near: '#7d8a58', field: '#c9a24a', soil: '#5c4a35', sun: [.25, .42, '#ffe9b0'] },
+  { sky: ['#7a6a86', '#f3a873'], far: '#a07a80', near: '#7a5a52', field: '#c58a3e', soil: '#5d4030', sun: [.74, .5, '#ffd9a0'] },
+  { sky: ['#7f9fae', '#e9eeea'], far: '#c3d0d2', near: '#93a6ab', field: '#eef0ea', soil: '#5a5450', sun: [.3, .28, '#ffffff'], snow: 1 },
+  { sky: ['#5aa3b5', '#f1e6cd'], far: '#a3b3ab', near: '#7b8479', field: '#b7ad72', soil: '#5f5247', sun: [.8, .22, '#fff6da'] },
+  { sky: ['#2f4d5e', '#d98a63'], far: '#6d6a72', near: '#454c50', field: '#7a7146', soil: '#453a33', sun: [.2, .55, '#ffcf9a'] },
+  { sky: ['#5b717a', '#c4cfc9'], far: '#8d9d9f', near: '#5f7072', field: '#8f9668', soil: '#4c443d', sun: [.6, .2, '#dfe6e0'], wind: 1 },
+  { sky: ['#3d7f92', '#ffd08a'], far: '#7fa3a5', near: '#58817f', field: '#c2a55c', soil: '#66503a', sun: [.82, .5, '#fff0c0'], sea: 1 },
+];
+const TONES = ['#c9c0ae', '#b9af9d', '#d3cab8', '#aaa495', '#c2b29b', '#bdb3a8'];
+function seeded(n) { let s = (n * 2654435761) >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+function mix(a, b, t) { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join()})`; }
+
+// ── 돌의 윤곽: 칸 다각형의 맞닿은 변을 지워 고리로 잇는다 ──
+const CORNER = { '#': [[0, 0], [1, 0], [1, 1], [0, 1]], L: [[0, 0], [1, 0], [0, 1]], J: [[0, 0], [1, 0], [1, 1]], r: [[0, 0], [1, 1], [0, 1]], 7: [[1, 0], [1, 1], [0, 1]] };
+function outline(cells) {
+  const edge = new Map();
+  for (const [x, y, c] of cells) {
+    const p = CORNER[c].map(([a, b]) => [x + a, y + b]);
+    p.forEach((a, i) => { const b = p[(i + 1) % p.length], back = b + '>' + a; if (edge.has(back)) edge.delete(back); else edge.set(a + '>' + b, [a, b]); });
+  }
+  const loops = [], list = [...edge.values()];
+  while (list.length) {
+    const loop = [list[0][0]]; let end = list.shift()[1];
+    while (String(end) !== String(loop[0])) {
+      const i = list.findIndex(e => String(e[0]) === String(end));
+      if (i < 0) break;
+      loop.push(end); end = list.splice(i, 1)[0][1];
+    }
+    loops.push(loop.filter((p, i) => { const a = loop[(i + loop.length - 1) % loop.length], b = loop[(i + 1) % loop.length]; return (p[0] - a[0]) * (b[1] - p[1]) !== (p[1] - a[1]) * (b[0] - p[0]); }));
+  }
+  return loops;
+}
+function trace(c, loops, V) { c.beginPath(); for (const l of loops) { l.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](V.X(p[0]), V.Y(p[1]))); c.closePath(); } }
+// V: 판 좌표를 화면 좌표로. X(칸), Y(칸), k(칸 크기)
+function stone(c, cells, V, o = {}) {
+  if (!cells.length) return;
+  const k = V.k, loops = outline(cells), rnd = seeded(o.t || 7), soil = o.soil, rock = o.rock;
+  const base = o.tone || (soil ? '#94683e' : TONES[Math.floor(rnd() * TONES.length)]);
+  c.save(); c.lineJoin = 'round';
+  trace(c, loops, V); c.fillStyle = base; c.fill();
+  c.save(); trace(c, loops, V); c.clip();
+  const xs = cells.map(p => p[0]), ys = cells.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs) + 1, y0 = Math.min(...ys), y1 = Math.max(...ys) + 1;
+  if (soil) { // 다진 흙: 얇은 층과 잔 알갱이
+    c.lineWidth = Math.max(1, k * .035);
+    for (let y = y0 + .33; y < y1; y += .33) { c.strokeStyle = 'rgba(66,38,18,.28)'; c.beginPath(); c.moveTo(V.X(x0), V.Y(y)); c.lineTo(V.X(x1), V.Y(y)); c.stroke(); }
+    for (let i = 0; i < cells.length * 26; i++) { c.fillStyle = ['rgba(60,34,16,.4)', 'rgba(235,196,140,.45)', 'rgba(190,176,150,.5)'][i % 3]; const q = k * (.02 + rnd() * .035); c.beginPath(); c.arc(V.X(x0 + rnd() * (x1 - x0)), V.Y(y0 + rnd() * (y1 - y0)), q, 0, 7); c.fill(); }
+  } else {
+    // 결과 정 자국
+    for (let i = 0; i < cells.length * 5; i++) {
+      const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0), a = rnd() * .5 + .5, l = .06 + rnd() * .12;
+      c.strokeStyle = rnd() < .55 ? 'rgba(50,40,30,.16)' : 'rgba(255,255,255,.26)'; c.lineWidth = Math.max(1, k * .035);
+      c.beginPath(); c.moveTo(V.X(x), V.Y(y)); c.lineTo(V.X(x + l * a), V.Y(y + l)); c.stroke();
+    }
+    if (rnd() < .4) { c.fillStyle = 'rgba(110,120,70,.28)'; c.beginPath(); c.ellipse(V.X(x0 + rnd() * (x1 - x0)), V.Y(y0 + .1), k * .35, k * .14, 0, 0, 7); c.fill(); }
+  }
+  // 빛은 왼쪽 위에서
+  for (const l of loops) l.forEach((p, i) => {
+    const q = l[(i + 1) % l.length], dx = q[0] - p[0], dy = q[1] - p[1], s = (dy * -.6 - dx * .8) / Math.hypot(dx, dy) * (soil ? .35 : 1); // 바깥쪽 법선은 (dy,-dx)
+    c.strokeStyle = s > 0 ? `rgba(255,250,235,${.6 * s})` : `rgba(45,32,24,${-.5 * s})`; c.lineWidth = k * .16;
+    c.beginPath(); c.moveTo(V.X(p[0]), V.Y(p[1])); c.lineTo(V.X(q[0]), V.Y(q[1])); c.stroke();
+  });
+  c.restore();
+  trace(c, loops, V); c.strokeStyle = rock ? 'rgba(30,24,20,.55)' : soil ? 'rgba(66,38,18,.75)' : '#3a3029'; c.lineWidth = Math.max(1, k * .045); c.stroke();
+  c.restore();
+}
+
+// ── 사람들 ──
+function person(c, x, y, s, o) {
+  c.save(); c.translate(x, y); c.scale(o.flip ? -s : s, s); c.lineCap = 'round'; c.lineJoin = 'round';
+  c.fillStyle = 'rgba(30,20,10,.22)'; c.beginPath(); c.ellipse(0, 0, .28, .06, 0, 0, 7); c.fill();
+  c.strokeStyle = o.leg || '#e9dfc8'; c.lineWidth = .13;
+  c.beginPath(); c.moveTo(-.05, -.42); c.lineTo(-.16, -.04); c.moveTo(.05, -.42); c.lineTo(.17, -.04); c.stroke();
+  c.fillStyle = o.coat;
+  if (o.woman) { c.beginPath(); c.moveTo(-.1, -.72); c.lineTo(.12, -.72); c.lineTo(.27, -.08); c.lineTo(-.25, -.08); c.closePath(); c.fill(); c.fillStyle = o.top; }
+  c.beginPath(); c.moveTo(-.13, -.8); c.lineTo(.13, -.8); c.lineTo(.18, -.36); c.lineTo(-.18, -.36); c.closePath(); c.fill();
+  c.strokeStyle = o.belt || '#3a2a20'; c.lineWidth = .05; c.beginPath(); c.moveTo(-.16, -.48); c.lineTo(.16, -.48); c.stroke();
+  c.fillStyle = '#d9a67c'; c.beginPath(); c.arc(.02, -.93, .12, 0, 7); c.fill();
+  c.fillStyle = '#2b1f1a'; c.beginPath(); c.arc(0, -.98, .12, 2.7, 6.6); c.fill();
+  if (o.woman) { c.fillStyle = '#f3ead6'; c.beginPath(); c.arc(-.01, -1, .125, 2.6, 6.3); c.fill(); }
+  else if (o.hat) { c.fillStyle = '#3b2c24'; c.beginPath(); c.moveTo(-.1, -1.04); c.lineTo(.03, -1.24); c.lineTo(.14, -1.04); c.closePath(); c.fill(); }
+  c.strokeStyle = o.woman ? o.top : o.coat; c.lineWidth = .1;
+  if (o.hoe) { c.beginPath(); c.moveTo(.08, -.7); c.lineTo(.32, -.52); c.stroke(); c.strokeStyle = '#6b4a2c'; c.lineWidth = .05; c.beginPath(); c.moveTo(.2, -.78); c.lineTo(.56, -.04); c.stroke(); c.strokeStyle = '#4b4a48'; c.lineWidth = .08; c.beginPath(); c.moveTo(.56, -.04); c.lineTo(.42, .02); c.stroke(); }
+  if (o.pole) { c.beginPath(); c.moveTo(.06, -.72); c.lineTo(.2, -.86); c.stroke(); }
+  c.restore();
+}
+function carriers(c, x, y, s, t) { // 목도로 돌을 나르는 두 사람
+  person(c, x, y, s, { coat: '#b8583a', hat: 1, pole: 1 }); person(c, x + s * 1.7, y, s, { coat: '#d9b45a', hat: 1, pole: 1 });
+  c.strokeStyle = '#6b4a2c'; c.lineWidth = s * .07; c.beginPath(); c.moveTo(x - s * .1, y - s * .86); c.lineTo(x + s * 1.95, y - s * .86); c.stroke();
+  c.lineWidth = s * .03; c.beginPath(); c.moveTo(x + s * .95, y - s * .86); c.lineTo(x + s * .7, y - s * .5); c.moveTo(x + s * .95, y - s * .86); c.lineTo(x + s * 1.2, y - s * .5); c.stroke();
+  stone(c, [[0, 0, '#']], { X: a => x + s * (.68 + a * .54), Y: b => y - s * (.16 + b * .38), k: s * .5 }, { t });
+}
+
+// ── 배경 ──
+function ridge(c, w, y, a, seed, col) { const r = seeded(seed), f = [r() * 6, r() * 6, r() * 6]; c.fillStyle = col; c.beginPath(); c.moveTo(0, y + a * 4); for (let x = 0; x <= w + 8; x += 8) c.lineTo(x, y - a * (.55 * Math.sin(x / a / 1.9 + f[0]) + .3 * Math.sin(x / a / .83 + f[1]) + .12 * Math.sin(x / a / .33 + f[2]))); c.lineTo(w + 8, y + a * 9); c.lineTo(0, y + a * 9); c.fill(); }
+function backdrop(c, G, sec) {
+  const { w, h, k } = G, p = PAL[sec], g0 = G.Y(0), hz = g0 - k * 1.5;
+  let g = c.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, p.sky[0]); g.addColorStop(1, p.sky[1]); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const [sx, sy, sc] = p.sun, X = w * sx, Y = hz * sy + k, r = k * .85;
+  g = c.createRadialGradient(X, Y, r * .5, X, Y, r * 5); g.addColorStop(0, 'rgba(255,244,214,.55)'); g.addColorStop(1, 'rgba(255,244,214,0)'); c.fillStyle = g; c.fillRect(0, 0, w, hz);
+  c.fillStyle = sc; c.beginPath(); c.arc(X, Y, r, 0, 7); c.fill();
+  const rn = seeded(sec + 3); c.fillStyle = 'rgba(255,255,255,.42)';
+  for (let i = 0; i < 6; i++) { const cx = rn() * w, cy = k * (.8 + rn() * 4), l = k * (1.2 + rn() * 1.8); c.beginPath(); c.ellipse(cx, cy, l, k * .13, 0, 0, 7); c.ellipse(cx + l * .3, cy - k * .15, l * .5, k * .13, 0, 0, 7); c.fill(); }
+  ridge(c, w, hz - k * 1.5, k * 1.1, sec * 3 + 1, mix(p.far, p.sky[1], .45));
+  ridge(c, w, hz - k * .7, k * .85, sec * 3 + 2, p.far);
+  if (p.sea) { c.fillStyle = '#2f7f92'; c.fillRect(0, hz - k * .35, w, k * 2); c.strokeStyle = 'rgba(255,236,190,.7)'; c.lineWidth = k * .05; for (let i = 0; i < 40; i++) { const x = rn() * w, y = hz - k * .28 + rn() * k * .8; c.beginPath(); c.moveTo(x, y); c.lineTo(x + k * (.3 + rn() * .7), y); c.stroke(); } }
+  else ridge(c, w, hz - k * .05, k * .4, sec * 3 + 3, p.near);
+  // 들
+  const top = p.sea ? hz + k * .5 : hz; c.fillStyle = p.field; c.fillRect(0, top, w, h - top);
+  c.strokeStyle = p.snow ? 'rgba(120,140,150,.3)' : 'rgba(90,70,20,.26)'; c.lineWidth = k * .05;
+  for (let i = 0; i < 6; i++) { const y = top + (g0 - top) * (i / 6) ** 1.5 + k * .08; c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+  // 남자는 돌을 나르고 여자는 밭을 간다 (삼국유사)
+  const fy = g0 - k * .45, s = k * .82;
+  [[.05, 0], [.17, 1], [.3, 0], [.62, 1], [.76, 0], [.93, 1]].forEach(([fx, wm], i) => {
+    const x = fx * w, y = fy + (i % 2) * k * .24;
+    if (wm) { person(c, x, y, s, { woman: 1, coat: ['#e6d3a8', '#d98f6a', '#cfd8c4'][i % 3], top: ['#8c4a3a', '#4f7f86', '#c99a3a'][i % 3], hoe: 1, flip: i % 4 === 1 }); }
+    else if (w > k * 12 || i !== 2) carriers(c, x - s * .8, y, s, i + 5);
+  });
+  // 땅
+  c.fillStyle = p.soil; c.fillRect(0, g0, w, h - g0);
+  c.fillStyle = p.snow ? '#f4f5f0' : mix(p.field, '#3a4a20', .25); c.beginPath(); c.moveTo(0, g0 + k * .16); for (let x = 0; x <= w + 6; x += 6) c.lineTo(x, g0 + k * (.1 + .06 * Math.sin(x * .9) * Math.sin(x * .13))); c.lineTo(w, g0); c.lineTo(0, g0); c.fill();
+  const q = seeded(sec + 40); for (let i = 0; i < w / k * 2; i++) { c.fillStyle = 'rgba(255,235,200,.14)'; c.beginPath(); c.ellipse(q() * w, g0 + k * (.3 + q() * .6), k * .12, k * .06, 0, 0, 7); c.fill(); }
+}
+// 판 양옆: 왼쪽은 다 쌓은 성벽, 오른쪽은 앞으로 쌓을 자리
+function sides(c, G, sec, S) {
+  const { k, w } = G, n = Math.ceil(G.X(0) / k), r = seeded(sec * 7 + 5);
+  if (sec > 0) { let t = 900; for (let y = 0; y < S.h; y++) { let x = 0; if (y % 2) { stone(c, [[0, 0, '#']], { X: b => G.X(-.55 + b * .55), Y: b => G.Y(y + b), k }, { t: ++t }); x = -.55; } while (x > -n - 3) { const l = 1 + Math.floor(r() * 2); stone(c, Array.from({ length: l }, (_, i) => [i, 0, '#']), { X: a => G.X(x - l + a), Y: b => G.Y(y + b), k }, { t: ++t }); x -= l; } } }
+  c.fillStyle = '#5b3d26';
+  const post = x => { c.fillStyle = '#6a4629'; c.fillRect(G.X(x) - k * .11, G.Y(S.h + .55), k * .22, k * (S.h + .75)); c.fillStyle = 'rgba(255,220,170,.35)'; c.fillRect(G.X(x) - k * .11, G.Y(S.h + .55), k * .07, k * (S.h + .75)); };
+  post(-.12); post(W + .12);
+  for (let x = W + 3; x < W + n + 1; x += 3) { c.fillStyle = '#6a4629'; c.fillRect(G.X(x) - k * .06, G.Y(.9), k * .12, k * .95); }
+  // 높이를 맞추는 줄
+  c.strokeStyle = '#e8502a'; c.lineWidth = Math.max(1.5, k * .06); c.beginPath(); c.moveTo(G.X(-.12), G.Y(S.h)); c.lineTo(G.X(W + .12), G.Y(S.h)); c.stroke();
+  c.fillStyle = '#e8502a'; for (let x = 0; x <= W; x += 2) { c.beginPath(); c.moveTo(G.X(x) - k * .1, G.Y(S.h)); c.lineTo(G.X(x) + k * .1, G.Y(S.h)); c.lineTo(G.X(x), G.Y(S.h) + k * .2); c.fill(); }
+}
+const ROCKS = {};
+function rocks(c, G, sec) {
+  const cells = SECTIONS[sec].land.flatMap((row, y) => [...row].flatMap((ch, x) => ch === '.' ? [] : [[x, y, ch]]));
+  if (cells.length) stone(c, cells, G, { tone: '#7c6a5a', rock: 1, t: 31 + sec });
+}
+function wall(c, G, S, now = 0, flash = null) {
+  S.stones.forEach(s => stone(c, s.c, G, { t: s.t * 13 + S.sec, soil: STONES[s.k].soil }));
+  for (const i of gapsOf(S.b, S.h)) { // 틈
+    const x = i % W, y = (i / W) | 0, code = S.b.lo[i] || S.b.up[i], part = code ? [[x, y, MATE[code]]] : [[x, y, '#']];
+    trace(c, outline(part), G); c.fillStyle = '#1b1210'; c.fill();
+    c.strokeStyle = '#e8502a'; c.lineWidth = G.k * .05; c.stroke();
+  }
+  if (flash) for (const f of flash) { const a = 1 - (now - f.at) / 700; if (a > 0) { c.fillStyle = `rgba(255,240,190,${a * .7})`; c.fillRect(G.X(0), G.Y(f.y + 1), G.k * W, G.k); } }
+}
+function falling(c, G, S, vx, vy) {
+  const n = S.now, k = G.k, sc = cellsOf(n.k, n.r), soil = STONES[n.k].soil, gh = ghost(S);
+  // 놓일 자리
+  trace(c, outline(gh.cells), G); c.fillStyle = S.carve ? 'rgba(255,214,120,.55)' : 'rgba(255,252,238,.42)'; c.fill(); c.strokeStyle = S.carve ? '#b8431f' : '#fffaf0'; c.lineWidth = Math.max(1.5, k * .06); c.setLineDash([k * .2, k * .13]); c.stroke(); c.setLineDash([]);
+  if (gh.cut) { trace(c, outline(sc.map(([x, y, ch]) => [n.x + x, gh.y + y, ch])), G); c.strokeStyle = '#e8502a'; c.stroke(); }
+  for (const i of gh.gaps) { const x = G.X(i % W), y = G.Y(((i / W) | 0) + 1); c.fillStyle = 'rgba(232,80,42,.55)'; c.fillRect(x + k * .08, y + k * .08, k * .84, k * .84); }
+  // 밧줄과 돌
+  const w = sizeOf(n.k, n.r)[0], V = { k, X: a => G.X(a + vx), Y: b => G.Y(b + vy) }, topOf = x => Math.max(...sc.filter(p => p[0] === x).map(p => p[1])) + 1;
+  c.strokeStyle = '#7a5733'; c.lineWidth = Math.max(1.5, k * .07);
+  for (const [cx, col] of w > 1 ? [[.5, 0], [w - .5, w - 1]] : [[.5, 0]]) { c.beginPath(); c.moveTo(V.X(cx), G.top); c.lineTo(V.X(cx), V.Y(topOf(col)) + 2); c.stroke(); }
+  stone(c, sc, V, { t: S.laid * 13 + 13 + S.sec, soil });
+  if (S.carve) { trace(c, outline(sc), V); c.strokeStyle = '#e8502a'; c.lineWidth = k * .09; c.stroke(); }
+}
+// 곁에 둔 돌과 다음 돌
+const round = (c, x, y, w, h, r) => { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); };
+function slot(c, x, y, w, h, label, k0, kind, dim) {
+  c.fillStyle = 'rgba(22,38,43,.72)'; round(c, x, y, w, h, k0 * .18); c.fill();
+  c.fillStyle = '#f6efdf'; c.font = `600 ${Math.max(12, k0 * .34)}px ${FACE}`; c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(label, x + w / 2, y + k0 * .14);
+  if (!kind) return;
+  const [a, b] = sizeOf(kind, 0), k = Math.min(k0 * .62, (w - k0 * .3) / a, (h - k0 * .75) / b), ox = x + (w - a * k) / 2, oy = y + h - k0 * .16 - (h - k0 * .75 - b * k) / 2;
+  c.save(); if (dim) c.globalAlpha = .4; stone(c, cellsOf(kind, 0), { k, X: v => ox + v * k, Y: v => oy - v * k }, { t: 77, soil: STONES[kind].soil }); c.restore();
+}
+function shape(w, avail) { // 화면 폭에 맞춘 칸 크기와 자리
+  const wide = w >= 620, k = Math.max(22, Math.floor(wide ? Math.min(w / 16.6, avail / 11.1) : Math.min(w / 10.6, avail / 12.9)));
+  const h = Math.round(k * (wide ? 11.1 : 12.9)), ox = Math.round((w - W * k) / 2), g0 = h - k * .9;
+  return { w, h, k, wide, top: wide ? 0 : k * 1.95, X: x => ox + x * k, Y: y => g0 - y * k };
+}
+function hud(c, G, S) {
+  const { k } = G;
+  if (G.wide) { const sw = Math.min(k * 2.9, G.X(0) - k * .5); slot(c, G.X(0) - sw - k * .35, k * .4, sw, k * 2.3, '留着的石块', k, S.keep, S.swapped); slot(c, G.X(W) + k * .35, k * .4, sw, k * 2.3, '下一块', k, S.next[0]); slot(c, G.X(W) + k * .35, k * 2.95, sw, k * 1.9, '再下一块', k * .85, S.next[1]); }
+  else { const a = (G.w - k * .8) / 3; [['留着的石块', S.keep, S.swapped], ['下一块', S.next[0]], ['再下一块', S.next[1]]].forEach(([l, s, d], i) => slot(c, k * .2 + i * (a + k * .2), k * .15, a, k * 1.7, l, k, s, d)); }
+  if (SECTIONS[S.sec].wind) { // 바람 화살표: 다음 바람까지 남은 단
+    const left = WIND - S.steps % WIND, x = G.X(W / 2), y = G.top + k * .45; c.fillStyle = 'rgba(22,38,43,.72)'; round(c, x - k * 1.5, y - k * .32, k * 3, k * .64, k * .3); c.fill();
+    c.font = `600 ${Math.max(12, k * .32)}px ${FACE}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = left === 1 ? '#ffb08e' : '#f6efdf'; c.fillText(left === 1 ? '起风了 →' : `离起风还有 ${left}层 →`, x, y);
+  }
+}
+
+const $ = id => document.getElementById(id);
+const KEY = 'jangseong-1', LAST = SECTIONS.length - 1;
+const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+const none = () => Array(SECTIONS.length).fill(0);
+let mode = 'normal', stars = { easy: none(), normal: none(), hard: none() }, sound = false, canSave = true;
+let S = null, G = null, back = null, open = '', timer = 0, seen = { x: 0, y: 0 }, bits = [], flash = [], jolt = 0, resting = 0, lastTime = 0, esc = null;
+const cv = $('cv'), ctx = cv.getContext('2d');
+
+// ── 저장 ──
+const FIELDS = ['sec', 'mode', 'stones', 'next', 'keep', 'swapped', 'chisel', 'waste', 'rows', 'laid'];
+const pack = () => ({ v: 1, mode, stars, sound, live: S && !S.end && S.laid ? { ...Object.fromEntries(FIELDS.map(f => [f, S[f]])), now: S.now.k } : null });
+function save() { try { localStorage.setItem(KEY, JSON.stringify(pack())); canSave = true; } catch { canSave = false; } }
+function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
+const int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
+function revive(d) {
+  try {
+    if (!d || !int(d.sec, 0, LAST) || !MODES[d.mode] || !STONES[d.now] || !(d.keep === null || STONES[d.keep]) || !int(d.chisel, 0, 3) || !int(d.waste, 0, 99) || !int(d.laid, 0, 999)) return null;
+    if (d.next.length !== 2 || !d.next.every(k => STONES[k]) || !d.rows.every(y => int(y, 0, MAXH))) return null;
+    if (!d.stones.every(s => STONES[s.k] && int(s.t, 0, 999) && s.c.every(([x, y, c]) => int(x, 0, W - 1) && int(y, 0, MAXH - 1) && CORNER[c]))) return null;
+    const s = { sec: d.sec, mode: d.mode, h: SECTIONS[d.sec].h, stones: d.stones, b: boardOf(d.sec, d.stones), next: d.next, keep: d.keep, chisel: d.chisel, waste: d.waste, rows: d.rows, laid: d.laid, end: '' };
+    enter(s, d.now); s.swapped = d.swapped === true;
+    return hpOf(s) > 0 && !done(s.b, s.h) ? s : null;
+  } catch { return null; }
+}
+
+// ── 소리 ──
+let ac;
+function tone(kind) {
+  if (!sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    const at = ac.currentTime;
+    const note = (f, wait, len, vol, type = 'triangle') => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, at + wait); g.gain.setValueAtTime(.0001, at + wait); g.gain.exponentialRampToValueAtTime(vol, at + wait + .01); g.gain.exponentialRampToValueAtTime(.0001, at + wait + len); o.connect(g).connect(ac.destination); o.start(at + wait); o.stop(at + wait + len + .02); };
+    const grit = (len, freq, vol) => { const n = Math.floor(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2; const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'lowpass'; f.frequency.value = freq; g.gain.value = vol; s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(at); };
+    if (kind === 'land') { note(82, 0, .16, .3, 'sine'); grit(.12, 700, .5); }
+    else if (kind === 'soil') grit(.25, 420, .6);
+    else if (kind === 'carve') { grit(.05, 5200, .3); note(1900, 0, .06, .05); note(2100, .09, .06, .05); }
+    else if (kind === 'gap') note(110, 0, .3, .2, 'sawtooth');
+    else if (kind === 'row') [392, 523].forEach((f, i) => note(f, i * .08, .35, .14));
+    else if (kind === 'win') [294, 392, 440, 587].forEach((f, i) => note(f, i * .13, .6, .15));
+    else if (kind === 'lose') [220, 165, 110].forEach((f, i) => note(f, i * .16, .5, .14));
+  } catch { sound = false; }
+}
+
+// ── 화면 ──
+const say = t => { $('say').textContent = t; };
+const starSVG = (n, of = 3) => `<span class="stars" role="img" aria-label="星 ${n}颗">${Array.from({ length: of }, (_, i) => `<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z" fill="${i < n ? '#e8502a' : 'rgba(28,42,43,.18)'}"/></svg>`).join('')}</span>`;
+function panel() {
+  const sec = SECTIONS[S.sec], hp = Math.max(0, hpOf(S)), top = MODES[S.mode].hp;
+  $('name').textContent = sec.n; $('year').textContent = yearName(sec.year);
+  $('hp').innerHTML = Array.from({ length: top }, (_, i) => `<u${i < hp ? '' : ' class="off"'}></u>`).join(''); $('hp').setAttribute('aria-label', `支撑，满 ${top} ，剩 ${hp} `);
+  $('chisel').textContent = S.chisel;
+  $('carve').setAttribute('aria-pressed', S.carve); $('carve').disabled = !S.carve && (!S.chisel || !!STONES[S.now.k].soil);
+}
+function road() {
+  const st = stars[mode], far = st.findIndex(n => !n), reach = far < 0 ? LAST : far;
+  $('map').innerHTML = mapSVG(st, S ? S.sec : 0);
+  $('roadh').textContent = `从扶余城到大海，${MODES[mode].name}`;
+  $('list').innerHTML = SECTIONS.map((s, i) => `<li><button data-s="${i}"${i > reach ? ' disabled' : ''}${S && i === S.sec ? ' aria-current="true"' : ''}>${s.n}<span>${yearName(s.year)}</span>${starSVG(st[i])}</button></li>`).join('');
+}
+function mapSVG(st, cur) {
+  const P = [[905, 62], [842, 104], [758, 118], [690, 160], [612, 172], [540, 212], [452, 222], [382, 262], [300, 282], [222, 322]], E = [150, 352];
+  const all = [...P, E], line = n => all.slice(0, n + 1).map((p, i) => (i ? 'L' : 'M') + p).join('');
+  let b = 0; while (b < st.length && st[b]) b++;
+  const r = seeded(11), hills = Array.from({ length: 26 }, () => { const x = 430 + r() * 560, y = 150 + r() * 260; return y > 440 - x * .33 + 45 ? `<path d="M${x - 24} ${y}q24-44 48 0z" fill="#8a7a4a" opacity="${(.35 + r() * .4).toFixed(2)}"/><path d="M${x} ${y - 22}q14 6 24 22h-18z" fill="#4a3a26" opacity=".3"/>` : ''; }).join('');
+  return `<svg viewBox="0 0 1000 420" role="img" aria-label="从东北的扶余城到西南的大海的示意图。已连通${b}段。">
+<rect width="1000" height="420" fill="#c7a55d"/><path d="M0 250C70 262 96 330 170 356S300 372 330 420H0z" fill="#2f7f92"/><path d="M0 266C66 280 92 344 160 370S270 390 296 420" fill="none" stroke="#bfe0dc" stroke-width="3" opacity=".7"/>
+${[60, 110, 160, 210].map((y, i) => `<path d="M${40 + i * 30} ${y}h${120 + i * 40}M${230 + i * 30} ${y + 14}h${90 - i * 8}" stroke="#a5863f" stroke-width="3" opacity=".55"/>`).join('')}${hills}
+<path d="${line(all.length - 1)}" fill="none" stroke="#6b4a2c" stroke-width="4" stroke-dasharray="4 10" stroke-linecap="round"/>
+${b ? `<path d="${line(b)}" fill="none" stroke="#2c241e" stroke-width="17" stroke-linejoin="round"/><path d="${line(b)}" fill="none" stroke="#e2d9c6" stroke-width="11" stroke-linejoin="round"/><path d="${line(b)}" fill="none" stroke="#7d7263" stroke-width="11" stroke-dasharray="2 13" stroke-linejoin="round"/>` : ''}
+${P.map(([x, y], i) => `<g>${st[i] ? `<path d="M${x - 13} ${y + 13}l4-30h18l4 30z" fill="#d8cdb8" stroke="#2c241e" stroke-width="3"/><path d="M${x} ${y - 46}q13 15 6 25q-6 7-12 0q-5-9 6-25z" fill="#e8502a" class="f" style="--i:${i}"/>` : `<circle cx="${x}" cy="${y}" r="11" fill="${i === b ? '#fff6e0' : '#a5863f'}" stroke="#2c241e" stroke-width="3"/>`}${i === cur ? `<circle cx="${x}" cy="${y}" r="26" fill="none" stroke="#e8502a" stroke-width="5"/>` : ''}</g>`).join('')}
+<g font-family="JSans,sans-serif" font-weight="700" font-size="40" fill="#1c2a2b"><text x="912" y="154" text-anchor="middle">扶余城</text><text x="72" y="376" text-anchor="middle" fill="#f6efdf">大海</text></g></svg>`;
+}
+function fit() {
+  const w = cv.parentNode.clientWidth || innerWidth || 800, avail = Math.max(330, innerHeight - (w < 620 ? 252 : 196)), r = Math.min(2.5, window.devicePixelRatio || 1);
+  if (G && G.w === w && G.avail === avail && G.r === r) return;
+  G = { ...shape(w, avail), avail, r };
+  cv.width = Math.round(w * r); cv.height = Math.round(G.h * r); cv.style.height = G.h + 'px'; back = null;
+}
+function scene() { // 바뀌지 않는 배경은 한 번만 그려 둔다
+  if (back && back.sec === S.sec) return;
+  const b = document.createElement('canvas'); b.width = cv.width; b.height = cv.height;
+  const c = b.getContext('2d'); c.scale(G.r, G.r); backdrop(c, G, S.sec); sides(c, G, S.sec, S); rocks(c, G, S.sec);
+  back = { b, sec: S.sec };
+}
+let heap = null;
+function built() { // 놓인 돌도 바뀔 때만 다시 그린다
+  if (heap && heap.of === back && heap.b === S.b) return heap.cv;
+  const b = document.createElement('canvas'); b.width = cv.width; b.height = cv.height;
+  const c = b.getContext('2d'); c.scale(G.r, G.r); wall(c, G, S); heap = { of: back, b: S.b, cv: b };
+  return b;
+}
+function paint(now) {
+  if (!S || !G) return;
+  scene();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(back.b, 0, 0);
+  const shake = !still && now < jolt ? Math.sin(now * .09) * (jolt - now) / 150 * G.k * .05 * G.r : 0;
+  ctx.drawImage(built(), 0, shake);
+  ctx.setTransform(G.r, 0, 0, G.r, 0, 0);
+  for (const f of flash) { const a = 1 - (now - f.at) / 800; if (a > 0) { ctx.fillStyle = `rgba(255,240,190,${a * .7})`; ctx.fillRect(G.X(0), G.Y(f.y + 1), G.k * W, G.k); } }
+  flash = flash.filter(f => now - f.at < 800);
+  if (!S.end && open !== 'title') { falling(ctx, G, S, seen.x, seen.y); hud(ctx, G, S); }
+  for (const p of bits) { const t = (now - p.at) / p.len; if (t < 1) { ctx.fillStyle = `rgba(${p.c},${1 - t})`; ctx.beginPath(); ctx.arc(p.x + p.vx * t, p.y + p.vy * t + t * t * G.k * .5, p.r, 0, 7); ctx.fill(); } }
+  bits = bits.filter(p => now - p.at < p.len);
+}
+function dust(cells, soil, now) {
+  if (still) return;
+  for (const [x, y] of cells.slice(0, 8)) for (let i = 0; i < 4; i++) bits.push({ x: G.X(x + Math.random()), y: G.Y(y), vx: (Math.random() - .5) * G.k * 1.6, vy: -Math.random() * G.k * .7, r: G.k * (.04 + Math.random() * .07), at: now, len: 320 + Math.random() * 260, c: soil ? '120,82,48' : '226,216,196' });
+}
+
+// ── 진행 ──
+function frame(t) {
+  const dt = Math.min(100, t - (lastTime || t)); lastTime = t;
+  if (S && !open && !S.end) {
+    timer += dt;
+    const low = !fits(S.b, S.now.k, S.now.r, S.now.x, S.now.y - 1);
+    if (low) { resting += dt; if (resting > 480) act('drop'); }
+    else { resting = 0; const pace = paceOf(S); if (timer >= pace) { timer = 0; const x = S.now.x; sink(S); if (S.now.x !== x) say('被风吹偏了一格。'); } }
+  }
+  if (S && S.now) { const a = still ? 1 : Math.min(1, dt / 55); seen.x += (S.now.x - seen.x) * a; seen.y += (S.now.y - seen.y) * a; }
+  paint(t);
+  requestAnimationFrame(frame);
+}
+const fresh = () => { seen = { x: S.now.x, y: S.now.y + 1.2 }; timer = 0; resting = 0; };
+function act(a) {
+  if (!S || open || S.end) return false;
+  if (a === 'left' || a === 'right') { const ok = shift(S, a === 'left' ? -1 : 1); if (ok) resting = Math.min(resting, 200); return ok; }
+  if (a === 'turn') { const ok = turn(S); if (ok) resting = Math.min(resting, 200); return ok; }
+  if (a === 'down') { timer = 0; return sink(S); }
+  if (a === 'keep') { if (!keep(S, Math.random)) { say('放下一块石头之后，才能再换。'); return false; } fresh(); panel(); save(); return true; }
+  if (a === 'carve') { if (!carve(S)) { say(STONES[S.now.k].soil ? '土担会自己填满，不需要合缝凿。' : '没有合缝凿了。把一层填得没有缝隙就能得到。'); return false; } tone('carve'); say(S.carve ? '这块石头会照着下方的形状凿得严丝合缝。' : ''); panel(); return true; }
+  if (a !== 'drop') return false;
+  const now = lastTime, e = land(S, Math.random);
+  dust(e.stone.c, e.soil, now); jolt = now + 150;
+  e.rows.forEach(y => flash.push({ y, at: now }));
+  tone(e.gaps > 0 || e.cut ? 'gap' : e.rows.length ? 'row' : e.soil ? 'soil' : e.carved ? 'carve' : 'land');
+  say(e.cut ? '废石。整块落在线上方，支撑减少了。' : e.gaps > 0 ? `出现了 ${e.gaps}处缝隙。` : e.gaps < 0 ? '填上了缝隙，支撑恢复了。' : e.rows.length ? `这一层填得没有缝隙。${e.gain ? ' 多得一次合缝凿。' : ''}` : '');
+  if (!S.end) fresh();
+  panel();
+  if (e.end) finish(e.end); else save();
+  return true;
+}
+function finish(end) {
+  if (end === 'lose') {
+    S.end = 'lose'; save(); tone('lose');
+    return show('lose', `<h2 id="oh">城墙塌了</h2><p>${SECTIONS[S.sec].n}：支撑耗尽了。可以用「留在一旁」，等斜面相合的石块来。</p>`, [['重新筑', () => start(S.sec, true)], ['看路线', look]]);
+  }
+  const n = starsOf(S); stars[mode][S.sec] = Math.max(stars[mode][S.sec], n);
+  save(); road(); tone('win');
+  const loss = lossOf(S), text = loss ? `支撑减少了 ${loss}。` : '没有缝隙，也没有废石。';
+  if (S.sec === LAST && stars[mode].every(Boolean)) return ending(n, text);
+  const go = S.sec < LAST ? [['下一段', () => start(S.sec + 1)]] : [['去没完成的段', () => start(stars[mode].findIndex(v => !v))]];
+  const nm = SECTIONS[S.sec].n, jo = (nm.charCodeAt(nm.length - 1) - 44032) % 28 ? '' : '';
+  show('win', `<h2 id="oh">${nm}连通了</h2><p>${starSVG(n)}</p><p>${text}<br>第${S.sec + 1}段，已经走到${(S.sec + 1) * 100}里。</p>`, [...go, ['重新筑', () => start(S.sec, true)]]);
+}
+function ending(n, text) {
+  const sum = stars[mode].reduce((a, b) => a + b, 0);
+  const word = sum >= 27 ? '几乎找不到缝隙的城墙。' : sum >= 18 ? '坚固的城墙。' : '虽然有几处漏风，却是一直连到底的城墙。';
+  show('end', `<h2 id="oh">一千里都连通了</h2><p>${starSVG(n)}</p><p>从扶余城到大海，烽火依次燃起。30颗星里得了 ${sum}颗，这是${word}</p><p class="tip">《三国史记》只说长城工程用十六年完工，没有留下用什么、怎样筑成的记载。</p>`, [['看路线', look], ['从第一段开始', () => start(0)]]);
+}
+function look() { hide(); open = 'rest'; road(); if (stars[mode].every(Boolean)) $('map').firstElementChild.classList.add('lit'); $('map').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); show('rest', '<h2 id="oh">歇息中</h2><p>可以在下面的路线上选择段落。</p>', S.end ? [['重新筑', () => start(S.sec, true)]] : [['接着筑', resume]], null, true); }
+
+// ── 알림창 ──
+function show(kind, html, buttons, onEsc, quiet) {
+  const o = $('over'); open = kind; esc = onEsc || null;
+  o.innerHTML = `<div class="sheet">${html}<div class="row"></div></div>`;
+  const row = o.querySelector('.row:last-child');
+  buttons.forEach(([t, f], i) => { const b = document.createElement('button'); b.textContent = t; if (!i) b.className = 'main'; b.onclick = f; row.append(b); });
+  o.hidden = false; if (!quiet) row.querySelector('button').focus({ preventScroll: true });
+}
+function hide() { $('over').hidden = true; open = ''; esc = null; }
+const resume = () => { hide(); timer = 0; resting = 0; cv.focus({ preventScroll: true }); };
+function rest() { if (!S || S.end || open) return; show('rest', '<h2 id="oh">歇息中</h2><p>石块还吊在绳上。</p>', [['接着筑', resume], ['重新开始', () => start(S.sec, true)]], resume); }
+function start(sec, quick) {
+  S = openSection(sec, mode, Math.random); bits = []; flash = []; fresh(); panel(); road(); save();
+  const top = $('stage').getBoundingClientRect(); if (top.top < -40 || top.top > innerHeight * .6) scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+  if (quick) { say(''); return resume(); }
+  const c = CARDS[sec];
+  show('card', `<h2 id="oh">${SECTIONS[sec].n}</h2><p>${yearName(SECTIONS[sec].year)}</p><p>${c.t}</p>${c.src ? `<p class="src">史料: ${c.src}</p>` : ''}${c.tip ? `<p class="tip">${c.tip}</p>` : ''}`, [['开始筑', () => { resume(); if (sec === 0) say(coarse ? '横向拖动为移动，轻点为旋转，向下一划为放下。' : '用方向键或鼠标移动，按空格键或单击放下。'); }]]);
+}
+function pickSection(sec) { // 쌓던 것이 많으면 한 번 묻는다
+  if (S.end || S.laid < 4 || open === 'title') return start(sec);
+  hide(); show('rest', `<h2 id="oh">${SECTIONS[sec].n}${sec === S.sec ? ', 从头开始吗？' : '：去这一段吗？'}</h2><p>正在筑的这一段会从头开始，星级会保留。</p>`.replace(/([가-힣])로 갈까요/, (m, c) => { const t = (c.charCodeAt(0) - 44032) % 28; return c + (t && t !== 8 ? '으로' : '로') + ' 갈까요'; }), [['继续筑', resume], ['前往', () => start(sec)]], resume);
+  $('stage').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+}
+function title(kept) {
+  const live = kept && kept.mode === mode ? kept : null;
+  S = live || openSection(Math.max(0, stars[mode].findIndex(n => !n)), mode, Math.random); fresh(); panel(); road();
+  const first = !live && !stars[mode].some(Boolean);
+  show('title', `<h2 id="oh">从扶余城到大海，一千里</h2><p>把落下的石块严丝合缝地拼好，筑到红线为止。一段只要一两分钟。</p><div class="row" role="group" aria-label="难度">${Object.entries(MODES).map(([k, m]) => `<button data-m="${k}" aria-pressed="${k === mode}">${m.name}</button>`).join('')}</div>`,
+    live ? [['接着筑', resume], ['这一段重新开始', () => start(S.sec)]] : [[first ? '开始筑' : `从第${S.sec + 1}段开始筑`, () => start(S.sec)]]);
+  $('over').querySelectorAll('[data-m]').forEach(b => { b.onclick = () => { mode = b.dataset.m; title(kept); $('over').querySelector(`[data-m=${mode}]`).focus({ preventScroll: true }); }; });
+}
+
+// ── 입력 ──
+const CODES = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'turn', ArrowDown: 'down', Space: 'drop', KeyA: 'left', KeyD: 'right', KeyW: 'turn', KeyS: 'down', KeyX: 'turn', KeyZ: 'carve', KeyC: 'keep' };
+function onKey(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (open) {
+    if (e.key === 'Escape' && esc) esc();
+    else if (e.key === 'Tab' && open !== 'rest') { const b = [...$('over').querySelectorAll('button')], i = b.indexOf(document.activeElement); if (i >= 0) { e.preventDefault(); b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); } }
+    return;
+  }
+  if (e.code === 'KeyP' || e.key === 'Escape') return rest();
+  const a = CODES[e.code], el = document.activeElement;
+  if (!a || (e.code === 'Space' && el && el.tagName === 'BUTTON')) return;
+  e.preventDefault();
+  if (e.repeat && ['drop', 'turn', 'carve', 'keep'].includes(a)) return;
+  act(a);
+}
+let grab = null;
+const spot = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+function follow(x) { // 돌 한가운데가 마우스를 따라간다
+  const goal = Math.round((x - G.X(0)) / G.k - sizeOf(S.now.k, S.now.r)[0] / 2);
+  for (let i = 0; i < W && S.now.x !== goal; i++) if (!act(goal < S.now.x ? 'left' : 'right')) break;
+}
+function down(e) {
+  if (open || !S || S.end) return;
+  const [x, y] = spot(e);
+  if (e.pointerType === 'mouse') { if (e.button === 0) { follow(x); act('drop'); } else if (e.button === 2) act('turn'); return; }
+  grab = { id: e.pointerId, x, y, from: x, at: Date.now(), moved: false, stone: S.laid };
+  try { cv.setPointerCapture(e.pointerId); } catch { /* 없어도 된다 */ }
+}
+function move(e) {
+  if (open || !S || S.end) return;
+  const [x, y] = spot(e);
+  if (e.pointerType === 'mouse') return follow(x);
+  if (!grab || e.pointerId !== grab.id) return;
+  const step = Math.max(20, G.k * .8);
+  if (Math.abs(y - grab.y) > Math.abs(x - grab.x) * 1.4 && !grab.moved) return;
+  while (Math.abs(x - grab.from) >= step) { const d = Math.sign(x - grab.from); act(d < 0 ? 'left' : 'right'); grab.from += d * step; grab.moved = true; }
+}
+function up(e) {
+  if (!grab || e.pointerId !== grab.id) return;
+  const [x, y] = spot(e), g = grab; grab = null;
+  if (g.stone !== S.laid) return; // 끄는 사이에 돌이 놓였다
+  if (y - g.y > 36 && y - g.y > Math.abs(x - g.x) * 1.2) act('drop');
+  else if (!g.moved && Math.hypot(x - g.x, y - g.y) < 14 && Date.now() - g.at < 400) act('turn');
+}
+
+// ── 시작 ──
+function boot(kept) {
+  const d = kept && kept.stars ? kept : load();
+  if (d) {
+    if (MODES[d.mode]) mode = d.mode;
+    sound = d.sound === true;
+    for (const m in stars) if (d.stars && Array.isArray(d.stars[m])) stars[m] = none().map((_, i) => int(d.stars[m][i], 0, 3) ? d.stars[m][i] : 0);
+  }
+  const live = d && d.live ? revive(d.live) : null;
+  if (live) mode = live.mode;
+  const lamp = () => { $('sound').textContent = sound ? '关闭声音' : '打开声音'; $('sound').setAttribute('aria-pressed', sound); };
+  $('sound').onclick = () => { sound = !sound; lamp(); tone('row'); save(); };
+  $('pause').onclick = rest;
+  $('keys').onclick = e => { const b = e.target.closest('button'); if (b) act(b.dataset.a); };
+  $('list').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) pickSection(+b.dataset.s); };
+  addEventListener('keydown', onKey);
+  addEventListener('resize', fit);
+  addEventListener('blur', rest);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) rest(); });
+  cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => { grab = null; });
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  let wheel = 0; cv.addEventListener('wheel', e => { if (open) return; e.preventDefault(); const t = Date.now(); if (t - wheel > 160) { wheel = t; act('turn'); } }, { passive: false });
+  fit(); lamp(); title(live); save();
+  if (!canSave) say('此窗口无法保存，关闭后要从头开始。');
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { heap = null; });
+  requestAnimationFrame(frame);
+}
+
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => pack());
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+}
+</script>
+</body>
+</html>

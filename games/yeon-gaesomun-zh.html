@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>莫离支渊盖苏文</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#fffaf6,#1f0d10);--ink:light-dark(#2a1216,#fbeee4);--dim:light-dark(#74494a,#cfa79c);--red:light-dark(#a8281c,#f08a66);--fill:#a8281c;--card:light-dark(#fff,#321619);--line:light-dark(#e6c9be,#5a2c2c);--note:light-dark(#fbe9dc,#2e1518);--jade:#1f6f60;--ochre:#8a5606;--plum:#6a3558}
+@supports not (color:light-dark(red,red)){:root{--bg:#fffaf6;--ink:#2a1216;--dim:#74494a;--red:#a8281c;--card:#fff;--line:#e6c9be;--note:#fbe9dc}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "PingFang SC","Microsoft YaHei",sans-serif;word-break:normal;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3{font-family:"Song Myung","Songti SC","Noto Serif SC",SimSun,serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,58px)}h2{font-size:clamp(30px,5vw,40px)}h3{font-size:22px}
+h1:focus,h2:focus{outline:none}
+p{margin:0 0 14px}
+#app{min-height:100%;display:grid;grid-template-rows:auto 1fr}
+#stage{position:relative;height:clamp(230px,42vh,440px);margin:0;overflow:hidden;background:#6d1716}
+#stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#where{position:absolute;left:0;bottom:0;padding:9px 18px 9px max(16px,5vw);background:#1c0f12;color:#fff3e4;font-size:15px;line-height:1.4}
+#where b{font:400 21px/1.2 "Song Myung","Gowun Batang",serif;margin-right:10px;color:#ffcf8a}
+#where:empty{display:none}
+#panel{padding:26px max(16px,5vw) 40px;max-width:760px;width:100%;margin-inline:auto}
+#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 24px}
+#stats div{font-size:14px;line-height:1.3;color:var(--dim)}
+#stats b{color:var(--ink);font-size:17px;margin-left:6px;font-variant-numeric:tabular-nums}
+#stats i{display:block;height:8px;margin-top:6px;border-radius:4px;background:var(--line);overflow:hidden}
+#stats i::after{content:"";display:block;height:100%;width:var(--w);background:var(--fill);border-radius:4px;transition:width .5s}
+.text{margin-top:16px;font-size:18px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible{outline:3px solid #e0a030;outline-offset:2px}
+.picks{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.pick{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;width:100%;min-height:60px;padding:12px 16px 12px 12px;text-align:left;line-height:1.5;font-weight:500;background:var(--card);border:1.5px solid var(--line);border-radius:12px;transition:background .15s,color .15s}
+.pick span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--fill);color:#fff;font-size:16px}
+@media(hover:hover){.pick:hover{background:var(--fill);border-color:var(--fill);color:#fff}.pick:hover span{background:#fff;color:#a8281c}}
+.pick:active{background:var(--fill);color:#fff}
+.go{min-height:52px;padding:12px 26px;border:0;border-radius:12px;background:var(--fill);color:#fff;font-weight:700}
+.go:hover{background:#8a1d14}
+.sub{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:transparent;font-size:15px}
+.sub:hover{border-color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.tag{display:inline-block;padding:3px 11px;border-radius:7px;color:#fff;font-size:14px;font-weight:700;line-height:1.5}
+.r{background:var(--jade)}.m{background:var(--ochre)}.w{background:var(--plum)}
+.did{margin:12px 0 0;color:var(--dim);font-size:16px}
+.fx{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;font-size:15px;font-weight:500}
+.fx .up{color:light-dark(#1f6f60,#7fd0bb)}.fx .dn{color:var(--red)}
+.note{margin-top:22px;padding:16px 18px;border-radius:12px;background:var(--note);font:16px/1.75 "Songti SC","Noto Serif SC",SimSun,serif}
+.note h3{font-size:19px;margin-bottom:8px}.note p{margin:0}.note small{display:block;margin-top:8px;font:14px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--dim)}
+.path{list-style:none;margin:12px 0 0;padding:0}
+.path li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+.path small{display:block;color:var(--dim);font-size:14px}
+.path .tag{font-size:13px;padding:1px 8px;margin-left:6px}
+.ends{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.ends li{padding:11px 14px;border-radius:10px;border:1.5px dashed var(--line);font-size:15px;line-height:1.45;color:var(--dim)}
+.ends li.on{border:0;background:var(--fill);color:#fff;font:400 19px/1.35 "Song Myung","Gowun Batang",serif;display:grid;align-items:center}
+section.more{margin-top:34px}
+details{margin-top:26px;border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+details p{font-size:16px}
+@media(min-width:960px){#app{grid-template:minmax(0,1fr)/minmax(0,1.15fr) minmax(0,1fr);height:100%}#stage{height:100%}#panel{overflow-y:auto;height:100%;padding:36px 44px 48px;max-width:none}#where{padding-left:28px}}
+@media(prefers-reduced-motion:no-preference){.in{animation:in .45s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+<figure id="stage"><div id="art"></div><figcaption id="where"></figcaption></figure>
+<div id="panel"><h1>莫离支渊盖苏文</h1><p class="text">642年，平壤。你是渊盖苏文。</p></div>
+</main>
+<script>
+{
+/* ---- 그림: 모두 코드로 그린 SVG. 보는 창에 따라 가운데 부분만 보일 수 있다 ---- */
+const W=1200,H=800;
+const P={ink:'#1c0f12',red:'#b8321f',deep:'#6d1716',ochre:'#e0a030',jade:'#2f8f7d',lime:'#fff3e4',ash:'#8c5a52'};
+const rnd=s=>()=>((s=Math.sin(s*127.1+311.7)*43758.5453)-Math.floor(s),s-=Math.floor(s));
+let gid=0;
+const grad=(a,b,c)=>{const i='g'+(++gid);return[`<linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/>${c?`<stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/>`:`<stop offset="1" stop-color="${b}"/>`}</linearGradient>`,`url(#${i})`]};
+const sky=(...c)=>{const[d,u]=grad(...c);return`<defs>${d}</defs><rect width="${W}" height="${H}" fill="${u}"/>`};
+const sun=(x,y,r,c,o=.25)=>`<circle cx="${x}" cy="${y}" r="${r*1.7}" fill="${c}" opacity="${o*.5}"/><circle cx="${x}" cy="${y}" r="${r*1.3}" fill="${c}" opacity="${o}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+/* 벽화의 물결무늬 산을 본뜬 능선: 같은 능선을 띠로 겹친다 */
+const ridge=(y,amp,n,seed,cols,step=22)=>{const r=rnd(seed),pk=[];for(let i=0;i<=n;i++)pk.push([i*W/n,y-(i%2?amp*(.55+r()*.45):amp*r()*.2)]);
+ const path=o=>{let d=`M-40 ${H+40}L-40 ${pk[0][1]+o}`;for(let i=1;i<pk.length;i++){const[a,b]=pk[i-1],[c,e]=pk[i],m=(a+c)/2;d+=`C${m} ${b+o} ${m} ${e+o} ${c} ${e+o}`}return d+`L${W+40} ${H+40}Z`};
+ return cols.map((c,i)=>`<path d="${path(i*step)}" fill="${c}"/>`).join('')};
+const cloud=(x,y,s,c,o=.7)=>`<path transform="translate(${x} ${y}) scale(${s})" opacity="${o}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" d="M-90 0C-60-4-50-26-24-26-2-26 6-8-6 0-16 7-28-2-22-10M-6 0C24 0 30-18 52-18 72-18 78 0 64 6M-70 16C-20 12 30 18 96 12"/>`;
+const roof=(x,y,w,c,e)=>`<path d="M${x-w*.62} ${y}C${x-w*.4} ${y-w*.05} ${x-w*.34} ${y-w*.16} ${x-w*.26} ${y-w*.24}L${x+w*.26} ${y-w*.24}C${x+w*.34} ${y-w*.16} ${x+w*.4} ${y-w*.05} ${x+w*.62} ${y}L${x+w*.5} ${y+w*.045}L${x-w*.5} ${y+w*.045}Z" fill="${c}"/><path d="M${x-w*.29} ${y-w*.27}h${w*.58}v${w*.045}h-${w*.58}z" fill="${e}"/>${[-.2,-.1,0,.1,.2].map(k=>`<path d="M${x+w*k} ${y-w*.22}L${x+w*k*1.9} ${y}" stroke="${e}" stroke-width="2" opacity=".45"/>`).join('')}`;
+const hall=(x,y,w,c)=>{const h=w*.3;let s=`<rect x="${x-w*.42}" y="${y-h}" width="${w*.84}" height="${h}" fill="${c.body}"/>`;for(let i=0;i<5;i++)s+=`<rect x="${x-w*.4+i*w*.19}" y="${y-h}" width="${w*.035}" height="${h}" fill="${c.post}"/>`;return s+`<rect x="${x-w*.08}" y="${y-h*.72}" width="${w*.16}" height="${h*.72}" fill="${c.dark}"/>`+roof(x,y-h,w,c.roof,c.edge)};
+/* 돌성: 들여쌓기 줄눈과 성가퀴 */
+const wall=(y,h,c,x0=-20,x1=W+20)=>{let s=`<rect x="${x0}" y="${y}" width="${x1-x0}" height="${H-y+20}" fill="${c.a}"/>`;for(let x=x0;x<x1;x+=54)s+=`<path d="M${x} ${y+2}v-26h34v26z" fill="${c.a}"/><path d="M${x} ${y-24}h34v5h-34z" fill="${c.l}"/>`;
+ for(let j=0;j*24<h;j++)for(let x=x0-(j%2?26:0);x<x1;x+=52)s+=`<path d="M${x+2} ${y+8+j*24}h47v18h-47z" fill="${(x/52+j*3|0)%4?c.b:c.l}" opacity="${(x/52+j*3|0)%4?.55:.32}"/>`;return s};
+const spear=(x,y,h,c,t)=>`<path d="M${x} ${y}V${y-h}" stroke="${c}" stroke-width="3"/><path d="M${x} ${y-h-20}l5 16-5 8-5-8z" fill="${t}"/>`;
+const flag=(x,y,h,c,p,d=1)=>`<path d="M${x} ${y}V${y-h}" stroke="${p}" stroke-width="4"/><path d="M${x} ${y-h}C${x+d*26} ${y-h-12} ${x+d*44} ${y-h+14} ${x+d*76} ${y-h+2}L${x+d*60} ${y-h+22}L${x+d*74} ${y-h+42}C${x+d*44} ${y-h+52} ${x+d*26} ${y-h+28} ${x} ${y-h+40}Z" fill="${c}"/>`;
+const host=(y,n,seed,c,o={})=>{const r=rnd(seed),a=o.x0??-10,b=o.x1??W+10,s=o.s||1;let q='';for(let i=0;i<n;i++){const x=a+(i+.2+r()*.6)*(b-a)/n,yy=y+r()*12;q+=(i%3?spear(x+12*s,yy+30*s,100*s,c.p,c.t):'')+`<g transform="translate(${x} ${yy}) scale(${s})"><path d="M-15 62C-17 26-13 8 0 8S17 26 15 62Z" fill="${i%2?c.a:c.b}"/><circle cy="-3" r="9" fill="${c.f}"/><path d="M-11-3C-11-19 11-19 11-3L6-6H-6Z" fill="${c.h}"/><path d="M0-16v-8" stroke="${c.t}" stroke-width="3"/></g>`+(i%9==4?flag(x-8,yy+30,150*s,c.g,c.p,o.d||1):'')}return q};
+const GO={a:'#7d1f1a',b:'#5a1415',f:'#e6b48c',h:'#2a1418',t:'#f6d9a8',p:'#2a1418',g:P.ochre},TA={a:'#3b5b66',b:'#2b444e',f:'#dcae8a',h:'#1b2a31',t:'#e8f1ee',p:'#1b2a31',g:'#e8f1ee'},SI={a:'#3f7d63',b:'#2c5c49',f:'#e6b48c',h:'#17352a',t:'#f3e6c0',p:'#17352a',g:'#8fd0ae'};
+/* 연개소문: 조우관, 비늘갑옷, 다섯 자루 칼 */
+const gae=(x,y,s,o={})=>{const rb=o.robe||'#8e1f19',ar=o.old?'#5b4a4d':'#2b191d',hr=o.old?'#d8d0cb':'#1c0f12';let sc='';for(let j=0;j<5;j++)for(let i=-4+j*.12;i<4.4-j*.12;i++)sc+=`<path d="M${i*15-6} ${-196+j*19}h13v11q-6 9-13 0z" fill="${(i+9+j|0)%2?'#c98a2c':'#a96a20'}"/>`;
+ const sw=(a,b,r,c)=>`<g transform="translate(${a} ${b}) rotate(${r})"><rect x="-5" y="0" width="10" height="150" rx="4" fill="${c}"/><rect x="-8" y="-6" width="16" height="7" fill="#e0a030"/><rect x="-4" y="-40" width="8" height="35" fill="#3a1a14"/><circle cy="-47" r="9" fill="none" stroke="#e0a030" stroke-width="5"/><path d="M-5 40h10M-5 100h10" stroke="#e0a030" stroke-width="4"/></g>`;
+ return`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="6" rx="140" ry="16" fill="#000" opacity=".28"/>
+ <path d="M-100-210C-150-120-150-40-128 0L128 0C150-40 150-120 100-210Z" fill="${o.cape||'#3b0f12'}"/>
+ <path d="M-66-216C-92-130-90-50-84 0H84C90-50 92-130 66-216Z" fill="${rb}"/><path d="M0-216C6-130 40-50 44 0H84C90-50 92-130 66-216Z" fill="#000" opacity=".2"/>
+ <path d="M-70-212C-40-232 40-232 70-212L64-98H-64Z" fill="${ar}"/><clipPath id="cp${++gid}"><path d="M-68-210C-40-228 40-228 68-210L62-100H-62Z"/></clipPath><g clip-path="url(#cp${gid})">${sc}</g>
+ <path d="M-66-104h132v18h-132z" fill="#1c0f12"/><path d="M-14-108h28v26h-28z" fill="#e0a030"/>
+ <path d="M-70-212C-112-206-124-150-112-104L-84-92C-84-130-78-170-58-196Z" fill="${rb}"/><path d="M70-212C112-206 124-150 112-104L84-92C84-130 78-170 58-196Z" fill="${rb}"/><path d="M-112-116l30 8 2 20-34-10zM112-116l-30 8-2 20 34-10z" fill="#1c0f12"/>
+ <path d="M-104-84a14 14 0 1 0 28 4zM104-84a14 14 0 1 1-28 4z" fill="#d9a077"/>
+ ${sw(-60,-92,34,'#241014')}${sw(-44,-90,16,'#c25a3a')}${sw(60,-92,-34,'#241014')}${sw(44,-90,-16,'#c25a3a')}${sw(4,-88,3,'#2f8f7d')}
+ <path d="M-20-240h40v28q-20 16-40 0z" fill="#c58a63"/><path d="M-37-290C-38-254-22-232 0-232S38-254 37-290C37-318-37-318-37-290Z" fill="#dda67e"/><path d="M6-312C30-310 37-300 37-290 38-254 22-232 0-232 18-250 22-280 6-312Z" fill="#b87b55" opacity=".5"/>
+ <path d="M-28-287l20 5M28-287l-20 5" stroke="${hr}" stroke-width="6" stroke-linecap="round"/><path d="M-22-276h12M10-276h12" stroke="#1c0f12" stroke-width="5" stroke-linecap="round"/><path d="M0-276v14h-6" stroke="#9a6140" stroke-width="3" fill="none"/>
+ <path d="M-37-272C-36-236-20-206 0-196 20-206 36-236 37-272 30-256 22-254 14-254 6-258-6-258-14-254-22-254-30-256-37-272Z" fill="${hr}"/><path d="M-9-246h18" stroke="#8c4a3a" stroke-width="4" stroke-linecap="round"/>
+ <path d="M-42-292C-42-306-32-312-30-344 -14-356 14-356 30-344 32-312 42-306 42-292 20-304-20-304-42-292Z" fill="#1c0f12"/><path d="M-42-294C-20-306 20-306 42-294V-286C20-298-20-298-42-286Z" fill="#e0a030"/>
+ <path d="M-24-334C-48-372-88-392-128-386-116-374-122-366-108-362-98-352-104-346-88-344-70-334-50-326-28-322ZM24-334C48-372 88-392 128-386 116-374 122-366 108-362 98-352 104-346 88-344 70-334 50-326 28-322Z" fill="${P.lime}"/><path d="M-26-328C-56-352-88-374-122-384M26-328C56-352 88-374 122-384" stroke="#b8321f" stroke-width="3" fill="none"/></g>`};
+/* 문관·사신·왕 */
+const man=(x,y,s,c,o={})=>`<g transform="translate(${x} ${y}) scale(${(o.flip?-1:1)*s} ${s})"><ellipse cy="4" rx="74" ry="10" fill="#000" opacity=".25"/><path d="M-40-196C-72-120-70-40-62 0H62C70-40 72-120 40-196Z" fill="${c.a}"/><path d="M4-196C10-120 26-50 28 0H62C70-40 72-120 40-196Z" fill="#000" opacity=".16"/><path d="M-40-194L4-112 40-194" fill="none" stroke="${c.l}" stroke-width="11"/><path d="M-54-116h108v13h-108z" fill="${c.l}"/><path d="M-42-190C-78-170-72-118-26-104L30-108C76-120 78-170 42-190L30-140-30-140Z" fill="${c.b}"/><path d="M-20-128h40v22h-40z" fill="#dda67e"/>${o.hold||''}<path d="M-13-214h26v26q-13 9-26 0z" fill="#c58a63"/><ellipse cy="-234" rx="27" ry="31" fill="#e2ad86"/><path d="M-16-238h9M7-238h9" stroke="#1c0f12" stroke-width="4" stroke-linecap="round"/>${o.beard===false?'':`<path d="M-9-220h18L0-190Z" fill="${o.grey?'#cfc6c0':'#2a1418'}"/>`}${o.hat==='tang'?`<path d="M-30-242C-30-262-18-262-18-280H18C18-262 30-262 30-242 10-250-10-250-30-242Z" fill="#151b20"/><path d="M-28-246C-52-246-62-238-70-226M28-246C52-246 62-238 70-226" stroke="#151b20" stroke-width="6" fill="none" stroke-linecap="round"/>`:o.hat==='king'?`<path d="M-30-244L-34-296-14-276 0-306 14-276 34-296 30-244C10-252-10-252-30-244Z" fill="#e0a030"/><circle cy="-268" r="5" fill="#b8321f"/>`:`<path d="M-29-244C-28-272-14-292 0-292S28-272 29-244C10-252-10-252-29-244Z" fill="${c.h||'#1c0f12'}"/>${o.feather?'<path d="M-12-284C-26-312-52-322-76-318-66-308-68-302-56-298-44-288-30-280-16-276ZM12-284C26-312 52-322 76-318 66-308 68-302 56-298 44-288 30-280 16-276Z" fill="#fff3e4"/>':''}`}</g>`;
+const horse=(x,y,s,c,o={})=>`<g transform="translate(${x} ${y}) scale(${(o.flip?-1:1)*s} ${s})"><path d="M-104-104C-134-104-150-80-152-48-140-60-132-70-116-72ZM-84-60L-108-20-128 0-114 4-92-14-62-52ZM-54-58L-66-16-54 8-40 6-48-16-30-54ZM52-60L84-30 116-34 118-22 78-14 36-46ZM30-56L46-14 30 10 44 14 62-12 58-54Z" fill="${c.d}"/><path d="M-108-104C-98-128-60-126-30-118 0-112 30-116 54-132 74-150 82-178 98-196L104-212 112-198C134-190 148-170 156-152L144-142C128-144 118-150 112-152 104-120 92-88 70-66 30-46-50-46-84-58-104-66-114-86-108-104Z" fill="${c.a}"/><path d="M58-138C76-158 84-186 100-204L92-206C72-196 54-166 44-134Z" fill="${c.d}"/><circle cx="124" cy="-174" r="4" fill="#fff3e4"/><path d="M-44-120h54l6 22h-62z" fill="${c.s}"/><path d="M-30-116C-34-160-30-188-10-192 12-190 14-160 12-120L30-84 16-78-6-104Z" fill="${c.r}"/><path d="M-4-176L52-168 100-182" stroke="${c.r}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M96-228C124-206 124-160 100-138" stroke="#2a1418" stroke-width="5" fill="none"/><path d="M96-228L36-178 100-138" stroke="#fff3e4" stroke-width="1.6" fill="none"/><path d="M36-178L134-184" stroke="#fff3e4" stroke-width="3"/><circle cx="-6" cy="-208" r="16" fill="#e2ad86"/><path d="M-24-208C-24-234 14-234 12-208 0-216-12-216-24-208Z" fill="#1c0f12"/><path d="M-12-226C-22-250-36-256-44-256-38-240-30-226-18-216Z" fill="#fff3e4"/></g>`;
+const snow=(n,seed,c='#fff',o=.85)=>{const r=rnd(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${r()*W|0}" cy="${r()*H|0}" r="${(1.5+r()*3.5).toFixed(1)}"/>`;return`<g fill="${c}" opacity="${o}">${s}</g>`};
+const water=(y,a,b,l,h=H)=>{const[d,u]=grad(a,b);let s=`<defs>${d}</defs><rect y="${y}" width="${W}" height="${h-y}" fill="${u}"/>`;const r=rnd(y);for(let i=0;i<26;i++){const x=r()*W,yy=y+12+r()*(h-y-20),w=40+r()*110;s+=`<path d="M${x} ${yy}q${w/4}-7 ${w/2} 0t${w/2} 0" stroke="${l}" stroke-width="3" fill="none" opacity=".5"/>`}return s};
+const fire=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-26 0C-46-34-14-50-20-86 8-70 6-48 14-40 20-52 18-62 16-70 46-44 42-14 26 0Z" fill="#f26a21"/><path d="M-12 0C-20-20-4-28-4-46 12-34 18-16 12 0Z" fill="#ffd35c"/></g>`;
+const smoke=(x,y,s,c,o=.5)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-14 0C-50-60 20-90-10-150-36-210 40-240 20-320 70-250 20-200 50-150 74-100 6-60 22 0Z" fill="${c}" opacity="${o}"/>`;
+const ship=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-110-14C-80 24 80 24 116-22L96-22-90-14Z" fill="${c}"/><path d="M0-14V-150" stroke="${c}" stroke-width="7"/><path d="M8-146C60-130 70-70 60-32H8Z" fill="#fff3e4"/><path d="M8-118H54M8-88H64M8-60H64" stroke="${c}" stroke-width="3" opacity=".5"/></g>`;
+const candle=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cy="-120" r="150" fill="#ffcf70" opacity=".14"/><circle cy="-120" r="80" fill="#ffcf70" opacity=".2"/><path d="M-30 0h60l-22-14v-52h-16v52z" fill="#8a5a1e"/><path d="M-9-66h18v-34h-18z" fill="#fff3e4"/><path d="M0-146C14-126 12-106 0-102-12-106-14-126 0-146Z" fill="#ffb02e"/></g>`;
+const ST={a:'#7a4038',b:'#94564a',l:'#c98c74'},SD={a:'#3a2030',b:'#54303f',l:'#8a5560'},SW={a:'#5d6672',b:'#7b8592',l:'#dfe6ea'};
+const HR={body:'#8e1f19',post:'#d8542f',dark:'#2a0d10',roof:'#2b2a33',edge:'#5f6170'};
+const back=(x,y,c)=>`<path d="M${x} ${y}h${W-2*x}v${H-y}h-${W-2*x}z" fill="${c}"/>`;
+/* 실내: 붉은 기둥과 물결 단청 */
+const room=(a,b)=>{let s=sky(a,b);for(const x of[60,1080])s+=`<rect x="${x}" width="64" height="${H}" fill="#7d1f1a"/><rect x="${x+42}" width="22" height="${H}" fill="#000" opacity=".2"/><rect x="${x-10}" y="120" width="84" height="26" fill="#e0a030"/>`;s+=`<rect width="${W}" height="120" fill="#4a1114"/>`;for(let x=-20;x<W;x+=80)s+=`<path d="M${x} 104c12-44 44-44 44-16 0 16-22 16-20 2M${x+44} 88c14-12 30-4 36 16" stroke="#e0a030" stroke-width="7" fill="none" stroke-linecap="round"/>`;return s+`<path d="M0 640h${W}v160h-${W}z" fill="#3a1013"/><path d="M0 640h${W}v10h-${W}z" fill="#e0a030" opacity=".6"/>`};
+const KG={a:'#c9a227',b:'#a47f14',l:'#7d1f1a'},TG={a:'#31606e',b:'#234853',l:'#e8f1ee'},SG={a:'#3f8a6c',b:'#2c6650',l:'#fff3e4'},GG={a:'#7d1f1a',b:'#5a1415',l:'#f0c070'},MK={a:'#d8893a',b:'#b06a22',l:'#fff3e4',h:'#b06a22'};
+const ART={
+title:()=>sky('#6d1716','#d5482a','#f5a04c')+sun(600,330,190,'#ffd9a0',.22)+cloud(190,170,1.2,'#ffcf9a')+cloud(1010,130,1.1,'#ffcf9a')+ridge(560,190,7,3,['#a5301f','#8e2519','#a5301f','#8e2519'],20)+ridge(650,120,9,8,['#5a1415','#701c19','#5a1415','#701c19'],18)+host(690,26,4,GO)+gae(600,790,1.62),
+coup:()=>sky('#3a0f14','#a3301e','#ef9a4d')+sun(905,190,64,'#ffd9a0')+ridge(420,130,7,5,['#7d231b','#691a18','#7d231b'],22)+hall(420,440,400,HR)+wall(440,120,ST)+host(560,24,7,GO)+`<path d="M0 640h${W}v160h-${W}z" fill="#4a1114"/>`+[250,430,770,950].map(x=>`<path d="M${x-80} 712h160l-12 16h-136z" fill="#e0a030"/><path d="M${x-60} 728v44M${x+60} 728v44" stroke="#8a5a1e" stroke-width="9"/><path d="M${x-40} 712c0-26 26-26 26 0zM${x+8} 712v-30h14v30z" fill="#fff3e4"/>`).join('')+gae(600,790,1.05),
+wall:()=>sky('#4d5b78','#c98a7a','#f6c79a')+sun(300,230,54,'#fff3e4')+ridge(420,200,6,12,['#7b5a68','#6a4a5a','#7b5a68','#6a4a5a'],22)+`<path d="M-20 470C200 380 330 500 560 430S960 330 1220 420V500C960 410 800 470 580 512S230 470-20 556Z" fill="#8c4a3a"/>`+[-10,60,130,200,270,340,410,480,550,620,690,760,830,900,970,1040,1110].map((x,i)=>`<rect x="${x}" y="${[462,440,424,420,430,440,446,438,424,410,398,388,378,376,380,388,398][i]}" width="36" height="26" fill="#8c4a3a"/>`).join('')+ridge(640,100,8,21,['#4b2430','#5a2d38','#4b2430'],20)+gae(600,790,1.0,{cape:'#2b2433'})+[230,330,900,1000].map((x,i)=>man(x,780,.62,{a:'#a8705a',b:'#8a5644',l:'#5a2d38',h:'#5a2d38'},{hold:'<path d="M-46-140h92v40h-92z" fill="#7a5a50"/>',flip:i>1})).join(''),
+kim:()=>room('#8e2519','#d8703a')+man(760,770,1.6,SG,{hat:'',feather:true})+gae(420,780,1.25),
+daeya:()=>sky('#27515a','#e39a55','#ffd7a0')+ridge(430,190,7,31,['#3f6f5c','#35604f','#3f6f5c','#35604f'],22)+wall(430,90,ST,330,870)+flag(600,410,120,'#f2e2c0','#2a1418')+ridge(600,60,9,33,['#2c4b3c','#365a48'],20)+host(620,18,34,SI,{x1:590,s:1.2})+host(620,18,35,GO,{x0:610,s:1.2,d:-1}),
+dao:()=>sky('#231a3a','#7a3350','#e58a5a')+sun(600,230,96,'#fff3e4',.16)+[[180,120],[320,70],[860,110],[1010,190],[960,60],[250,250]].map(([x,y],i,a)=>`<circle cx="${x}" cy="${y}" r="6" fill="#ffd9a0"/>`+(i?`<path d="M${a[i-1]}L${x} ${y}" stroke="#ffd9a0" stroke-width="2" opacity=".35"/>`:'')).join('')+ridge(520,150,6,41,['#5a2440','#6a2c48','#5a2440'],22)+hall(600,640,560,{...HR,body:'#5a2440',post:'#c25a4a'})+`<path d="M0 640h${W}v160h-${W}z" fill="#2c1430"/>`+man(360,785,1.05,{a:'#e9ddf0',b:'#c9b6d6',l:'#5a2440',h:'#33204a'},{grey:true})+man(840,785,1.05,MK,{flip:true}),
+envoy:()=>room('#5b2a3a','#c2603c')+flag(1000,660,400,'#e8f1ee','#1b2a31',-1)+man(790,775,1.55,TG,{hat:'tang',flip:true,hold:'<path d="M-52-150h104v22h-104z" fill="#f0c070"/><path d="M-60-153h10v28h-10zM50-153h10v28h-10z" fill="#7d1f1a"/>'})+gae(400,780,1.25),
+gold:()=>sky('#2b3350','#b0563e','#f3b06a')+sun(880,240,60,'#fff3e4')+ridge(440,110,8,51,['#6a3a4a','#7a4552','#6a3a4a'],20)+water(470,'#b0644c','#4a2434','#ffd9a0')+ship(330,540,1.1,'#2b191d')+ship(160,500,.6,'#2b191d')+ship(1000,520,.7,'#2b191d')+`<path d="M180 640h840l70 160h-980z" fill="#5a2a22"/><path d="M180 640h840l6 14h-852z" fill="#a8603c"/>`+[470,540,610].map((x,i)=>`<path d="M${x} ${760}l14-34h52l14 34z" fill="${i%2?'#f4f7f6':'#dfe8e8'}"/>`).join('')+`<path d="M505 726l14-32h52l14 32zM575 726l14-32h52l14 32z" fill="#fff"/>`+gae(780,790,1.1)+man(330,780,1,GG,{feather:true}),
+relief:()=>sky('#42597a','#e7a865','#ffe0ae')+sun(600,210,70,'#fff3e4')+ridge(380,170,7,61,['#8a5a50','#7a4c46','#8a5a50','#7a4c46'],22)+ridge(500,70,9,62,['#a0603c','#b06c42'],22)+host(470,30,63,TA,{s:.7})+ridge(600,40,7,64,['#7a3a28','#8a452e'],24)+horse(410,730,1.25,{a:'#3a2024',d:'#241317',s:'#e0a030',r:'#8e1f19'})+horse(800,770,1.25,{a:'#e8d6c0',d:'#b89c84',s:'#2f8f7d',r:'#6d1716'})+host(760,16,66,GO,{s:.95}),
+ansi:()=>sky('#3c4c6b','#c97a55','#f7c890')+cloud(260,150,1.1,'#ffe6c8',.5)+ridge(400,150,7,71,['#6d4a52','#5d3d47','#6d4a52'],22)+wall(390,300,ST,-20,640)+flag(260,370,150,P.ochre,'#2a1418')+flag(470,370,130,P.red,'#2a1418')+host(372,9,72,GO,{x0:20,x1:600,s:.85})+wall(390,400,ST,-20,640)+`<path d="M560 800C640 640 660 350 780 300 900 290 960 420 1060 520 1120 580 1160 700 1220 800Z" fill="#a0673a"/><path d="M780 300C900 290 960 420 1060 520 1120 580 1160 700 1220 800H960C940 640 880 420 780 300Z" fill="#7a4826"/>`+[360,430,500,570,640].map((y,i)=>`<path d="M${770-i*32} ${y}h${120+i*56}" stroke="#d0935a" stroke-width="5" stroke-dasharray="34 16" opacity=".6"/>`).join('')+flag(800,306,140,'#e8f1ee','#1b2a31')+host(286,4,73,TA,{x0:740,x1:880,s:.8})+host(700,12,74,TA,{x0:660,s:1.15,d:-1}),
+bow:()=>sky('#8f9db0','#cfc3c0','#f2dccb')+ridge(400,120,8,81,['#9a8d96','#8b7d88','#9a8d96'],22)+water(480,'#8a96a4','#5a6472','#f4f7f6',640)+host(420,24,82,TA,{s:.7})+`<path d="M0 620C300 590 800 640 1200 600V800H0Z" fill="#e9e6e6"/><path d="M0 700C400 670 800 720 1200 690V800H0Z" fill="#d3cfd2"/>`+`<g transform="translate(440 740)"><path d="M-150 0h300l-20 30h-260z" fill="#7d1f1a"/><path d="M-130-6c60-46 200-46 260 0z" fill="#e0a030"/><path d="M-110-20C-60-96 60-96 110-20" stroke="#2a1418" stroke-width="11" fill="none"/><path d="M-110-20H110" stroke="#fff" stroke-width="2.5"/></g>`+gae(790,790,1.3)+snow(110,83),
+again:()=>room('#2f5a4c','#d58a4a')+man(400,775,1.5,SG,{feather:true})+gae(780,780,1.3,{cape:'#2b2433'}),
+sasu:()=>sky('#141b33','#3d4a70','#a9b4cc')+sun(840,170,58,'#f4f7f6',.14)+ridge(410,150,7,91,['#48557a','#3c4869','#48557a'],22)+hall(260,470,220,{...HR,roof:'#dfe6ea',edge:'#aab6c4'})+wall(470,60,SW,-20,520)+water(520,'#7f93b4','#2b3757','#e8f1f6',660)+[[640,560],[760,600],[930,560],[1060,620]].map(([x,y])=>`<path d="M${x} ${y}l60-14 50 16-40 22-60-4z" fill="#dfe6ea" opacity=".9"/>`).join('')+host(500,14,92,TA,{x0:620,s:.8,d:-1})+`<path d="M0 650C400 620 800 670 1200 640V800H0Z" fill="#dfe6ea"/><path d="M0 720C400 700 800 740 1200 712V800H0Z" fill="#b9c3d2"/>`+host(660,18,93,GO,{s:1.05})+gae(600,795,1.05)+snow(150,94),
+heir:()=>room('#2a1220','#6d2a26')+candle(190,650,1.2)+man(560,600,1,GG,{feather:true,beard:false})+man(730,600,1,{a:'#2f6f63',b:'#235248',l:'#f0c070'},{feather:true,beard:false,flip:true})+man(890,606,.93,{a:'#7a5a9a',b:'#5d4378',l:'#f0c070'},{feather:true,beard:false,flip:true})+`<path d="M280 700h660v60h-660z" fill="#5a1a14"/><path d="M280 700h660v12h-660z" fill="#e0a030"/><path d="M300 760h40v30h-40zM880 760h40v30h-40z" fill="#3a0f12"/><path d="M300 700c0-44 130-44 130 0z" fill="#fff3e4"/><path d="M430 700C430 610 520 584 640 592 800 600 910 640 920 700Z" fill="#b8321f"/><path d="M430 700C430 610 520 584 640 592 560 620 520 660 520 700Z" fill="#8e1f19"/><path d="M560 700c40-60 80-80 140-104M700 700c20-50 60-74 96-84" stroke="#e0a030" stroke-width="4" fill="none" opacity=".6"/><g transform="translate(392 650) rotate(-24)"><ellipse rx="40" ry="34" fill="#dda67e"/><path d="M-40-6C-38-46 30-48 38-14 14-26-14-26-40-6Z" fill="#d8d0cb"/><path d="M-20 14C0 24 24 22 38 8 44 36 34 58 10 66-10 56-20 36-20 14Z" fill="#e6dfda"/><path d="M2-2h12M22-4h10" stroke="#1c0f12" stroke-width="4" stroke-linecap="round"/></g>`
+};
+const EART={
+fall:()=>sky('#1c0f12','#7d1f1a','#f26a21')+smoke(330,420,1.3,'#1c0f12',.6)+smoke(780,400,1.5,'#1c0f12',.6)+ridge(430,110,7,101,['#5a1415','#4a1012'],22)+hall(600,480,460,{...HR,body:'#4a1012',post:'#8e2519'})+fire(440,440,1.5)+fire(780,440,1.8)+fire(600,330,1.3)+wall(480,120,SD)+`<rect x="520" y="560" width="160" height="240" fill="#120709"/><path d="M520 560h-46v240h46zM680 560h46v240h-46z" fill="#8a5a1e"/>`+host(690,22,102,TA,{s:1.1}),
+frontier:()=>ART.wall(),
+liao:()=>sky('#3a2a3a','#a34a32','#e08a4a')+smoke(280,430,1.2,'#1c0f12')+smoke(900,400,1.2,'#1c0f12')+ridge(430,120,7,111,['#6a3038','#5a262e'],22)+wall(470,120,SD,-20,430)+wall(470,120,SD,770,W+20)+`<path d="M430 470l40 60-20 50 60 60-30 160H410V470zM770 470l-30 50 26 60-60 80 40 140h60V470z" fill="#3a2030"/>`+flag(600,600,250,'#e8f1ee','#1b2a31')+host(620,22,112,TA,{s:1.2}),
+retire:()=>sky('#5c7c8c','#e8b98a','#ffe8c8')+sun(820,230,70,'#fff3e4')+ridge(430,190,6,121,['#7f8f7a','#70806c','#7f8f7a','#70806c'],22)+ridge(600,80,8,122,['#5d6b4c','#6b7a58'],22)+hall(330,650,330,{body:'#c98c5a',post:'#7a4a2a',dark:'#3a1f14',roof:'#8a6a3a',edge:'#b8924e'})+gae(740,790,1.15,{robe:'#6b7a88',cape:'#4a5866'}),
+chase:()=>sky('#6d7c94','#e0a88a','#ffe0c0')+ridge(400,100,8,131,['#8a7a86','#7a6a78'],22)+host(420,26,132,TA,{s:.65})+water(500,'#8a8f8a','#4f5a52','#dfe6d8')+[120,260,900,1060].map(x=>`<path d="M${x} 640c-10-60-4-100 4-130M${x+18} 640c0-50 14-90 26-110M${x-16} 640c-4-40-16-70-26-86" stroke="#c9b06a" stroke-width="6" fill="none"/>`).join('')+horse(330,720,1.15,{a:'#e8d6c0',d:'#b89c84',s:'#2f8f7d',r:'#6d1716'})+horse(860,700,1.15,{a:'#6a3a24',d:'#46230f',s:'#e0a030',r:'#7d1f1a'})+horse(590,780,1.5,{a:'#2a181c',d:'#160b0e',s:'#e0a030',r:'#b8321f'}),
+pact:()=>sky('#2f6f63','#f0b060','#fff0cc')+sun(600,300,110,'#f2a444',.2)+ridge(470,230,4,141,['#4f8a6a','#437a5c','#4f8a6a','#437a5c'],24)+ridge(640,60,9,143,['#2c5c49','#366b55'],22)+flag(300,690,280,'#8fd0ae','#17352a')+flag(900,690,280,P.ochre,'#2a1418',-1)+man(470,785,1.4,SG,{feather:true})+gae(750,790,1.18),
+council:()=>room('#6d2a26','#e09a55')+hall(600,560,360,{...HR,roof:'#4a1114'})+[180,320,460].map((x,i)=>man(x,770+i*6,1.1,[GG,{a:'#2f6f63',b:'#235248',l:'#f0c070'},{a:'#c98a2c',b:'#a56c1a',l:'#5a1415'}][i],{feather:true,grey:i==1})).join('')+[1020,880,740].map((x,i)=>man(x,770+i*6,1.1,[{a:'#4a5f8a',b:'#374a70',l:'#f0c070'},GG,{a:'#7a5a9a',b:'#5d4378',l:'#f0c070'}][i],{feather:true,flip:true,grey:i==0})).join(''),
+single:()=>sky('#5a1a20','#e06a38','#ffce88')+sun(600,260,130,'#fff3e4',.2)+ridge(470,140,7,161,['#a83a24','#93301f','#a83a24'],22)+wall(560,240,ST)+flag(240,540,240,P.ochre,'#2a1418')+flag(960,540,240,P.ochre,'#2a1418',-1)+hall(600,560,400,HR)+host(560,20,162,GO,{s:.95})+wall(620,180,ST)+man(600,640,1,GG,{feather:true,beard:false}),
+strife:()=>sky('#160d18','#4a1a2a','#a83a2a')+ridge(420,130,7,171,['#3a1a28','#2e1420'],22)+smoke(600,430,1.3,'#0c0608',.7)+wall(470,60,SD)+fire(600,470,1.8)+`<path d="M0 620h${W}v180h-${W}z" fill="#240f16"/>`+host(630,13,172,GO,{x1:520,s:1.25})+host(630,13,173,{...GO,a:'#c98a2c',b:'#9a6518',g:'#fff3e4'},{x0:690,s:1.25,d:-1}),
+truce:()=>sky('#7fb0b4','#f6d8a8','#fff3dc')+sun(330,210,60,'#fff3e4')+ridge(430,120,8,181,['#8aa88a','#7a987a','#8aa88a'],22)+water(500,'#9ccac8','#4f8a90','#fff')+ship(560,600,1.3,'#5a2a22')+ship(850,560,.8,'#5a2a22')+ship(280,570,.7,'#5a2a22')+`<path d="M0 700C300 660 700 740 1200 690V800H0Z" fill="#c9a25a"/><path d="M0 740C400 710 800 780 1200 735V800H0Z" fill="#a9823e"/>`+[90,200,1010,1110].map(x=>`<path d="M${x} 760c-6-40 0-70 8-90M${x+20} 760c6-40 14-60 26-76" stroke="#7a5a20" stroke-width="7" fill="none"/>`).join(''),
+siege:()=>sky('#1b1f38','#5a3550','#c9684a')+ridge(420,110,7,191,['#3a2a48','#30223c'],22)+hall(600,470,440,{...HR,roof:'#1c0f12'})+wall(470,120,SD)+`<path d="M560 470l24 70-30 60 40 60-20 140h70l-10-150 30-50-34-70 20-60z" fill="#120709"/>`+fire(420,470,1.4)+fire(820,480,1.3)+[180,960].map((x,i)=>`<g transform="translate(${x} 700)"><path d="M-70 0L-20-250H30L70 0Z" fill="#6a4026"/><path d="M-56-70H56M-44-130H46M-32-190H36" stroke="#3a1f14" stroke-width="9"/><path d="M-40-262h90v26h-90z" fill="#8a5a36"/></g>`).join('')+host(680,20,192,TA,{s:1.1}),
+delay:()=>sky('#46597c','#d9a08a','#fbe3c6')+sun(860,190,50,'#fff3e4')+ridge(400,170,7,201,['#8a7488','#7a6478','#8a7488'],22)+wall(520,180,ST)+flag(300,500,180,P.ochre,'#2a1418')+flag(900,500,180,P.red,'#2a1418',-1)+host(500,16,202,GO,{s:.85})+wall(540,260,ST)+gae(600,795,1.1)+snow(60,203,'#fff',.6)
+};
+/* 낮고 넓은 창에서는 아래쪽 물건이 중요한 장면만 바닥에 맞춘다 */
+const LOW=new Set([ART.coup,ART.wall,ART.gold,ART.bow,ART.sasu,ART.heir,EART.frontier,EART.retire,EART.delay,EART.siege,EART.strife]);
+const paint=f=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMid${LOW.has(f)?'YMax':'YMid'} slice" aria-hidden="true">${f()}</svg>`;
+/* ---- 이야기 ----
+   S: a 군세, s 신망, d 외교 (0~10) / king 영류왕이 살아 있는가 / silla 신라와 맹약 / calm 신라 공격을 멈췄는가 / back 요동에서 물러섰는가 / mend 정변 없이 왕과 화해했는가
+   선택지 k: r 사료에 있는 길, m 사료의 말이나 일을 빌린 가상, w 가상 / fx [군세,신망,외교] / f(S)=>[다음, 결과 글] */
+const START={a:5,s:4,d:3,king:false,silla:false,calm:false,back:false,mend:false};
+const N={
+coup:{y:'642年',pl:'平壤城南',t:'宴席已经摆好',
+ p:()=>['大人们与国王密议，商量的是除掉你。这话先传到了你的耳朵里。','部兵已经集结在城南，借着阅兵的名义，酒食也备好了。大臣们很快就到。'],
+ c:[
+ {t:'开宴，杀死大臣，然后入宫',k:'r',fx:[2,-1,-1],f:()=>['kim','百余人再也没能从席上起身。你策马入宫，国王也没能活过那一天。国王的侄子成为新王，你成为莫离支。如今谁也不敢正眼看你。']},
+ {t:'只杀大臣，留国王性命，奉养于别宫',k:'w',fx:[1,0,1],f:S=>{S.king=true;return['kim','刀停在了宫门前。国王在别宫里只管盖玉玺。你躲过了弑君之名，可在别宫灯火不灭的夜里，你也睡不着。']}},
+ {t:'撤去宴席，接下修长城的差事，前往辽东',k:'w',fx:[0,1,0],f:S=>{S.king=true;return['wall','酒席撤了，大臣们看了一眼空荡荡的原野便回去了。你以监督长城工程的名义策马西行。命保住了，平壤却在身后越来越远。']}}],
+ n:['《三国史记》盖苏文传说，国王与大人们图谋杀他，事情泄露，他借阅兵之名杀死大臣百余人，随后弑王。《资治通鉴》把此事系于642年十一月丁巳日，出自营州都督张俭的奏报。他父亲所属的部，一说东部，一说西部。','三国史记卷四九、资治通鉴卷196']},
+wall:{y:'642年初冬',pl:'辽东，长城工地',t:'夜里来的信',
+ p:()=>['背土的人们唱着歌，日落了也不停。城主们给你送酒，你把酒分给了民夫。','平壤来信了。大人们又聚在了一起。这一次，说不定会派兵来。'],
+ c:[
+ {t:'调回部兵，开往平壤',k:'w',fx:[1,-1,-1],f:S=>{S.king=false;return['kim','长城的军队打开了平壤的城门。这一次没有宴席。大臣们死了，国王也死了。只是晚了一个季节，你坐上了同一个位子。']}},
+ {t:'上书国王求和，做一个没有流血的莫离支回去',k:'w',fx:[-1,1,1],f:S=>{S.king=S.mend=true;return['kim','据说国王把回信改了三遍。你没有带兵就走进了城门，大人们咬着牙让出了位子。国王和莫离支互相窥探的朝廷就此开始。']}},
+ {t:'不回去，留在辽东',k:'w',fx:[0,0,0],f:()=>['!frontier','你把信投进火里。第二天太阳升起，你又登上了城墙。']}],
+ n:['据传，荣留王时开始修筑的长城，由渊盖苏文监督工程。没有发动政变而留在辽东的故事，是这个游戏的想象。','韩国民族文化大百科「渊盖苏文」']},
+kim:{y:'642年冬',pl:'平壤客馆',t:'来自新罗的客人',
+ p:S=>[S.king?'新罗的金春秋来了。百济攻陷大梁州时，他失去了女儿和女婿。他不怎么说话，只是坐着，屋子却显得窄了。':'新罗的金春秋来了。百济攻陷大梁州时，他失去了女儿和女婿。新王把接待的事交给了你。','他请求借兵攻打百济。有人向国王低语：此人不同寻常，不要放他回去。'],
+ c:[
+ {t:'索要麻木岘和竹岭，若拒绝就囚禁',k:'r',fx:[0,1,-1],f:()=>['dao','金春秋坚持说，国家的土地不是臣子能擅自做主的，于是被关进牢里。不久他送上一封信，答应让新罗归还两岭，才被放走。过了国境，他面无笑容地说：那封信不过是为了免死。']},
+ {t:'借兵，并与新罗结盟',k:'w',fx:[-1,-1,2],f:S=>{S.silla=true;return['daeya','你没有提土地的事。金春秋看了你很久，咬破手指立下誓言。朝廷哗然：竟然借兵给夺走五百里地的国家。']}},
+ {t:'拒绝借兵，但厚待后送回',k:'w',fx:[0,0,1],f:()=>['dao','他没有借到兵，却也没有被囚。离开那天，金春秋在马上回头看了一眼。那目光说不清是感激还是盘算。']}],
+ n:['《三国史记》金庾信传里，索要土地的是高句丽王，渊盖苏文则以「太大对卢盖金」之名出面接待客人。国王的话是：「麻木岘与竹岭本来是我国的土地，若不归还，你就回不去。」同书的盖苏文传和《资治通鉴》都称他为莫离支。','三国史记卷41']},
+daeya:{y:'643年',pl:'通往大梁州的路',t:'友军的后背',
+ p:()=>['两国的旗帜立在同一片原野上。新罗士兵斜眼看着高句丽士兵。直到昨天，他们还在盯着彼此的脖子。','城就在眼前。新罗军提出要打头阵。他们的后背就在你面前。'],
+ c:[
+ {t:'一起攻城',k:'w',fx:[-1,1,2],f:()=>['gold','城墙上并排架起了两国的云梯。百济军趁夜撤走。金春秋抱着女儿的骸骨向你行礼。如今新罗去唐朝控告高句丽的理由少了一个。']},
+ {t:'守在后面，让新罗去打',k:'w',fx:[0,0,1],f:()=>['gold','新罗军死伤惨重，城只收复了一半。盟约还在，笑容却少了。尽管如此，南方边境的烽燧仍然平静。']},
+ {t:'从背后攻击新罗军',k:'w',fx:[1,-1,-3],f:S=>{S.silla=false;return['dao','半天之内，新罗的精兵就崩溃了。你得到了一座山岭，而三韩再没有人相信高句丽的誓言。新罗使者那一年渡海去了唐朝。']}}],
+ n:['实际上，高句丽没有答应金春秋的请求。643年九月，新罗遣使入唐，控诉百济夺走四十余城，又与高句丽联手，想堵住入朝的道路。','三国史记卷二一、资治通鉴卷197']},
+dao:{y:'643年春',pl:'平壤宫城',t:'鼎的第三只脚',
+ p:()=>['用刀得来的位子，单靠刀守不住。寺院里人来人往，僧人的话比军令传得更远。','据说在唐朝，道教是王室尊奉的教法。请来道士，可以给长安一个面子。代价是寺院会背过身去。'],
+ c:[
+ {t:'奏请国王，向唐朝求取道教',k:'r',fx:[0,-1,1],f:()=>['envoy','道士叔达等八人带着《道德经》来了。国王很高兴，腾出寺院给他们居住。许多人默默望着僧人们离开寺院的背影。']},
+ {t:'站在寺院一边，请僧人巡访各城',k:'w',fx:[0,2,0],f:()=>['envoy','僧人们走遍边境的城池，念着死去士兵的名字。城主们的来信柔和了一些。长安没有什么话。那份沉默让人放不下心。']},
+ {t:'不管宗教，先充实城墙和仓库',k:'w',fx:[2,-1,0],f:()=>['envoy','辽东的仓库堆满粮食，城墙加高了一丈。服劳役的人家误了春耕。百姓不敢把怨言说出口，因为你身上有五把刀。']}],
+ n:['宝藏王二年（643）三月，渊盖苏文把三教比作鼎足，说「缺一不可」，建议求取道教。后来盘龙寺的普德因国家尊奉道教、不信佛法，南迁到完山。','三国史记卷21·22']},
+envoy:{y:'644年正月',pl:'平壤宫城',t:'唐朝皇帝的诏书',
+ p:()=>['你正在攻破新罗两城时，国王召你回来。唐朝的司农丞相里玄奖带来了诏书。','诏书说，若再攻打新罗，明年就出兵。使者等着你的回答。'],
+ c:[
+ {t:'回答说，不归还被夺走的五百里地就不能停手',k:'r',fx:[1,1,-2],f:()=>['gold','玄奖说，过去的事何必追究，甚至说辽东本来也是中国的郡县。你始终没有听从。使者二月回朝，把所见如实上奏。']},
+ {t:'从新罗撤军，争取时间',k:'w',fx:[0,-1,2],f:S=>{S.calm=true;return['gold','攻下的两座城降下了旗帜。将领们摘下头盔放在地上。玄奖满意地回去了，可他的一名随从一路上都在记录城墙的高度。']}},
+ {t:'把使者关进土窟',k:'m',fx:[1,1,-3],f:()=>['gold','诏书读到一半就被合上了。使者在土墙里过了冬，平壤街头一时大为痛快。长安下达了造船的命令。']}],
+ n:['渊盖苏文的回答，《资治通鉴》是这样记载的：「从前隋朝入寇，新罗趁机夺走我国土地五百里。若不归还我被侵占的土地，战事恐怕不能停止。」被关进土窟的唐朝使者不是玄奖，而是后来的蒋俨。','资治通鉴卷一九七、三国史记卷49']},
+gold:{y:'644年秋',pl:'西海渡口',t:'装上船的白金',
+ p:S=>[S.silla?'新罗安安静静，唐朝却动了起来。消息说，洪州、饶州、江州正在建造四百艘运粮船。即使没有新罗的问题，皇帝的目光仍在辽东。':'消息说，洪州、饶州、江州正在建造四百艘运粮船。营州的军队在窥探辽水。',S.king?'莫离支面前摆着一箱箱白金。国王还活着，使者的文书上也有国王的名字。也许还有可以做的事。':'莫离支面前摆着一箱箱白金。唐朝拿你弑君一事当作战争的理由。也许还有可以做的事。'],
+ c:[
+ {t:'送去白金，并提出派五十名官员入朝宿卫',k:'r',fx:[0,0,1],f:S=>S.king&&(S.calm||S.silla)?['!delay','白金没有被退回。褚遂良主张不收，可是既没有被弑的君主，新罗的控诉也断了，能拿出来的说辞不够。造船的锤声一点点停了下来。']:['relief','唐朝没有收下白金， '+(S.king?'说这是压制君主的臣子送的礼。 ':'说这是弑君者送的礼。 ')+'使者们被交付监狱。冬天皇帝前往洛阳，第二年春天，唐军渡过了辽水。']},
+ {t:'辞去莫离支，消除战争的借口',k:'w',fx:[-1,1,2],f:()=>['!retire','你解下五把刀，放在国王面前。很久没有人说话。']},
+ {t:'收回白金，派人去薛延陀，并充实辽东各城',k:'m',fx:[2,0,-1],f:()=>['relief','使者去了草原，白金变成了箭头和粮食。第二年春天，唐军渡过了辽水。盖牟城、卑沙城、辽东城相继陷落，但安市城的仓库是满的。']}],
+ n:['644年九月，莫离支进献白金，褚遂良主张不收，太宗听从了。使者说要派五十名官员宿卫，太宗大怒，把使者们交付大理寺。高句丽试图策动薛延陀一事见于记载，但把时间放在这一幕，是游戏的安排。','三国史记卷二一、资治通鉴卷197']},
+relief:{y:'645年六月',pl:'离安市城四十里',t:'十五万大军的去向',
+ p:S=>['辽东城和白岩城陷落了。唐太宗来到安市城前。北部褥萨高延寿、南部褥萨高惠真率领包括靺鞨军在内的十五万人前往救援。','年老的对卢高正义说不要交战，要长期拖住。年轻的将领们嘲笑他。你的军令今夜就得发出。'],
+ c:[
+ {t:'直接进军决战',k:'r',fx:[-3,-1,0],f:()=>['ansi','突厥千骑假装败逃，高延寿紧追不舍。拂晓时山后扬起了尘土。军阵前后被切断，三万六千八百人放下了武器。皇帝把那座山改名为驻跸山。']},
+ {t:'听从高正义的话，坚守并切断粮道',k:'m',fx:[-1,1,0],f:()=>['ansi','十五万人依山不动。每夜都有小股部队去咬辽东城的粮道。皇帝前来挑战，回应的只有鼓声。唐军的锅一点点变轻。']},
+ {t:'放弃辽东，退守鸭绿水',k:'w',fx:[1,-3,0],f:S=>{S.back=true;return['ansi','军队完好无损。可是辽东各城都在传说自己被抛弃了。安市城没有回信，只传来消息，说他们从里面用石头堵死了城门。']}}],
+ n:['高正义主张不要交战，拖延时日，分遣骑兵切断粮道，但高延寿没有听从。太宗也把与安市城相连筑垒坚守看作高句丽的上策。渊盖苏文这时下了什么命令，这些史料里没有记载。','三国史记卷21']},
+ansi:{y:'645年九月',pl:'安市城',t:'比城更高的土山',
+ p:S=>['唐军用六十天在城的东南筑起土山。站在山顶，连城里的鸡都看得见。',(S.mend?'城主从你当上莫离支那天起，从来没有奉行过你的军令。':'城主在你政变时没有服从，你去攻打，也没能攻下。')+' 如今国家就系于那座城。'+(S.king?' 国王也每天询问安市城的消息。':'')],
+ c:[
+ {t:'全部交给城主',k:'r',fx:[0,1,0],f:S=>S.back&&S.s<=2?['!liao','城守了很久。可是附近的城池一座座关上门，各自寻找活路。土山压垮城墙时，已经没有能冲出去的士兵了。']:['bow','土山崩塌，压向城墙。守山的唐将恰好擅离职守。城里数百名士兵从缺口冲出，夺下了山。唐军攻了三天，没能夺回。草枯了，水开始结冰。']},
+ {t:'用新城和建安城的军队袭击唐军粮道',k:'w',fx:[-1,0,0],f:S=>{if(S.a>=4){S.a=Math.min(10,S.a+1);S.s=Math.min(10,S.s+2);return['bow','通往辽东城的粮道断了。土山上的士兵饿着肚子下来，安市城的士兵在山上插起旗帜。城主第一次给你回信，只说收到了。']}S.a=Math.max(0,S.a-1);return['bow','派出的兵力不够。李世勣的骑兵等在路口。安市城最终靠自己的力量夺下土山，守住了城。唐军踩着开始结冻的草撤退。']}},
+ {t:'趁此机会撤换城主，派莫离支的人去',k:'w',fx:[0,-3,0],f:()=>['!liao','新城主夜里进城，旧城主拂晓被拖了出去。城墙上的人停下战斗，俯视着这一幕。两天后土山压垮城墙时，跑去堵缺口的人并不多。']}],
+ n:['太宗说过，莫离支作乱时安市城主不服，莫离支去攻打，没能攻下，「就把城交给了他」。筑土山六十天，用工五十万人次。金富轼惋惜史官「失其姓名」。「杨万春」这个名字出自后世流传的故事。','三国史记卷二一、韩国民族文化大百科「安市城战斗」']},
+bow:{y:'645年冬',pl:'辽水以东',t:'皇帝留下的弓',
+ p:()=>['太宗在城下展示了一次军容，便转身离去。城主在城上行礼，皇帝留下了一百匹缣。','送到你这里的是弓和衣服。唐军在变成泥沼的辽泽上割草铺路，一路撤退。后面由李世勣和道宗的四万军队压阵。下雪了。'],
+ c:[
+ {t:'收下弓，但不道谢',k:'r',fx:[0,1,-1],f:()=>['?','弓挂在了墙上。使者问什么时候致谢，你只谈雪。唐朝决定不再接受高句丽的朝贡，几年间，小股军队轮番敲打边境。']},
+ {t:'冲进风雪，在辽泽追击',k:'w',fx:[-1,0,-1],f:S=>S.a>=5?['!chase','骑兵冲进了芦苇荡。陷在泥沼里的车辆堵住了道路。']:(S.a=Math.max(0,S.a-2),['?','四万后军并没有疲惫。李世勣背对泥沼转过身来，挡住了你的骑兵。只是折损了许多马。雪盖住了那片地方。'])},
+ {t:'派出谢罪的使者，也让南方边境安静下来',k:'w',fx:[0,-1,3],f:S=>S.d>=6?['!truce','使者这次没有被赶出来。新罗边境也没有升起烽烟。皇帝推迟了答复，推迟之间，又过了一年。']:(S.calm=true,['?','使者回来了，答复却很冷淡。皇帝不相信你的话。不过与新罗的边境平静了几年，士兵们种起了田。'])}],
+ n:['太宗回师时赐给渊盖苏文弓和衣服，他却「受而不谢」。第二年五月，国王和莫离支派使者谢罪，并献上两名美女，太宗把她们送了回去。此后对新罗的进攻仍不停止，太宗便下令不接受朝贡。','三国史记卷21']},
+again:{y:'648年',pl:'平壤客馆',t:'再次到来的金春秋',
+ p:()=>['金春秋时隔六年又来了。头上添了白发。盟约还在延续，但据说新罗朝廷里，主张与唐联手的声音越来越大。','这次是他谈起了土地。他说，若承认两岭以南是新罗的土地，他就不渡海。'],
+ c:[
+ {t:'以两岭为界，重订盟约',k:'w',fx:[0,-1,3],f:()=>['!pact','你看了很久地图，然后提起笔，在山岭上画了一条线。']},
+ {t:'拒绝，盟约到此为止',k:'w',fx:[0,1,-3],f:S=>{S.silla=false;return['sasu','金春秋并不惊讶。那年冬天他渡过了海。十二年后，新罗和唐的军队攻灭了百济，人们都说下一个就是高句丽。']}},
+ {t:'扣留金春秋',k:'w',fx:[1,0,-4],f:S=>{S.silla=false;return['sasu','六十天过去，传来新罗敢死队已经出发的消息。只好放他回去。他一回国就上了船。百济灭亡那年，他已经是国王。']}}],
+ n:['实际上，金春秋在648年入唐请兵。金庾信传说他「在高句丽没有达成请求，于是入唐」。他第二次来高句丽的这一幕是虚构的。','三国史记卷41']},
+sasu:{y:'661年秋',pl:'平壤城',t:'第二次战争',
+ p:S=>['百济灭亡后过了一年。苏定方的船队开进浿江，夺下马邑山，包围了平壤。北边，契苾何力正向鸭绿水而来。',(S.s>=6?'城里的人搬着石头，等着你。 ':S.s<=2?'城里很安静。那份安静比城外的鼓声更可怕。 ':'城里的人打量着你的脸色。 ')+'冬天快到了。你也已经老了。'],
+ c:[
+ {t:'派长子男生去鸭绿水，自己前往蛇水',k:'r',fx:[-1,2,0],f:S=>S.a<=0?['!siege','没有可派的军队。男生没能从冰封的鸭绿水回来，而你走出城门时，跟在身后的脚步声太少了。']:['heir','鸭绿水一结冰，契苾何力就踏冰而来。三万人战死，男生只身逃脱。然而第二年正月，你在蛇水全歼了庞孝泰的军队。他和十三个儿子一同战死。大雪落下，苏定方解了围。']},
+ {t:'把全军收进城内，等待冬天',k:'w',fx:[0,-1,0],f:S=>S.a+S.s>=8?['heir','城门整个冬天都没有打开。唐朝士兵抱膝而哭，城里的人分食马肉。下大雪那天，苏定方的旗帜退向了江边。']:['!siege','冬天对双方一样严酷。城里的粮食先吃完了。']},
+ {t:'截断新罗的粮车',k:'w',fx:[-1,0,0],f:S=>S.a>=4?(S.s=Math.min(10,S.s+2),S.a=Math.min(10,S.a+1),['heir','在积雪的山路上，新罗的车队停了下来。米进了平壤城，唐营却没有升起炊烟。苏定方掉转了船头。据说已是老人的金庾信踏过冰封的江回去了。']):['!siege','兵力不够。护卫车队的新罗军没有后退，空虚的城墙先被唐军察觉了。']}],
+ n:['661年八月，苏定方包围平壤；九月，男生在鸭绿水战败。662年正月，庞孝泰在蛇水与渊盖苏文交战，「与其子十三人」一同战死。《日本书纪》载有高句丽人的说法，称唐军「抱膝而哭」。新罗给平壤的唐军运去了军粮。','三国史记卷二二、日本书纪卷二七、韩国民族文化大百科「蛇水战斗」']},
+heir:{y:'最后一年',pl:'平壤城',t:'三个儿子',
+ p:S=>['五把刀挂在墙上。你已经没有力气拿起它们。男生、男建和男产坐在门内。','三人互不相看。没有你的第一个早晨，谁会坐在哪里，三个人都在想这件事。'],
+ c:[
+ {t:'嘱咐他们像鱼和水一样相处，闭上眼睛',k:'r',fx:[0,0,0],f:()=>['!fall','三人一起行礼。走出门之前，他们还并肩而行。']},
+ {t:'把兵权只交给男生，让弟弟们去远方的城',k:'w',fx:[0,-1,0],f:S=>S.s>=6?['!single','男建握了一下刀柄，又松开了。城主们回复了第一道以男生之名发出的军令。一座也没有落下。']:['!strife','男建没有行礼就站了起来。那天夜里，两匹马离开了平壤城。']},
+ {t:'不传莫离支之位，重新选出大对卢',k:'w',fx:[0,1,0],f:S=>S.s>=5&&S.d>=2?['!council','三个儿子抬起了头。你第一次看见他们露出同样的表情。']:['!strife','大人们比儿子们先动了手。空位只有一个，想坐的人却有五个。']}],
+ n:['遗言见于《日本书纪》：「你们兄弟要像鱼和水一样和睦，不要争夺爵位。若不如此，必为邻人所笑。」去世的年份各书不同：《日本书纪》系于664年十月，《三国史记》系于666年，《韩国民族文化大百科》作665年。所以这一幕没有写明年份。','日本书纪卷二七、三国史记卷二二、韩国民族文化大百科「渊盖苏文」']}
+};
+const E={
+fall:{h:'把史料所记的路走到底，就会遇到',t:'平壤城的烟',g:'史料的结局',p:['男生外出巡视各城，兄弟之间便有了闲话。谁先起疑并不重要。男建自任莫离支，男生逃到国内城，向唐朝求助。','668年九月，坚守一个多月的平壤城，城门从里面打开了。遗言就那样应验了，应验的是不遵守时的那一半。'],n:'打开城门的，是男建委以军事的僧人信诚。唐朝把五部、一百七十六城、六十九万余户分为九个都督府，在平壤设安东都护府。（三国史记卷二二）'},
+frontier:{h:'选择比平壤更远的东西',t:'边地的大人',g:'虚构的结局',p:['你没有成为莫离支。荣留王得享天年，平壤的大人们渐渐忘了你的名字。','只是辽东的城池都留下了你修过的城墙。后来唐军渡过辽水时，某座城里的老人说，这块石头，是那个人坐下来歇过的。'],n:'如果荣留王还活着，唐朝会在何时、以什么理由出兵，无从得知。641年陈大德察看高句丽后回朝，太宗那时已经在谈论攻打辽东的办法。（资治通鉴卷一九六）'},
+liao:{h:'失去安市城的人心',t:'崩溃的辽东',g:'虚构的结局',p:['安市城一陷落，乌骨城一天之内就开了城门。唐军渡过鸭绿水，到平壤之间，能阻挡他们的城已经不多。','你相信城墙，相信军令，却没有相信站在城墙上的人。'],n:'投降的高延寿和高惠真建议攻取乌骨城，直趋平壤。长孙无忌以建安、新城的十万军队会尾随其后为由反对，太宗便一直攻打安市城。（三国史记卷二一）'},
+retire:{h:'自己放下最重的东西',t:'退位的莫离支',g:'虚构的结局',f:S=>[S.king?'国王又独自坐上了正殿。唐朝的诏书里，抹去了那个凌辱君主的臣子的名字。':'国王没能惩罚你，也没能原谅你。唐朝既没有说弑君者退位、事情就此了结，也没有说没了结。','你在山谷里盖了房子。第二年，运粮船仍然浮在码头。想要战争的不只是你。尽管如此，那年春天，辽东的农夫还是耕了田。'],n:'太宗出征时说，辽东本是中国之地，四方已经平定，只剩这里，要趁未老之时取得。莫离支弑君，只是他举出的几条理由之一。（三国史记卷二一）'},
+delay:{h:'保住国王，让南方安静',t:'推迟的战争',g:'虚构的结局',p:['唐军没有来，至少那一年没有。你让国王活着，也停止了与新罗的战斗。唐朝只得重新寻找说辞。','但皇帝并没有忘记辽东。你修着城墙，不知道争取来的时间有几年。你也明白，战争没有消失，只是推迟了。'],n:'太宗649年去世，留下遗诏，停止辽东的战争。这几年能否没有战争地度过，史料没有答案。（三国史记卷二二）'},
+chase:{h:'省下军势，用在雪路上',t:'辽泽的喊声',g:'虚构的结局',p:['在泥沼里，铠甲成了累赘。后军战斗到最后，可是车马堵住了路。皇帝用铺过草的手抓住缰绳，勉强渡过了辽水。','唐朝很久没有再提辽东。你的名字成了歌谣，听着歌谣的孩子们，相信下一场战争也会赢，就这样长大。'],n:'实际撤军时，辽泽也是车马难行的泥沼，太宗亲自把柴捆系在马鞍上帮忙。渡过渤错水时，许多士兵被风雪打湿而死。这一段里没有高句丽军大举追击的记载。（三国史记卷二一）'},
+truce:{h:'只有少惹人恨的人才能收到回信',t:'西海的长久停战',g:'虚构的结局',p:['649年皇帝去世。停止辽东战争的遗诏到了，这一次，双方都没有打破它的借口。','渡口停靠的不再是运粮船，而是商船。你松开了墙上那把弓的弦。虽然那封道谢的回信，你始终没有写。'],n:'凭遗诏停战是事实。但655年高句丽与百济、靺鞨一起夺取新罗三十三城，新罗求救，高宗又派出了军队。（三国史记卷二二）'},
+pact:{h:'两次迎接客人',t:'两岭之盟',g:'虚构的结局',p:['两座山岭上立起了石碑。南边是新罗，北边是高句丽。有老人为失去五百里而哭，也有老人为儿子回来而哭。','金春秋没有渡海。唐朝的船在百济、在平壤，都找不到下锚的地方。三国仍然争斗，但争斗的场上没有第四个国家。'],n:'648年新罗与唐的交涉，导向了660年百济灭亡和668年高句丽灭亡。如果642年的会谈有另一种结局会怎样，只能留给后世去想象。（三国史记卷四一）'},
+council:{h:'积累声望，也在外面留几个朋友',t:'归来的大对卢',g:'虚构的结局',p:['五部的大人时隔二十多年坐到了一起。第一天在咒骂中结束，第二天也一样。第三天，一个人的名字被提了出来。那不是你的儿子。','男生守国内城，男建守鸭绿水。唐军再来时，没有高句丽人出来给他们带路。你推倒的东西，由你重新立了起来。'],n:'高句丽后期的大对卢由贵族每三年推选一次，可以连任。渊盖苏文家族世袭了权力，但也有看法认为，他的执政并没有从根本上打破贵族联合的体制。（韩国民族文化大百科「渊盖苏文」）'},
+single:{h:'成为城主们愿意回信的人',t:'唯一的莫离支',g:'虚构的结局',p:['男建去了新城，男产去了扶余城。临行那天，兄弟们互相为对方的马备上马鞍。','667年李世勣渡过辽水。各城都燃起烽火，平壤回应了每一处烽火。老将在冬天来临之前回去了。高句丽又迎来了一个春天。'],n:'唐朝的贾言忠668年从前线回朝，奏称先帝未能如愿，是因为高句丽没有破绽；这次男生兄弟相争，连向导都有了，必定取胜。（三国史记卷二二）'},
+strife:{h:'声望不足，迎来最后一年',t:'先到的内乱',g:'虚构的结局',p:['葬礼还没有结束，箭就在城里飞来飞去。男生的士兵和男建的士兵穿着同样的铠甲，只好在手臂上系白布来区分。','辽水对岸的将领们并不着急。他们知道，等下去门就会开。用力量聚起来的东西，力量一去就散了。'],n:'实际上，兄弟之争也是在父亲死后不久开始的。666年六月，唐朝派契苾何力接应男生。（三国史记卷二二）'},
+siege:{h:'军势耗尽，迎来第二次战争',t:'那年冬天的平壤',g:'虚构的结局',p:['城墙裂开的那天也下着雪。你佩上全部五把刀，站到城门前。这一次，正眼看你的人很多。','高句丽没能走到668年。每场战争里一点点耗掉的，不只是士兵。'],n:'实际上，661年的围城中平壤城守住了。铁勒叛乱使唐朝陆军撤回，受困于寒冷和缺粮的苏定方遇上大雪，也撤退了。（三国史记卷二二、韩国民族文化大百科「蛇水战斗」）'}
+};
+/* 화면에 보이는 선택지 차례: 사료의 길이 늘 첫 자리에 오지 않게 섞는다 */
+const ORD={coup:[2,0,1],wall:[1,2,0],kim:[1,2,0],daeya:[0,2,1],dao:[2,0,1],envoy:[0,2,1],gold:[1,0,2],relief:[2,1,0],ansi:[0,2,1],bow:[1,2,0],again:[2,0,1],sasu:[1,0,2],heir:[2,1,0]};
+/* 갈림길 번호 목록만 있으면 언제든 처음부터 다시 셈할 수 있다 */
+const cl=v=>Math.max(0,Math.min(10,v));
+const replay=h=>{const S={...START},log=[];let id='coup';for(const i of h){const c=N[id].c[i],b=[S.a,S.s,S.d];S.a=cl(S.a+c.fx[0]);S.s=cl(S.s+c.fx[1]);S.d=cl(S.d+c.fx[2]);let[to,out]=c.f(S);if(to==='?')to=S.silla?'again':'sasu';log.push({id,i,to,out,k:c.k,b,e2:[S.a,S.s,S.d]});id=to}return{S,log,id}};
+/* ---- 화면 ---- */
+const $=i=>document.getElementById(i),KEY='makniji-1',TAG={r:'史料所载之路',m:'借自史料的虚构',w:'虚构之路'},SN=['军势','声望','外交'];
+let G={h:[],v:'title',found:[]};
+const ok=g=>g&&Array.isArray(g.h)&&g.h.every(i=>i===0||i===1||i===2);
+const clean=g=>{if(!ok(g))return null;const h=[];for(const i of g.h){if(replay(h).id[0]==='!')break;h.push(i)}return{h,v:['title','play','result','end'].includes(g.v)?g.v:'title',found:(g.found||[]).filter(k=>E[k])}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
+const stats=(v)=>`<div id="stats">${SN.map((n,i)=>`<div>${n}<b>${v[i]}</b><i style="--w:${v[i]*10}%"></i></div>`).join('')}</div>`;
+const gallery=()=>`<section class="more"><h3>结局集 ${G.found.length}/${Object.keys(E).length}</h3><ul class="ends">${Object.entries(E).map(([k,e])=>G.found.includes(k)?`<li class="on">${e.t}</li>`:`<li>${e.h}</li>`).join('')}</ul></section>`;
+const note=(p,s)=>`<div class="note"><h3>史料笔记</h3><p>${p}</p>${s?`<small>${s}</small>`:''}</div>`;
+const view=()=>{const R=replay(G.h),L=R.log.at(-1);let art,y='',pl='',html;
+ if(G.v!=='title'&&R.id[0]==='!'&&G.v!=='result')G.v='end';
+ if((G.v==='result'||G.v==='end')&&!L)G.v='play';
+ if(G.v==='end'&&R.id[0]!=='!')G.v='play';
+ if(G.v==='title'){art=ART.title;
+  html=`<h1 tabindex="-1">莫离支渊盖苏文</h1><p class="text">642年，平壤。国王和大人们决定除掉你。你是渊盖苏文。</p><p class="text" style="margin-top:0">每一幕从三项中选一项。每次选择都会改变军势、声望和外交，高句丽的命运分成十二条路。</p>
+  <div class="row">${G.h.length?'<button class="go" data-a="cont">继续</button><button class="sub" data-a="new">从头开始</button>':'<button class="go" data-a="new">开始</button>'}</div>
+  ${gallery()}
+  <details><summary>怎样区分史料与虚构</summary><p>选择之后，会标明那条路是史料所载还是虚构。场面和对白是这个游戏写的，史料笔记里只有引号内才是史料的话（今译）。</p><p>《三国史记》卷二一、二二、四一、四九，《资治通鉴》卷一九六、一九七，《日本书纪》卷二七，并参考《韩国民族文化大百科》。月份都是农历。</p></details>`}
+ else if(G.v==='play'){const n=N[R.id],S=R.S;art=ART[R.id];y=n.y;pl=n.pl;
+  html=stats([S.a,S.s,S.d])+`<h2 tabindex="-1">${n.t}</h2><div class="text">${n.p(S).map(x=>`<p>${x}</p>`).join('')}</div><ol class="picks">${ORD[R.id].map((i,j)=>`<li><button class="pick" data-c="${i}"><span>${j+1}</span>${n.c[i].t}</button></li>`).join('')}</ol>
+  <div class="row"><button class="sub" data-a="back"${G.h.length?'':' hidden'}>退回一步</button><button class="sub" data-a="title">首页</button></div>`}
+ else if(G.v==='result'){const n=N[L.id],c=n.c[L.i];art=ART[L.id];y=n.y;pl=n.pl;const f=L.e2.map((v,i)=>[SN[i],v-L.b[i]]).filter(x=>x[1]);
+  html=stats(L.e2)+`<span class="tag ${L.k}">${TAG[L.k]}</span><h2 tabindex="-1" style="margin-top:10px">${n.t}</h2><p class="did">${c.t}</p><div class="text"><p>${L.out}</p></div>
+  ${f.length?`<div class="fx">${f.map(([a,d])=>`<span class="${d>0?'up':'dn'}">${a} ${d>0?'+':'−'}${Math.abs(d)}</span>`).join('')}</div>`:''}
+  <div class="row"><button class="go" data-a="next">${L.to[0]==='!'?'看结局':'下一幕'}</button><button class="sub" data-a="undo">重新选择</button></div>${note(...n.n)}`}
+ else{const k=R.id.slice(1),e=E[k];art=EART[k];y=e.g;pl='';const m=R.log.filter(l=>l.k==='r').length;
+  if(!G.found.includes(k))G.found.push(k);
+  html=`<h2 tabindex="-1">${e.t}</h2><div class="text">${(e.f?e.f(R.S):e.p).map(x=>`<p>${x}</p>`).join('')}</div>${note(e.n)}
+  <div class="row"><button class="go" data-a="new">从头再来</button><button class="sub" data-a="title">首页</button></div>
+  <section class="more"><h3>你走过的路</h3><p class="did">走过的岔路共 ${R.log.length}处，其中 ${m}处选了与史料相同的路。可以回到任何一处岔路。</p><ol class="path">${R.log.map((l,i)=>`<li><div><small>${N[l.id].y}, ${N[l.id].t}<span class="tag ${l.k}">${TAG[l.k]}</span></small>${N[l.id].c[l.i].t}</div><button class="sub" data-r="${i}" aria-label="${N[l.id].t} ：回到这一幕">返回</button></li>`).join('')}</ol></section>${gallery()}`}
+ $('art').innerHTML=paint(art);$('where').innerHTML=y?`<b>${y}</b>${pl}`:'';
+ const p=$('panel');p.innerHTML=`<div class="in">${html}</div>`;save()};
+const show=()=>{view();$('panel').scrollTop=0;scrollTo(0,0);$('panel').querySelector('h1,h2').focus({preventScroll:true})};
+const act=b=>{const d=b.dataset;
+ if(d.c!=null){G.h=[...G.h,+d.c];G.v='result'}
+ else if(d.r!=null){G.h=G.h.slice(0,+d.r);G.v='play'}
+ else if(d.a==='new'){G.h=[];G.v='play'}
+ else if(d.a==='cont'){G.v='play'}
+ else if(d.a==='next'){G.v='play'}
+ else if(d.a==='undo'||d.a==='back'){G.h=G.h.slice(0,-1);G.v='play'}
+ else if(d.a==='title'){if(G.v==='end')G.h=[];G.v='title'}
+ else return;show()};
+$('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(b)act(b)});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const q=s=>$('panel').querySelector(s);
+ if('123'.includes(e.key)&&G.v==='play'){const b=document.querySelectorAll('.pick')[e.key-1];if(b)act(b)}
+ else if(e.key==='Enter'&&!/BUTTON|SUMMARY/.test(document.activeElement.tagName)){const b=q('.go');if(b&&G.v!=='end'){e.preventDefault();act(b)}}});
+const start=d=>{let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ const back=clean(d&&d.h?d:null),old=clean(s);if(back)G=back;else if(old){G=old;G.v='title';if(replay(G.h).id[0]==='!')G.h=[]}
+ if(old)G.found=[...new Set([...G.found,...old.found])];view()};
+const hot=self.claude?.hot;hot?.snapshot(()=>G);
+if(hot?.ready)hot.ready(start);else start(hot?.data??{});
+}
+</script>
+</body>
+</html>

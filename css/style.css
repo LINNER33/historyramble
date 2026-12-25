@@ -536,6 +536,9 @@ button:focus-visible {
 body.game-body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
 body.game-body > header { flex: 0 0 auto; }
 .game-main { flex: 1 1 auto; display: flex; min-height: 0; padding: 0; }
+.game-main:has(.game-lang) { flex-direction: column; }
+.game-lang { flex: none; margin: 0; padding: 5px 14px; text-align: right; font-size: 13px; line-height: 1.6; background: #efe6d3; color: #7a6a52; }
+.game-lang a { color: #8b4513; padding: 4px 2px; }
 .game-frame { flex: 1 1 auto; width: 100%; min-height: 0; border: 0; display: block; background: #f5efe3; }
 /* ===== 专题系列分组 ===== */
 .series-block {
@@ -1602,6 +1605,8 @@ summary:focus-visible {
 
 
 /* ===== 工具 / 闲暇 总览页 ===== */
+.hub-group { margin: 26px 0 12px; font-size: 18px; color: #2c2416; }
+.hub-group small { margin-left: 10px; font-size: 13px; font-weight: 400; color: #7a6a52; }
 .hub-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
