@@ -5,8 +5,16 @@
     <link>https://historyramble.org/</link>
     <description>历史学的读书笔记与专题研究：文章、专题、史料、人物与书单。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://historyramble.org/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>盐钞：一张纸如何变成西北的军费</title>
+      <link>https://historyramble.org/articles/fanxiang-yanchao.html</link>
+      <guid isPermaLink="true">https://historyramble.org/articles/fanxiang-yanchao.html</guid>
+      <category>文章</category>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <description>庆历八年范祥制置解盐，以商人入实钱、给盐钞取代入中折博的虚估，又设都盐院与京师官本平准券价。盐钞由此从提盐凭证变为可流通、贴现的调拨工具，也催生交引铺这一中间层。崇宁年间发钞突破产量约束，终致「三输钱」而崩坏。文章借《通鉴续编》《文献通考》等史源的层次，讨论宋代财政技术上「纸的边界」。</description>
+    </item>
     <item>
       <title>高昌置州之争：贞观十四年的两种边疆方案</title>
       <link>https://historyramble.org/research/gaochang-prefecture-debate.html</link>
@@ -142,14 +150,6 @@
       <category>文章</category>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <description>唐代进士科自高宗朝加试杂文，开元以后渐以诗赋为主，成为三场中最关键的一环。诗赋格律严整、便于比较，却也易于宿构，并助长行卷请托之风。杨绾请停进士、明经两科而未行，赵赞以箴论表赞代诗赋，行之不久又复旧。北宋熙宁罢诗赋、元祐复分两科，争论延续数百年。本文从制度设计与选官标准的角度，梳理这场分歧的来龙去脉。</description>
-    </item>
-    <item>
-      <title>两税法评价的百年争论</title>
-      <link>https://historyramble.org/articles/two-tax-law-debate.html</link>
-      <guid isPermaLink="true">https://historyramble.org/articles/two-tax-law-debate.html</guid>
-      <category>文章</category>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>建中元年杨炎行两税法，按资产定等、夏秋两征，取代以丁身为本的租庸调。此后评价长期分裂：陆贽批评资产估算不实、钱重物轻使实纳倍增；宋人视之为变乱旧制；马端临则承认时势使然。现代研究围绕税制简化、量出制入与地方附加展开。本文梳理这场持续千年的评价分歧及其史料依据。</description>
     </item>
     <item>
       <title>水陆联运：唐军征辽的千里补给线</title>
