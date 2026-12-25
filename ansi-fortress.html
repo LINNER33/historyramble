@@ -88,9 +88,10 @@
 
 <main class="game-main">
     <h1 class="visually-hidden">守安市城</h1>
-    <p class="game-lang"><a href="games/ansi-fortress-zh.html" target="gameFrame">中文版</a> · <a href="games/ansi-fortress.html" target="gameFrame" lang="ko">한국어 원판</a></p>
-    <iframe class="game-frame" name="gameFrame" src="games/ansi-fortress-zh.html" title="守安市城"></iframe>
+    <p class="game-lang" data-i18n-root><button type="button" data-lang="zh" lang="zh-CN">中文版</button> · <button type="button" data-lang="ko" lang="ko">한국어 원판</button></p>
+    <iframe class="game-frame" src="games/ansi-fortress-zh.html" data-src-zh="games/ansi-fortress-zh.html" data-src-ko="games/ansi-fortress.html" title="守安市城"></iframe>
 </main>
 
+<script src="js/i18n.js?v=1d756e08"></script>
 </body>
 </html>

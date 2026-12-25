@@ -121,6 +121,11 @@
       (r === document.body ? document.documentElement : r).lang = lang === 'ko' ? 'ko' : 'zh-CN';
       walk(r);
     });
+    /* 有中韩双版本的 iframe（如高句丽游戏）随语言切换 src */
+    [].forEach.call(document.querySelectorAll('iframe[data-src-zh][data-src-ko]'), function (f) {
+      var src = f.getAttribute(lang === 'ko' ? 'data-src-ko' : 'data-src-zh');
+      if (src && f.getAttribute('src') !== src) f.setAttribute('src', src);
+    });
     [].forEach.call(document.querySelectorAll('[data-lang]'), function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
     });
@@ -132,6 +137,7 @@
     if (save) try { localStorage.setItem(KEY, v); } catch (e) { /* 同上 */ }
     apply();
     if (save) [].forEach.call(document.querySelectorAll('iframe'), function (f) {
+      if (f.hasAttribute('data-src-ko')) return;
       try { f.contentWindow.HR_I18N.set(v); } catch (e) { /* 内嵌页面还没载入，载入时会自己读取 */ }
     });
   }
