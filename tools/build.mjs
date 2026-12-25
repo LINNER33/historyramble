@@ -29,6 +29,19 @@ const SITE_NAME = '循史漫记';
 const SITE_DESC = '历史学的读书笔记与专题研究：文章、专题、史料、人物与书单。';
 const OG_IMAGE = `${SITE}/images/og-default.png`;
 
+/* Windows 上杀毒或索引程序会短暂占用刚写过的文件，遇到这类错误稍等再试，最多约 6 秒 */
+const writeFile = (file, content, enc) => {
+  for (let i = 0; ; i++) {
+    try {
+      fs.writeFileSync(file, content, enc);
+      return;
+    } catch (err) {
+      if (i >= 11 || !['UNKNOWN', 'EBUSY', 'EPERM', 'EACCES'].includes(err.code)) throw err;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, Math.min(50 * 2 ** i, 750));
+    }
+  }
+};
+
 /* ---------- 读取数据 ---------- */
 const dataSrc = fs.readFileSync(path.join(ROOT, 'js', 'data.js'), 'utf8');
 const data = vm.runInNewContext(
@@ -36,7 +49,7 @@ const data = vm.runInNewContext(
 );
 
 /* ---------- 生成列表页精简数据集 ---------- */
-fs.writeFileSync(path.join(ROOT, 'js', 'data-index.js'), indexText(dataSrc), 'utf8');
+writeFile(path.join(ROOT, 'js', 'data-index.js'), indexText(dataSrc), 'utf8');
 
 /* ---------- 工具函数 ---------- */
 const esc = (s = '') =>
@@ -63,7 +76,7 @@ const clip = (s = '', n = 110) => {
 const write = (rel, content) => {
   const file = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, content, 'utf8');
+  writeFile(file, content, 'utf8');
 };
 
 /* ---------- 公共导航 ---------- */
@@ -906,7 +919,8 @@ const buildChronologyPage = () => {
   ).join('\n');
 
   const body = `
-    <div class="wrapper wrapper-wide">
+    <div class="wrapper wrapper-wide" data-i18n-root>
+        <p class="game-lang tool-lang"><button type="button" data-lang="zh" lang="zh-CN">中文</button> · <button type="button" data-lang="ko" lang="ko">한국어</button></p>
         <h1 class="section-title">中日韩年表</h1>
         <h2 class="visually-hidden">中日韩历史年表</h2>
         <p class="page-lead">以中国朝代为主轴，并列朝鲜半岛与日本的政权、在位君主、年号，最后一列单列重大事件。年代以通行说法为准，标「约」者为约数；日本前十四代天皇按传统纪年，标注为传说时代。</p>
@@ -928,7 +942,10 @@ ${rows}
             </table>
         </div>
         <p class="chrono-foot">纪年说明：中国部分依据历代纪年表的通行排序，同一君王在不同年号下的年份合并显示；朝鲜半岛三国时期依据《三国史记》纪年，好太王碑记广开土王卒于 412 年，与《三国史记》相差一年，长寿王在位年限即按碑文起算；日本前十四代天皇的年代属《日本书纪》传统纪年，「大化」以前的年号亦只见于《日本书纪》，学界对其实用性仍有讨论。</p>
-    </div>`;
+    </div>
+    <script src="js/i18n/names.js"></script>
+    <script src="js/i18n/chronology.js"></script>
+    <script src="js/i18n.js"></script>`;
 
   write(
     'chronology.html',
@@ -1103,8 +1120,13 @@ const V = {
   navDropdown: hashOf('js/nav-dropdown.js'),
 };
 
+/* 中韩切换：js/i18n.js 与 js/i18n/ 下的各份译文 */
+const stampI18n = (html) =>
+  html.replace(/((?:\.\.\/)*)js\/(i18n(?:\/[\w-]+)?)\.js(\?v=[0-9a-z]+)?/g, (m, p, name) =>
+    fs.existsSync(path.join(ROOT, 'js', `${name}.js`)) ? `${p}js/${name}.js?v=${hashOf(`js/${name}.js`)}` : m);
+
 const stamp = (html) =>
-  html
+  stampI18n(html)
     .replace(/((?:\.\.\/)*)css\/style\.css(\?v=[0-9a-z]+)?/g, (_, p) => `${p}css/style.css?v=${V.css}`)
     .replace(/((?:\.\.\/)*)js\/data-index\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/data-index.js?v=${V.dataIndex}`)
     .replace(/((?:\.\.\/)*)js\/data\.js(\?v=[0-9a-z]+)?/g, (_, p) => `${p}js/data.js?v=${V.data}`)
@@ -1138,13 +1160,25 @@ const injectNavScript = (html, prefix) => {
 };
 
 let stamped = 0;
+/* 内嵌的游戏与工具本体只更新译文的版本号，其余不动 */
+for (const d of ['games', 'apps']) {
+  for (const f of fs.readdirSync(path.join(ROOT, d)).filter((x) => x.endsWith('.html'))) {
+    const file = path.join(ROOT, d, f);
+    const before = fs.readFileSync(file, 'utf8');
+    const after = stampI18n(before);
+    if (after !== before) {
+      writeFile(file, after, 'utf8');
+      stamped++;
+    }
+  }
+}
 for (const f of htmlFiles) {
   const before = fs.readFileSync(f, 'utf8');
   const depth = path.relative(ROOT, path.dirname(f)).split(path.sep).filter(Boolean).length;
   const prefix = depth ? '../'.repeat(depth) : '';
   const after = injectNavScript(stamp(before), prefix);
   if (after !== before) {
-    fs.writeFileSync(f, after, 'utf8');
+    writeFile(f, after, 'utf8');
     stamped++;
   }
 }

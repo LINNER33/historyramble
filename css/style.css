@@ -539,6 +539,9 @@ body.game-body > header { flex: 0 0 auto; }
 .game-main:has(.game-lang) { flex-direction: column; }
 .game-lang { flex: none; margin: 0; padding: 5px 14px; text-align: right; font-size: 13px; line-height: 1.6; background: #efe6d3; color: #7a6a52; }
 .game-lang a { color: #8b4513; padding: 4px 2px; }
+.game-lang button { padding: 4px 6px; border: 0; background: none; color: #8b4513; font: inherit; text-decoration: underline; cursor: pointer; }
+.game-lang button[aria-pressed="true"] { color: #7a6a52; font-weight: 700; text-decoration: none; cursor: default; }
+.tool-lang { margin: 0 0 12px; padding: 0; background: none; }
 .game-frame { flex: 1 1 auto; width: 100%; min-height: 0; border: 0; display: block; background: #f5efe3; }
 /* ===== 专题系列分组 ===== */
 .series-block {
