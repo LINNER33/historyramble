@@ -28,6 +28,23 @@ const SITE = 'https://historyramble.org';
 const SITE_NAME = '循史漫记';
 const SITE_DESC = '历史学的读书笔记与专题研究：文章、专题、史料、人物与书单。';
 const OG_IMAGE = `${SITE}/images/og-default.png`;
+const OG_ALT = `${SITE_NAME}：以史的眼光，看人间事`;
+
+/* 按栏目出分享封面：沿用 tools/og-template.html 的版式，只换主文案、印章与配色 */
+const OG_COVERS = {
+  articles: { file: 'og-articles.png', label: '文章' },
+  research: { file: 'og-research.png', label: '专题' },
+  snippets: { file: 'og-snippets.png', label: '史料' },
+  biographies: { file: 'og-biographies.png', label: '人物' },
+  books: { file: 'og-books.png', label: '书单' },
+};
+const ogFor = (section) => {
+  const c = OG_COVERS[section];
+  return {
+    image: c ? `${SITE}/images/${c.file}` : OG_IMAGE,
+    alt: c ? `${SITE_NAME} · ${c.label}：以史的眼光，看人间事` : OG_ALT,
+  };
+};
 
 /* Windows 上杀毒或索引程序会短暂占用刚写过的文件，遇到这类错误稍等再试，最多约 6 秒 */
 const writeFile = (file, content, enc) => {
@@ -186,6 +203,7 @@ const footerHtml = (prefix = '') => `<footer>
 
 /* ---------- 单页模板 ---------- */
 function page({ title, desc, url, body, prefix = '../', active = '', type = 'article', ld = null, wide = false }) {
+  const og = ogFor(active.endsWith('.html') ? active.slice(0, -5) : '');
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -200,12 +218,12 @@ function page({ title, desc, url, body, prefix = '../', active = '', type = 'art
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="${OG_IMAGE}">
+<meta property="og:image" content="${og.image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${SITE_NAME}：以史的眼光，看人间事">
+<meta property="og:image:alt" content="${og.alt}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${OG_IMAGE}">
+<meta name="twitter:image" content="${og.image}">
 <link rel="alternate" type="application/rss+xml" title="${SITE_NAME} · 文章" href="${SITE}/feed.xml">
 <meta name="theme-color" content="#2c2416">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ''}<link rel="stylesheet" href="${prefix}css/style.css">
@@ -498,7 +516,7 @@ for (const c of collections) {
       description: desc,
       url,
       mainEntityOfPage: url,
-      image: [OG_IMAGE],
+      image: [ogFor(c.dir).image],
       inLanguage: 'zh-CN',
       isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE}/` },
       publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE}/` },
