@@ -163,6 +163,7 @@ ${toolItems}
     ['goguryeo-diplomacy.html', '高句丽外交战'],
     ['cheonri-wall.html', '筑千里长城'],
     ['salsu-battle.html', '萨水大捷'],
+    ['qingshiju.html', '青史局'],
   ];
   const isGame = GAMES.some(([href]) => href === active);
   const gameItems = GAMES.map(
@@ -825,7 +826,7 @@ function buildRenwukaPage() {
             <span>人物卡</span>
         </nav>
         <h1 class="section-title">历史人物卡</h1>
-        <p class="page-lead">${cards.length}个人，${links.length}条关系。中国古代十八人，高句丽、百济、新罗十八人，都能顺着敌手、同盟、君臣或血亲找到下一个人。点「有缘的人」，就会翻到那张卡。</p>
+        <p class="page-lead">${cards.length}个人，${links.length}条关系。中国古代十八人，高句丽、百济、新罗十八人，都能顺着敌手、同盟、君臣或血亲找到下一个人。点「有缘的人」，就会翻到那张卡。也可以带他们去<a href="qingshiju.html">青史局</a>，与电脑对局。</p>
     </div>
     <section class="rk-stage" id="rkStage" data-src="js/renwuka.json?v=${md5('js/renwuka.json')}" aria-label="翻看人物卡">
         <div class="wrapper">
@@ -860,6 +861,7 @@ ${cards.map((c) => `                <a href="#${c.id}"><img src="images/renwuka/
             <h2>关于这套卡</h2>
             <p>肖像都是新画的想象图，没有临摹传世画像。服饰取各时代的大致特征，场景取自史料或传说，不能当作复原图。</p>
             <p>气、武、谋、政的点数和技能效果是为纸牌游戏设计的，不是对历史人物的评分。技能名多取自史料原句，出处写在每张卡的旁边。</p>
+            <p>这三十六人可以上场对局：<a href="qingshiju.html">玩青史局</a>，三人一阵，与电脑比武、比谋、比政。</p>
             <dl class="rk-terms">${Object.entries(terms).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
         </section>
     </div>
@@ -1146,6 +1148,7 @@ const staticPages = [
   ['goguryeo-diplomacy.html', '0.3'],
   ['cheonri-wall.html', '0.3'],
   ['salsu-battle.html', '0.3'],
+  ['qingshiju.html', '0.3'],
   ['about.html', '0.5'],
   ['subscribe.html', '0.4'],
 ];

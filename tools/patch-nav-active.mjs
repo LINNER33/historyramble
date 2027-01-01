@@ -38,6 +38,7 @@ const GAMES = [
   'goguryeo-diplomacy.html',
   'cheonri-wall.html',
   'salsu-battle.html',
+  'qingshiju.html',
 ];
 
 const SINGLE_PAGES = new Set([
