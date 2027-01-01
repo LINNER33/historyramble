@@ -5,6 +5,7 @@
  *   articles/<id>.html      文章详情页
  *   snippets/<id>.html      史料详情页
  *   biographies/<id>.html   人物详情页
+ *   renwuka.html            人物卡（数据 js/renwuka.json，卡图 images/renwuka/）
  *   research/<id>.html      专题详情页
  *   sitemap.xml             站点地图
  *
@@ -202,8 +203,8 @@ const footerHtml = (prefix = '') => `<footer>
 </footer>`;
 
 /* ---------- 单页模板 ---------- */
-function page({ title, desc, url, body, prefix = '../', active = '', type = 'article', ld = null, wide = false }) {
-  const og = ogFor(active.endsWith('.html') ? active.slice(0, -5) : '');
+function page({ title, desc, url, body, prefix = '../', active = '', type = 'article', ld = null, wide = false, cover = null, head = '' }) {
+  const og = cover || ogFor(active.endsWith('.html') ? active.slice(0, -5) : '');
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -227,7 +228,7 @@ function page({ title, desc, url, body, prefix = '../', active = '', type = 'art
 <link rel="alternate" type="application/rss+xml" title="${SITE_NAME} · 文章" href="${SITE}/feed.xml">
 <meta name="theme-color" content="#2c2416">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ''}<link rel="stylesheet" href="${prefix}css/style.css">
-<link rel="icon" type="image/svg+xml" href="${prefix}favicon.svg">
+${head}<link rel="icon" type="image/svg+xml" href="${prefix}favicon.svg">
 <script defer src="${prefix}js/nav-dropdown.js"></script>
 </head>
 <body>
@@ -497,6 +498,22 @@ ${scored
             </aside>`;
 };
 
+/* ---------- 人物卡：数据在 js/renwuka.json ---------- */
+const RENWUKA = JSON.parse(fs.readFileSync(path.join(ROOT, 'js', 'renwuka.json'), 'utf8'));
+const cardNo = (c) => String(c.no).padStart(2, '0');
+const cardByArticle = new Map(RENWUKA.cards.filter((c) => c.article).map((c) => [c.article, c]));
+
+/* 有卡的人物，在正文开头放一张小卡 */
+const withCard = (html, rel) => {
+  const c = cardByArticle.get(rel);
+  if (!c) return html;
+  const fig = `
+            <style>.rk-fig{float:right;width:210px;margin:6px 0 14px 24px;text-align:center}.rk-fig img{width:100%;height:auto;display:block;border-radius:7px}.rk-fig figcaption{font-size:13px;margin-top:6px}@media(max-width:600px){.rk-fig{float:none;width:min(230px,70%);margin:0 auto 20px}}</style>
+            <figure class="rk-fig"><a href="../renwuka.html#${c.id}"><img src="../images/renwuka/s/${cardNo(c)}.webp" width="400" height="616" alt="${esc(`${c.name}人物卡：${c.says}`)}"></a><figcaption><a href="../renwuka.html#${c.id}">人物卡 ${c.no}／${RENWUKA.cards.length}</a>，肖像为想象图</figcaption></figure>
+            `;
+  return html.replace('<div class="article-body">', (m) => m + fig);
+};
+
 for (const c of collections) {
   const list = [...c.list].sort(c.sort);
   list.forEach((item, i) => {
@@ -504,7 +521,7 @@ for (const c of collections) {
     const desc = clip(item.summary || item.commentary || item.content || item.excerpt);
     const body =
       breadcrumbHtml(c.listLabel, c.listPage, item.title) +
-      linkifyBody(c.render(item), item.id, item.tags) +
+      withCard(linkifyBody(c.render(item), item.id, item.tags), `${c.dir}/${item.id}.html`) +
       `
             <div class="post-footer">
                 <a href="../${c.listPage}">← 返回${c.listLabel}列表</a>
@@ -791,6 +808,103 @@ ${section('人物', '当事人、将领与研究者。', bioList, 'biographies',
   generated++;
 }
 
+/* ---------- 人物卡页 ---------- */
+function buildRenwukaPage() {
+  const { cards, camps, linkTypes, links, terms } = RENWUKA;
+  const md5 = (f) => crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
+  const title = '历史人物卡';
+  const desc = `${cards.length}张历史人物卡：从商鞅到郭子仪，从乙巴素到文武王，每张有肖像、一句评语和取自史料的技能，并标出彼此的敌手、同盟与君臣关系。`;
+  const url = `${SITE}/renwuka.html`;
+  const body = `
+    <div class="wrapper">
+        <nav class="breadcrumb" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span aria-hidden="true">/</span>
+            <a href="biographies.html">人物</a>
+            <span aria-hidden="true">/</span>
+            <span>人物卡</span>
+        </nav>
+        <h1 class="section-title">历史人物卡</h1>
+        <p class="page-lead">${cards.length}个人，${links.length}条关系。中国古代十八人，高句丽、百济、新罗十八人，都能顺着敌手、同盟、君臣或血亲找到下一个人。点「有缘的人」，就会翻到那张卡。</p>
+    </div>
+    <section class="rk-stage" id="rkStage" data-src="js/renwuka.json?v=${md5('js/renwuka.json')}" aria-label="翻看人物卡">
+        <div class="wrapper">
+            <div class="rk-camps" id="rkCamps" role="group" aria-label="按阵营看">
+                <button type="button" data-c="all" aria-pressed="true">全部</button>
+${Object.entries(camps).map(([k, v]) => `                <button type="button" data-c="${k}" aria-pressed="false">${v.name}</button>`).join('\n')}
+            </div>
+            <div class="rk-view">
+                <div>
+                    <div class="rk-rail" id="rkRail"></div>
+                    <div class="rk-nav"><button type="button" id="rkPrev" aria-label="上一张">←</button><span id="rkCount" aria-live="polite"></span><button type="button" id="rkNext" aria-label="下一张">→</button></div>
+                </div>
+                <div class="rk-info" id="rkInfo"><noscript><p>翻看大卡需要开启 JavaScript，下面的一览可以直接看。</p></noscript></div>
+            </div>
+        </div>
+    </section>
+    <div class="wrapper">
+        <section class="rk-sec">
+            <h2>谁和谁有关系</h2>
+            <p>点一个人，只留下与他相连的线，再点一次翻到他的卡。点下面的颜色，只看那一种关系。</p>
+            <div class="rk-legend" id="rkLegend">${Object.entries(linkTypes).map(([k, v]) => `<button type="button" data-t="${k}" aria-pressed="false"><i style="background:${v.color}"></i>${v.name}</button>`).join('')}</div>
+            <p class="rk-tip" id="rkTip" aria-live="polite"></p>
+            <div class="rk-net"><svg id="rkNet" viewBox="0 0 1200 900" role="group" aria-label="人物关系图"></svg></div>
+        </section>
+        <section class="rk-sec">
+            <h2>${cards.length}张一览</h2>
+            <div class="rk-grid" id="rkGrid">
+${cards.map((c) => `                <a href="#${c.id}"><img src="images/renwuka/s/${cardNo(c)}.webp" width="400" height="616" loading="lazy" alt="${esc(`${c.name}，${camps[c.camp].name}，${c.role}，${c.life}。${c.says}`)}"></a>`).join('\n')}
+            </div>
+        </section>
+        <section class="rk-sec">
+            <h2>关于这套卡</h2>
+            <p>肖像都是新画的想象图，没有临摹传世画像。服饰取各时代的大致特征，场景取自史料或传说，不能当作复原图。</p>
+            <p>气、武、谋、政的点数和技能效果是为纸牌游戏设计的，不是对历史人物的评分。技能名多取自史料原句，出处写在每张卡的旁边。</p>
+            <dl class="rk-terms">${Object.entries(terms).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+        </section>
+    </div>
+    <script src="js/renwuka.js?v=${md5('js/renwuka.js')}"></script>`;
+
+  write(
+    'renwuka.html',
+    page({
+      title,
+      desc,
+      url,
+      body,
+      prefix: '',
+      active: 'biographies.html',
+      type: 'website',
+      wide: true,
+      cover: { image: `${SITE}/images/renwuka/og.png`, alt: `${SITE_NAME}人物卡` },
+      head: `<link rel="stylesheet" href="css/renwuka.css?v=${md5('css/renwuka.css')}">\n`,
+      ld: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'CollectionPage',
+            name: title,
+            description: desc,
+            url,
+            inLanguage: 'zh-CN',
+            isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE}/` },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE}/` },
+              { '@type': 'ListItem', position: 2, name: '人物', item: `${SITE}/biographies.html` },
+              { '@type': 'ListItem', position: 3, name: '人物卡', item: url },
+            ],
+          },
+        ],
+      },
+    })
+  );
+  sitemapUrls.push({ loc: url, lastmod: null });
+  generated++;
+}
+
 /* ---------- 标签索引页 ---------- */
 const KIND_BY_KEY = { articles: '文章', research: '专题', snippets: '史料', biographies: '人物' };
 const tagIndex = new Map();
@@ -1044,6 +1158,7 @@ const datedEntries = [...data.articles, ...data.snippets, ...data.research]
 const contentLastmod = datedEntries.length ? datedEntries[datedEntries.length - 1] : '2026-01-01';
 
 buildTangSeriesPage();
+buildRenwukaPage();
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

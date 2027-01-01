@@ -90,6 +90,28 @@
         <h1 class="section-title">👤 历史人物小传</h1>
         <h2 class="visually-hidden">人物小传</h2>
         <p style="margin-bottom:24px;color:#6f6253;">那些不被教科书提及的人物，同样值得被记住</p>
+        <style>
+            .rk-entry { display: flex; align-items: center; gap: 24px; background: #1f3f63; color: #fff8ea; border-radius: 8px; padding: 0 24px; margin-bottom: 30px; overflow: hidden; }
+            .rk-entry:hover { color: #fff8ea; }
+            .rk-entry-text { flex: 1; min-width: 0; padding: 20px 0; line-height: 1.6; }
+            .rk-entry b { display: block; font-size: 22px; line-height: 1.4; }
+            .rk-entry u { color: #ffd27a; text-underline-offset: 4px; }
+            .rk-entry-cards { display: flex; gap: 8px; align-self: flex-end; height: 158px; }
+            .rk-entry-cards img { width: 112px; height: 173px; border-radius: 6px 6px 0 0; transition: transform .2s; }
+            .rk-entry:hover img { transform: translateY(-8px); }
+            @media (max-width: 700px) {
+                .rk-entry { flex-direction: column; align-items: stretch; gap: 0; padding: 0 16px; }
+                .rk-entry-text { padding: 16px 0 12px; }
+                .rk-entry-cards { align-self: center; height: 130px; }
+                .rk-entry-cards img { width: 92px; height: 142px; }
+                .rk-entry-cards img:nth-child(n+4) { display: none; }
+            }
+            @media (prefers-reduced-motion: reduce) { .rk-entry-cards img { transition: none; } }
+        </style>
+        <a class="rk-entry" href="renwuka.html">
+            <span class="rk-entry-text"><b>人物卡</b>中国古代与高句丽、百济、新罗的三十六个人，一人一张卡。谁与谁为敌，谁与谁同盟，翻开就能看到。<br><u>翻看卡片</u></span>
+            <span class="rk-entry-cards" aria-hidden="true"><img src="images/renwuka/s/05.webp" alt="" width="400" height="616"><img src="images/renwuka/s/08.webp" alt="" width="400" height="616"><img src="images/renwuka/s/23.webp" alt="" width="400" height="616"><img src="images/renwuka/s/29.webp" alt="" width="400" height="616"></span>
+        </a>
         <div class="bio-list" id="allBiographies"><!--prerender:start-->
 <p class="section-count">共 157 篇</p><section class="series-block"><h3 class="series-title">历史人物<span class="series-count">95 篇</span></h3><p class="series-desc">古代与前近代的帝王、将领、使臣与文人</p><div class="bio-card" id="guo-shoujing">
                 <h3><a href="biographies/guo-shoujing.html">郭守敬：用仪器说话的人</a></h3>
@@ -709,7 +731,7 @@
                     <span>高句丽·故国川王</span>
                     <span><span class="tag">高句丽</span><span class="tag">国相</span><span class="tag">2世纪</span></span>
                 </div>
-                <p class="bio-summary">高句丽故国川王时期的国相，出身地方、门第不高，经人举荐被破格任用。任内整肃吏治、减轻徭役，并以赈贷救济灾民，试图借官僚制约束部族贵族。其贤相形象经《三国史记》加工，所载言论不可尽信，其事迹亦仅见于《三国史记》一源。</p>
+                <p class="bio-summary">高句丽故国川王时期的国相，先祖乙素曾为琉璃王大臣，他本人却不见用于世，在乡耕田自给，经晏留举荐被破格任用。任内整肃吏治、减轻徭役，并以赈贷救济灾民，试图借官僚制约束部族贵族。其贤相形象经《三国史记》加工，所载言论不可尽信，其事迹亦仅见于《三国史记》一源。</p>
                 <a href="biographies/eulpaso.html" class="read-more">阅读全文 →</a>
             </div>
 <div class="bio-card" id="mingnim-dapbu">
@@ -790,7 +812,7 @@
                     <span>7世纪·高句丽</span>
                     <span><span class="tag">高句丽</span><span class="tag">7世纪</span><span class="tag">唐丽关系</span></span>
                 </div>
-                <p class="bio-summary">从千里长城的修筑切入，写荣留王对唐的缓和、道教与佛寺的引入，以及泉氏权臣政治如何使和平路线难以为继，终至642年他被弑杀；他的缓和缺乏内部支撑，和平的失败不在个人德行而在权力结构，泉氏与王室的关系是合作也是寄生。</p>
+                <p class="bio-summary">从千里长城的修筑切入，写荣留王对唐的缓和、道教的引入，以及泉氏权臣政治如何使和平路线难以为继，终至642年他被弑杀；他的缓和缺乏内部支撑，和平的失败不在个人德行而在权力结构，泉氏与王室的关系是合作也是寄生。</p>
                 <a href="biographies/yeongnyu.html" class="read-more">阅读全文 →</a>
             </div>
 <div class="bio-card" id="jangsu">
@@ -898,7 +920,7 @@
                     <span>隋·高句丽</span>
                     <span><span class="tag">高句丽</span><span class="tag">隋唐</span><span class="tag">军事</span></span>
                 </div>
-                <p class="bio-summary">隋大业八年，乙支文德以七战七退诱隋军深入，于萨水半渡而击，三十万之众溃于一旦。他的名字、官职与那首劝退诗，几乎全部来自十二世纪的《三国史记》，中国正史只记战事而不记其人。后世层层塑造的忠臣形象，与萨水岸边那位调度军队的将领，隔着很远的距离。</p>
+                <p class="bio-summary">隋大业八年，乙支文德先以诈降入隋营探看虚实，再七战皆退，诱隋军深入，于萨水半渡而击，三十万之众溃于一旦。他的名字、诈降与那首劝退诗，都靠《隋书》留了下来；《三国史记》为他立传，开头却说不详世系。后世层层塑造的忠臣形象，与萨水岸边那位调度军队的将领，隔着很远的距离。</p>
                 <a href="biographies/eulji-mundeok.html" class="read-more">阅读全文 →</a>
             </div>
 <div class="bio-card" id="enin-monk">
@@ -925,7 +947,7 @@
                     <span>唐·高宗朝</span>
                     <span><span class="tag">唐代</span><span class="tag">名将</span><span class="tag">战争</span></span>
                 </div>
-                <p class="bio-summary">苏定方西灭西突厥、东灭百济，是高宗朝扩张最得力的执行者之一。曳咥河与泗沘城的胜利改变了西域与半岛格局，而灭国之后的留守、羁縻与军纪问题，也让他背上纵兵与争功的弹劾。正史详其战功而略其争议，小说又把他写成反派，两面合看才算完整。</p>
+                <p class="bio-summary">苏定方西灭西突厥、东灭百济，是高宗朝扩张最得力的执行者之一。曳咥河与泗沘城的胜利改变了西域与半岛格局，而灭国之后的留守、羁縻与军纪，却是另一本账。正史里他以功臣终老，死后高宗还责问侍臣为何不替他请赠；小说又把他写成反派，两面合看才算完整。</p>
                 <a href="biographies/su-dingfang.html" class="read-more">阅读全文 →</a>
             </div>
 <div class="bio-card" id="john-brill">
